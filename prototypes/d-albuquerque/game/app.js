@@ -104,7 +104,8 @@
   function resize() {
     const dpr = Math.min(T.camera.pixelRatio, window.devicePixelRatio || 1);
     W = window.innerWidth; H = window.innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
   }
   window.addEventListener('resize', resize); resize();
 
@@ -210,7 +211,7 @@
       for(const e of g.events)handle(e);
       g.events.length=0;
     }
-    if(g.phase==='scout' || !V.cam())V.updateCamera(g,W,H,0);
+    V.updateCamera(g,W,H,0);
     V.draw(ctx,g,W,H,0,true,true);
     chart.age+=dt;
     Chart.draw(ctx,chart,g,W,H);

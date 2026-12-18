@@ -11,7 +11,7 @@
     const center=w*.5, normal=lens(w,h);
     const ratios=new Map();
     function factor(depth) {
-      if(!ratios.has(depth))ratios.set(depth,(1-depth)/(1-depth+depth*zoom/normal));
+      if(!ratios.has(depth))ratios.set(depth,(1-depth)/(1-depth+depth*Math.min(zoom/normal,1)));
       return ratios.get(depth);
     }
     function project(x,height,depth=0) {
@@ -36,5 +36,16 @@
     }
     return samples;
   }
-  HB.abq.projection={create,lens,bank};
+  // Bildbreite in Metern und ein optionaler Beschnitt von oben. Jede
+  // Quelle behält ihren Pixelmaßstab in beiden Achsen, auch im Hochformat.
+  function frame(img,width,part=1) {
+    const source=img.height*part;
+    return {source,height:width*source/img.width};
+  }
+  function place(project,layer,img) {
+    const pin=project(layer.x,0,layer.depth);
+    const width=pin.k*layer.width;
+    return {left:pin.x-width*.5,y:pin.y,width,...frame(img,width,layer.crop)};
+  }
+  HB.abq.projection={create,lens,bank,frame,place};
 })(globalThis.HB);

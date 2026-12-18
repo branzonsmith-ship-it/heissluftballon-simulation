@@ -76,9 +76,10 @@
       if(!def.kind)return far();
       if(def.photo) {
         const img=def.photo, aspect=img.width/img.height;
-        const w=Math.max(W*1.35,horizon*aspect), h=w/aspect;
-        const x=clamp((W-w)*.5-X*Z*HB.abq.tune.regions.photoPan,W-w,0);
-        c.drawImage(img,x,horizon-h,w,h+1);
+        const r=HB.abq.tune.regions,p=project(0,0,r.photoDepth);
+        const w=Math.max(W,horizon*aspect,r.photoWidth*p.k), h=w/aspect;
+        const x=clamp(p.x-w*.5,W-w,0);
+        c.drawImage(img,x,horizon-h,w,h);
       } else {
         c.fillStyle=gradient(c,0,horizon,...def.sky); c.fillRect(0,0,W,H);
       }
@@ -136,21 +137,22 @@
       shape(c,'#eee8c2',x+2,y-s*.77,x+s*.4,y,x+2,y);
       shape(c,'#2c415f',x-s*.5,y,x+s*.52,y,x+s*.3,y+1.6,x-s*.33,y+1.6);
     }
-    // Jeder Horizont hat einen Ortsanker. Eine Kameraänderung skaliert Motiv und
-    // Abstand zum Anker gemeinsam. Die gespiegelte Fortsetzung bleibt am selben Kamm.
-    function profile(row) {
-      const [art,d,left,span,aspect,alpha]=row;
-      const img=HB.abq.images[art];
+    // Anker liegen wie der Korb in Metern, unabhängig vom Seitenverhältnis.
+    // Auf der Wasserseite enden die Klippen, landwärts schließen sie an.
+    function profile(layer) {
+      const img=HB.abq.images[layer.art];
       if(!img?.width)return;
-      const p=project(0,0,d);
-      const full=Math.max(W,H*def.panoramaMin)*p.k/((1-d)*normal);
-      const width=span*full, h=width*aspect;
-      const x=p.x+(left-.5)*full;
-      c.save();c.globalAlpha=alpha;
-      for(let n=art==='sandia'?Math.floor(-x/width):0;x+n*width<W && (art==='sandia'||n<2);n++) {
-        c.save();c.translate(x+n*width,p.y);
-        if(n%2){c.translate(width,0);c.scale(-1,1);}
-        c.drawImage(img,-.38,-h,width+.76,h+.4);
+      const {left,y,width,height,source}=HB.abq.projection.place(project,layer,img);
+      if(y-height>H || width<=0)return;
+      c.save();c.globalAlpha=layer.opacity??1;
+      if(layer.foot) {c.fillStyle=layer.foot;c.fillRect(0,y-.8,W,H);}
+      const start=Math.floor(-left/width);
+      for(let i=layer.edge?Math.max(0,start):start;left+i*width<W;i++) {
+        const x=left+i*width;
+        c.save(); c.translate(x,y);
+        if(i%2){c.translate(width,0);c.scale(-1,1);}
+        // Beschnitt an der Basis. Die Oberkante enthält den ganzen Grat.
+        c.drawImage(img,0,0,img.width,source,-.33,-height,width+.66,height);
         c.restore();
       }
       c.restore();
@@ -158,28 +160,8 @@
     function far() {
       const p=project(0,0,def.far);
       c.fillStyle=gradient(c,0,p.y,...def.dawn);c.fillRect(0,0,W,H);
-      // Das Sonnenlicht liegt hinter der ausgeschnittenen Gratlinie.
       light.sunrise(c,sun,W,H,p.y);
       profile(def.crest);
-      c.fillStyle=def.basin;c.fillRect(0,p.y-1,W,H);
-    }
-    function strip(layer) {
-      const img=HB.abq.images[layer.art];
-      if(!img?.width)return;
-      const {x:anchor,y,k}=project(layer.x,0,layer.depth);
-      const width=k*layer.width,height=k*layer.height, left=anchor-width/2;
-      if(y-height>H)return;
-      c.save(); c.globalAlpha=layer.opacity;
-      // Eine durchgehende Schürze schließt auch bei nichtganzzahligem Zoom ab.
-      if(layer.foot) {c.fillStyle=layer.foot;c.fillRect(0,y-1,W,H);}
-      for(let i=Math.floor(-left/width);left+i*width<W;i++) {
-        const x=left+i*width;
-        c.save(); c.translate(x,y);
-        if(layer.mirror && i%2){c.translate(width,0);c.scale(-1,1);}
-        c.drawImage(img,-.6,-height,width+1.2,height+.7);
-        c.restore();
-      }
-      c.restore();
     }
     let veil;
     function cirrus() {
@@ -196,18 +178,19 @@
       for(const row of def.clouds) {
         const [depth,x,y,width,height,opacity]=row;
         const p=project(0,0,depth), ratio=p.k/((1-depth)*normal);
-        const w=W*width*ratio,h=H*height*ratio;
+        const w=normal*HB.abq.tune.camera.width*width*ratio,h=w*img.height/img.width;
         c.globalAlpha=opacity;
-        c.drawImage(veil,p.x+(x-.5)*W*ratio-w*.5,p.y-y*H*ratio-h*.5,w,h);
+        c.drawImage(veil,p.x+(x-.5)*HB.abq.tune.camera.width*normal*ratio-w*.5,p.y-y*HB.abq.tune.camera.height*normal*ratio-h*.5,w,h);
       }
       c.restore();
     }
     function riverbank() {
       const {x:origin,y,k}=project(0,0,def.grove);
-      const w=def.woodWidth*k, h=def.woodHeight*k;
+      const w=def.woodWidth*k;
       const img=HB.abq.images.bosque;
       if(!img?.width)return;
       c.save();
+      const h=w*img.height/img.width;
       c.globalAlpha=def.foliage;
       for(let i=Math.floor(-origin/w);origin+w*i<W;i++) {
         c.save();c.translate(origin+w*i,y);
@@ -297,7 +280,7 @@
       for(const [depth,stands] of def.stands||[])layers.push([depth,()=>cottonwoods(depth,stands)]);
       for(const row of def.trees)layers.push([row[0],()=>saltTrees(row)]);
     }
-    for(const layer of def.layers)layers.push([layer.depth,()=>strip(layer)]);
+    for(const layer of def.layers)layers.push([layer.depth,()=>profile(layer)]);
     layers.sort((a,b)=>b[0]-a[0]);
     // Negative Tiefen gehören vor Korb, Sonde und Landefeld.
     const back=layers.filter(([d])=>d>=0),front=layers.filter(([d])=>d<0);

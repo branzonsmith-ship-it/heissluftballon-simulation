@@ -64,15 +64,18 @@ fs.mkdirSync(out, { recursive: true });
       for(const [w,h,dpr] of [[960,540,1],[390,844,2],[1400,600,1.25]]) {
         const cv=document.createElement('canvas'), ctx=cv.getContext('2d');
         cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
-        for(const cfg of [A.tune.landscape,{...A.tune.landscape,...A.tune.regions.places.cappadocia.scene}]) {
+        for(const cfg of [A.tune.landscape,{...A.tune.landscape,...A.tune.regions.places.cappadocia.scene},
+            {...A.tune.landscape,...A.tune.regions.places.coast.scene}]) {
+        const rows=[...cfg.layers,...(cfg.capes || (cfg.kind?[]:[cfg.crest]))];
         const scale=A.projection.lens(w,h);
         const scene=A.createScene(cv,cfg), native=ctx.drawImage.bind(ctx);
         let poses;
         ctx.drawImage=function(img,...args) {
           const id=Object.keys(A.images).find(k=>A.images[k]===img);
-          const layer=cfg.layers.find(l=>l.art===id);
-          if(layer && args.length===4) {
-            const m=ctx.getTransform(), [x,y,sw,sh]=args;
+          const layer=rows.find(l=>l.art===id);
+          if(layer && args.length===8) {
+            const m=ctx.getTransform(), [,,iw,ih,x,y,sw,sh]=args;
+            if(Math.abs(sw-sh*iw/ih)>.7)throw Error('Verzerrt '+id);
             const bottom=(m.d*(y+sh)+m.f)/dpr;
             const left=(m.a*x+m.e)/dpr;
             poses.push({layer,bottom,left});
@@ -83,10 +86,11 @@ fs.mkdirSync(out, { recursive: true });
           const ppm=scale*k;
           poses=[];
           scene.setCamera(x,a,ppm);scene.draw(w,h);scene.drawFront();
-          for(const row of cfg.layers){
+          for(const row of rows){
             const dy=1-row.depth, s=dy/(dy+row.depth*k);
             const y=h*cfg.horizon+(h*.5+a*ppm-h*cfg.horizon)*s;
-            if(y-row.height*s*ppm>h)continue;
+            const img=A.images[row.art],height=row.width*(row.crop??1)*img.height/img.width;
+            if(y-height*s*ppm>h || (row.edge && w/2+(row.x-x-row.width/2)*s*ppm>=w))continue;
             const width=row.width*ppm*s, left=w*.5+(row.x-x)*ppm*s-width*.5;
             const seen=poses.filter(p=>p.layer===row);
             if(!seen.length)throw Error('Bild fehlt '+row.art);
@@ -98,6 +102,7 @@ fs.mkdirSync(out, { recursive: true });
             }
           }
         }
+        ctx.drawImage=native;
       }
       }
       console.log('RESULT Auflagepunkte',count);

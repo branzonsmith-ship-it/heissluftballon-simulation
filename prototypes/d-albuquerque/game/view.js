@@ -5,7 +5,7 @@
   const V = {};
   const VIS = A.size;           // Ballon etwas größer zeichnen als echt (Lesbarkeit); Kollision bleibt echt
 
-  let fx = [], cam = null, shake = 0;
+  let fx = [], cam = null, lastW=0, lastH=0, shake = 0;
 
   const F = T.feel, E = T.feedback, Q = E.particles;
   const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -95,11 +95,19 @@
       target.x+=(g.st.balloon.x+ov.x-target.x)*(1-u);
     }
     else target = lerpCam(flyCam(W, H, g), ov, ease((g.phaseT - K.reveal) / K.pullback));
-    if (!cam || g.phase === 'scout') cam = target;
+    // Ein Formatwechsel ersetzt die alte Brennweite schon vor dem ersten
+    // Bild. Sonst kann der Vordergrund für einen Frame hinter die Linse geraten.
+    if(!cam || g.phase==='scout' || lastW!==W || lastH!==H)cam=target;
     else {
-      const k = 1 - Math.exp(-dt * K.follow);
-      cam = lerpCam(cam, target, k);
+      const k=1-Math.exp(-dt*K.follow);
+      const next=lerpCam(cam,target,k);
+      // Solange der Korb anfährt, keine Gegenbewegung zum Ausgleich
+      // des Bildausschnitts. Der Rückzug ist von dieser Regel ausgenommen.
+      if(g.phase==='fly' && g.phaseT<K.hold+K.takeoff &&
+          (next.x-cam.x)*g.st.balloon.vx<0)next.x=cam.x;
+      cam=next;
     }
+    lastW=W;lastH=H;
     shake = Math.max(0, shake - dt * K.decay);
     return cam;
   };
@@ -207,9 +215,9 @@
       stroke(c,ink,1,X(wire.x0),y-wire.h*k,X(wire.x1),y-wire.h*k);
     }
     if(L.target){
-      const tx=X(L.target.x), r=Math.max(15,k*L.target.r);
-      const h=Math.min(r*.28,9);
-      for(const d of [-1,1])stroke(c,T.instruments.targetColor,Math.max(3,h*.61),tx+d*r,y-h,tx-d*r,y+h);
+      const tx=X(L.target.x), r=k*L.target.r;
+      const h=r*A.crossSlope;
+      for(const d of [-1,1])stroke(c,T.instruments.targetColor,Math.max(1.2,r*A.crossStroke),tx+d*r,y-h,tx-d*r,y+h);
     }
     const left=X(L.field.x0), right=X(L.field.x1);
     if(!L.target || g.marker?.landed || g.result){
@@ -218,10 +226,10 @@
     }
     const dir=Math.sign(S.windAt(g,(L.field.x0+L.field.x1)/2,3)) || -1;
     for(const x of [left,right]){
-      const height=Math.max(10,8*k);
+      const span=Math.min(A.maxFlag,Math.max(A.minFlag,A.flag*k)),height=span*A.poleHeight/A.flag;
       stroke(c,ink,1,x,y,x,y-height);
       const flap=Math.sin(g.phaseT*A.flagRate)*1.3;
-      for(let i=0;i<4;i++)stroke(c,i%2 ? A.rim : A.red,3.6-i*.35,x+dir*i*3,y-height+flap*i/4,x+dir*(i+1)*3,y-height+flap*(i+1)/4);
+      for(let i=0;i<4;i++)stroke(c,i%2 ? A.rim : A.red,span*(.27-i*.025),x+dir*i*span/4,y-height+flap*i/4,x+dir*(i+1)*span/4,y-height+flap*(i+1)/4);
     }
   }
 

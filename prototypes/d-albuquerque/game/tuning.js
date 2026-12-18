@@ -4,17 +4,17 @@
   'use strict';
   HB.abq.tune = {
     regions: {
-      range:6000, maxLayers:160, maxMB:24, axis:90, hour:9, photoPan:.13,
+      range:6000, maxLayers:160, maxMB:24, axis:90, hour:9, photoWidth:6700,photoDepth:.89,
       places:{
         albuquerque:{name:'Albuquerque',hour:7.2,scene:{}},
         coast:{name:'Kalifornische Küste',hour:14,scene:{
           kind:'coast',lighting:{run:1.04,skew:.073,cast:.51,warmth:.58},horizon:.565,layers:[],sky:['#263e80','#5788b8','#c1ccdf'],
           water:['#56729a','#438da7','#7ab7b2','#ebddb4'],sand:['#ecdfba','#fff1cb','#fff9da'],
           capes:[
-            ['sur',.964,.144,.492,.308,.59],
-            ['mist',.93,.366,.397,.355,.78],
-            ['cape',.891,.576,.351,.378,.98],
-            ['promontory',.836,.841,.413,.629,1],
+            {art:'sur',depth:.964,x:-3330,width:8070,opacity:.66,edge:true},
+            {art:'mist',depth:.93,x:515,width:3710,opacity:.83,edge:true},
+            {art:'cape',depth:.891,x:1390,width:1840,opacity:.98,edge:true},
+            {art:'promontory',depth:.836,x:2270,width:1570,opacity:1,edge:true},
           ],
           tide:{swell:2.9,width:4,tempo:.58,seed:405,glints:734,sparkle:1.9,glimmer:.6,x:.68,span:.36,ray:25},
           mist:{height:285,fade:840},
@@ -23,9 +23,9 @@
         cappadocia:{name:'Kappadokien',hour:6,scene:{
           kind:'valley',backshore:.578,lighting:{side:-1,run:2.65,skew:.125,cast:.8,warmth:1.17},horizon:.617,sky:['#222648','#ac7080','#ffd695'],
           layers:[
-            {art:'mass', depth:.86,width:5410,height:956,x:490,opacity:.59,foot:'#a1604d'},
-            {art:'tuff', depth:.675,width:2720,height:431,x:-130,opacity:1,mirror:true,foot:'#57281f'},
-            {art:'needles',depth:.58,width:1460,height:199,x:63,opacity:1,mirror:true,foot:'#39252a'},
+            {art:'mass', depth:.86,width:5410,x:490,opacity:.59,foot:'#a1604d'},
+            {art:'tuff', depth:.675,width:2430,crop:.78,x:-130,opacity:1,mirror:true,foot:'#57281f'},
+            {art:'needles',depth:.58,width:1430,crop:.93,x:63,opacity:1,mirror:true,foot:'#39252a'},
           ],
           sand:['#daa063','#fdd79c','#ffebb9'],dunes:['#e4ad55','#aa4530','#48202a'],
         }},
@@ -116,7 +116,7 @@
       stroke: '#fffce7', shadow: '#151831', alpha: 0.58,
     },
     car: {
-      park:34,drop:3.3,width:57,stop:.89,wait:.32,drive:2.1,
+      park:26,drop:1.85,width:32,stop:.95,wait:.32,drive:2.1,
       source:602,height:280, radius:43, wheels:[['wheel',177.5,241,28.5],['front',512.5,238.5,29]],
       pivotX:186,pivotY:153,beat:13,road:5,decay:3.3,swing:.068,shock:11,
     },
@@ -165,12 +165,12 @@
     landscape: {
       clouds:[[.972,.715,.416,.4,.06,.65],[.958,.897,.397,.194,.028,.37],[.982,.143,.465,.179,.023,.24]],
       layers: [
-        {art:'mesa', depth:.873, width:4620, height:216, x:1114, opacity:.41, foot:'#563337'},
-        {art:'hill', depth:.82, width:5670, height:129, x:760, opacity:1, mirror:true,foot:'#2e2634'},
-        {art:'brush', depth:-.73, width:402, height:28, x:38, opacity:.89, foot:'#141416'},
+        {art:'mesa', depth:.873, width:2450,crop:.61, x:1114, opacity:.41, foot:'#563337'},
+        {art:'hill', depth:.82, width:3010,crop:.57, x:760, opacity:1, mirror:true,foot:'#2e2634'},
+        {art:'brush', depth:-.73, width:364, x:38, opacity:.89, foot:'#141416'},
       ],
-      horizon:.561, far:.938, panoramaMin:1.13,
-      crest:['sandia',.938,-.05,1.106,.151,1],basin:'#242c57',
+      horizon:.561, far:.938,
+      crest:{art:'sandia',depth:.938,x:90,width:13150,crop:.76,foot:'#1d335b'},
       dawn:['#102d73','#3058a2','#788fc3','#f7be96','#f29958'],
       woodWidth:521, woodHeight:44, foliage:.89, lakePeriod:1560, ridgePeriod:139, grassPeriod:271,
       bank:-.26, near:-.87, reedHeight:14, grain:.048,
@@ -193,7 +193,7 @@
     },
     art: {
       size: 1.25, minHeight: 82, maxHeight: 146, compact: 620,
-      flightHeight: 0.175, flightWidth: 0.21, heroEnd: 25, flagRate: 6,
+      flightHeight: 0.175, flightWidth: 0.21, heroEnd: 25, flagRate: 6, poleHeight:8, flag:10, minFlag:5, maxFlag:19, crossSlope:.17, crossStroke:.077,
       rim: '#fff9e7', ink: '#131b28', red: '#da4524', sky: '#326594', gold: '#ffcb5b', green: '#246352',
     },
     instruments: {
