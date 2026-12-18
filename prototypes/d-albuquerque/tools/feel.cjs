@@ -126,13 +126,16 @@ fs.mkdirSync(out, { recursive: true });
       await k.up(key);
       await advance(120);
     };
+    const lens = await page.evaluate(() => HB.abq.view.cam().ppm);
     await until('approach', 'approach');
     await follow('marker', 'm', 880, 'aim');
     await until('mark', 'mark');
     await follow('burn', 'Space', 620);
     await follow('vent', 'ArrowDown', 860, 'return');
+    if (await page.evaluate(z=>Math.abs(HB.abq.view.cam().ppm-z)>1e-6,lens)) throw Error('Zoom am Wendepunkt');
     await until('pole', 'pole');
     await until('key', 'key');
+    if (await page.evaluate(z=>Math.abs(HB.abq.view.cam().ppm-z)>1e-6,lens)) throw Error('Zoom im Flug');
     await follow('vent', 'ArrowDown', 720, 'home');
     // Die letzte Korrektur nutzt einen Sack, sobald der Korb deutlich sinkt.
     await page.evaluate(() => {
@@ -146,7 +149,7 @@ fs.mkdirSync(out, { recursive: true });
     const seconds = score.time / await page.evaluate(() => window.flight.L.timeScale);
     if (!score.soft || score.stars !== 3 || seconds < 60 || seconds > 90) throw Error(JSON.stringify(score));
     console.log('RESULT', JSON.stringify(score));
-    await advance(3300);
+    await advance(4400);
     if (!await page.locator('#result').isVisible()) throw Error('Flugbuch fehlt');
     await snap('ticket');
     await advance(1500);

@@ -126,7 +126,7 @@
     function far() {
       const h = Math.max(W/2.65, H*def.plateHeight) * clamp(1 + 0.095*Math.log(Z*490/W),.94,1.14);
       const w = h * 3, y = horizon - h*def.foot;
-      const x = clamp(W*def.summit - 0.255*w - X * Z * def.pan, W-w-1, 0);
+      const x = clamp(W*def.summit - 0.255*w + (project(0,0,def.far).x-W/2), W-w-1, 0);
       if (ridge.width) {
         c.drawImage(ridge, x, y, w, h);
         if (y > 0) {
@@ -146,7 +146,7 @@
         monolith(c,bx,horizon+1,span*k,ht*k,distant);
       }
       const {x,k}=project(0,0,def.grove);
-      const w=Math.max(W*0.56, 440*k), h=w*0.08;
+      const w=def.woodWidth*k, h=w*0.08;
       for(let i=Math.floor(-x/w);x+i*w<W;i++) {
         c.drawImage(woods,x+w*i,horizon-h*0.78,w+1,h);
       }
@@ -158,7 +158,7 @@
       const offset=project(0,0,def.far).x;
       c.beginPath(); c.moveTo(0,horizon);
       for(let x=0;x<=W+16;x+=16) {
-        c.lineTo(x,horizon+H*(.011+.008*Math.cos((x-offset)/W*7.7)+.002*Math.cos((x-offset)/W*18)));
+        c.lineTo(x,horizon+H*(.011+.008*Math.cos((x-offset)/(def.lakePeriod*project(0,0,def.far).k)*7.7)+.002*Math.cos((x-offset)/(def.lakePeriod*project(0,0,def.far).k)*18)));
       }
       c.lineTo(W,horizon); c.closePath();
       c.fillStyle=gradient(c,horizon,H*.021,'#6b86ac','#7fc4b9','#dad6a3'); c.fill();
@@ -199,12 +199,12 @@
         for(let x=-2;x<W+10;x+=8) c.lineTo(x,f(x));
         c.lineTo(W+1,H+1);c.closePath();c.fillStyle=color;c.fill();
       }
-      bank(top,H*.012,W*.31,gradient(c,top,H*.082,'#f8d471','#c09048','#67532d'),a.x);
-      bank(top+H*.049,H*.026,W*.23,gradient(c,top,H*.12,'#7c7339','#3a431f','#1a2923'),a.x*1.1);
+      bank(top,H*.012,def.ridgePeriod*a.k,gradient(c,top,H*.082,'#f8d471','#c09048','#67532d'),a.x);
+      bank(top+H*.049,H*.026,def.ridgePeriod*a.k*.8,gradient(c,top,H*.12,'#7c7339','#3a431f','#1a2923'),a.x);
       const front=project(0,0,def.near);
-      const w=Math.max(520, 350*front.k), h=H*def.reedHeight;
+      const w=def.grassPeriod*front.k, h=H*def.reedHeight;
       for(let i=Math.floor(-front.x/w);front.x+i*w<W;i++) c.drawImage(brush,front.x+i*w,bottom-h*.86,w+1,h);
-      bank(bottom,H*.008,W*.14,gradient(c,bottom,H*.142,'#172024','#07101c'),front.x);
+      bank(bottom,H*.008,def.ridgePeriod*front.k*.46,gradient(c,bottom,H*.142,'#172024','#07101c'),front.x);
     }
     const layers=[[.98,far],[def.grove,architecture],[def.salt,lake],[0,plain]];
     if (core) for (const [depth,paint] of layers) core.addPainter(depth,api=>{project=api.toScreen;paint();});

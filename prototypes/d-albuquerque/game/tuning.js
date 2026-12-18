@@ -21,10 +21,11 @@
     start: { probeDelay: 0.45, probes: 3, probeSpeed: 7, trailStep: 1.5, trailOpacity: 0.78, trailFade: 1.15, impulse: 1.23, preheatGap: 3 },
     wind: { bands: 14, band: 25, calm: 0.8, hour: 7.2, liveCalm: 0.18, fullArrow: 5 },
     camera: {
-      pixelRatio: 2, shortHeight: 430, ground: 0.283, floor: 104, shortFloor: 86, mapLeft: 0.22, mapLaunch: 0.642,
-      width: 432, aspect: 0.76, look: 14, lookMax: 66, lookFraction: 0.15, high: 6,
-      altitudeFit: 0.42, zoomLimit: 0.31, follow: 6.1, takeoff: 2.4, focus: 0.10, headroom: 71,
-      reveal: 0.66, pullback: 2.15, mapPad: 0.09, reportHeight: 0.49, reportLift: 0.22, shake: 3.1, decay: 2.5,
+      pixelRatio: 2, shortHeight: 430, ground: 0.243, floor: 92, shortFloor: 75,
+      width: 666, height: 399, aspect: 0.72, mapLaunch: 0.658,
+      look: 13, lookMax: 64, lookFraction: 0.12, follow: 4.3, takeoff: 5.4, headroom: 44,
+      reveal: 0.72, pullback: 3.1, mapPad: 0.145, reportHeight: 0.45, reportLift: 0.246,
+      maxEndScale: 0.78, shake: 2.45, decay: 2.5,
     },
     // Rückmeldung in Echtzeit. Nur die Auslöser beziehen sich auf Meter und m/s.
     feedback: {
@@ -94,7 +95,8 @@
     },
     // Tiefen im Parallaxemodul. 0 ist die Ebene der Gondel, negative Werte liegen davor.
     landscape: {
-      plateHeight: 0.79, summit: 0.265, foot: 0.964, horizon: 0.621, pan: 0.054, rise: 0.17,
+      plateHeight: 0.79, summit: 0.265, foot: 0.964, horizon: 0.621, rise: 0.17,
+      woodWidth: 680, lakePeriod: 980, ridgePeriod: 167, grassPeriod: 353,
       far: 0.82, grove: 0.67, middle: 0.43, salt: 0.25, bank: -0.44, near: -0.88,
       farScale: 0.57, grain: 0.085, reedHeight: 0.067, flat: '#f4e3bb',
       blocks: [[-885,121,22],[-825,167,35],[-785,88,21],[-727,214,31],[-661,134,25],
@@ -102,8 +104,8 @@
       groveSeed: 4723, trunkSeed: 78,
     },
     art: {
-      size: 1.25, minHeight: 76, scoutHeight: 0.151, maxHeight: 165, compact: 620,
-      scoutWidth: 0.208, flightHeight: 0.139, flightWidth: 0.17, heroEnd: 32, flagRate: 6, wingRate: 10,
+      size: 1.25, minHeight: 72, maxHeight: 146, compact: 620,
+      flightHeight: 0.153, flightWidth: 0.195, heroEnd: 35, flagRate: 6, wingRate: 10,
       rim: '#fff9e7', ink: '#131b28', red: '#da4524', sky: '#326594', gold: '#ffcb5b', green: '#246352',
     },
     cue: {

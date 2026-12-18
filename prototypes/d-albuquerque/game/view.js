@@ -48,20 +48,21 @@
   function floor(W, H) {
     return Math.max(H * K.ground, H <= K.shortHeight ? K.shortFloor : K.floor);
   }
-  function overviewCam(W, H, L) {
-    const ppm = W * (K.mapLaunch - K.mapLeft) / -L.target.x;
-    return { x: (0.5 - K.mapLaunch) * W / ppm, alt: (H * 0.5 - floor(W, H)) / ppm, ppm };
+  // Festes Objektiv vom Erkunden bis zur Landung. Nur der Schluss fährt zurück.
+  function lens(W,H) {
+    return Math.min(H / K.height, Math.max(W,H*K.aspect) / K.width);
   }
-  function flyCam(W, H, g) {
-    const b = g.st.balloon;
-    // Beim Aufstieg Boden und Ziel im Bild halten. Im Hochflug bleibt der Randzeiger.
-    const normal = Math.max(W, H * K.aspect) / K.width;
-    const ppm = Math.min(normal, Math.max(normal * K.zoomLimit, H * K.altitudeFit / Math.max(1, b.altitude)));
-    const lead = Math.min(K.lookMax, W * K.lookFraction / ppm);
-    const look = Math.max(-lead, Math.min(lead, b.vx * K.look));
-    const focus = Math.max(H * (0.5 - K.focus), V.playerScale(g, W, H, normal) * 24 + K.headroom);
-    const alt = Math.max(b.altitude + (focus - H / 2) / ppm + K.high, (H * 0.5 - floor(W, H)) / ppm);
-    return { x: b.x + look, alt, ppm };
+  function overviewCam(W,H) {
+    const ppm=lens(W,H);
+    return { x:(.5-K.mapLaunch)*W/ppm, alt:(H*.5-floor(W,H))/ppm, ppm };
+  }
+  function flyCam(W,H,g) {
+    const b=g.st.balloon, ppm=lens(W,H);
+    const lead=Math.min(K.lookMax,W*K.lookFraction/ppm);
+    const look=Math.max(-lead,Math.min(lead,b.vx*K.look));
+    const top=V.playerScale(g,W,H,ppm)*24+K.headroom;
+    const alt=Math.max(b.altitude+(top-H*.5)/ppm,(H*.5-floor(W,H))/ppm);
+    return { x:b.x+look,alt,ppm };
   }
   function lerpCam(a, b, t) {
     // Zoom logarithmisch überblenden, damit es sich wie eine Kamerafahrt anfühlt
@@ -72,12 +73,12 @@
   const ease = (t) => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
 
   V.updateCamera = function (g, W, H, dt) {
-    const ov = overviewCam(W, H, g.L);
+    const ov = overviewCam(W, H);
     if (g.phase === 'done') {
       const left = Math.min(g.L.target.x, ...g.track.map(p => p.x));
       const right = Math.max(g.L.pole.x, ...g.track.map(p => p.x));
       const max = Math.max(1, g.st.balloon.maxAltitude);
-      const ppm = Math.min(W * (1 - 2 * K.mapPad) / (right - left), H * K.reportHeight / max);
+      const ppm = Math.min(ov.ppm*K.maxEndScale, W * (1 - 2 * K.mapPad) / (right - left), H * K.reportHeight / max);
       ov.x = (left + right) / 2;
       ov.alt = H * K.reportLift / ppm; ov.ppm = ppm;
     }
@@ -380,11 +381,10 @@
 
   // Die Gondel bleibt auch am oberen Umkehrpunkt erkennbar.
   V.playerScale = function(g,W,H,ppm=cam?.ppm || 1) {
-    const scout = Math.min(H*A.scoutHeight,A.maxHeight,W*A.scoutWidth);
-    const flight = Math.max(ppm*VIS*24,Math.min(A.minHeight,H*A.flightHeight,W*A.flightWidth));
+    const flight = Math.min(A.maxHeight,W*A.flightWidth,Math.max(ppm*VIS*24,Math.min(H*A.flightHeight,A.minHeight*1.45)));
     if(g.replay)return T.replay.hero/24;
     if(g.phase==='done')return (flight+(A.heroEnd-flight)*ease((g.phaseT-K.reveal)/K.pullback))/24;
-    return (scout+(flight-scout)*(g.phase==='scout'?0:ease(g.phaseT/K.takeoff)))/24;
+    return flight/24;
   };
   V.draw = function(c,g,W,H,dt,quiet=false){
     const base=cam;
