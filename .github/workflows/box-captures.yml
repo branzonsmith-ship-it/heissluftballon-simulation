@@ -5,20 +5,65 @@ on:
     paths: ['prototypes/d-albuquerque/**', '.github/workflows/box-captures.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - run: npm install --prefix "$RUNNER_TEMP/test" --ignore-scripts --no-audit --no-fund playwright@1.56.1
       - run: |
+          npm install --prefix "$RUNNER_TEMP/test" --no-audit --no-fund --ignore-scripts playwright@1.56.1 sharp@0.34.5
+          echo "NODE_PATH=$RUNNER_TEMP/test/node_modules" >>"$GITHUB_ENV"
+      - name: Modell, Projektion, Steuerung und Einzeldatei prüfen
+        run: |
+          set -eo pipefail
+          D=prototypes/d-albuquerque
+          node tests/structure.test.js
+          node tests/physics.test.js | tail -2
+          node tests/lessons.test.js | tail -2
+          node "$D/test/sim.test.js" | tail -2
+          for file in "$D"/test/*.test.mjs; do node "$file" | tail -2; done
+          node "$D/tools/site.js"
           python3 -m http.server 8765 --bind 127.0.0.1 &
-          NODE_PATH="$RUNNER_TEMP/test/node_modules" CHROME="$(which google-chrome)" PRINT_FRAMES=1 node prototypes/d-albuquerque/tools/feel.cjs
+          CHROME="$(which google-chrome)" PRINT_FRAMES=1 node "$D/tools/feel.cjs"
+          cp "$D/dist/d-albuquerque.html" "$D/dist/Albuquerque-07.html"
       - uses: actions/upload-artifact@v4
         with:
+          name: Albuquerque-07
+          path: prototypes/d-albuquerque/dist/Albuquerque-07.html
+          retention-days: 30
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
           name: box
-          path: prototypes/d-albuquerque/dist/feel/
-          retention-days: 7
+          run-id: 50398839831
+          path: before
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          name: box
+          run-id: 50399411224
+          path: after
+      - name: Bildfolgen mit den Originalaufnahmen aus Playwright
+        run: |
+          node <<'JS'
+          const sharp=require('sharp'),fs=require('fs');
+          const last='prototypes/d-albuquerque/dist/feel';
+          async function clip(name,dir,names){
+            const width=688,height=387;
+            const imgs=await Promise.all(names.map(n=>sharp(dir+'/'+n+'.jpg').resize(width,height).removeAlpha().raw().toBuffer()));
+            const data=await sharp(Buffer.concat(imgs),{raw:{width,height:height*imgs.length,channels:3,pageHeight:height}}).webp({quality:66,loop:0,delay:imgs.map((a,i)=>i===imgs.length-1?1450:780)}).toBuffer();
+            if((await sharp(data,{animated:true}).metadata()).pages!==imgs.length)throw Error('Aufnahme '+name);
+            for(const s of data.toString('base64').match(/.{1,4096}/g))console.log('frame-'+name+' '+s);
+          }
+          (async()=>{
+            await clip('a40','before',['scouting','load','spark','aim','flare']);
+            await clip('b40','after',['scouting','load-three','load-two','load','bag']);
+            const scenes=['coast-start','coast-aim','coast-sink','coast-land','cappadocia-start','cappadocia-high','cappadocia-sink'];
+            await clip('a41','after',scenes);
+            await clip('b41',last,scenes);
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS

@@ -112,19 +112,33 @@
     function margin(img,side,layer,source,iw) {
       const key=layer.art+':'+side;
       if(margins.has(key))return margins.get(key);
-      const n=680, span=layer.edge ? 1.35 : .65;
+      const M=def.margin, n=M.samples, span=layer.edge ? M.coastSpan : M.span;
       const slope=layer.slope??-.24, rise=Math.max(0,slope*iw*span);
       const h=Math.ceil(source+rise), rand=P.rng(img.width*side);
       const edge=plate(n,h,(ctx,w,h)=>{
+        // Zur Flanke hin bleibt nur die Farbe der Kante. Die Felsstruktur
+        // endet im Foto, damit aus einem hellen Riss kein Querstreifen wird.
+        const palette=plate(1,M.tones,g=>{
+          g.imageSmoothingQuality='high';
+          g.drawImage(img,side<0?0:iw-10,0,10,source,0,0,1,M.tones);
+        });
         let tooth=0;
         for(let i=0;i<w;i++){
           const u=i/w, v=Math.min(1,u*7);
           tooth=tooth*.88+(rand()-.5)*v;
           const change=slope>0?rise*u:source*slope*u;
           const cut=Math.floor(rand()*(1+12*v));
-          const dy=change+(Math.sin(u*11*side)+Math.sin(u*23)*.3)*v*source*.029+tooth;
+          const dy=change+(Math.sin(u*11*side)+Math.sin(u*23)*.3)*v*source*M.grain+tooth;
           const column=side<0?cut:iw-1-cut;
           ctx.drawImage(img,column,0,1,source,i,h-source-dy,1,source+dy);
+        }
+        ctx.globalCompositeOperation='source-atop';
+        ctx.globalAlpha=0;
+        for(let i=0;i<w;i++){
+          const u=i/w, mix=clamp(u/M.feather,0,1);
+          ctx.globalAlpha=mix*mix*(3-2*mix);
+          const height=source+(slope>0?rise:source*slope)*u;
+          ctx.drawImage(palette,i,h-height,1,height);
         }
       });
       const info={edge,span};
@@ -300,6 +314,14 @@
       [1,backdrop],[def.backshore,lake],
       [def.fore.depth,()=>ridge(def.fore)],
     ];
+    if(def.kind==='valley') {
+      // Der Fuß der Tuffwand verschwindet hinter einer eigenen Schutthalde.
+      layers.push([def.scree.depth,()=>{
+        const p=project(0,0,def.scree.depth);
+        if(p.y-def.scree.height*p.k>H)return;
+        c.save();c.beginPath();c.rect(0,0,W,p.y);c.clip();ridge(def.scree);c.restore();
+      }]);
+    }
     if(!def.kind) {
       layers.push([def.bank.depth,()=>ridge(def.bank)]);
       for(const tree of def.trees)layers.push([tree[1],()=>snag(...tree)]);
