@@ -83,7 +83,7 @@ fs.mkdirSync(out, { recursive: true });
           return native(img,...args);
         };
         scene.setTime(35);
-        for(const [x,a,k] of [[0,-96,1],[-330,5,1],[-492,63,1],[274,12,1],[0,-110,.72],[0,-130,.44]]) {
+        for(const [x,a,k] of [[0,h*.257/scale,1],[-330,h*.29/scale,1],[-492,h*.35/scale,1],[274,h*.30/scale,1],[0,h*.312/scale,.72],[0,h*.56/scale,.44]]) {
           const ppm=scale*k;
           poses=[];
           scene.setCamera(x,a,ppm);scene.draw(w,h);scene.drawFront();
