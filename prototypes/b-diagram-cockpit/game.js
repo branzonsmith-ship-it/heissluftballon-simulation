@@ -18,7 +18,8 @@
   };
 
   // ---------- Spielzustand ----------
-  const save = JSON.parse(localStorage.getItem('hb-cockpit') || '{"unlocked":1,"best":{}}');
+  let save = { unlocked: 1, best: {} };
+  try { save = JSON.parse(localStorage.getItem('hb-cockpit')) || save; } catch (e) { /* ohne Speicher spielen */ }
   const G = {
     mode: 'hangar', levelIdx: 0, setup: { envelope: 'mittel', passengers: 2, bags: 0 },
     run: null, wreck: null, hist: [], histT: 0, target: null, predict: null, predictT: 0,
@@ -29,7 +30,7 @@
   for (let i = 0; i < 60; i++) G.windSeed.push({ x: Math.random(), y: Math.random(), l: 0.4 + Math.random() * 0.6 });
   for (const k of ['out', 'in']) for (let i = 0; i < 90; i++) G.particles[k].push({ x: Math.random(), y: Math.random(), vx: Math.random() - 0.5, vy: Math.random() - 0.5 });
 
-  function persist() { localStorage.setItem('hb-cockpit', JSON.stringify(save)); }
+  function persist() { try { localStorage.setItem('hb-cockpit', JSON.stringify(save)); } catch (e) { /* egal */ } }
   const level = () => LEVELS[G.levelIdx];
   const unlockedCtl = (what) => {
     const i = G.levelIdx;
@@ -503,8 +504,8 @@
     ctx.fillText(`${fmt(toC(b.innerTemp))} °C`, x0 + 10, ry - 40);
     ctx.font = '13px system-ui'; ctx.fillStyle = COL.ink;
     ctx.fillText(`innen · schweben bei ${isFinite(d.equilibriumTemp) ? fmt(toC(d.equilibriumTemp)) + ' °C' : '–'} (gestrichelt) · außen ${fmt(toC(d.outsideTemp))} °C`, x0 + 12, ry - 20);
-    ctx.font = '700 15px system-ui'; ctx.fillStyle = up ? COL.hot : COL.cold;
-    ctx.fillText(up ? '▲ wärmer als nötig → steigt' : '▼ kälter als nötig → sinkt', x0 + 12, ry);
+    ctx.font = '700 15px system-ui'; ctx.fillStyle = b.onGround && !up ? COL.faint : up ? COL.hot : COL.cold;
+    ctx.fillText(b.onGround && !up ? '■ zu kalt zum Abheben – heizen!' : up ? '▲ wärmer als nötig → steigt' : '▼ kälter als nötig → sinkt', x0 + 12, ry);
     if (run.hot > 0) {
       const f = run.hot / K.FIRE_AFTER;
       ctx.fillStyle = COL.danger; ctx.font = '700 18px system-ui'; ctx.textAlign = 'center';
