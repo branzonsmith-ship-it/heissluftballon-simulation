@@ -69,6 +69,17 @@ async function round(browser,touch) {
   await button('restart','r'); await wait(1);
   assert.equal(await page.locator('#bags').textContent(),'Sack ×3');
   assert.ok(await page.locator('#scout').isVisible());
+  if(!touch) {
+    // Frühes Ablassen ergibt einen harten Aufprall. Neustart noch vor der Ergebniskarte.
+    await button('go','Space');await wait(150);
+    await page.keyboard.down('ArrowDown');await wait(150);await page.keyboard.up('ArrowDown');
+    assert.equal(await page.locator('#headline').textContent(),'Rums!');
+    await save('bump');
+    await page.keyboard.press('r'); await wait(50);
+    assert.ok(await page.locator('#scout').isVisible());
+    assert.equal(await page.locator('#headline').textContent(),'');
+    assert.ok(await page.locator('#result').isHidden());
+  }
   assert.deepEqual(errors,[]);
   await page.close();
 }

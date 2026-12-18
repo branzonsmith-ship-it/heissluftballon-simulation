@@ -1,5 +1,9 @@
 # Albuquerque · Flugbuch
 
+[Albuquerque.zip](Albuquerque.zip) auspacken und `d-albuquerque.html` doppelklicken. [Steuerung und Tests](../../prototypes/d-albuquerque/README.md) · [Spielgefühl einstellen](../../prototypes/d-albuquerque/game/tuning.js)
+
+![Der Ballon am Start. Auf der Fahrkarte und im Tal stehen Kreuz, Schlüssel und Fahne.](Start.jpg)
+
 Ausgangspunkt ist [0b1af4d](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/commit/0b1af4de9fc5be8a8cc6821fdcb0e117d5b68bc9). [Erster Chromium-Flug](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50334664229), 960 × 540. Im Test erst P, dann Leertaste für 1,84 s, loslassen, S und R. Zusätzlich habe ich Tastenfolgen direkt durch die Simulation laufen lassen.
 
 ## Die fünf größten Hürden, nach Dringlichkeit
@@ -20,7 +24,7 @@ Vier Sekunden vor und vier nach dem Umbau. P nach 0,4 s, die Leertaste von 2 bis
 
 Die erste Sonde steigt nach 0,55 s von selbst, P schickt weitere. Kein Zwangsstart. Der Startknopf heizt für 8,6 simulierte Sekunden, ein geöffnetes Ventil bricht den Stoß ab. Der Korb bekommt keinen künstlichen Schubs.
 
-Alle Filme in diesem Log sind stumme Playwright-Aufnahmen mit identischen Eingaben pro Vergleich, 960 × 540 auf 768 × 432 verkleinert. Die letzte Tafel jedes Paars zeigt den neuen Stand. Die Zeitlupe der Physik wird für die Aufnahmen nicht verändert.
+Die sechs Vergleiche sind stumme Playwright-Aufnahmen mit 10 Bildern pro Sekunde, von 960 × 540 auf 768 × 432 verkleinert. Zuerst läuft der alte Stand, dann der neue. Die Vergleiche 1 bis 3 und 6 verwenden dieselben Tastenfolgen. Für 4 und 5 sind die Vorführungen am selben Ereignis geschnitten. Jeder Stand läuft im eigenen Spieltempo.
 
 ## 2 · Nachlauf sichtbar machen
 
