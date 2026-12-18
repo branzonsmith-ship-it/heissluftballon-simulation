@@ -28,12 +28,15 @@
 
   // Der Wechsel zwischen den Versuchen erfordert keine neue Seite.
   const Lessons=HB.abq.lessons;
+  let freeLevel=null,sceneDef=null;
+  HB.abq.regions.bind(level=>{ freeLevel=level; select('free'); });
   let exercise=null, route=Lessons.entry(), menu=false;
   function showMenu(open) {
     menu=open;
     $('flights').hidden=!open;
     $('menu').setAttribute('aria-expanded',open);
     if(open) {
+      setQuiet(false);
       keys={}; pad.burn=pad.vent=false; AU.loops(false,false,0);
       $('back').focus();
     } else $('cv').focus();
@@ -44,7 +47,7 @@
   function select(id) {
     if(menu)showMenu(false);
     route=id;
-    Lessons.remember(id);
+    if(id!=='free')Lessons.remember(id);
     newGame(false);
   }
   function tryAction() {
@@ -90,14 +93,17 @@
     AU.loops(false, false, 0);
     ignition = pulse = messageTime = 0; keys = {}; pad.burn = pad.vent = false;
     $('info').hidden = false;
-    exercise=route!=='box'?Lessons.create(route,HB.abq.level):null;
-    g=exercise?.g || S.create(HB.abq.level, (Math.random() * 1e9) | 0);
+    const level=route==='free'?freeLevel:HB.abq.level;
+    exercise=level.free || route==='box'?null:Lessons.create(route,level);
+    g=exercise?.g || S.create(level, (Math.random() * 1e9) | 0);
     trim = assist && !auto ? HB.abq.trim.create() : null;
     aim = null; aimTime = 0;
     $('assist').hidden = !!auto;
     $('assist').setAttribute('aria-pressed', assist);
     $('mode').textContent = assist ? 'Höhenhilfe' : 'Handflug';
-    scene ??= HB.abq.createScene(cv, HB.abq.level.scene);
+    if (level.scene!==sceneDef) {
+      sceneDef=level.scene; scene=HB.abq.createScene(cv,sceneDef);
+    }
     V.reset(); V.setScene(scene);
     ap = auto ? HB.abq.autopilot.create() : null;
     $('result').hidden = true; $('scout').hidden = false; $('pad').hidden = true; $('reset').hidden = true;
@@ -172,6 +178,8 @@
   }
   window.addEventListener('keydown', (e) => {
     const k = e.key.toLowerCase();
+    if(menu && e.target.tagName==='SELECT' && k!=='escape')return;
+    if(menu && k===' ')return;
     if ([' ', 'arrowup', 'arrowdown'].includes(k)) e.preventDefault();
     if (!g) return;
     if (k === 'enter' && e.target.tagName === 'BUTTON') return;
@@ -271,10 +279,12 @@
     };
     const status = ending[r.reason] || (r.stars === 3 ? 'Wieder am Start.' :
       !r.soft ? 'Die Bodenprobe ist abgeschlossen.' : r.stars + ' von 3 Zielen');
-    el.innerHTML = `<div class="report">
+    const freeReport='<p class="lead">'+(r.reason==='landed'?'Landung':'Ende der Strecke')+'</p>'+
+      '<p class="facts">'+metres(r.x)+' vom Start　·　'+metres(g.st.balloon.maxAltitude)+' Gipfelhöhe'+touchdown+'</p>';
+    el.innerHTML = `<div class="report">${g.L.free ? freeReport : `
         <p class="lead">${status}</p>
         <p class="facts">${marker}　·　${r.key ? 'Schlüssel an Bord' : 'Schlüssel am Messwagen'}　·　${landing}${touchdown}</p>
-        <p>${tip(r)}</p>
+        <p>${tip(r)}</p>`}
       </div>
       <div class="tools"><button id="b-again"><kbd>R</kbd>Nochmal</button><button id="b-replay"><kbd>L</kbd>Wiederholung</button><button id="b-demo"><kbd>A</kbd>Vorführung</button></div>`;
     el.hidden = false; $('reset').hidden = true;
@@ -287,7 +297,7 @@
   function cues(g, b, dt) {
     let next = '';
     aimTime -= dt;
-    if (g.phase === 'fly') {
+    if (g.phase === 'fly' && !g.L.free) {
       if (!g.marker && !b.onGround && Math.abs(b.x - g.L.target.x) < g.L.marker.sight) {
         if (aimTime <= 0 || !aim) { aim = S.impact(g); aimTime = g.L.marker.every; }
         if (aim.hit) next = 'marker';
@@ -317,6 +327,7 @@
       else if (!trim && b.x >= g.L.pole.x && !g.key) note = 'Zum Schlüssel sinken.';
       if (ap) note = 'Vorführung';
     }
+    if(g.L.free && g.phase!=='done')note=messageTime>0?message:g.L.label;
     if ($('caption').textContent !== note) $('caption').textContent = note;
     if (next !== lastCue) {
       if (lastCue) $('b-' + lastCue).classList.remove('cue');
@@ -407,7 +418,7 @@
     if ($('bags').textContent !== bags) $('bags').textContent = bags;
     $('b-bag').disabled = g.sandbags === 0;
     $('b-marker').disabled = !!g.marker || b.onGround;
-    $('b-marker').hidden = !!g.marker;
+    $('b-marker').hidden = !!g.marker || !!g.L.free;
 
     V.respond(g, dt);
     V.updateCamera(g, W, H, dt);

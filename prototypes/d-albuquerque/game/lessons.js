@@ -107,7 +107,7 @@
       c.fillText(Math.round(b.innerTemp-273.15)+' °C',x,y-V.playerScale(g,W,H)*24-15);
     }
     if(p.id==='wind')HB.abq.hud.draw(c,g,W,H,V,null,p.run.trim,false);
-    if(p.id==='weight') {
+    if(p.id==='weight' && !p.finished) {
       const reference=p.reference.g.st.balloon;
       const [,yy]=V.toScreen(reference.x,reference.altitude,W,H);
       const bright=y>V.horizon();

@@ -132,6 +132,64 @@
       const k = Z * (depth < 0 ? 1 - depth * 0.5 : 1 + (def.farScale - 1) * depth);
       return { x:W/2+(x-X*(1-depth))*k, y:H/2-(h-alt*(1-depth))*k, k };
     }
+    // Für neue Orte genügt ein flaches Panorama. Vordergrund und Flugfeld bleiben getrennt.
+    function backdrop() {
+      if(!def.kind)return far();
+      if(def.photo) {
+        const img=def.photo, aspect=img.width/img.height;
+        const w=Math.max(W*1.35,horizon*aspect), h=w/aspect;
+        const x=clamp((W-w)*.5-X*Z*HB.abq.tune.regions.photoPan,W-w,0);
+        c.drawImage(img,x,horizon-h,w,h+1);
+      } else {
+        c.fillStyle=gradient(c,0,horizon,...def.sky); c.fillRect(0,0,W,horizon+1);
+      }
+    }
+    function coast() {
+      const d=project(0,0,def.headland);
+      // Ein ferner Felssporn und ein einzelnes Segel vor der Lichtkante.
+      c.beginPath(); c.moveTo(W,horizon); c.lineTo(0,horizon);
+      for(let x=0;x<W+12;x+=8) {
+        const u=(x-d.x)/d.k;
+        const height=Math.max(0,42*Math.sin(u/179-1.6)+16*Math.cos(u/71)+7*Math.sin(u/22));
+        c.lineTo(x,horizon-d.k*height);
+      }
+      c.lineTo(W,horizon); c.closePath(); c.fillStyle=gradient(c,horizon-85,85,'#4e6693','#9499b4'); c.fill();
+      const depth=Math.max(1,ground-horizon);
+      c.fillStyle=gradient(c,horizon,depth,...def.water); c.fillRect(0,horizon,W,H);
+      const p=project(0,0,def.surf);
+      const edge=x=>horizon+depth*(.59+.22*Math.sin((x-p.x)/p.k/def.shorePeriod)+.05*Math.cos((x-p.x)/p.k/74));
+      function spit(dye,offset) {
+        c.beginPath(); c.moveTo(-2,H);
+        for(let x=-2;x<=W+10;x+=8)c.lineTo(x,edge(x)+offset);
+        c.lineTo(W,H); c.closePath(); c.fillStyle=dye; c.fill();
+      }
+      spit('#e7ffef81',-4); spit(gradient(c,horizon,depth,...def.sand),0);
+      const ship=project(75,0,def.boat), x=ship.x, y=horizon+depth*.086;
+      const s=def.sail*ship.k;
+      shape(c,'#fff9e0',x,y-s,x-s*.38,y,x,y);
+      shape(c,'#eee8c2',x+2,y-s*.77,x+s*.4,y,x+2,y);
+      shape(c,'#2c415f',x-s*.5,y,x+s*.52,y,x+s*.3,y+1.6,x-s*.33,y+1.6);
+    }
+    function spires([depth,spacing,maxH,sun,shade]) {
+      const p=project(0,0,depth), step=p.k*spacing;
+      const y=horizon+1;
+      for(let i=Math.floor(-p.x/step)-2;p.x+i*step<W+2*step;i++){
+        const rand=P.rng(def.trunkSeed+i*139);
+        if(rand()<def.breaks)continue;
+        const x=p.x+(i+rand()*.87)*step;
+        const h=p.k*maxH*(.15+.85*rand()**1.8);
+        const w=step*(.51+.82*rand()), skew=(rand()-.5)*w*.32;
+        c.save(); c.translate(x,y);
+        shape(c,sun,-w,0,-w*.31,-h*.5,skew-w*.13,-h,skew+w*.1,-h,w*.39,-h*.38,w,0);
+        shape(c,shade,-w,0,-w*.31,-h*.5,skew-w*.13,-h,skew,-h,skew-w*.08,-h*.55,w*.32,0);
+        if(h>w*1.6)shape(c,shade,skew-w*.19,-h*.9,skew-w*.09,-h*1.12,skew+w*.18,-h*1.02,skew+w*.2,-h*.89);
+        if(h>w*1.9) {
+          c.fillStyle='#421925';
+          for(let j=0;j<3;j++)c.fillRect(skew+(j-1)*w*.12,-h*.38,1.5,2.4);
+        }
+        c.restore();
+      }
+    }
     function far() {
       const h = Math.max(W/2.65, H*def.plateHeight) * clamp(1 + 0.095*Math.log(Z*490/W),.94,1.14);
       const w = h * 3, y = horizon - h*def.foot;
@@ -184,6 +242,11 @@
       }
     }
     function lake() {
+      if(def.kind==='coast')return coast();
+      if(def.kind) {
+        c.fillStyle=gradient(c,horizon,Math.max(1,ground-horizon),...(def.sand||['#c8af96','#ebd9b8']));
+        c.fillRect(0,horizon,W,H); return;
+      }
       c.fillStyle = gradient(c,horizon,Math.max(1,ground-horizon), '#f2ce9f','#e8d7b4','#fff0c8');
       c.fillRect(0,horizon,W,H);
       // Ufer in der Ferne. Der eigentliche Fluss liegt in der Spielebene.
@@ -216,7 +279,7 @@
     function plain() {
       const p=project(0,0,0);
       const y=ground, k=p.k;
-      for(const [i,t] of [-950,-792,-617,-545,-464,-232,-154,116,261,405,435,642,706].entries()) {
+      if(!def.kind)for(const [i,t] of [-950,-792,-617,-545,-464,-232,-154,116,261,405,435,642,706].entries()) {
         const tx=p.x+t*k;
         if (tx < -100 || tx > W+220) continue;
         const h = (24+10*Math.sin(24*i))*k;
@@ -231,14 +294,16 @@
         for(let x=-2;x<W+10;x+=8) c.lineTo(x,f(x));
         c.lineTo(W+1,H+1);c.closePath();c.fillStyle=color;c.fill();
       }
-      bank(top,H*.012,def.ridgePeriod*a.k,gradient(c,top,H*.082,'#f8d471','#c09048','#67532d'),a.x);
+      bank(top,H*.012,def.ridgePeriod*a.k,gradient(c,top,H*.082,...(def.dunes||['#f8d471','#c09048','#67532d'])),a.x);
       bank(top+H*.049,H*.026,def.ridgePeriod*a.k*.8,gradient(c,top,H*.12,'#7c7339','#3a431f','#1a2923'),a.x);
       const front=project(0,0,def.near);
       const w=def.grassPeriod*front.k, h=H*def.reedHeight;
       for(let i=Math.floor(-front.x/w);front.x+i*w<W;i++) c.drawImage(brush,front.x+i*w,bottom-h*.86,w+1,h);
       bank(bottom,H*.008,def.ridgePeriod*front.k*.46,gradient(c,bottom,H*.142,'#172024','#07101c'),front.x);
     }
-    const layers=[[.98,far],[def.grove,architecture],[def.salt,lake],[0,plain]];
+    const layers=[[.98,backdrop],[def.salt,lake],[0,plain]];
+    if(!def.kind)layers.push([def.grove,architecture]);
+    for(const row of def.cones||[])layers.push([row[0],()=>spires(row)]);
     for (const layer of def.layers) layers.push([layer.depth,()=>strip(layer)]);
     layers.sort((a,b)=>b[0]-a[0]);
     if (core) for (const [depth,paint] of layers) core.addPainter(depth,api=>{project=api.toScreen;paint();});

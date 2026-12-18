@@ -235,6 +235,26 @@ fs.mkdirSync(out, { recursive: true });
     await tap('reset');
     await advance(120);
     if (await page.evaluate(() => flight.phase !== 'scout' || flight.sandbags !== flight.L.sandbags)) throw Error('Neustart per Touch');
+    await page.setViewportSize({width:960,height:540});
+    await page.waitForFunction(()=>innerWidth===document.querySelector('canvas').width,null,{polling:50});
+    await advance(160);
+    await k.press('f'); await snap('selection');
+    for (const [region,shot] of [['coast','bay'],['cappadocia','valley']]) {
+      await page.evaluate(id=>document.getElementById('place').value=id,region);
+      await tap('free'); await advance(1900); await k.press('ArrowUp'); await advance(5100);
+      if(!await page.evaluate(id=>flight.L.free && flight.L.id===id && flight.tookOff,region))throw Error('Freiflug '+region);
+      await snap(shot);
+      await k.press('f');
+    }
+    await page.locator('#weather').setInputFiles({name:'wind.json',mimeType:'application/json',
+      buffer:Buffer.from(JSON.stringify({layers:[{from:-100,to:null,speed:3.25}]}))});
+    await page.waitForFunction(()=>document.getElementById('wind-name').textContent==='wind.json',null,{polling:50,timeout:3000});
+    await page.locator('#panorama').setInputFiles(__dirname+'/../game/ridge.webp');
+    await page.waitForFunction(()=>document.getElementById('photo-name').textContent==='ridge.webp',null,{polling:50,timeout:3000});
+    await tap('free');await advance(1600);
+    if(!await page.evaluate(()=>Math.abs(flight.wind.wind(0,0,0).u-3.25)<1e-8 && flight.L.scene.kind==='photo'))throw Error('Dateiimport');
+    await k.press('4');await advance(160);
+    if(!await page.evaluate(()=>!flight.L.free && flight.wind.wind(0,0,0).u<0))throw Error('Rundflug nach Freiflug');
     // Beim lokalen Standardlauf außerdem die einzelne HTML-Datei ohne externe Abrufe spielen.
     if (!process.env.URL) {
       require('node:child_process').execFileSync(process.execPath, [__dirname + '/bundle.js']);

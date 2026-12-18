@@ -61,7 +61,7 @@
   }
   function dropMarker(g) {
     const b = g.st.balloon;
-    if (g.phase !== 'fly' || g.marker || b.onGround) return false;
+    if (g.L.free || g.L.lesson || g.phase !== 'fly' || g.marker || b.onGround) return false;
     g.marker = { x: b.x, alt: b.altitude, vx: b.vx, vy: b.vy, landed: false, dist: null };
     g.events.push({ type: 'marker' });
     return true;
@@ -81,6 +81,7 @@
   // Dekoration einmal pro Bild bewegen. Ballon und Abwürfe behalten ihre kleinen Zeitschritte.
   function scenery(g, dt) {
     const L = g.L;
+    if(L.free || L.lesson)return;
     const pl = g.plane;
     if (pl.wait > 0) { pl.wait -= dt; if (pl.wait <= 0) { pl.dir = -pl.dir; pl.x = pl.dir > 0 ? L.world.x0 - 300 : L.world.x1 + 300; pl.alt = L.plane.alt + (g.r() - 0.5) * D.aircraftSpread; } }
     else {
@@ -158,7 +159,7 @@
       if (e.type === 'touchdown' && g.tookOff) {
         g.lastTouch = e.speed;
         g.events.push({ type: 'touchdown', speed: e.speed });
-        if (b.x > L.river.x0 && b.x < L.river.x1) return finish(g, 'river');
+        if (!L.free && !L.lesson && b.x > L.river.x0 && b.x < L.river.x1) return finish(g, 'river');
       }
     }
     st.events.length = 0;
@@ -166,6 +167,10 @@
     if (g.tookOff && b.onGround && !g.ctl.burner) { g.groundT += dt; if (g.groundT > L.settle) return finish(g, 'landed'); }
     else g.groundT = 0;
 
+    if (L.free || L.lesson) {
+      if (b.x>L.world.x1 || b.x<L.world.x0)finish(g,'weg');
+      return;
+    }
     for (const w of L.lines) {
       if (b.x > w.x0 - D.cableMargin && b.x < w.x1 + D.cableMargin && w.h > b.altitude - 0.5 && w.h < b.altitude + ENVELOPE_TOP) return finish(g, 'strom');
     }
@@ -212,7 +217,7 @@
         if (g.trackT > D.trackStep) { g.trackT = 0; g.track.push({ x: g.st.balloon.x, alt: g.st.balloon.altitude }); }
       }
     }
-    if (g.phase === 'fly') warning(g);
+    if (g.phase === 'fly' && !L.free && !L.lesson) warning(g);
   }
 
   // Freie Flugbahn ab jetzt, wenn man beide Ventile schließt. Dieselbe Physik in einer

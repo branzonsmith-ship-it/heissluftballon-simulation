@@ -65,6 +65,19 @@
       .corner button {min-width:36px;padding:0 6px}
       #caption {max-width:49vw}
     }
+    #flights select,#flights label {display:block; position:relative; font:inherit; color:inherit;
+        border:0; border-bottom:1px solid #ffffff50; height:45px; line-height:45px; padding:0;
+        width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; background:transparent; cursor:pointer}
+    #flights label:focus-within {outline:1px solid white}
+    #flights label:hover,#flights select:hover {color:#ffd27c}
+    #flights input[type=file] {position:absolute; inset:0; opacity:0; width:100%;cursor:pointer}
+    #flights select option {color:#17223a; background:#fff}
+    #flights section p,#flights output,#clear-imports {display:block; font-size:13px; color:#d5dfe8; line-height:1.55; margin:4px 0}
+    #flights section button {padding:0}
+    #flights output {color:#ffd27c}
+    #free {font-size:18px}
+    #flights :is(button,input,label,select) {touch-action:manipulation}
+    @media(max-width:700px){#flights .sheet {flex-direction:column; gap:26px} #flights section{width:100%}}
   </style>
 </head>
 <body>
@@ -98,6 +111,20 @@
         <button id="go-weight"><kbd>3</kbd>Ballast</button>
         <button id="go-box"><kbd>4</kbd>Rundflug</button>
       </section>
+      <section id="explore">
+        <h2>Freiflug</h2>
+        <select id="place" aria-label="Ort">
+          <option value="albuquerque">Albuquerque</option>
+          <option value="coast">Kalifornische Küste</option>
+          <option value="cappadocia">Kappadokien</option>
+        </select>
+        <label><span id="wind-name">Windprofil …</span><input id="weather" type="file" accept=".json,application/json"></label>
+        <label><span id="photo-name">Panorama …</span><input id="panorama" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <button id="clear-imports">Importe entfernen</button>
+        <p>Optional Windprofil oder Open-Meteo-JSON in m/s und ein Querformat laden.</p>
+        <output id="import-status"></output>
+        <button id="free">Freiflug starten →</button>
+      </section>
     </div>
   </div>
   <div class="corner">
@@ -130,6 +157,7 @@
   <script src="game/hud.js"></script>
   <script src="game/replay.js"></script>
   <script src="game/audio.js"></script>
+  <script src="game/regions.js"></script>
   <script src="game/lessons.js"></script>
   <script src="game/app.js"></script>
   <script type="module" src="game/modules.mjs"></script>

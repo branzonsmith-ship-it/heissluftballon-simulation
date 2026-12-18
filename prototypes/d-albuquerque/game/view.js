@@ -75,10 +75,10 @@
   V.updateCamera = function (g, W, H, dt) {
     const ov = overviewCam(W, H);
     if (g.phase === 'done') {
-      const left = Math.min(g.L.target.x, ...g.track.map(p => p.x));
-      const right = Math.max(g.L.pole.x, ...g.track.map(p => p.x));
+      const left = Math.min(g.L.free?0:g.L.target.x, ...g.track.map(p => p.x));
+      const right = Math.max(g.L.free?0:g.L.pole.x, ...g.track.map(p => p.x));
       const max = Math.max(1, g.st.balloon.maxAltitude);
-      const ppm = Math.min(ov.ppm*K.maxEndScale, W * (1 - 2 * K.mapPad) / (right - left), H * K.reportHeight / max);
+      const ppm = Math.min(ov.ppm*K.maxEndScale, W * (1 - 2 * K.mapPad) / Math.max(1,right - left), H * K.reportHeight / max);
       ov.x = (left + right) / 2;
       ov.alt = H * K.reportLift / ppm; ov.ppm = ppm;
     }
@@ -189,7 +189,7 @@
     const shadow=Math.min(1,Math.max(0,1-b.altitude/115));
     c.save();c.globalAlpha=.52*shadow;
     ellipse(c,X(b.x-b.altitude*.94)-V.playerScale(g,W,H)*5,y+1,V.playerScale(g,W,H)*10,2+shadow,'#221d28');c.restore();
-    if(L.lesson)return;
+    if(L.lesson || L.free)return;
     const river=X(L.river.x0);
     const bank=X(L.river.x1), width=bank-river;
     if (river<W+width && bank>-width) {
@@ -377,7 +377,7 @@
     scene.setCamera(cam.x,cam.alt,cam.ppm);
     scene.update(dt); scene.draw(W,H);
     field(c,g,W,H);
-    if(!g.L.lesson)wagon(c,g,W,H);
+    if(!g.L.lesson && !g.L.free)wagon(c,g,W,H);
     if(g.replay || g.phase==='done'){
       const R=T.replay;
       const style=g.replay ? {width:R.path} : {width:R.path*.87,dash:[4,3]};

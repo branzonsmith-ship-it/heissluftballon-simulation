@@ -3,6 +3,23 @@
 (function (HB) {
   'use strict';
   HB.abq.tune = {
+    regions: {
+      range:6000, maxLayers:160, maxMB:24, axis:90, hour:9, photoPan:.13,
+      places:{
+        albuquerque:{name:'Albuquerque',hour:7.2,scene:{}},
+        coast:{name:'Kalifornische Küste',hour:14,scene:{
+          kind:'coast',horizon:.565,blocks:[],layers:[],sky:['#263e80','#5788b8','#c1ccdf'],
+          water:['#56729a','#438da7','#7ab7b2','#ebddb4'],sand:['#ecdfba','#fff1cb','#fff9da'],
+          headland:.81, surf:.43, boat:.74, sail:15, shorePeriod:234, dunes:['#ead8ad','#d5a77e','#524231'],
+        }},
+        cappadocia:{name:'Kappadokien',hour:6,scene:{
+          kind:'valley',horizon:.617,blocks:[],sky:['#222648','#ac7080','#ffd695'],
+          layers:[{art:'mass', depth:.85,width:1120,height:163,x:109,base:0,opacity:.66,foot:'#4c2b43'}],
+          breaks:.31, cones:[[.66,67,118,'#bb6f64','#7d4752'],[.46,49,82,'#ffb566','#713841']],
+          sand:['#daa063','#fdd79c','#ffebb9'],dunes:['#e4ad55','#aa4530','#48202a'],
+        }},
+      },
+    },
     lessons: { height:32, returnSpeed:.6, hz:60, windLead:4.2, dropLead:9, seed:26 },
     clock: { rate: 8.5, maxFrame: 0.05, step: 1 / 60, loadTimeout: 6 },
     // Höhenhilfe hält nur die vom Spieler gewählte Stufe. Die Geometrie kennt sie nicht.

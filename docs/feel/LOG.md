@@ -126,3 +126,11 @@ Der Ballon, die Mesa, die Häuser und die Yuccas stammen aus den vorhandenen Mid
 Die erste Fassung ließ den Wagen ohne Fahrer nach Hause rollen. Jetzt sitzt der Mast direkt auf dem geparkten Messwagen. Sobald der Schlüssel am Korb hängt, blinkt der Wagen, der Mast fährt ein und die Heckklappe lässt eine kleine Windsonde frei. Die Bewegung der Sonde folgt dem Wind auf ihrer jeweiligen Höhe. Ort und Fangbereich des Schlüssels sind unverändert.
 
 [Vorher](15-vorher.webp) · [Nachher](15-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50365022642)
+
+## 16 · Vor dem Parcours drei eigene Versuche
+
+Die erste Station braucht einen Heizstoß. In der zweiten Station muss der Spieler die obere Strömung finden. Der dritte Versuch setzt kurz vor dem Landeanflug ein. Die Vorgeschichte läuft in der echten Simulation ab. Ab diesem Zustand sinken zwei identische Körbe, aber nur einer verliert einen Sack. Im Browser setzte der Korb mit Abwurf mit 3,13 m/s auf, ohne Abwurf mit 3,37 m/s. Die nächste Station bleibt lokal gespeichert. Die Tasten 1 bis 4 erlauben die direkte Wahl.
+
+Die einzige Planung vor dem Start besteht darin, die Kurve der Sonde zu lesen. Die Entscheidung, wann der Ballon steigen soll, fällt in der Luft. Der Browser spielt alle Versuche mit Tastendrücken durch, bevor er den üblichen Rundflug prüft.
+
+[Vorher](16-vorher.webp) · [Nachher](16-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50365614984)
