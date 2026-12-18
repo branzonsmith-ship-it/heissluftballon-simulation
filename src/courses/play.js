@@ -37,7 +37,7 @@
     for (const o of def.obstacles) {
       if (o.type === 'tree') { const b = base(o); rects.push({ x0: o.x - o.h * 0.3, x1: o.x + o.h * 0.3, y0: b, y1: b + o.h, name: 'einen Baum' }); }
       if (o.type === 'house') rects.push({ x0: o.x - o.w / 2, x1: o.x + o.w / 2, y0: 0, y1: o.h + o.w * 0.35, name: 'ein Dach' });
-      if (o.type === 'chimney') rects.push({ x0: o.x - o.w / 2, x1: o.x + o.w / 2, y0: 0, y1: o.h, name: 'einen Schornstein' });
+      if (o.type === 'chimney') rects.push({ x0: o.x - o.w / 2, x1: o.x + o.w / 2, y0: 0, y1: o.h, name: o.name || 'einen Schornstein' });
       if (o.type === 'church') {
         rects.push({ x0: o.x - o.w / 2, x1: o.x + o.w / 2, y0: 0, y1: o.h, name: 'die Kirche' });
         rects.push({ x0: o.x - 2, x1: o.x + 2, y0: o.h, y1: o.spire, name: 'den Kirchturm' });
@@ -51,9 +51,17 @@
         }
         for (const px of [o.x1, o.x2]) rects.push({ x0: px - 0.6, x1: px + 0.6, y0: 0, y1: o.h + 2, name: 'einen Strommast' });
       }
+      if (o.type === 'tower') rects.push({ x0: o.x - o.w / 2, x1: o.x + o.w / 2, y0: 0, y1: o.h, name: o.name || 'ein Hochhaus' });
+      if (o.type === 'crane') {
+        rects.push({ x0: o.x - 1.2, x1: o.x + 1.2, y0: 0, y1: o.h + 4, name: 'einen Kran' });
+        rects.push({ x0: o.x - o.back, x1: o.x + o.reach, y0: o.h, y1: o.h + 2.5, name: 'einen Kran' });
+        const hx = o.x + o.reach * 0.75;
+        segs.push({ ax: hx, ay: o.h, bx: hx, by: o.h - o.hook, name: 'einen Kran' });
+      }
       if (o.type === 'viaduct') {
         rects.push({ x0: o.x1 - o.pierW / 2, x1: o.x2 + o.pierW / 2, y0: o.deck, y1: o.deck + o.thickness, name: 'die Brücke' });
-        for (const px of o.piers) rects.push({ x0: px - o.pierW / 2, x1: px + o.pierW / 2, y0: -6, y1: o.deck, name: 'einen Brückenpfeiler' });
+        // piersBehind: Pfeiler stehen neben der Flugbahn (Tiefe), man kann unter dem Deck hindurch
+        if (!o.piersBehind) for (const px of o.piers) rects.push({ x0: px - o.pierW / 2, x1: px + o.pierW / 2, y0: -6, y1: o.deck, name: 'einen Brückenpfeiler' });
       }
     }
     def._shapes = { rects, segs };
@@ -102,8 +110,70 @@
     return best;
   }
 
+  /** Kleinster Abstand zwischen Ballon-Umriss und einem Hindernis: {d (m), name, id} – für Knapp-vorbei und Spannung */
+  function clearance(def, x, alt) {
+    const { rects, segs } = shapes(def);
+    let best = { d: Infinity, name: '', id: -1 };
+    for (const c of HULL) {
+      const cy = alt + c.dy;
+      rects.forEach((R, i) => {
+        if (R.x1 < x - 40 || R.x0 > x + 40) return;
+        const nx = Math.max(R.x0, Math.min(x, R.x1)), ny = Math.max(R.y0, Math.min(cy, R.y1));
+        const d = Math.hypot(x - nx, cy - ny) - c.r;
+        if (d < best.d) best = { d, name: R.name, id: i };
+      });
+      segs.forEach((S, i) => {
+        if (Math.max(S.ax, S.bx) < x - 40 || Math.min(S.ax, S.bx) > x + 40) return;
+        const dx = S.bx - S.ax, dy = S.by - S.ay;
+        const t = Math.max(0, Math.min(1, ((x - S.ax) * dx + (cy - S.ay) * dy) / (dx * dx + dy * dy)));
+        const d = Math.hypot(x - S.ax - t * dx, cy - S.ay - t * dy) - c.r;
+        if (d < best.d) best = { d, name: S.name, id: 1000 + Math.floor(i / 8) };
+      });
+    }
+    return best;
+  }
+
+  const NEAR_MISS = 2.5;   // m: so knapp zählt als "knapp vorbei"
+  const NEAR_BONUS = 3;    // s Zeitgutschrift je knappem Vorbeiflug
+
+  // Ein Spruch zum Absturz, damit Scheitern Spaß macht (Happy-Wheels-Prinzip: Fehler sind komisch, nicht frustrierend)
+  const QUIPS = {
+    'einen Baum': ['Der Baum hat Vorfahrt.', 'Ein Nest weniger.', 'Eichhörnchen: 1, Ballon: 0.'],
+    'ein Dach': ['Die Ziegel wurden gezählt.', 'Unangemeldeter Besuch.', 'Das Dach war zuerst da.'],
+    'einen Schornstein': ['Der Schornsteinfeger lacht.', 'Ruß im Gesicht.', 'Kamin 1, Ballon 0.'],
+    'die Kirche': ['Ein Stoßgebet zu spät.', 'Die Glocken läuten – für dich.'],
+    'den Kirchturm': ['Der Kirchturm gewinnt.', 'Spitz war er. Sehr spitz.', 'Amen.'],
+    'die Stromleitung': ['Bzzzt.', 'Die Leitung war schneller.', 'Das Dorf hat jetzt keinen Strom.'],
+    'einen Strommast': ['Der Mast steht noch. Du nicht.'],
+    'die Brücke': ['Die Brücke war zu tief. Oder du zu hoch.', 'Der Zug hatte Vorfahrt.'],
+    'einen Brückenpfeiler': ['Pfeiler: unbeeindruckt.', 'Mitten rein.'],
+    'den Hang': ['Der Berg ist nicht ausgewichen.', 'Bergfest – etwas zu wörtlich.'],
+    'ein Hochhaus': ['Fensterputzer erschrocken.', 'Büro im dritten Stock: winkt.'],
+    'einen Kran': ['Der Kranführer schüttelt den Kopf.', 'Haken dran.'],
+    'den Fabrikschlot': ['Volle Ladung Rauch.', 'Der Schlot qualmt weiter. Du nicht.'],
+    water: ['Platsch.', 'Die Enten sind beeindruckt.', 'Badetag.'],
+    hard: ['Die Passagiere küssen den Boden. Unfreiwillig.', 'Rums.', 'Der Korb ist jetzt flacher.'],
+    drift: ['Tschüss, Zielfeld.', 'Der Wind hatte andere Pläne.'],
+  };
+  function quip(key, n) {
+    const list = QUIPS[key] || ['Autsch.'];
+    return list[(n || 0) % list.length];
+  }
+
+  /** Medaille aus der Wertungszeit (s) und den Schwellen des Parcours [Gold, Silber, Bronze] */
+  function medal(def, score) {
+    const m = def.medals || [];
+    if (score <= m[0]) return 'Gold';
+    if (score <= m[1]) return 'Silber';
+    if (score <= m[2]) return 'Bronze';
+    return '';
+  }
+
   function init(def) {
-    return { def, crashed: false, crashReason: '', won: false, bestX: 0 };
+    return {
+      def, crashed: false, crashReason: '', crashKey: '', crashedAt: 0, won: false, bestX: 0,
+      clearance: Infinity, nearMisses: [], grazing: -1, finishTime: 0, score: 0, medal: '',
+    };
   }
 
   /** Jeden Frame nach der Physik. Prüft Kollisionen, Landungen, Ziel. */
@@ -111,19 +181,32 @@
     const c = state.course, b = state.balloon, def = c.def;
     if (c.crashed || c.won) return;
     c.bestX = Math.max(c.bestX, b.x);
+    const crash = (reason, key) => { c.crashed = true; c.crashReason = reason; c.crashKey = key; c.crashedAt = state.time; };
     const what = hit(def, b.x, b.altitude);
-    if (what) { c.crashed = true; c.crashReason = `Hängengeblieben an ${what}.`; return; }
+    if (what) { crash(`Erwischt: ${what}.`, what); return; }
+    // Knapp vorbei: einmal je Hindernis, sobald der Abstand wieder wächst
+    const cl = clearance(def, b.x, b.altitude);
+    c.clearance = cl.d;
+    if (cl.d < NEAR_MISS) c.grazing = cl.id;
+    else if (c.grazing >= 0) {
+      if (!c.nearMisses.some((m) => m.id === c.grazing)) c.nearMisses.push({ id: c.grazing, name: cl.name, time: state.time });
+      c.grazing = -1;
+    }
     const touch = events.find((e) => e.type === 'touchdown');
     if (touch) {
       const inGoal = b.x >= def.goal.from && b.x <= def.goal.to;
       const onWater = (def.water || []).some((w) => b.x >= w.from && b.x <= w.to);
-      if (onWater) { c.crashed = true; c.crashReason = 'Im Fluss gelandet.'; }
-      else if (touch.speed > 3) { c.crashed = true; c.crashReason = `Zu hart aufgesetzt (${touch.speed.toFixed(1).replace('.', ',')} m/s).`; }
-      else if (inGoal && touch.speed <= def.goal.maxSpeed) c.won = true;
-      else if (inGoal) { c.crashed = true; c.crashReason = `Im Zielfeld, aber zu hart (${touch.speed.toFixed(1).replace('.', ',')} m/s).`; }
+      const v = touch.speed.toFixed(1).replace('.', ',');
+      if (onWater) crash('Im Wasser gelandet.', 'water');
+      else if (touch.speed > 3) crash(`Zu hart aufgesetzt (${v} m/s).`, 'hard');
+      else if (inGoal && touch.speed <= def.goal.maxSpeed) {
+        c.won = true; c.finishTime = state.time; c.landingSpeed = touch.speed;
+        c.score = Math.max(0, state.time - NEAR_BONUS * c.nearMisses.length);
+        c.medal = medal(def, c.score);
+      } else if (inGoal) crash(`Im Zielfeld, aber zu hart (${v} m/s).`, 'hard');
     }
-    if (b.x > def.goal.to + 60) { c.crashed = true; c.crashReason = 'Am Zielfeld vorbeigetrieben.'; }
+    if (b.x > def.goal.to + 60) crash('Am Zielfeld vorbeigetrieben.', 'drift');
   }
 
-  HB.courses.play = { init, update, groundAt, supportAt, hit, ahead, shapes, HULL, HEIGHT };
+  HB.courses.play = { init, update, groundAt, supportAt, hit, ahead, shapes, clearance, quip, medal, HULL, HEIGHT, NEAR_MISS, NEAR_BONUS };
 })(globalThis.HB = globalThis.HB || {});

@@ -13,7 +13,23 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...mastered])); } catch (e) { /* ohne Speicher geht es auch */ }
   }
 
+  // Bestzeiten und Versuche je Tafel (nur Parcours), ebenfalls im localStorage
+  const STATS_KEY = 'hb-parcours';
+  let stats = {};
+  try { stats = JSON.parse(localStorage.getItem(STATS_KEY) || '{}'); } catch (e) { stats = {}; }
+  const saveStats = () => { try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (e) { /* egal */ } };
+
   HB.lessons = {
+    stats(id) { return stats[id] || (stats[id] = { attempts: 0, best: null, medal: '' }); },
+    countAttempt(id) { HB.lessons.stats(id).attempts++; saveStats(); },
+    // true, wenn es eine neue Bestzeit ist
+    recordFinish(id, score, medal) {
+      const s = HB.lessons.stats(id);
+      const better = s.best == null || score < s.best;
+      if (better) { s.best = score; s.medal = medal; }
+      saveStats();
+      return better;
+    },
     register(l) {
       if (!l.id || !l.title || !l.numeral) throw new Error('Tafel braucht id, numeral und title');
       items.push(l);

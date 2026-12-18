@@ -34,13 +34,16 @@ HB.courses.register({
     { type: 'church', x: 650, w: 14, h: 16, spire: 50 },
     { type: 'house', x: 690, w: 14, h: 10 },
     { type: 'powerline', x1: 760, x2: 850, h: 32, sag: 7 },
-    { type: 'viaduct', x1: 885, x2: 1035, deck: 46, thickness: 7, piers: [885, 960, 1035], pierW: 9 },
+    { type: 'viaduct', x1: 885, x2: 1035, deck: 46, thickness: 7, piers: [885, 960, 1035], pierW: 9, piersBehind: true },
     { type: 'tree', x: 1062, h: 19 }, { type: 'tree', x: 1076, h: 22 }, { type: 'tree', x: 1090, h: 18 },
     { type: 'tree', x: 1104, h: 21 },
   ],
 
   start: { x: 0 },
   goal: { from: 1210, to: 1360, maxSpeed: 1.5 },
+  timeScale: 5,
+  medals: [440, 540, 680],
+  demo: [[1115, 80], [9999, -1]],
 
   // Hintergrund mit Parallaxe (0 = steht still, 1 = bewegt sich mit dem Vordergrund)
   backdrop: [

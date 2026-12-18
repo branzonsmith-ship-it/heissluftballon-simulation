@@ -41,10 +41,10 @@ function run(s, seconds, policy) {
   return false;
 }
 
-test('Acht Tafeln mit eindeutigen ids', () => {
+test('Zehn Tafeln mit eindeutigen ids', () => {
   const list = HB.lessons.list();
-  assert.strictEqual(list.length, 8);
-  assert.strictEqual(new Set(list.map((l) => l.id)).size, 8);
+  assert.strictEqual(list.length, 10);
+  assert.strictEqual(new Set(list.map((l) => l.id)).size, 10);
 });
 
 test('Jede Tafel lädt, hat Aufgabe und Einführung', () => {
@@ -97,30 +97,45 @@ test('Tafel V ist bei 34 °C unlösbar, bei kühlem Wetter lösbar', () => {
   assert.ok(run(cool, 300, (st) => { st.controls.burner = true; }));
 });
 
-test('Parcours: Start ist frei, Ziel liegt auf ebenem Boden', () => {
-  const def = HB.courses.get('dorf'), P = HB.courses.play;
-  assert.strictEqual(P.hit(def, def.start.x, 0), null);
-  for (let x = def.goal.from; x <= def.goal.to; x += 5) assert.strictEqual(P.groundAt(def, x), 0);
-});
-
-test('Parcours: unter der Brücke ist Platz für den Ballon', () => {
-  const def = HB.courses.get('dorf'), P = HB.courses.play;
-  assert.strictEqual(P.hit(def, 922, 8), null);
-});
-
-test('Parcours ist mit einem einfachen Höhenplan lösbar', () => {
-  const s = load(HB.lessons.get('parcours'));
-  // Zielhöhe je Streckenabschnitt, Landung am Ende
-  const plan = (x) => (x < 1115 ? 80 : -1);
-  const ok = run(s, 1500, (st) => {
-    // Wie ein Mensch, der das Cockpit liest: Innentemperatur relativ zur Schwebe-Marke regeln
+// Fliegt wie ein Mensch, der das Cockpit liest: Innentemperatur relativ zur Schwebe-Marke regeln.
+// Plan aus dem Parcours (def.demo): bis x auf Höhe h, h < 0 = landen.
+function demoFlight(L) {
+  const s = load(L), def = s.course.def;
+  const plan = (x) => def.demo.find(([until]) => x < until)[1];
+  const ok = run(s, 2000, (st) => {
     const b = st.balloon, target = plan(b.x), eq = st.derived.equilibriumTemp;
-    const wantVy = target < 0 ? (b.altitude > 25 ? -2.5 : -0.7) : Math.max(-1.5, Math.min(1.5, (target - b.altitude) / 20));
+    const wantVy = target < 0 ? (b.altitude > 25 ? -2.5 : -0.7) : Math.max(-2.5, Math.min(2, (target - b.altitude) / 8));
     const wantT = eq + 6 * (wantVy - b.vy);
     st.controls.burner = b.innerTemp < wantT;
     st.controls.vent = b.innerTemp > wantT + 6;
   });
-  assert.ok(ok, `nicht geschafft: ${s.lessonState.failed || 'Zeit abgelaufen'} bei x=${Math.round(s.balloon.x)} m, h=${Math.round(s.balloon.altitude)} m`);
+  return { ok, s };
+}
+
+for (const L of HB.lessons.list().filter((l) => l.mode === 'course')) {
+  test(`Parcours ${L.id}: Start frei, Ziel eben`, () => {
+    const def = HB.courses.get(L.course), P = HB.courses.play;
+    assert.strictEqual(P.hit(def, def.start.x, 0), null);
+    for (let x = def.goal.from; x <= def.goal.to; x += 5) assert.strictEqual(P.groundAt(def, x), 0);
+    assert.ok(def.medals && def.medals.length === 3 && def.medals[0] < def.medals[1], 'Medaillen-Schwellen');
+  });
+  test(`Parcours ${L.id}: mit dem Demo-Höhenplan lösbar, Gold möglich`, () => {
+    const { ok, s } = demoFlight(L);
+    const c = s.course;
+    assert.ok(ok, `nicht geschafft: ${s.lessonState.failed || 'Zeit abgelaufen'} bei x=${Math.round(s.balloon.x)} m, h=${Math.round(s.balloon.altitude)} m`);
+    console.log(`    Demo-Flug: ${c.finishTime.toFixed(0)} s, ${c.nearMisses.length}× knapp, Medaille ${c.medal || '–'}`);
+    assert.ok(c.medal === 'Gold', `Demo-Flug sollte Gold holen (${c.score.toFixed(0)} s)`);
+  });
+}
+
+test('Dorf: unter der Brücke ist Platz für den Ballon', () => {
+  assert.strictEqual(HB.courses.play.hit(HB.courses.get('dorf'), 922, 8), null);
+});
+
+test('Knapp vorbei wird gezählt, Treffer nicht', () => {
+  const def = HB.courses.get('dorf'), P = HB.courses.play;
+  const cl = P.clearance(def, 520, 24 + 1);   // knapp über dem Schornstein (24 m)
+  assert.ok(cl.d > 0 && cl.d < P.NEAR_MISS, `Abstand ${cl.d}`);
 });
 
 if (failed) { console.log(`\n${failed} Test(s) fehlgeschlagen`); process.exit(1); }
