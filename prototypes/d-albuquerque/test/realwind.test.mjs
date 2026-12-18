@@ -8,13 +8,17 @@ for (const f of ['src/state', 'src/physics/constants', 'src/physics/atmosphere',
 const HB = globalThis.HB, S = HB.abq.sim;
 const profile = JSON.parse(readFileSync(new URL('../../../wind/profiles/albuquerque.json', import.meta.url)));
 HB.abq.createWindField = () => { const f = createWindField(profile); return { wind: (x, h, t) => f.wind(x, h, HB.abq.tune.wind.hour * 3600 + t) }; };
+const rates = [20, 25, 30, 60, 120];
 let ok = 0;
-for (const seed of [1, 2, 3, 4, 5]) {
-  const g = S.create(HB.abq.level, seed), ap = HB.abq.autopilot.create();
-  let t = 0;
-  while (g.phase !== 'done' && t < 400) { HB.abq.autopilot.control(ap, g); S.frame(g, 1 / 60); t += 1 / 60; g.events.length = 0; }
-  console.log(`Seed ${seed}: ${g.result ? g.result.reason + ', ' + g.result.stars + ' Sterne' : 'kein Ende'}`);
-  if (g.result && g.result.stars === 3) ok++;
+for (const [i, fps] of rates.entries()) {
+  const g = S.create(HB.abq.level, i + 1), ap = HB.abq.autopilot.create();
+  for (let frame = 0; !g.result && frame < fps * 100; frame++) {
+    HB.abq.autopilot.control(ap, g);
+    S.frame(g, 1 / fps);
+    g.events.length = 0;
+  }
+  console.log(fps, 'Hz', g.result?.reason, g.result?.stars, g.result?.x.toFixed(1), g.result?.speed?.toFixed(2));
+  if (g.result?.stars === 3 && g.result.soft && g.result.sandbagsLeft === g.L.sandbags - 1) ok++;
 }
-console.log(ok === 5 ? '✓ Autopilot schafft mit echtem Wind alle drei Aufgaben' : `✗ nur ${ok}/5 Läufe mit drei Sternen`);
-process.exit(ok === 5 ? 0 : 1);
+console.log(ok === rates.length ? '✓ Vorführung trifft alle Ziele und landet sanft' : `✗ nur ${ok}/${rates.length} geschafft`);
+process.exit(ok === rates.length ? 0 : 1);

@@ -17,7 +17,15 @@
     } else if (ap.stage === 'climb' && b.x > L.pole.x + (ap.turnAt ?? L.trialTurn)) {
       ap.stage = 'down'; ap.trim.target = T.approach;
     } else if (ap.stage === 'down' && g.key) ap.stage = 'home';
-    if (ap.stage === 'home' && b.x < L.trialLand) ap.trim.target = T.land;
+    // Auch die Vorführung muss den Ventilstoß beim Stufenwechsel auslösen.
+    if (ap.stage === 'home' && b.x < L.trialLand) {
+      HB.abq.trim.choose(ap.trim, -1, g.phaseT);
+      ap.stage = 'flare';
+    }
+    if (ap.stage === 'flare' && b.vy <= -L.trialBrake) {
+      S.dropSandbag(g);
+      ap.stage = 'land';
+    }
     Object.assign(g.ctl, HB.abq.trim.control(ap.trim, b.altitude, b.vy, g.phaseT, L.timeScale));
   }
   HB.abq.autopilot = { create, control };

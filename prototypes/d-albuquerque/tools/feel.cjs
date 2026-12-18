@@ -157,6 +157,11 @@ fs.mkdirSync(out, { recursive: true });
     await k.press('Space');
     await advance(1400);
     if (await page.evaluate(() => flight.phase !== 'scout' || !document.querySelector('#result').hidden)) throw Error('Altes Ergebnis');
+    await k.press('a');
+    await advance(120);
+    await until('landing', 'demo');
+    if (!await page.evaluate(() => flight.result.stars === 3 && flight.result.soft)) throw Error('Vorführung');
+    await k.press('r');
     await k.press('t');
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForFunction(() => innerWidth === document.querySelector('canvas').width, null, { polling: 50 });
@@ -198,6 +203,6 @@ fs.mkdirSync(out, { recursive: true });
       console.log('Einzeldatei mit echtem Wind, ohne weitere Netzabrufe abgehoben');
       await packed.close();
     }
-    if (errors.length) throw Error(errors.join('\\n'));
+    if (errors.length) throw Error(errors.join('\n'));
   } finally { await b.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

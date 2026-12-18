@@ -17,6 +17,13 @@ while (g.phase !== 'done' && t < 400) {
 }
 console.log(log.join('\n'));
 console.log(JSON.stringify(g.result));
-const ok = g.result && g.result.stars === 3;
+// Der langsame Browser soll die Wiese ebenfalls treffen.
+const slow = S.create(HB.abq.level, 4), pilot = HB.abq.autopilot.create();
+for (let frame = 0; frame < 2000 && !slow.result; frame++) {
+  HB.abq.autopilot.control(pilot, slow);
+  S.frame(slow, 1 / 20);
+  slow.events.length = 0;
+}
+const ok = g.result?.stars === 3 && slow.result?.stars === 3 && slow.result.soft;
 console.log(ok ? '✓ Autopilot schafft alle drei Aufgaben' : '✗ Autopilot scheitert');
 process.exit(ok ? 0 : 1);

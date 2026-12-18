@@ -16,7 +16,7 @@
       world: { x0: -1180, x1: 1000 }, plane: { alt: 330, every: 70 },
       chimneys: [-640, -320, -210, 120, 300, 620],
       keyReach: 10, keyUp: 5, keyDown: 5, settle: 7, soft: 2.5,
-      sandbags: 3, sandbagKg: 15, trialTurn: 54, trialLand: 52,
+      sandbags: 3, sandbagKg: 15, trialTurn: 54, trialLand: 88, trialBrake: 0.95,
       marker: { terminal: 7, air: 0.8, drift: 1.5, predictionStep: 0.1, sight: 150, every: 0.055 },
     },
     start: { probeDelay: 0.45, probes: 3, probeSpeed: 7, trailStep: 1.5, impulse: 1.23, preheatGap: 3 },
