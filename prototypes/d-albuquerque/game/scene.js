@@ -64,7 +64,8 @@
   }
   function createScene(canvas, def) {
     const c = canvas.getContext('2d');
-    const sun={...HB.abq.tune.light,...def.lighting};
+    const light=HB.abq.daylight,base={...HB.abq.tune.light,...def.lighting};
+    const sun=light.at(def,0,base);
     const sky = ['#092470','#436eb6','#e1b5a4'];
     const core = HB.abq.parallax?.createScene(canvas, {
       view:{anchorY:0.5}, style:{grain:0}, atmosphere:{sky}, layers:[],
@@ -163,6 +164,7 @@
         c.fillStyle=gradient(c,0,p.y,...sky); c.fillRect(0,0,W,p.y);
         shape(c,'#d17438',0,p.y-H*.16,W*.25,p.y-H*.33,W*.67,p.y,0,p.y);
       }
+      light.sunrise(c,sun,W,H,p.y);
       c.fillStyle='#956049';c.fillRect(0,p.y-1,W,H);
     }
     function strip(layer) {
@@ -228,6 +230,7 @@
         c.lineTo(x,line.y-depth*(.32+.22*Math.cos(v*7.7)+.08*Math.sin(v*18)));
       }
       c.lineTo(W,p.y-1);c.closePath();c.fill();
+      light.reflection(c,sun,W,H,p.y,depth);
     }
     function saltTrees([depth,spacing,size]) {
       const p=project(0,0,depth), step=spacing*p.k;
@@ -241,7 +244,7 @@
     function tree(i,x,y,s) {
       const img=trees[Math.abs(i)%trees.length];
       c.imageSmoothingQuality='high';
-      c.save(); c.transform(1,0,-sun.run,-sun.skew,x,y); c.globalAlpha=sun.cast;
+      c.save(); c.transform(1,0,-sun.castX,-sun.skew,x,y); c.globalAlpha=sun.cast;
       c.drawImage(img,-s*.43,-s,s*.86,s); c.restore();
       c.drawImage(img,x-s*.43,y-s,s*.86,s);
       c.imageSmoothingQuality='low';
@@ -276,6 +279,7 @@
     if(core)for(const [depth,paint] of layers)core.addPainter(depth,paint);
     return {
       light:sun,
+      setTime(t){ Object.assign(sun,light.at(def,t,base)); },
       get horizon() {return def.kind?horizon:project(0,0,def.shore).y;},
       setCamera(x,h,k) {X=x;alt=h;Z=k;core?.setCamera(x,h,k);},
       update(dt) {core?.update(dt);},
@@ -288,6 +292,7 @@
         if(core)core.draw();
         else for(const [,paint] of layers){c.save();paint();c.restore();}
         c.restore();
+        light.valley(c,sun,W,H,project(0,0,def.far).y,ground);
       },
       drawFront() {
         c.save(); c.globalAlpha=def.grain; c.fillStyle=grain; c.fillRect(0,0,W,H); c.restore();

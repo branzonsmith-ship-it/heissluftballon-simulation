@@ -234,3 +234,9 @@ Im [Ausgangsflug](https://github.com/branzonsmith-ship-it/heissluftballon-simula
 Alle Gebäude, die Türme, der Spiegel und die Leitung sind entfernt. Aus der [vierten Aufnahme der Hügelserie](https://www.midjourney.com/jobs/48b53dfb-372c-49ca-822a-c3d56017ee9c?index=3) ist ein eigener, hinter dem Ufer verlaufender Bergrücken ausgeschnitten. Er teilt die Projektion der restlichen Landschaft. 2.044 Prüfungen decken jetzt auch die Anschlüsse der Bildstreifen ab.
 
 [Vorher](25-vorher.webp) · [Nachher](25-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50378904517)
+
+## 26 · Ein X und die Heimkehr
+
+Der Schlüssel, sein Mast und die daran gebundene Wertung entfallen. Der Windwechsel ist der Weg zurück. Der [Midjourney-Pickup](https://www.midjourney.com/jobs/1c6b9a41-b82f-4b44-a015-d64465441af9?index=0) der Bodenmannschaft steht am Rand des Startfeldes. Beim Aufsetzen rollt er zum tatsächlichen Landeort, die Naben drehen mit dem Weg, die Ladung wippt beim Bremsen nach. Im Chromium-Flug lag der Marker 10,4 m neben der Mitte, der Korb landete 6,5 m neben dem Startpunkt.
+
+[Vorher](26-vorher.webp) · [Nachher](26-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50379910194)

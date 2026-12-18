@@ -79,17 +79,19 @@
       }
     }
   }
-  function render(volume,yaw,pitch,glow,sun) {
+  function render(volume,yaw,pitch,glow,sun,altitude=0) {
     if(!mesh || volume!==mesh.volume)init(volume);
     yaw=Math.round(yaw/K.angleStep)*K.angleStep;
     pitch=Math.round(pitch/K.angleStep)*K.angleStep;
     glow=Math.round(glow*K.lightStep)/K.lightStep;
-    const id=[yaw,pitch,glow,sun.run,sun.warmth].join(',');
+    const run=Math.round(sun.run*K.lightPrecision)/K.lightPrecision;
+    const edgeHeight=Math.round(Math.max(-T.daylight.penumbra,Math.min(H+T.daylight.penumbra,(sun.edge??-T.daylight.penumbra)-altitude)));
+    const id=[yaw,pitch,glow,run,sun.warmth,sun.side,edgeHeight].join(',');
     if(id===prior)return canvas;
     prior=id;
     buffer.data.fill(0);depth.fill(-Infinity);
     const ca=Math.cos(yaw),sa=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
-    const inv=1/Math.hypot(1,sun.run,K.inner);
+    const inv=1/Math.hypot(1,run,K.inner);
     const radial=1+glow*K.pressure;
     for(const v of mesh.points) {
       const x=(v.x*ca+v.z*sa)*radial, z=(v.z*ca-v.x*sa)*radial, h=v.y-K.middle;
@@ -97,10 +99,13 @@
       v.sy=(K.margin+H-K.middle-h*cp+z*sp)*scale;
       v.sz=z*cp+h*sp;
       const nx=v.nx*ca+v.nz*sa, nz=v.nz*ca-v.nx*sa;
-      const light=(-nx*sun.run+v.ny+nz*K.inner)*inv;
+      // Der Scheitel tritt vor der Mündung aus dem Schatten des Bergrückens.
+      const direct=Math.min(1,Math.max(0,.5+(v.y-edgeHeight)/T.daylight.penumbra));
+      const light=(nx*sun.side*run+v.ny-nz*K.inner)*inv;
       const edge=1-Math.abs(nz*cp+v.ny*sp);
-      v.light=(K.sky+Math.max(0,light)*1.13+Math.max(0,light+.16)*edge*.14)*v.seam;
-      v.rim=.24+.72*edge*edge+Math.max(0,-v.ny)*K.haze;
+      const transmitted=K.transmission*direct*Math.max(0,.57+nx*sun.side*.55)*sun.warmth;
+      v.light=(K.sky+K.fill*(1-direct)*(.46+.42*v.ny)+transmitted+direct*Math.max(0,light)*K.sunGain)*v.seam;
+      v.rim=(1-direct)*K.fill+.24+.72*edge*edge+Math.max(0,-v.ny)*K.haze;
       v.heat=v.glow*glow*K.flare*(.15+.85*sun.warmth)*v.seam;
     }
     for(let j=0;j<N;j++) {

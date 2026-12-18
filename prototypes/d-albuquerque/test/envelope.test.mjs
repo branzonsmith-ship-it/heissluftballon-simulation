@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 globalThis.HB={abq:{}};
 await import('../game/tuning.js');
 await import('../game/envelope.js');
+await import('../game/daylight.js');
 const {envelope:E,tune:T}=HB.abq;
 const K=T.envelope3d, N=K.gores*K.segments;
 for(const volume of [1980,2800,3660]) {
@@ -29,6 +30,18 @@ const draw=(yaw,pitch,fire)=>{E.render(2800,yaw,pitch,fire,T.light);return frame
 const cold=draw(0,0,0), lit=draw(0,0,1);
 const red=im=>im.reduce((s,n,i)=>s+(i%4===0?n:0),0);
 assert(red(lit)>red(cold)*1.12);
+const dawn=HB.abq.daylight.at({},0,T.light);
+const day=HB.abq.daylight.at({},T.daylight.climb,T.light);
+assert(dawn.castX<day.castX && day.castX<0 && day.cast>dawn.cast);
+E.render(2800,0,0,0,dawn,0);
+const before=red(frame);
+E.render(2800,0,0,0,dawn,T.daylight.edgeHeight+T.daylight.penumbra);
+assert(red(frame)>before, 'Hoch über dem Tal scheint die Sonne zuerst');
+E.render(2800,0,0,0,day,0);
+assert(red(frame)>before,'Direktes Morgenlicht fehlt');
+const right=frame.filter((n,i)=>i%4===0 && (i/4)%K.pixels>K.pixels*.5).reduce((a,b)=>a+b);
+assert(right>red(frame)*.5, 'Die Lichtquelle liegt rechts');
+assert.deepEqual(day,HB.abq.daylight.at({},T.daylight.climb,T.light));
 assert.notDeepEqual(draw(.2,0,0),cold);
 for(const angle of [-.4,-.17,0,.14,.4]) {
   const im=draw(.1,angle,.1);

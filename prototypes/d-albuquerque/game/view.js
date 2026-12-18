@@ -103,7 +103,7 @@
   };
   V.toScreen = (x, alt, W, H) => [sx(x, 1, W), sy(alt, 1, H)];
 
-  // Kulisse (Himmel, Berge, Stadt, Bäume, Vordergrund) kommt aus der Szene: game/scene.js
+  // Kulisse (Himmel, Berge, Wasser, Bäume, Vordergrund) kommt aus der Szene: game/scene.js
   let scene = null;
   V.setScene = (sc) => { scene = sc; };
   V.horizon = () => scene.horizon;
@@ -127,7 +127,7 @@
     const angle=(reduced?0:g.swing?.angle||0)+fall+bounce*E.squash*.2;
     const pitch=(scene.horizon-y+s*D.middle)*D.elevation/H;
     const yaw=(x/W-.5)*D.azimuth;
-    const shell=HB.abq.envelope.render(g.L.volume,yaw,pitch,glow,scene.light);
+    const shell=HB.abq.envelope.render(g.L.volume,yaw,pitch,glow,scene.light,g.st.balloon.altitude);
     c.save();c.translate(x,y);c.scale(s,s);
     c.rotate(angle);c.scale(1+fall*.22,1-E.squash*bounce-fall);
     // Aufhängung und Korb laufen vom physikalischen Kontaktpunkt nach oben.
@@ -146,7 +146,7 @@
     stroke(c,'#281e27',.37,-.43,-2.24,.44,-2.24);
     c.save();c.rotate(-angle);
     c.fillStyle='#522b21';c.fillRect(-1.04,-1.12,2.08,1.12);
-    c.fillStyle='#d38b3c';c.fillRect(-1.04,-1.12,.71,1.12);
+    c.fillStyle=scene.light.day>.5?'#d38b3c':'#946257';c.fillRect(.33,-1.12,.71,1.12);
     stroke(c,ink,.22,-1.16,-1.18,1.16,-1.18);
     for(let i=0;i<g.sandbags;i++)ellipse(c,-.7+i*.71,-.64,.225,.4,'#ffcc7b');
     c.restore();
@@ -167,8 +167,8 @@
     const size=V.playerScale(g,W,H);
     const shadow=Math.max(0,1-b.altitude/sun.fadeHeight);
     c.save();c.globalAlpha=sun.cast*shadow;
-    const shadowX=X(b.x+b.altitude*sun.run), syGround=y+b.altitude*k*sun.skew;
-    c.translate(shadowX,syGround);c.rotate(Math.atan2(sun.skew,sun.run));
+    const shadowX=X(b.x+b.altitude*sun.castX), syGround=y+b.altitude*k*sun.skew;
+    c.translate(shadowX,syGround);c.rotate(Math.atan2(sun.skew,sun.castX));
     const radius=9*size*sun.run;
     ellipse(c,radius,0,radius,1+size*sun.skew*6,sun.shadow);
     ellipse(c,0,0,1.3*size,1.2,sun.shadow);
@@ -230,12 +230,13 @@
     c.save(); c.translate(x,y);
     const sun=scene.light;
     c.save();
-    c.transform(1,0,-sun.run,-sun.skew,0,0);
+    c.transform(1,0,-sun.castX,-sun.skew,0,0);
     c.fillStyle=sun.shadow;c.globalAlpha=sun.cast;
     c.fillRect(-width*.39,-width*.28,width*.78,width*.28);
     c.restore();
     ellipse(c,0,0,width*.43,width*.023,'#211d26c9');
     c.scale(-s,s);
+    if(sun.day<1)c.filter=`brightness(${.7+.3*sun.day})`;
     c.translate(-D.source*.5,-D.height);
     c.save();c.translate(D.pivotX,D.pivotY);
     c.rotate(D.swing*(jolt+rumble));
@@ -337,6 +338,7 @@
       cam={...base,x:base.x+Math.sin(tremor*E.spring*2)*a,alt:base.alt+Math.sin(tremor*E.spring*3)*a};
     }
     scene.setCamera(cam.x,cam.alt,cam.ppm);
+    scene.setTime(g.simT/g.L.timeScale);
     scene.update(dt); scene.draw(W,H);
     field(c,g,W,H);
     if(!g.L.lesson && !g.L.free)wagon(c,g,W,H);

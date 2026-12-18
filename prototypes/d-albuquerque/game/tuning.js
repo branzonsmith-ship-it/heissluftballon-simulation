@@ -105,7 +105,13 @@
     },
     // Tiefen im Parallaxemodul. 0 ist die Ebene der Gondel, negative Werte liegen davor.
     plates: { mesa:'S3-3', brush:'S5-1', mass:'S1-1' },
-    light: {run:2.24, skew:.093, cast:.72, shadow:'#24213a', fadeHeight:187, warmth:1},
+    daylight: {
+      climb:44, sunrise:16, edgeHeight:81, penumbra:32, length:1.04, indirect:.21,
+      start:-.012, incline:.226, radius:.018, east:.763, travel:.047, bloom:19, glare:.84, disc:'#fffbd8',
+      glints:71, seed:7521, flicker:2.25, reflect:.9,
+      sky:'#666bac', twilight:.34, rock:'#a897bb', floor:'#e0d9fa', linger:.69, feather:.26,
+    },
+    light: {side:1, run:2.24, skew:.093, cast:.72, shadow:'#24213a', fadeHeight:187, warmth:1},
     localPlates: {truck:'game/art/truck.webp',freight:'game/art/freight.webp',wheel:'game/art/wheel.webp',front:'game/art/front.webp',hill:'game/art/hill.webp',cirrus:'game/art/cirrus.webp'},
     landscape: {
       clouds:[[.972,.715,.416,.4,.06,.65],[.958,.897,.397,.194,.028,.37],[.982,.143,.465,.179,.023,.24]],
@@ -125,7 +131,7 @@
       gores:20, segments:6, rows:36, pixels:256, extent:25, margin:.8, seam:.023, stitch:.24, course:6,
       mouth:3.85, middle:15.5, neck:1.28, shoulder:9.1, control:5.7, cap:8.55,
       gravityArm:14, damping:.85, azimuth:.83, elevation:.69, angleStep:.005,
-      pressure:.008, flare:.93, lightStep:55, sky:.135, haze:.075, inner:.56,
+      pressure:.008, flare:.93, lightStep:55, sky:.135, haze:.075, inner:.56, sunGain:1.17, transmission:.36, fill:.41, lightPrecision:96,
       colors:[[236,62,20],[255,128,24],[255,207,114],[25,52,64],[161,38,24]],
       panels:[0,0,1,1,0,3,3,4,0,1,2,2,0,0,3,3,4,0,1,0],
     },
