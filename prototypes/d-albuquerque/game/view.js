@@ -8,6 +8,39 @@
 
   let crowd = null, specks = [], fx = [], cam = null, shake = 0;
 
+  const F = T.feel;
+  let fire = 0, exhaust = 0, trajectory = [], refresh = 0, lastBags, lastBurn, lastVent;
+  V.respond = (g, dt) => {
+    const active = g.phase === 'fly', burn = active && g.ctl.burner, vent = active && g.ctl.vent;
+    const easeTo = (v, on) => v + (Number(on) - v) * (1 - Math.exp(-dt * (on ? F.attack : F.decay)));
+    fire = easeTo(fire, burn); exhaust = easeTo(exhaust, vent);
+    refresh -= dt;
+    if (!active) { trajectory = []; refresh = 0; return; }
+    if (refresh <= 0 || lastBags !== g.sandbags || lastBurn !== burn || lastVent !== vent) {
+      trajectory = HB.abq.sim.forecast(g); refresh = T.forecast.refresh;
+      lastBags = g.sandbags; lastBurn = burn; lastVent = vent;
+    }
+  };
+
+  function ghost(c, g, W, H) {
+    if (!trajectory.length) return;
+    const b = g.st.balloon, end = trajectory.at(-1), prev = trajectory.at(-2) || { x: b.x, alt: b.altitude };
+    const [x, y] = V.toScreen(end.x, end.alt, W, H);
+    const length = Math.hypot(end.x - b.x, end.alt - b.altitude) * cam.ppm;
+    const cfg = T.forecast;
+    if (length < cfg.minLength) return;
+    const age = g.simT - (g.drops.at(-1)?.time ?? -Infinity);
+    const color = age < F.bagPulse * g.L.timeScale ? A.gold : A.rim;
+    const line = [{x: b.x, alt: b.altitude}, ...trajectory];
+    drawLine(c, line, W, H, { color: A.ink, width: cfg.width + 2, alpha: cfg.opacity * 0.6, dash: [1, 8] });
+    drawLine(c, line, W, H, { color, width: cfg.width, alpha: cfg.opacity, dash: [1, 8] });
+    c.save(); c.translate(x, y); c.globalAlpha = cfg.opacity;
+    c.rotate(Math.atan2(prev.alt - end.alt, end.x - prev.x));
+    P.cut(c, p => { p.moveTo(0, 0); p.lineTo(-13, -7); p.lineTo(-10, 0); p.lineTo(-13, 7); p.closePath(); },
+      color, { border: 1.5, edge: A.ink, tone: false });
+    c.restore();
+  }
+
   // ---------- Kamera ----------
   function floor(W, H) {
     return Math.max(H * K.ground, H <= 430 ? K.shortFloor : K.floor);
@@ -117,6 +150,12 @@
     const [c1, c2] = o.colors;
     ctx.save();
     if (o.tilt) { ctx.translate(x, y); ctx.rotate(o.tilt); ctx.translate(-x, -y); }
+    ctx.save();
+    const hero = o.pattern === 4;
+    if (hero) {
+      const breath = fire * (1 + 0.15 * Math.sin(o.time * F.pulse)) * F.expand - exhaust * F.contract;
+      ctx.translate(x, y); ctx.scale(1 + breath, 1 + breath * 0.6); ctx.translate(-x, -y);
+    }
     const lift = o.vent ? 0.9 : 0;
     // Silhouette mit Schnittrand und Schatten
     P.cut(ctx, (c) => { envelopePath(c, x, y, s, lift); c.rect(x - 0.85 * s, y - 1.4 * s, 1.7 * s, 1.4 * s); }, c1, { border: Math.max(1.2, s * 0.35), tone: false });
@@ -147,6 +186,19 @@
       ctx.fillStyle = gr; ctx.fillRect(x - 10 * s, y - 25 * s, 20 * s, 22 * s);
     }
     ctx.restore();
+    ctx.restore();
+    if (hero && exhaust > 0.02) {
+      ctx.save(); ctx.translate(x, y - 24 * s);
+      for (let i = -1; i <= 1; i++) {
+        const f = (o.time * F.ventFlow + (i + 1) / 3) % 1;
+        ctx.globalAlpha = exhaust * (1 - f);
+        ctx.strokeStyle = A.rim; ctx.lineWidth = 3; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(i * 2 * s, -f * F.plume);
+        ctx.quadraticCurveTo(i * 2.2 * s, -f * F.plume - 7, i * 4 * s, -f * F.plume - 12);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
     if (o.vent) { // Ventilspalt oben
       ctx.strokeStyle = '#3a2a20'; ctx.lineWidth = Math.max(1, s * 0.3);
       ctx.beginPath(); ctx.moveTo(x - hw(22) * s, y - 22 * s); ctx.lineTo(x + hw(22) * s, y - 22 * s); ctx.stroke();
@@ -159,10 +211,23 @@
     ctx.moveTo(x + 0.8 * s, y - 1.4 * s); ctx.lineTo(x + 2.1 * s, y - 4.4 * s);
     ctx.stroke();
     // Flamme
+    if (hero && fire > 0.01) {
+      ctx.save(); ctx.translate(x, y); ctx.scale(s, -s);
+      const light = ctx.createRadialGradient(0, 6, 0, 0, 7, 11);
+      light.addColorStop(0, '#fffca3'); light.addColorStop(0.45, '#ffb50099'); light.addColorStop(1, '#ff6b0000');
+      ctx.globalAlpha = fire * F.bloom; ctx.globalCompositeOperation = 'screen';
+      ctx.fillStyle = light; ctx.fillRect(-12, -4, 24, 24);
+      ctx.restore();
+    }
     if (o.burn) {
-      const f = 0.8 + Math.random() * 0.5;
-      P.cut(ctx, (c) => { c.moveTo(x - 0.7 * s, y - 1.8 * s); c.quadraticCurveTo(x, y - (1.8 + 4 * f) * s, x + 0.7 * s, y - 1.8 * s); c.closePath(); }, '#ff8a2a', { border: 0, tone: false });
-      P.cut(ctx, (c) => { c.moveTo(x - 0.35 * s, y - 1.8 * s); c.quadraticCurveTo(x, y - (1.8 + 2.6 * f) * s, x + 0.35 * s, y - 1.8 * s); c.closePath(); }, '#ffe27a', { border: 0, tone: false });
+      const f = (hero ? F.flame : 3) * (1 + 0.16 * Math.sin((o.time || 0) * F.flicker));
+      ctx.save(); ctx.translate(x, y - 2 * s); ctx.scale(s, -s);
+      for (const [w, k, col] of [[1.14, 1, '#ff6418'], [0.83, 0.82, '#ffcc27'], [0.45, 0.62, '#fffde6']]) {
+        ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-w * 0.48, 0);
+        ctx.bezierCurveTo(-w, 2, -w * 1.5, 3, 0, k * f);
+        ctx.bezierCurveTo(w, k * f * 0.4, w * 1.6, 2, w * 0.48, 0); ctx.fill();
+      }
+      ctx.restore();
     }
     // Korb, Leute, Sandsäcke
     P.cut(ctx, (c) => c.rect(x - 0.85 * s, y - 1.4 * s, 1.7 * s, 1.4 * s), '#a0683a', { border: 0 });
@@ -340,9 +405,11 @@
   }
   function drawDrops(ctx, g, W, H) {
     for (const d of g.drops) {
-      const x = sx(d.x, 1, W), y = sy(d.alt, 1, H), s = Math.max(3, cam.ppm * 0.6);
+      const x = sx(d.x, 1, W), y = sy(d.alt, 1, H);
+      const size = Math.max(F.bagSize, cam.ppm);
       ctx.save(); ctx.translate(x, y); ctx.rotate(d.landed ? 0.3 : d.spin);
-      P.cut(ctx, (c) => c.ellipse(0, 0, s * 0.8, s, 0, 0, Math.PI * 2), '#c9b48a', { border: 1 });
+      P.cut(ctx, c => { c.moveTo(-size/2, -size); c.lineTo(size/2, -size); c.lineTo(0, -size/2);
+        c.bezierCurveTo(size * 1.8, size, -size * 1.8, size, 0, -size/2); }, A.gold, { border: 1.8, edge:A.ink });
       ctx.restore();
     }
     const m = g.marker;
@@ -444,17 +511,18 @@
     if (g.phase === 'done') drawLine(ctx, g.track.concat([{ x: g.st.balloon.x, alt: g.st.balloon.altitude }]), W, H, { color: '#e94f37', width: 3 });
     drawSpecks(ctx, g, W, H);
     drawBirds(ctx, g, W, H);
+    ghost(ctx, g, W, H);
     drawDrops(ctx, g, W, H);
     // Spielerballon
     const b = g.st.balloon, d = g.st.derived;
     const s = V.playerScale(g, W, H);
-    const heat = Math.max(0, Math.min(1, (b.innerTemp - d.outsideTemp - 42) / 40));
+    const heat = Math.max(0, Math.min(1, (b.innerTemp - d.outsideTemp - F.hot) / F.range));
     let tilt = 0;
     if (g.phase === 'done' && g.result && (g.result.reason === 'strom' || g.result.reason === 'flugzeug')) tilt = Math.sin(g.phaseT * 30) * 0.05 * Math.max(0, 1 - g.phaseT);
     if (g.phase === 'done' && g.result && !g.result.soft && g.result.reason === 'landed') tilt = 0.35 * Math.min(1, g.phaseT * 3);
     const by = sy(b.altitude, 1, H) + (g.result && g.result.reason === 'river' ? 1.0 * s : 0);
     drawBalloon(ctx, sx(b.x, 1, W), by, s, {
-      colors: g.result && g.result.reason === 'strom' ? ['#3b3b3b', '#555'] : [A.red, A.rim], pattern: 4,
+      colors: g.result && g.result.reason === 'strom' ? ['#3b3b3b', '#555'] : [A.red, A.rim], pattern: 4, time: g.phaseT,
       burn: g.ctl.burner && g.phase === 'fly', heat, vent: g.ctl.vent && g.phase === 'fly', bags: g.sandbags, key: g.key, people: true, tilt,
     });
     if (g.phase === 'scout') drawPibals(ctx, g, W, H);
@@ -462,6 +530,6 @@
     drawFx(ctx, W, H);
   }
 
-  V.reset = function () { fx = []; specks = []; cam = null; shake = 0; };
+  V.reset = function () { fire = exhaust = refresh = 0; trajectory = []; fx = []; specks = []; cam = null; shake = 0; };
   HB.abq.view = V;
 })(globalThis.HB = globalThis.HB || {});

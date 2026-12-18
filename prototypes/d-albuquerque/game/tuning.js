@@ -12,6 +12,35 @@
       altitudeFit: 0.35, zoomLimit: 0.52, follow: 5.2, takeoff: 1.16, focus: 0.10, headroom: 71,
       reveal: 1.8, pullback: 1.6, shake: 7, decay: 2.5,
     },
+    forecast: { seconds: 2.8, points: 11, step: 0.125, refresh: 0.066, width: 3, minLength: 10, opacity: 0.88 },
+    feel: {
+      bloom: 0.85, expand: 0.047, contract: 0.044, attack: 23, decay: 5.6, pulse: 13,
+      bagPulse: 0.58, toss: 0.35, flame: 7.7, flicker: 31, hot: 42, range: 40,
+      plume: 22, ventFlow: 3.2, bagSize: 8, snap: 0.32,
+    },
+    sound: {
+      master: 0.54, floor: 0.001, tail: 0.05, buffer: 2,
+      fire: { hz: 475, q: 1.22, gain: 0.61, flutter: 0.07, on: 0.018, off: 0.13 },
+      gas: { hz: 1800, q: 0.52, gain: 0.105, on: 0.035, off: 0.10 },
+      plane: { range: 430, minHz: 80, sweep: 24, cutoff: 360, gain: 0.045, slew: 0.2 },
+      // Töne [Start, Ende, Dauer, Welle, Pegel, Verzögerung], Rauschen [Frequenz, Dauer, Pegel, Filter]
+      tones: {
+        spark: [[142, 67, 0.24, 'triangle', 0.23]], release: [[810, 430, 0.14, 'sine', 0.055]],
+        pibal: [[350, 890, 0.25, 'sine', 0.11]], marker: [[1220, 490, 0.5, 'triangle', 0.08]],
+        sandbag: [[176, 75, 0.13, 'triangle', 0.25], [920, 208, 0.42, 'sine', 0.09, 0.06]],
+        hit: [[523, 523, 0.2, 'triangle', 0.18], [659, 659, 0.21, 'sine', 0.16, 0.09], [784, 784, 0.42, 'triangle', 0.19, 0.17]],
+        miss: [[320, 175, 0.43, 'triangle', 0.15]],
+        key: [[1319, 1319, 0.3, 'sine', 0.14], [1976, 1976, 0.55, 'sine', 0.15, 0.08]],
+        zap: [[130, 58, 0.54, 'sawtooth', 0.12]], crash: [[410, 80, 0.74, 'triangle', 0.21]],
+        birds: [[2280, 3200, 0.09, 'sine', 0.052], [2700, 2200, 0.1, 'sine', 0.04, 0.11]],
+        win: [523, 659, 784, 1047].map((f, i) => [f, f, 0.62, 'triangle', 0.18, i * 0.13]),
+      },
+      noise: {
+        spark: [1500, 0.18, 0.29], release: [3150, 0.23, 0.085, 'highpass'],
+        sandbag: [2200, 0.105, 0.22], thud: [240, 0.31, 0.52], zap: [4350, 0.5, 0.18, 'highpass'],
+        splash: [900, 0.89, 0.55], bump: [340, 0.23, 0.38], crash: [160, 0.9, 0.64],
+      },
+    },
     art: {
       size: 1.35, minHeight: 115, scoutHeight: 0.255, maxHeight: 205, compact: 620,
       gradient: ['#165781', '#58a7bc', '#ffd69a', '#ff995d'], rim: '#fff3d4', ink: '#172c3e',

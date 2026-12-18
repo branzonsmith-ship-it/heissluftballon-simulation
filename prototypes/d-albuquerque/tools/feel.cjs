@@ -16,10 +16,11 @@ fs.mkdirSync(out, { recursive: true });
     await page.addInitScript(() => {
       let tick, time;
       window.requestAnimationFrame = fn => { tick = fn; };
-      window.advance = ms => {
+      window.advance = (ms, render = true) => {
         time ??= performance.now();
         while (ms > 0) {
           const step = Math.min(40, ms);
+          window.paint = render && ms <= step;
           tick(time += step);
           ms -= step;
         }
@@ -27,6 +28,17 @@ fs.mkdirSync(out, { recursive: true });
     });
     await page.goto(process.env.URL || 'http://127.0.0.1:8765/prototypes/d-albuquerque/');
     await page.waitForFunction(() => window.HB?.abq?.createWindField(HB.abq.level.windProfile).real, null, { polling: 100 });
+    // Bei langen Flügen nur die aufgenommenen Bilder rastern. Physik, Eingabe und Kamera
+    // laufen mit allen Zwischenschritten. Nur die letzten Partikel einer Serie sieht man.
+    await page.evaluate(() => {
+      const { view, hud, sim } = HB.abq;
+      for (const layer of [view, hud]) {
+        const draw = layer.draw;
+        layer.draw = (...args) => { if (window.paint) draw(...args); };
+      }
+      const frame = sim.frame;
+      sim.frame = (game, dt) => { frame(game, dt); window.flight = game; };
+    });
     const advance = ms => page.evaluate(t => window.advance(t), ms);
     const snap = async name => {
       const buf = await page.screenshot({path: out + '/' + name + '.jpg', quality: 80});
@@ -61,6 +73,29 @@ fs.mkdirSync(out, { recursive: true });
     await snap('turn');
     await advance(4600);
     await snap('sink');
+    await k.press('a');
+    await advance(80);
+    await page.waitForLoadState('networkidle');
+    const until = async (stage, name) => {
+      await page.evaluate(stage => {
+        const ready = () => {
+          const g = window.flight, b = g.st.balloon;
+          if (stage === 'approach') return b.x < g.L.target.x + 82;
+          if (stage === 'mark') return g.marker?.landed;
+          if (stage === 'pole') return b.x < g.L.pole.x + 45 && b.vx < 0 && b.x > g.L.pole.x;
+          if (stage === 'key') return g.key;
+          return g.result;
+        };
+        for (let i = 0; i < 3000 && !ready() && !window.flight.result; i++) {
+          window.advance(40, false);
+        }
+        if (!ready()) throw Error('Etappe verfehlt: ' + stage + ' ' + JSON.stringify(window.flight.result));
+      }, stage);
+      await advance(120);
+      await snap(name);
+    };
+    for (const stage of ['approach', 'mark', 'pole', 'key', 'landing']) await until(stage, stage);
+    console.log('RESULT', await page.evaluate(() => window.flight.result));
     await k.press('r');
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForFunction(() => innerWidth === document.querySelector('canvas').width, null, { polling: 50 });

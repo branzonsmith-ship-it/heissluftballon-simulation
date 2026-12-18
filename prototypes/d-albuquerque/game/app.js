@@ -15,6 +15,7 @@
   window.addEventListener('resize', resize); resize();
 
   function newGame(auto) {
+    AU.loops(false, false, 0);
     ignition = 0; cheer = 0; keys = {}; pad.burn = pad.vent = false;
     $('headline').style.opacity = 0;
     g = S.create(HB.abq.level, (Math.random() * 1e9) | 0);
@@ -58,7 +59,7 @@
     keys[k] = true;
   });
   window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
-  window.addEventListener('blur', () => { keys = {}; pad.burn = pad.vent = false; });
+  window.addEventListener('blur', () => { keys = {}; pad.burn = pad.vent = false; AU.loops(false, false, 0); });
 
   const hold = (id, field) => {
     const el = $(id);
@@ -80,7 +81,7 @@
       case 'pibal': if (!ap) AU.blip('pibal'); $('b-pibal').disabled = g.pibals.length >= T.start.probes; break;
       case 'learned': break;
       case 'launch':
-        AU.blip('launch'); $('scout').hidden = true; $('pad').hidden = false; $('reset').hidden = false; break;
+        $('scout').hidden = true; $('pad').hidden = false; $('reset').hidden = false; break;
       case 'liftoff': once('liftoff', 'Abgehoben. Spürst du den Wind? Nein – du treibst mit ihm. Die Flocken neben dir stehen still.', 6); break;
       case 'sandbag': AU.blip('sandbag'); V.burst(b.x, b.altitude, 'sand', 10); caption('Sandsack weg: sofort leichter. Das ist deine einzige schnelle Korrektur.', 4); break;
       case 'thud': AU.blip('thud'); V.burst(e.x, 0.5, 'sand', 14); break;
@@ -158,8 +159,9 @@
       if (told.up && b.altitude < 100 && b.vx < -1) once('down', 'Unten weht es wieder nach Süden. Höhe ist deine einzige Lenkung.', 5);
     }
     g.cheer = cheer = Math.max(0, cheer - dt);
-    const planeNear = g.plane.wait > 0 ? 0 : Math.max(0, 1 - Math.abs(g.plane.x - b.x) / 500);
-    AU.loops(g.ctl.burner, g.ctl.vent, planeNear);
+    const planeNear = g.plane.wait > 0 ? 0 : Math.max(0, 1 - Math.abs(g.plane.x - b.x) / T.sound.plane.range);
+    const flying = g.phase === 'fly';
+    AU.loops(flying && g.ctl.burner, flying && g.ctl.vent, flying ? planeNear : 0);
 
     $('b-burn').setAttribute('aria-pressed', g.ctl.burner);
     $('b-vent').setAttribute('aria-pressed', g.ctl.vent);
@@ -168,6 +170,7 @@
     capT -= dt; if (capT <= 0) $('caption').style.opacity = 0;
     headT -= dt; if (headT <= 0) $('headline').style.opacity = 0;
 
+    V.respond(g, dt);
     V.updateCamera(g, W, H, dt);
     V.draw(ctx, g, W, H, dt);
     HB.abq.hud.draw(ctx, g, W, H, V);

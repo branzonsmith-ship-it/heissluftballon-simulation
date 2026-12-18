@@ -74,7 +74,9 @@
     if (g.phase !== 'fly' || g.sandbags <= 0) return false;
     g.sandbags--;
     g.st.params.emptyMass -= g.L.sandbagKg;
-    g.drops.push({ x: b.x, alt: b.altitude, vx: b.vx, vy: b.vy, spin: 0 });
+    // Die Kraft springt, Ort und Geschwindigkeit bleiben stetig.
+    PH.balloon.computeDerived(g.st, 0);
+    g.drops.push({ x: b.x, alt: b.altitude, vx: b.vx, vy: b.vy, spin: 0, time: g.simT });
     g.events.push({ type: 'sandbag' });
     return true;
   }
@@ -96,6 +98,11 @@
       if (band < BANDS && g.known[band] == null) { g.known[band] = windAt(g, p.x, (band + 0.5) * BAND); g.events.push({ type: 'learned', band }); }
       if (p.t > T.start.trailStep) { p.t = 0; p.trail.push({ x: p.x, alt: p.alt }); }
     }
+  }
+
+  // Dekoration einmal pro Bild bewegen. Ballon und Abwürfe behalten ihre kleinen Zeitschritte.
+  function scenery(g, dt) {
+    const L = g.L;
     for (const t of g.traffic) {
       t.timer -= dt;
       if (t.timer < 0) {
@@ -126,6 +133,10 @@
     }
     for (const s of g.smoke) { s.age += dt; s.alt += 1.0 * dt; s.x += windAt(g, s.x, s.alt) * dt; }
     g.smoke = g.smoke.filter(s => s.age < 45);
+  }
+
+  function falling(g, dt) {
+    const L = g.L;
     for (const d of g.drops) {
       if (d.landed) continue;
       d.vy = Math.max(-25, d.vy - 9.81 * dt); d.vx *= (1 - dt * 0.2);
@@ -207,10 +218,12 @@
     const L = g.L;
     if (g.phase === 'scout' && !g.pibals.length && g.phaseT >= T.start.probeDelay) releasePibal(g);
     const simDt = dtReal * L.timeScale;
+    scenery(g, simDt);
     const n = Math.max(1, Math.round(simDt / DT));
     const h = simDt / n;
     for (let i = 0; i < n; i++) {
       stepWorld(g, h);
+      falling(g, h);
       if (g.phase === 'fly') {
         g.simT += h;
         stepBalloon(g, h);
@@ -220,5 +233,27 @@
     }
   }
 
-  HB.abq.sim = { create, frame, releasePibal, launch, dropSandbag, dropMarker, windAt, DT, ENVELOPE_TOP, BAND, BANDS };
+  // Freie Flugbahn ab jetzt, wenn man beide Ventile schließt. Dieselbe Physik in einer
+  // eigenen Kopie. Nur die zeitliche Auflösung der Vorschau ist gröber als im Flug.
+  function forecast(g) {
+    const F = T.forecast, st = g.st;
+    const tmp = { balloon: { ...st.balloon }, controls: { burner: false, vent: false },
+      params: { ...st.params, windLayers: [{ ...st.params.windLayers[0] }] }, time: st.time, events: [] };
+    const b = tmp.balloon, points = [];
+    const span = g.L.timeScale * F.seconds / F.points;
+    const steps = Math.ceil(span / F.step), dt = span / steps;
+    let t = g.simT;
+    for (let i = 0; i < F.points; i++) {
+      for (let n = 0; n < steps; n++) {
+        tmp.params.windLayers[0].speed = g.wind.wind(b.x, b.altitude, t).u;
+        PH.balloon.step(tmp, dt, 0); t += dt;
+        if (tmp.events.at(-1)?.type === 'touchdown') break;
+      }
+      points.push({ x: b.x, alt: b.altitude });
+      if (b.onGround) break;
+    }
+    return points;
+  }
+
+  HB.abq.sim = { forecast, create, frame, releasePibal, launch, dropSandbag, dropMarker, windAt, DT, ENVELOPE_TOP, BAND, BANDS };
 })(globalThis.HB = globalThis.HB || {});
