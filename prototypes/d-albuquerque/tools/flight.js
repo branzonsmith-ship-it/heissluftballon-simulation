@@ -82,7 +82,7 @@ async function run(browser, html, label, test) {
     await snap('flug');
     await page.keyboard.press('r');
     await page.setViewportSize({width:390,height:844});
-    await page.clock.fastForward(50);
+    await page.clock.runFor(120);
     await snap('mobil');
   }
   assert.deepEqual(errors,[]);

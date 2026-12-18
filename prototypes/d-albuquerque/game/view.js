@@ -4,21 +4,22 @@
   const P = HB.abq.paper;
   const V = {};
   const ENV_R = 8.7;          // Hüllenradius in m (aus 2800 m³)
-  const VIS = 1.35;           // Ballon etwas größer zeichnen als echt (Lesbarkeit); Kollision bleibt echt
+  const VIS = HB.abq.tuning.camera.playerScale;           // Ballon etwas größer zeichnen als echt (Lesbarkeit); Kollision bleibt echt
 
   let crowd = null, specks = [], fx = [], cam = null, shake = 0;
 
   // ---------- Kamera ----------
+  const T = HB.abq.tuning, C = T.camera;
+  const floor = (W,H) => H * (W < C.phoneWidth ? C.phoneFloor : C.floor);
   function overviewCam(W, H, L) {
-    const x0 = L.river.x1 - 60, x1 = L.lines[0].x1 + 140;
-    const ppm = W / (x1 - x0);
-    return { x: (x0 + x1) / 2, alt: (H * 0.36) / ppm, ppm };
+    const ppm = W * (C.startX - C.targetX) / -L.target.x;
+    return { x: (0.5 - C.startX) * W / ppm, alt: (floor(W,H) - H/2) / ppm, ppm };
   }
   function flyCam(W, H, g) {
     const b = g.st.balloon;
-    const ppm = Math.max(W, H * 1.4) / 430;
-    const lookAhead = Math.max(-60, Math.min(60, b.vx * 9));
-    return { x: b.x + lookAhead, alt: Math.max(b.altitude + 10, (H * 0.36) / ppm), ppm };
+    const ppm = Math.min(H/125, W / (W < C.phoneWidth ? C.portraitWidth : C.flightWidth));
+    const lookAhead = Math.max(-C.leadMax, Math.min(C.leadMax, b.vx * C.lead));
+    return { x: b.x + lookAhead, alt: Math.max(b.altitude + C.lift, (floor(W,H)-H/2)/ppm), ppm };
   }
   function lerpCam(a, b, t) {
     // Zoom logarithmisch überblenden, damit es sich wie eine Kamerafahrt anfühlt
@@ -31,11 +32,11 @@
     const ov = overviewCam(W, H, g.L);
     let target;
     if (g.phase === 'scout') target = ov;
-    else if (g.phase === 'fly') target = lerpCam(ov, flyCam(W, H, g), ease(g.phaseT / 1.6));
-    else target = lerpCam(flyCam(W, H, g), ov, ease((g.phaseT - 1.8) / 1.6));
+    else if (g.phase === 'fly') target = lerpCam(ov, flyCam(W, H, g), ease(g.phaseT / C.zoomTime));
+    else target = lerpCam(flyCam(W, H, g), ov, ease((g.phaseT - C.endWait) / C.endEase));
     if (!cam || g.phase === 'scout') cam = target;
     else {
-      const k = Math.min(1, dt * 6);
+      const k = Math.min(1, dt * C.follow);
       cam = { x: cam.x + (target.x - cam.x) * k, alt: cam.alt + (target.alt - cam.alt) * k, ppm: cam.ppm + (target.ppm - cam.ppm) * k };
     }
     shake = Math.max(0, shake - dt * 2.5);
@@ -153,7 +154,7 @@
       if ((t.z > 1) !== front) continue;
       const x = sx(t.x, t.z, W), y = sy(t.alt, t.z, H), s = cam.ppm * t.z * VIS;
       if (x < -30 * s || x > W + 30 * s) continue;
-      const fade = 0.55; // blass, damit der eigene Ballon heraussticht
+      const fade = T.print.trafficFade; // blass, damit der eigene Ballon heraussticht
       const cols = t.colors.map((c) => P.mix(c, '#f3d9bf', fade));
       drawBalloon(ctx, x, y, s, { colors: cols, pattern: t.pattern, burn: t.burn > 0.5 && Math.random() < 0.7, heat: t.burn * 0.5, flat: s < 0.9, people: true });
     }
@@ -161,12 +162,19 @@
 
   // ---------- Boden ----------
   function drawGround(ctx, g, W, H) {
+    if (sy(0,1,H)>H+100) return;
     const L = g.L, y0 = sy(0, 1, H);
     // Boden
-    P.cut(ctx, (c) => c.rect(-10, y0, W + 20, H - y0 + 10), '#dcbb85', { border: 2, sy: -2, sx: 0 });
+    P.cut(ctx, (c) => c.rect(-10, y0, W + 20, H - y0 + 10), '#dc9149', { border: 2, sy: -2, sx: 0 });
+    ctx.fillStyle = '#b96539';
+    for (let i=-210;i<210;i++) {
+      const u = sx(i*16,1,W);
+      if (u < -40 || u > W) continue;
+      ctx.fillRect(u, y0+18+Math.abs(Math.sin(i*18))*H*0.18, 12+(i%6)*2, 1.4);
+    }
     // Wiese
-    const fx0 = sx(L.field.x0 - 30, 1, W), fx1 = sx(L.field.x1 + 30, 1, W);
-    P.cut(ctx, (c) => c.rect(fx0, y0, fx1 - fx0, 14), '#93b95c', { border: 1.5 });
+    const fx0 = sx(L.field.x0, 1, W), fx1 = sx(L.field.x1, 1, W);
+    P.cut(ctx, (c) => c.rect(fx0, y0, fx1 - fx0, 14), '#45825d', { border: 1.5 });
     // Fluss
     const rx0 = sx(L.river.x0, 1, W), rx1 = sx(L.river.x1, 1, W);
     P.cut(ctx, (c) => { c.moveTo(rx0, y0); c.quadraticCurveTo((rx0 + rx1) / 2, y0 + 30, rx1, y0); c.lineTo(rx1, y0 + 12); c.lineTo(rx0, y0 + 12); c.closePath(); }, '#4f8fb8', { border: 1.5 });
@@ -208,7 +216,7 @@
     }
     // Fahnen und Publikum an der Wiese
     const gw = HB.abq.sim.windAt(g, 0, 3);
-    for (const fxw of [L.field.x0 - 6, L.field.x1 + 6]) {
+    for (const fxw of [L.field.x0, L.field.x1]) {
       const x = sx(fxw, 1, W), s = cam.ppm;
       ctx.fillStyle = '#5a4030'; ctx.fillRect(x - 0.15 * s, y0 - 8 * s, Math.max(1, 0.3 * s), 8 * s);
       const dir = Math.sign(gw) || 1, flap = Math.sin(g.phaseT * 9 + fxw) * 0.4 * s;
@@ -316,36 +324,6 @@
     }
   }
 
-  // ---------- Beschriftungen: jedes Ding sagt, was es ist ----------
-  function tag(ctx, x, y, text, o) {
-    o = o || {};
-    ctx.save(); ctx.font = (o.bold ? '700 ' : '') + (o.size || 13) + 'px Georgia, serif';
-    const w = ctx.measureText(text).width + 12, h = (o.size || 13) + 9, ty = y - (o.lift == null ? 18 : o.lift);
-    if (o.lift !== 0) { ctx.strokeStyle = 'rgba(42,31,23,0.6)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y - 2); ctx.lineTo(x, ty); ctx.stroke(); }
-    P.cut(ctx, (c) => c.rect(x - w / 2, ty - h, w, h), o.bg || '#fbf6ea', { border: 0, tone: false, sx: 2, sy: 2 });
-    ctx.fillStyle = o.color || '#2a1f17'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(text, x, ty - h / 2 + 0.5); ctx.restore();
-  }
-  function drawLabels(ctx, g, W, H) {
-    const L = g.L, y0 = sy(0, 1, H), on = (x) => x > -60 && x < W + 60;
-    const items = [
-      [L.target.x, '1  Kreuz: Marker hier abwerfen', !(g.marker && g.marker.landed)],
-      [L.pole.x, '2  Schlüssel: knapp drüberfahren', !g.key, L.pole.h],
-      [0, g.phase === 'scout' ? 'Start' : '3  Hier landen', true],
-      [(L.river.x0 + L.river.x1) / 2, 'Rio Grande', true],
-      [(L.lines[0].x0 + L.lines[0].x1) / 2, 'Stromleitung', true, L.lines[0].h],
-    ];
-    for (const [x, text, show, h] of items) {
-      if (!show) continue;
-      const px = sx(x, 1, W); if (!on(px)) continue;
-      tag(ctx, px, y0 - (h || 0) * cam.ppm - 4, text, { lift: 26, color: text === 'Stromleitung' ? '#d7263d' : '#2a1f17' });
-    }
-    if (g.phase === 'scout') {
-      const p = g.pibals[g.pibals.length - 1];
-      if (p && p.alt < 900) tag(ctx, sx(p.x, 1, W), sy(p.alt, 1, H) - 8, 'Pilotballon: zeigt den Wind', { lift: 14, color: '#d7263d' });
-    }
-  }
-
   // ---------- Effekte ----------
   V.burst = function (x, alt, kind, n) {
     const COL = { spark: ['#fff27a', '#ffb000', '#ffffff'], splash: ['#8fc4e8', '#ffffff', '#4f8fb8'], sand: ['#c9b48a', '#a68b5b'], confetti: ['#e94f37', '#f6c445', '#2e86ab', '#1b998b', '#6a4c93'], feather: ['#2b2b2b', '#777'] }[kind];
@@ -379,32 +357,32 @@
     drawTraffic(ctx, g, W, H, false);
     drawGround(ctx, g, W, H);
     drawSmoke(ctx, g, W, H);
-    if (g.phase !== 'fly') drawPibals(ctx, g, W, H);
+    if (g.phase === 'scout') drawPibals(ctx, g, W, H);
     if (g.phase === 'done') drawLine(ctx, g.track.concat([{ x: g.st.balloon.x, alt: g.st.balloon.altitude }]), W, H, { color: '#e94f37', width: 3 });
     drawSpecks(ctx, g, W, H);
     drawBirds(ctx, g, W, H);
     drawDrops(ctx, g, W, H);
     // Spielerballon
     const b = g.st.balloon, d = g.st.derived;
-    const s = Math.max(cam.ppm * VIS, 1.1);
+    const hero = Math.min(C.heroMax,Math.max(C.heroMin,H*C.heroHeight));
+    const opening = g.phase === 'scout' ? 1 : g.phase === 'fly' ? 1-ease(g.phaseT/C.zoomTime) : 0;
+    const s = Math.max(cam.ppm*VIS,(C.flightMin+(hero-C.flightMin)*opening)/24);
     const heat = Math.max(0, Math.min(1, (b.innerTemp - d.outsideTemp - 42) / 40));
     let tilt = 0;
     if (g.phase === 'done' && g.result && (g.result.reason === 'strom' || g.result.reason === 'flugzeug')) tilt = Math.sin(g.phaseT * 30) * 0.05 * Math.max(0, 1 - g.phaseT);
     if (g.phase === 'done' && g.result && !g.result.soft && g.result.reason === 'landed') tilt = 0.35 * Math.min(1, g.phaseT * 3);
     const by = sy(b.altitude, 1, H) + (g.result && g.result.reason === 'river' ? 1.0 * s : 0);
     drawBalloon(ctx, sx(b.x, 1, W), by, s, {
-      colors: g.result && g.result.reason === 'strom' ? ['#3b3b3b', '#555'] : ['#f6c445', '#d7263d'], pattern: 2,
-      burn: g.ctl.burner && g.phase === 'fly', heat, vent: g.ctl.vent && g.phase === 'fly', bags: g.sandbags, key: g.key, people: true, tilt,
+      colors: g.result && g.result.reason === 'strom' ? ['#3b3b3b', '#555'] : ['#ffb32f', '#c62922'], pattern: 2,
+      burn: g.st.controls.burner && g.phase === 'fly', heat, vent: g.ctl.vent && g.phase === 'fly', bags: g.sandbags, key: g.key, people: true, tilt,
     });
-    tag(ctx, sx(b.x, 1, W), by - 25 * s, 'Du', { bold: true, size: 15, lift: 12, bg: '#2a1f17', color: '#fbf6ea' });
-    drawLabels(ctx, g, W, H);
     drawPlane(ctx, g, W, H);
     drawFx(ctx, W, H);
-        scene.drawFront();
+    scene.drawFront();
     ctx.restore();
-    P.grain(ctx, W, H, 0.14);
+    P.grain(ctx, W, H, T.print.grain);
     const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
-    vg.addColorStop(0, 'rgba(60,40,20,0)'); vg.addColorStop(1, 'rgba(60,40,20,0.28)');
+    vg.addColorStop(0, 'rgba(60,40,20,0)'); vg.addColorStop(1, 'rgba(24,22,44,' + T.print.vignette + ')');
     ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   };
 

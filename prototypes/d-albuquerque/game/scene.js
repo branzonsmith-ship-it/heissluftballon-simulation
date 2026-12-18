@@ -1,108 +1,110 @@
-// Platzhalter für das Parallaxe-Modul aus docs/handoffs/d-wind-parallax.md.
-// Gleiche Schnittstelle: createScene(canvas, sceneJSON) → { setCamera(x, h, zoom), update(dt), draw() }.
-// sceneJSON.layers: [{ shape, depth, color, seed, … }]. depth = Parallaxe-Faktor (0 = Himmel, 1 = Spielebene,
-// > 1 = Vordergrund, wird mit drawFront() nach dem Spiel gezeichnet). Weiß nichts von Ballons oder Physik.
+// Scherenschnitt. Jede Kulissenebene bewegt sich mit ihrer eigenen Tiefe.
 (function (HB) {
   'use strict';
   const P = HB.abq.paper;
-
   function createScene(canvas, sceneJSON) {
-    const ctx = canvas.getContext('2d');
-    const cam = { x: 0, h: 0, zoom: 1 };
-    let t = 0;
-    const W = () => canvas.clientWidth, H = () => canvas.clientHeight;
-    const sx = (x, p) => W() / 2 + (x - cam.x) * cam.zoom * p;
-    // Ferne Ebenen hängen am Horizont statt am Boden, ihre Höhen schrumpfen mit der Tiefe (Luftperspektive).
-    const sy = (h, p) => {
-      if (p >= 0.8) return H() / 2 + (cam.h - h) * cam.zoom * p;
-      const ground = H() / 2 + cam.h * cam.zoom, horizon = Math.min(ground, H() * 0.62 + (ground - H() * 0.62) * 0.2);
-      const base = ground * p + horizon * (1 - p);
-      return base - h * Math.sqrt(cam.zoom) * Math.pow(p, 0.6) * 0.7;
+    const c = canvas.getContext('2d'), D = sceneJSON;
+    let x = 0, h = 0, z = 1, t = 0, W, H, ground;
+    const poly = (pts, col, edge = 0) => {
+      c.beginPath();
+      for (const [px, py] of pts) c.lineTo(px,py);
+      c.closePath();
+      if (edge) { c.lineJoin = 'round'; c.strokeStyle = D.paper; c.lineWidth = edge; c.stroke(); }
+      c.fillStyle = col; c.fill();
     };
-
-    // Formen einmal aus Startwert erzeugen
-    const layers = sceneJSON.layers.map((L) => {
-      const r = P.rng(L.seed || 1), o = Object.assign({}, L);
-      if (L.shape === 'ridge') o.pts = P.tornRidge(r, -3000 / L.depth, 3000 / L.depth, 35 / L.depth, 0, L.rough || 100, 9)
-        .map(([x, y]) => [x, L.base + y + L.peak * Math.exp(-Math.pow((x - L.peakX) / L.peakW, 2))]);
-      if (L.shape === 'mesas') { o.items = []; for (let x = -2000; x < 2000; x += 260 + r() * 300) o.items.push({ x, w: 120 + r() * 240, h: 30 + r() * 45 }); }
-      if (L.shape === 'town') { o.items = []; for (let x = -1800; x < 1800; x += 18 + r() * 30) o.items.push({ x, w: 14 + r() * 22, h: 8 + r() * 22 }); }
-      if (L.shape === 'clouds') { o.items = []; for (let i = 0; i < 4; i++) o.items.push({ x: -2400 + r() * 4800, alt: 900 + r() * 700, w: 120 + r() * 220, seed: r() * 1e6 }); }
-      if (L.shape === 'trees') {
-        o.items = [];
-        for (let x = L.x0; x < L.x1; x += 22 + r() * 50) {
-          const dense = L.denseBelow != null && x < L.denseBelow;
-          if (dense || r() < 0.35) o.items.push({ x, h: (dense ? 16 : 9) + r() * 10, w: 10 + r() * 10, c: r() });
-        }
+    const layers = D.layers.map((l,i) => {
+      const r = P.rng(l.seed), points = [];
+      let at = -5;
+      while (at < 6) {
+        const w = 0.14 + r()*0.32;
+        const top = 0.36 + r()*0.62;
+        const left = top * (0.66+r()*0.26);
+        points.push([at,0.12+r()*0.16],[at+w*0.24,left],[at+w*0.31,top],
+          [at+w*0.43,top+0.02],[at+w*0.46,top-0.045],[at+w*(i?0.76:0.52),top-0.03],
+          [at+w*0.84,left*0.68],[at+w*0.88,left*0.63]);
+        at+=w;
       }
-      if (L.shape === 'scrub') { o.items = []; for (let x = -1600; x < 1600; x += 60 + r() * 120) o.items.push({ x, kind: r() < 0.5 ? 'cactus' : 'bush', h: 4 + r() * 5, s: r() }); }
-      return o;
+      return {...l, points};
     });
-
-    function drawLayer(L) {
-      const p = L.depth, w = W(), h = H(), z = cam.zoom;
-      if (L.shape === 'sky') {
-        const g = ctx.createLinearGradient(0, 0, 0, h);
-        L.colors.forEach((c, i) => g.addColorStop(i / (L.colors.length - 1), c));
-        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = P.tone(); ctx.globalAlpha = 0.2; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1;
-      } else if (L.shape === 'sun') {
-        P.cut(ctx, (c) => c.arc(sx(L.x, p), sy(L.h, p), L.r, 0, Math.PI * 2), L.color, { border: 3 });
-      } else if (L.shape === 'clouds') {
-        for (const cl of L.items) {
-          const x = sx(cl.x + t * (L.drift || 0), p), y = sy(cl.alt, p), cw = cl.w * z * p * 2.2;
-          if (x < -cw || x > w + cw) continue;
-          const r = P.rng(cl.seed | 0), blobs = [];
-          for (let i = 0; i < 5; i++) blobs.push([x + (i - 2) * cw * 0.18, y - r() * cw * 0.12, cw * (0.14 + r() * 0.1)]);
-          P.cut(ctx, (c) => { for (const [bx, by, br] of blobs) { c.moveTo(bx + br, by); c.arc(bx, by, br, 0, Math.PI * 2); } c.rect(x - cw * 0.45, y - 2, cw * 0.9, cw * 0.1); }, L.color, { border: 0, tone: false });
-        }
-      } else if (L.shape === 'ridge') {
-        const pts = L.pts;
-        P.cut(ctx, (c) => { c.moveTo(sx(pts[0][0], p), h + 10); for (const [x, y] of pts) c.lineTo(sx(x, p), sy(y, p)); c.lineTo(sx(pts[pts.length - 1][0], p), h + 10); c.closePath(); }, L.color, { border: 2 });
-      } else if (L.shape === 'mesas') {
-        const y0 = sy(0, p);
-        for (const m of L.items) {
-          const x = sx(m.x, p), mw = m.w * z * p, mh = y0 - sy(m.h * 1.4, p);
-          if (x + mw < 0 || x - mw > w) continue;
-          P.cut(ctx, (c) => { c.moveTo(x - mw * 0.6, y0); c.lineTo(x - mw * 0.4, y0 - mh); c.lineTo(x + mw * 0.4, y0 - mh * 0.97); c.lineTo(x + mw * 0.6, y0); c.closePath(); }, L.color, { border: 1.5 });
-        }
-      } else if (L.shape === 'town') {
-        const y2 = sy(0, p);
-        P.cut(ctx, (c) => {
-          c.moveTo(0, h + 5); c.lineTo(0, y2);
-          for (const b of L.items) {
-            const x = sx(b.x, p); if (x < -40 || x > w + 40) continue;
-            const bw = b.w * z * p, bh = y2 - sy(b.h, p);
-            c.lineTo(x, y2); c.lineTo(x, y2 - bh); c.lineTo(x + bw, y2 - bh); c.lineTo(x + bw, y2);
+    function mountains(l, base, scale) {
+      const y = base-l.base*scale, shift = W*0.5-x*z*l.depth, size = Math.max(W,H*1.35);
+      const points = l.points.map(([u,v])=>[shift+u*size,y-v*scale*l.height]).filter(p=>p[0]>-size && p[0]<W+size);
+      if (points.length < 2) return;
+      c.save();
+      poly([[points[0][0],H],...points,[points[points.length-1][0],H]],l.color,3);
+      c.clip();
+      // Aus jeder Bruchkante fällt ein scharf geschnittener Schatten ins Tal.
+      for (let i=1;i<points.length;i++) {
+        const [a,b]=points[i-1],[u,v]=points[i], dh=scale*l.height;
+        if (u<0 || a>W || b>=v) continue;
+        poly([[a,b],[u,v],[u+dh*0.34,v+dh*0.7],[a+dh*0.12,b+dh*0.36],[a+dh*0.15,b+dh*0.53]],l.shade);
+      }
+      c.globalAlpha=0.25; c.fillStyle=P.tone(); c.fillRect(0,0,W,H);
+      c.restore();
+    }
+    function draw() {
+      W=canvas.clientWidth; H=canvas.clientHeight;
+      ground = H/2 + h*z;
+      const base = H*0.74+(ground-H*0.74)*0.22, size = Math.min(H,W*0.95);
+      const sky = c.createLinearGradient(0,0,0,base);
+      D.sky.forEach((v,i)=>sky.addColorStop([0,0.37,0.87][i],v));
+      c.fillStyle=sky; c.fillRect(-18,-18,W+36,H+36);
+      const sunX=W*0.36-x*z*0.024, sunY=base-size*0.43, R=size*0.131;
+      c.save(); c.translate(sunX,sunY);
+      c.globalAlpha=HB.abq.tuning.print.foil;
+      for (let i=0;i<24;i++) { c.rotate(Math.PI/12); poly([[0,0],[W*2,0],[W*2,W*0.14]],D.paper); }
+      c.globalAlpha=1;
+      P.cut(c,k=>k.arc(0,0,R,0,Math.PI*2),D.sun,{border:2,tone:false,shadow:false,edge:D.paper});
+      c.clip(); c.fillStyle='#ff9646';
+      for(let j=0;j<7;j++) c.fillRect(-R,j*R*0.15,2*R,(j+1)*R*0.018);
+      c.restore();
+      const r=P.rng(691);
+      for (let i=0;i<11;i++) {
+        const u=((r()*W*1.5-x*z*0.046-t*3)%(W*1.5)+W*1.5)%(W*1.5)-W*0.24;
+        const v=base-size*(0.39+r()*0.33), w=size*(0.09+r()*0.25);
+        if (v<0) continue;
+        c.save(); c.translate(u,v); c.scale(w,w); c.globalAlpha=0.78;
+        poly([[0,0],[0.2,-0.01],[0.32,-0.065],[0.52,-0.069],[0.59,-0.12],[0.68,-0.118],[0.83,-0.026],[1,0],[0.68,0.016]],D.paper);
+        c.restore();
+      }
+      for(const l of layers) mountains(l,base,size);
+      // Adobe-Häuser und Pappeln am Fluss. Gleiches Stadtbild bei jedem Start.
+      if (ground < H+size*0.28) {
+        const b=Math.min(ground,base+size*0.065), unit=Math.max(0.65,size/610);
+        c.save(); c.translate(0,b);
+        for(let i=-85;i<90;i++) {
+          const u=(i*34*unit-x*z*0.57)+W/2, a=(9+r()*38)*unit, v=(26+r()*22)*unit;
+          const wall=r()>0.6?'#de7038':'#faac58';
+          if (u<-90 || u>W+10) continue;
+          poly([[u,8],[u,-a],[u+v*0.63,-a],[u+v*0.63,-a*0.78],[u+v,-a*0.78],[u+v,8]],wall,1.8);
+          c.fillStyle='#813338'; c.fillRect(u,-a,v*0.23,a+6);
+          for(let j=0;j<3;j++) c.fillRect(u+v*(0.28+j*0.12),-a*0.8,v*0.06,4*unit);
+          if (i%5===0) {
+            poly([[u-7*unit,4],[u-12*unit,-a],[u,-a-27*unit],[u+9*unit,-a],[u+5*unit,4]],'#203e40',1.8);
+            poly([[u,-a-23*unit],[u+8*unit,-a],[u,0]],'#638155');
           }
-          c.lineTo(w, y2); c.lineTo(w, h + 5); c.closePath();
-        }, L.color, { border: 1.5 });
-      } else if (L.shape === 'trees') {
-        const yt = sy(0, p), s = z * p;
-        for (const tr of L.items) {
-          const x = sx(tr.x, p); if (x < -40 || x > w + 40) continue;
-          const sway = Math.sin(t * 0.8 + tr.x) * 0.6;
-          P.cut(ctx, (c) => { c.rect(x - 0.6 * s, yt - tr.h * 0.45 * s, 1.2 * s, tr.h * 0.45 * s); c.ellipse(x + sway, yt - tr.h * 0.65 * s, tr.w * 0.5 * s, tr.h * 0.38 * s, 0, 0, Math.PI * 2); }, tr.c < 0.5 ? L.color : L.color2, { border: 1.5 });
         }
-      } else if (L.shape === 'scrub') {
-        const y0 = sy(0, p), s = z * p;
-        if (y0 > h + 40) return;
-        for (const f of L.items) {
-          const x = sx(f.x, p); if (x < -80 || x > w + 80) continue;
-          if (f.kind === 'cactus') P.cut(ctx, (c) => { c.rect(x - 0.5 * s, y0 - f.h * s, s, f.h * s); c.rect(x - 1.6 * s, y0 - f.h * 0.7 * s, 1.1 * s, 0.6 * s); c.rect(x - 1.6 * s, y0 - f.h * 0.95 * s, 0.6 * s, f.h * 0.3 * s); }, L.color, { border: 2 });
-          else P.cut(ctx, (c) => c.ellipse(x, y0, f.h * 0.9 * s, f.h * 0.5 * s, 0, Math.PI, 0), L.color2, { border: 2 });
-        }
-        P.cut(ctx, (c) => c.rect(-10, y0, w + 20, h - y0 + 20), L.ground, { border: 2, sx: 0, sy: -3 });
+        c.restore();
       }
     }
-
-    return {
-      setCamera(x, h, zoom) { cam.x = x; cam.h = h; cam.zoom = zoom; },
-      update(dt) { t += dt; },
-      draw() { for (const L of layers) if (L.depth < 1) drawLayer(L); },
-      drawFront() { for (const L of layers) if (L.depth > 1) drawLayer(L); },
-    };
+    function drawFront() {
+      if(ground>H) return;
+      const r=P.rng(512), unit=Math.min(H/580,1.75);
+      c.save(); c.translate(0,H);
+      const step=155*unit;
+      for(let i=-70;i<=70;i++) {
+        const u=i*step-x*z*1.19, w=unit*(0.6+r()*0.68);
+        if(u<-120 || u>W+120) continue;
+        c.save();c.translate(u,0);c.scale(w,w);
+        for(let j=-4;j<=4;j++) {
+          const a=j*15, v=-70+Math.abs(j)*9;
+          poly([[0,3],[a*0.52-7,v*0.5],[a,v],[a*0.54+6,v*0.5],[9,4]],j%2?'#203941':'#18263a',1);
+        }
+        c.restore();
+      }
+      c.restore();
+    }
+    return {setCamera(cx,ch,zoom){x=cx;h=ch;z=zoom;},update(dt){t+=dt;},draw,drawFront};
   }
-  HB.abq = HB.abq || {};
-  HB.abq.createScene = createScene;
+  HB.abq.createScene=createScene;
 })(globalThis.HB = globalThis.HB || {});

@@ -1,121 +1,104 @@
-// Anzeigen auf dem Canvas: Aufgaben-Zettel, Erkundungs-Uhr, Steigmesser, Pfeil zum nächsten Ziel. Keine Zahlen.
+// Drei Stempel auf einer Fahrkarte. Das gleiche Zeichen hängt direkt am Ziel.
 (function (HB) {
   'use strict';
-  const P = HB.abq.paper, H = {};
-
-  function slip(ctx, x, y, w, h, rot, color) {
-    ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.rotate(rot);
-    P.cut(ctx, (c) => c.rect(-w / 2, -h / 2, w, h), color || '#fbf6ea', { border: 0, tone: false, sx: 3, sy: 4 });
-    ctx.restore();
+  const P=HB.abq.paper, S=HB.abq.sim, ink='#192538', paper='#fff3d4', red='#d33229', gold='#ffbe37';
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  function line(c,col,w,...pts) {
+    c.beginPath(); for(const [x,y] of pts)c.lineTo(x,y);
+    c.strokeStyle=col; c.lineWidth=w; c.stroke();
   }
-
-  function icon(ctx, kind, x, y, s) {
-    ctx.save(); ctx.lineWidth = 3; ctx.lineCap = 'round';
-    if (kind === 'x') { ctx.strokeStyle = '#d7263d'; ctx.beginPath(); ctx.moveTo(x - s, y - s * 0.6); ctx.lineTo(x + s, y + s * 0.6); ctx.moveTo(x + s, y - s * 0.6); ctx.lineTo(x - s, y + s * 0.6); ctx.stroke(); }
-    if (kind === 'key') { ctx.strokeStyle = '#c08a00'; ctx.beginPath(); ctx.arc(x - s * 0.5, y, s * 0.45, 0, Math.PI * 2); ctx.moveTo(x - s * 0.05, y); ctx.lineTo(x + s, y); ctx.lineTo(x + s, y + s * 0.4); ctx.moveTo(x + s * 0.55, y); ctx.lineTo(x + s * 0.55, y + s * 0.35); ctx.stroke(); }
-    if (kind === 'home') { ctx.fillStyle = '#93b95c'; ctx.fillRect(x - s, y + s * 0.2, s * 2, s * 0.5); ctx.fillStyle = '#d7263d'; ctx.beginPath(); ctx.moveTo(x - s * 0.2, y + s * 0.2); ctx.lineTo(x - s * 0.2, y - s); ctx.lineTo(x + s * 0.7, y - s * 0.7); ctx.lineTo(x - s * 0.2, y - s * 0.4); ctx.fill(); }
-    ctx.restore();
+  function disk(c,x,y,r,col,edge=0) {
+    P.cut(c,k=>k.arc(x,y,r,0,Math.PI*2),col,{border:edge,edge:paper,tone:false,sy:3,sx:2});
   }
-
-  function objectives(g) {
-    const r = g.result;
-    return [
-      { k: 'x', text: '1  Marker aufs Kreuz', done: g.marker && g.marker.landed && g.marker.dist <= g.L.target.r, failed: g.marker && g.marker.landed && g.marker.dist > g.L.target.r, x: g.L.target.x },
-      { k: 'key', text: '2  Schlüssel vom Pfahl', done: g.key, x: g.L.pole.x },
-      { k: 'home', text: '3  Zurück zum Start', done: !!(r && r.home), x: 0 },
-    ];
-  }
-
-  H.draw = function (ctx, g, W, Hh, V) {
-    ctx.save();
-    ctx.textBaseline = 'middle';
-    // Kopfzeile wie eine Zeitungsmarke
-    slip(ctx, 14, 12, 250, 46, -0.02, '#2a1f17');
-    ctx.fillStyle = '#fbf6ea'; ctx.font = '900 22px Georgia, serif'; ctx.fillText('ALBUQUERQUE', 26, 30);
-    ctx.font = 'italic 13px Georgia, serif'; ctx.fillText('Balloon Fiesta · Die Box', 26, 48);
-    // Aufgaben
-    const obs = objectives(g);
-    obs.forEach((o, i) => {
-      const y = 70 + i * 40;
-      slip(ctx, 14, y, 250, 32, (i % 2 ? 0.012 : -0.01));
-      icon(ctx, o.k, 34, y + 16, 9);
-      ctx.fillStyle = o.done || o.failed ? '#8a7a6a' : '#2a1f17'; ctx.font = '16px Georgia, serif'; ctx.fillText(o.text, 54, y + 17);
-      if (o.done || o.failed) {
-        ctx.strokeStyle = o.done ? '#1b7f3b' : '#d7263d'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(52, y + 17); ctx.lineTo(54 + ctx.measureText(o.text).width, y + 17); ctx.stroke();
-        ctx.font = '900 22px Georgia, serif'; ctx.fillStyle = o.done ? '#1b7f3b' : '#d7263d'; ctx.fillText(o.done ? '✓' : '✗', 236, y + 16);
-      }
-    });
-
-    // Windleiter: was die Pilotballone gezeigt haben, Höhe für Höhe. Im Flug die einzige Windanzeige.
-    {
-      const S = HB.abq.sim, top = 214, bot = Math.min(Hh - 100, top + 400), x0 = 14, w = 110;
-      const bandH = (bot - top) / S.BANDS;
-      slip(ctx, x0, top - 30, w, bot - top + 40, 0.006);
-      ctx.fillStyle = '#2a1f17'; ctx.font = '700 13px Georgia, serif'; ctx.textAlign = 'center';
-      ctx.fillText('Windleiter', x0 + w / 2, top - 15);
-      for (let i = 0; i < S.BANDS; i++) {
-        const y = bot - (i + 0.5) * bandH, u = g.known[i];
-        if (u == null) { ctx.fillStyle = '#b8a88f'; ctx.font = '12px Georgia, serif'; ctx.fillText('?', x0 + w / 2, y); continue; }
-        if (Math.abs(u) < 1) { ctx.fillStyle = '#6b5a4a'; ctx.font = 'italic 11px Georgia, serif'; ctx.fillText('still', x0 + w / 2, y); continue; }
-        const len = Math.min(40, 10 + Math.abs(u) * 5), d = Math.sign(u), cx = x0 + w / 2;
-        ctx.strokeStyle = ctx.fillStyle = d > 0 ? '#2e86ab' : '#d7263d'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(cx - d * len / 2, y); ctx.lineTo(cx + d * len / 2, y); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(cx + d * (len / 2 + 6), y); ctx.lineTo(cx + d * len / 2 - d * 2, y - 6); ctx.lineTo(cx + d * len / 2 - d * 2, y + 6); ctx.fill();
-      }
-      ctx.font = 'italic 11px Georgia, serif'; ctx.fillStyle = '#6b5a4a';
-      ctx.fillText('oben', x0 + w / 2, top - 3); ctx.fillText('Boden', x0 + w / 2, bot + 4);
-      // Du-Marke an deiner Höhe
-      const alt = g.st.balloon.altitude, yy = bot - Math.min(1, alt / (S.BAND * S.BANDS)) * (bot - top);
-      ctx.fillStyle = '#2a1f17'; ctx.beginPath(); ctx.moveTo(x0 + w + 2, yy); ctx.lineTo(x0 + w + 14, yy - 7); ctx.lineTo(x0 + w + 14, yy + 7); ctx.fill();
-      ctx.font = '700 12px Georgia, serif'; ctx.textAlign = 'left'; ctx.fillText('Du', x0 + w + 16, yy + 1);
-      ctx.textAlign = 'left';
+  function icon(c,i,x,y,s,col) {
+    c.save(); c.translate(x,y); c.scale(s,s);
+    if(i===0) {
+      line(c,col,0.42,[-0.74,-0.68],[0.74,0.68]);
+      line(c,col,0.42,[0.74,-0.68],[-0.74,0.68]);
+    } else if (i===1) {
+      c.rotate(-0.55); c.strokeStyle=col; c.lineWidth=0.28;
+      c.beginPath(); c.arc(-0.52,0,0.46,0,Math.PI*2); c.stroke();
+      line(c,col,0.29,[0,0],[1,0],[1,0.46]); line(c,col,0.26,[0.53,0],[0.53,0.3]);
+    } else {
+      line(c,col,0.2,[-0.53,0.88],[-0.53,-0.88]);
+      c.fillStyle=col; c.beginPath(); c.moveTo(-0.53,-0.9); c.lineTo(1,-0.43); c.lineTo(-0.53,0.07); c.fill();
+      line(c,col,0.2,[-0.96,0.88],[0.67,0.88]);
     }
-
-    if (g.phase === 'scout') {
-      // Uhr
-      const left = Math.max(0, g.scoutLeft) / g.L.scoutSeconds;
-      const cx = W / 2, cy = 52;
-      P.cut(ctx, (c) => c.arc(cx, cy, 34, 0, Math.PI * 2), '#fbf6ea', { border: 0, tone: false });
-      ctx.fillStyle = left < 0.25 ? '#d7263d' : '#2a1f17';
-      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, 28, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#2a1f17'; ctx.font = 'italic 15px Georgia, serif'; ctx.textAlign = 'center';
-      ctx.fillText('Erkunden', cx, cy + 50); ctx.textAlign = 'left';
+    c.restore();
+  }
+  function goal(g) {
+    if(!g.marker || !g.marker.landed) return {i:0,x:g.L.target.x,h:0};
+    if(!g.key) return {i:1,x:g.L.pole.x,h:g.L.pole.h};
+    return {i:2,x:0,h:0};
+  }
+  function ticket(c,g,W,H,o) {
+    const small=W<600 || H<440;
+    c.save(); c.translate(small?12:24,small?12:22); c.rotate(-0.022);
+    const s=small?Math.min(0.65,W/635):1;
+    c.scale(s,s);
+    c.shadowColor='#17233677'; c.shadowOffsetY=3;
+    c.fillStyle=paper; c.font='900 29px Georgia,serif'; c.fillText('ALBUQUERQUE',0,24);
+    c.font='bold 11px sans-serif'; c.fillText('N E W   M E X I C O     /     D I E   B O X',2,43);
+    c.restore();
+    c.save();
+    const scale=small?Math.min(0.75,W/550):1;
+    c.translate(W-(small?56:75)-174*scale,small?10:17); c.rotate(0.018); c.scale(scale,scale);
+    c.fillStyle='#19253877';c.fillRect(2,4,174,48);
+    c.fillStyle=paper; c.fillRect(0,0,174,48);
+    for(let i=0;i<3;i++){
+      const x=27+i*60, active=i===o.i && !g.result, hit=[g.marker?.landed && g.marker.dist<=g.L.target.r,g.key,g.result?.home][i];
+      if(i) line(c,'#b39871',2,[x-37,24],[x-24,24],[x-28,20]);
+      if(hit || active)disk(c,x,24,19,hit?'#1e775b':i===1?gold:red);
+      icon(c,i,x,24,12,hit||active&&i!==1?paper:ink);
+      if(hit)line(c,paper,3,[x+10,34],[x+14,38],[x+22,28]);
     }
-
-    if (g.phase === 'fly') {
-      // Steigmesser: Pfeil nach oben/unten, keine Zahlen
-      const vy = g.st.balloon.vy, x = W - 58, y = Hh * 0.42, len = 90;
-      slip(ctx, x - 28, y - len - 26, 56, len * 2 + 60, 0.01);
-      ctx.fillStyle = '#2a1f17'; ctx.font = 'italic 12px Georgia, serif'; ctx.textAlign = 'center';
-      ctx.fillText('steigen', x, y - len - 12); ctx.fillText('sinken', x, y + len + 22);
-      ctx.strokeStyle = '#c9b48a'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x - 14, y); ctx.lineTo(x + 14, y); ctx.stroke();
-      const a = Math.max(-1, Math.min(1, vy / 3)) * len;
-      ctx.fillStyle = a > 0 ? '#1b998b' : '#d7263d';
-      ctx.fillRect(x - 7, Math.min(y, y - a), 14, Math.abs(a));
-      if (Math.abs(a) > 6) { ctx.beginPath(); ctx.moveTo(x - 13, y - a); ctx.lineTo(x + 13, y - a); ctx.lineTo(x, y - a - Math.sign(a) * 14); ctx.fill(); }
-      // Hitze: ein Streifen, der sich mit Glut füllt
-      const d = g.st.derived, heat = Math.max(0, Math.min(1, (g.st.balloon.innerTemp - d.outsideTemp - 30) / 45));
-      slip(ctx, x - 28, y + len + 46, 56, 60, -0.01);
-      ctx.fillStyle = '#ffe0b0'; ctx.fillRect(x - 18, y + len + 56, 36, 30);
-      ctx.fillStyle = P.mix('#f6c445', '#d7263d', heat); ctx.fillRect(x - 18, y + len + 86 - 30 * heat, 36, 30 * heat);
-      ctx.fillStyle = '#2a1f17'; ctx.fillText('Hitze', x, y + len + 96);
-      ctx.textAlign = 'left';
-      // Pfeil zum nächsten Ziel, wenn es außerhalb des Bildes liegt
-      const next = obs.find((o) => !o.done && !o.failed);
-      if (next) {
-        const [sxp] = V.toScreen(next.x, 0, W, Hh);
-        if (sxp < 0 || sxp > W) {
-          const right = sxp > W, ax = right ? W - 210 : 30, ay = Hh * 0.5;
-          slip(ctx, ax - 6, ay - 22, 96, 44, right ? 0.03 : -0.03);
-          icon(ctx, next.k, ax + (right ? 22 : 62), ay, 9);
-          ctx.fillStyle = '#2a1f17'; ctx.beginPath();
-          if (right) { ctx.moveTo(ax + 60, ay - 12); ctx.lineTo(ax + 84, ay); ctx.lineTo(ax + 60, ay + 12); }
-          else { ctx.moveTo(ax + 28, ay - 12); ctx.lineTo(ax + 4, ay); ctx.lineTo(ax + 28, ay + 12); }
-          ctx.fill();
-        }
+    c.restore();
+  }
+  function beacon(c,g,W,H,V,o) {
+    if (g.phase==='done')return;
+    const [px,py]=V.toScreen(o.x,o.h,W,H), edge=px<39||px>W-39||py>H*0.8;
+    const x=clamp(px,39,W-39), sz=H<440?14:19;
+    const y=edge?H*0.38:py-38-Math.sin(g.phaseT*4)*3;
+    const col=[red,gold,'#1b7355'][o.i];
+    if(!edge)line(c,paper,3,[x,y],[x,py-4]);
+    else {
+      const d=px<39?-1:px>W-39?1:0;
+      line(c,paper,4,[x+d*(sz+12)-5,y+(d? -6:sz+5)],[x+d*(sz+17),y+(d?0:sz+11)],[x+d*(sz+12)+(d? -5:5),y+(d?6:sz+5)]);
+    }
+    disk(c,x,y,sz,col,2.4); icon(c,o.i,x,y,sz*0.63,o.i===1?ink:paper);
+    if(g.phase==='scout') {
+      // Ein Schleifenband fällt auf das Kreuz. Kein Leseschritt vor dem ersten Druck.
+      const q=(g.phaseT*0.52)%1, a=1-q;
+      c.save(); c.globalAlpha=Math.min(1,q*7,a*6);
+      c.translate(x+a*33,y-sz-5-a*65);
+      line(c,paper,5,[0,0],[5,-8],[1,-15],[8,-25]); line(c,red,2.5,[0,0],[5,-8],[1,-15],[8,-25]);
+      disk(c,0,0,4.5,red,1.6); c.restore();
+    }
+  }
+  function winds(c,g,W,H,V) {
+    const y=H*0.64, n=HB.abq.sim.BANDS, step=Math.min(15,H*0.029);
+    for (let i=0;i<n;i++) {
+      const v=g.known[i], cy=y-i*step;
+      if(v==null)disk(c,26,cy,1.8,paper);
+      else {
+        const d=Math.sign(v);
+        line(c,paper,2.5,[16,cy],[36,cy]);
+        if(Math.abs(v)>1)line(c,paper,2.5,[26+d*6,cy-4],[26+d*11,cy],[26+d*6,cy+4]);
       }
     }
-    ctx.restore();
-  };
-  HB.abq.hud = H;
-})(globalThis.HB = globalThis.HB || {});
+    const b=g.st.balloon;
+    disk(c,46,y-step*clamp(b.altitude/S.BAND,0,n-1),4,red,1);
+    if(g.phase==='fly'){
+      const [x0,y0]=V.toScreen(b.x,b.altitude,W,H);
+      const x=x0+52,dy=clamp(-b.vy*10,-40,40);
+      line(c,ink,4,[x,y0-30],[x,y0-30+dy]);
+    }
+  }
+  function draw(c,g,W,H,V) {
+    c.save(); c.lineCap=c.lineJoin='round';
+    const o=goal(g);
+    ticket(c,g,W,H,o); winds(c,g,W,H,V); beacon(c,g,W,H,V,o);
+    c.restore();
+  }
+  HB.abq.hud={draw,goal};
+})(globalThis.HB=globalThis.HB||{});

@@ -9,8 +9,7 @@
     id: 'albuquerque',
     title: 'Albuquerque',
     subtitle: 'Die Box',
-    timeScale: 8,          // Spielzeit läuft 8× schneller als echt (Physik bleibt dieselbe)
-    scoutSeconds: 30,      // echte Sekunden zum Erkunden
+    timeScale: HB.abq.tuning.timeScale,
 
     groundTemp: 281.15,    // 8 °C, früher Morgen
     volume: 2800, emptyMass: 340, passengers: 2,
@@ -32,16 +31,15 @@
     plane: { alt: 330, every: 70 },       // Kleinflugzeug, Spielzeit-Sekunden zwischen Überflügen
     chimneys: [-640, -320, -210, 120, 300, 620],
 
-    // Kulisse im Format des Parallaxe-Moduls (docs/handoffs/d-wind-parallax.md). depth = Parallaxe-Faktor.
-    scene: { layers: [
-      { shape: 'sky', depth: 0, colors: ['#8fb8d8', '#f3c9a3', '#f7e3c3'] },
-      { shape: 'sun', depth: 0.05, x: 900, h: 260, r: 46, color: '#ffd27a' },
-      { shape: 'clouds', depth: 0.15, color: '#fffaf0', drift: 5, seed: 11 },
-      { shape: 'ridge', depth: 0.1, color: '#d3aabb', seed: 21, base: 420, peak: 260, peakX: 300, peakW: 900, rough: 120 },   // Sandia Mountains
-      { shape: 'ridge', depth: 0.2, color: '#c08ea3', seed: 22, base: 190, peak: 150, peakX: -200, peakW: 700, rough: 80 },
-      { shape: 'mesas', depth: 0.35, color: '#d4a38a', seed: 31 },
-      { shape: 'trees', depth: 0.85, color: '#6f8f3e', color2: '#8aa04a', seed: 51, x0: -1250, x1: 1100, denseBelow: -700 }, // Pappeln am Rio Grande
-      { shape: 'scrub', depth: 1.6, color: '#4e7d3a', color2: '#a3a85a', ground: '#c9a36b', seed: 61 },
-    ] },
+    // Druckfarben der Kulisse, von der Ferne bis zum Rand der Wiese.
+    scene: {
+      sky: ['#18537d','#47a8ba','#ffdc99'],
+      paper: '#fff2cf', sun: '#ffcb57', ink: '#1e2544',
+      layers: [
+        { depth: 0.075, base: 0.25, height: 0.32, color: '#b48187', shade: '#795875', seed: 56 },
+        { depth: 0.16, base: 0.15, height: 0.24, color: '#e57748', shade: '#993f48', seed: 44 },
+        { depth: 0.34, base: 0.08, height: 0.16, color: '#b84938', shade: '#642e47', seed: 77 },
+      ],
+    },
   };
 })(globalThis.HB = globalThis.HB || {});

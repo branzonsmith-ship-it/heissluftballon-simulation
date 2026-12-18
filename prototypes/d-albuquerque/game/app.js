@@ -1,13 +1,13 @@
 // Verdrahtung: Eingaben, Spielschleife, Ereignisse → Klang, Effekte, Sätze, Ergebnis.
 (function (HB) {
   'use strict';
-  const S = HB.abq.sim, V = HB.abq.view, AU = HB.abq.audio, $ = (id) => document.getElementById(id);
+  const T = HB.abq.tuning, S = HB.abq.sim, V = HB.abq.view, AU = HB.abq.audio, $ = (id) => document.getElementById(id);
   const cv = $('cv'), ctx = cv.getContext('2d');
   HB.abq.paper.init(ctx);
   let W = 0, H = 0, g, keys = {}, pad = { burn: false, vent: false }, ap = null, told = {}, cheer = 0;
 
   function resize() {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dpr = Math.min(T.maxDpr, window.devicePixelRatio || 1);
     W = window.innerWidth; H = window.innerHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
@@ -17,7 +17,7 @@
     g = S.create(HB.abq.level, (Math.random() * 1e9) | 0);
     V.reset(); V.setScene(HB.abq.createScene(cv, HB.abq.level.scene));
     told = {}; ap = auto ? HB.abq.autopilot.create() : null;
-    $('result').hidden = true; $('scout').hidden = false; $('pad').hidden = true; $('help').hidden = true;
+    $('result').hidden = true; $('scout').hidden = false; $('pad').hidden = true;
     caption('');
     if (auto) { S.setPlan(g, []); }
   }
@@ -26,7 +26,7 @@
   let capT = 0, headT = 0;
   function caption(t, secs) { const c = $('caption'); if (!t) { c.style.opacity = 0; return; } c.textContent = t; c.style.opacity = 1; capT = secs || 5; }
   function headline(t, color) { const h = $('headline'); h.textContent = t; h.style.color = color || '#2a1f17'; h.style.opacity = 1; h.style.transform = 'translate(-50%,-50%) rotate(-2deg) scale(1)'; headT = 1.6; }
-  function once(id, t, secs) { if (told[id]) return; told[id] = true; caption(t, secs); }
+
 
   // ---------- Eingabe ----------
   function down(k) {
@@ -34,7 +34,7 @@
     if (k === 'r') return newGame(false);
     if (k === 'a') return newGame(true);
     if (g.phase === 'scout') {
-      if (k === ' ' || k === 'enter') return S.launch(g);
+      if ([' ', 'enter', 'arrowup','w'].includes(k)) return S.launch(g);
       if (k === 'p') return S.releasePibal(g);
     }
     if (g.phase === 'fly') {
@@ -46,6 +46,8 @@
   window.addEventListener('keydown', (e) => {
     const k = e.key.toLowerCase();
     if ([' ', 'arrowup', 'arrowdown'].includes(k)) e.preventDefault();
+    if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+    if (k === 'enter' && e.target.tagName === 'BUTTON') return;
     if (!keys[k]) down(k);
     keys[k] = true;
   });
@@ -60,6 +62,7 @@
   hold('b-burn', 'burn'); hold('b-vent', 'vent');
   $('b-bag').addEventListener('click', () => S.dropSandbag(g));
   $('b-marker').addEventListener('click', () => S.dropMarker(g));
+  $('b-restart').addEventListener('click', () => newGame(false));
   $('b-pibal').addEventListener('click', () => { AU.start(); S.releasePibal(g); });
   $('b-go').addEventListener('click', () => { AU.start(); S.launch(g); });
 
@@ -67,11 +70,11 @@
   function handle(e) {
     const b = g.st.balloon, L = g.L;
     switch (e.type) {
-      case 'pibal': AU.blip('pibal'); once('pibal', 'Der Pilotballon steigt gleichmäßig und treibt mit dem Wind. Schau links: Die Windleiter füllt sich.', 6); break;
+      case 'pibal': AU.blip('pibal'); break;
       case 'learned': break;
       case 'launch':
-        AU.blip('launch'); $('scout').hidden = true; $('pad').hidden = false; $('help').hidden = false; break;
-      case 'liftoff': once('liftoff', 'Abgehoben. Spürst du den Wind? Nein – du treibst mit ihm. Die Flocken neben dir stehen still.', 6); break;
+        AU.blip('launch'); $('scout').hidden = true; $('pad').hidden = false; break;
+      case 'liftoff': break;
       case 'sandbag': AU.blip('sandbag'); V.burst(b.x, b.altitude, 'sand', 10); caption('Sandsack weg: sofort leichter. Das ist deine einzige schnelle Korrektur.', 4); break;
       case 'thud': AU.blip('thud'); V.burst(e.x, 0.5, 'sand', 14); break;
       case 'marker': AU.blip('marker'); break;
@@ -120,14 +123,14 @@
       <div class="lesson">${LESSONS[r.reason](r)}</div>
       <div class="legend"><span style="color:#e94f37">—— deine Fahrt</span></div>
       <button id="b-again" class="light">Nochmal <kbd>R</kbd></button> <button id="b-demo">Vorführung ansehen</button>`;
-    el.hidden = false; $('pad').hidden = true; $('help').hidden = true;
+    el.hidden = false; $('pad').hidden = true;
     $('b-again').onclick = () => newGame(false); $('b-demo').onclick = () => newGame(true);
   }
 
   // ---------- Schleife ----------
   let last = performance.now();
   function loop(now) {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const dt = Math.min(T.maxFrame, (now - last) / 1000); last = now;
     if (ap) HB.abq.autopilot.control(ap, g);
     else {
       g.ctl.burner = g.phase === 'fly' && !!(keys[' '] || keys['arrowup'] || keys['w'] || pad.burn);
@@ -137,21 +140,16 @@
     for (const e of g.events) handle(e);
     g.events.length = 0;
 
-    // Lehrmomente aus dem Flug
     const b = g.st.balloon;
-    if (g.phase === 'fly') {
-      if (g.ctl.burner) { g.burnHeld = (g.burnHeld || 0) + dt; if (g.burnHeld > 1.5 && b.vy < 0.3 && !b.onGround) once('delay', 'Geduld! Die Luft in der Hülle muss erst warm werden. Ein Ballon reagiert immer mit Verspätung.', 5); }
-      else g.burnHeld = 0;
-      if (g.ctl.vent) once('vent', 'Ventil auf: Oben entweicht heiße Luft, der Ballon wird schwerer und sinkt.', 4);
-      if (b.altitude > 175 && b.vx > 1) once('up', 'Hier oben dreht der Wind: Er trägt dich zurück nach Norden!', 5);
-      if (told.up && b.altitude < 100 && b.vx < -1) once('down', 'Unten weht es wieder nach Süden. Höhe ist deine einzige Lenkung.', 5);
-    }
+    $('b-pibal').disabled = g.pibals.length >= T.launch.pilotLimit;
+    $('b-burn').classList.toggle('on',g.phase==='fly' && g.st.controls.burner);
+    $('b-vent').classList.toggle('on',g.phase==='fly' && g.st.controls.vent);
     g.cheer = cheer = Math.max(0, cheer - dt);
     const planeNear = g.plane.wait > 0 ? 0 : Math.max(0, 1 - Math.abs(g.plane.x - b.x) / 500);
-    AU.loops(g.ctl.burner, g.ctl.vent, planeNear);
+    AU.loops(g.phase==='fly' && g.st.controls.burner, g.phase==='fly' && g.st.controls.vent, planeNear);
 
-    $('b-bag').textContent = 'Sandsack ×' + g.sandbags; $('b-bag').disabled = g.sandbags === 0;
-    $('b-marker').disabled = !!g.marker;
+    $('bags').textContent = 'Sack ×' + g.sandbags; $('b-bag').disabled = g.sandbags === 0;
+    $('b-marker').disabled = !!g.marker || b.onGround;
     capT -= dt; if (capT <= 0) $('caption').style.opacity = 0;
     headT -= dt; if (headT <= 0) $('headline').style.opacity = 0;
 

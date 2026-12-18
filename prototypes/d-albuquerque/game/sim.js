@@ -2,7 +2,7 @@
 // Phasen: 'scout' (erkunden + Route zeichnen) → 'fly' → 'done'.
 (function (HB) {
   'use strict';
-  const PH = HB.physics, A = PH.atmosphere;
+  const PH = HB.physics, T = HB.abq.tuning;
   const DT = 1 / 60;             // Physik-Schritt in Spielzeit
   const ENVELOPE_TOP = 24;
   const BAND = 25, BANDS = 14;  // Windleiter: 14 Bänder à 25 m (0–350 m)       // m über Korbboden (echte Größe, für Kollisionen)
@@ -22,7 +22,7 @@
 
   function makeTraffic(L, r) {
     const list = [];
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < T.print.traffic; i++) {
       const front = false; // nichts verdeckt den eigenen Ballon
       const high = r() < 0.5;
       const alt = high ? 175 + r() * 120 : 25 + r() * 75;
@@ -45,7 +45,7 @@
     PH.balloon.computeDerived(st, 0);
     const r = rng(seed || 7);
     return {
-      L, st, r, wind: HB.abq.createWindField(L.windProfile), phase: 'scout', phaseT: 0, simT: 0, scoutLeft: L.scoutSeconds,
+      L, st, r, wind: HB.abq.createWindField(L.windProfile), phase: 'scout', phaseT: 0, simT: 0, pulse: 0,
       ctl: { burner: false, vent: false },
       sandbags: L.sandbags, marker: null, key: false, tookOff: false, groundT: 0,
       pibals: [], plan: [], known: {}, track: [], drops: [], smoke: [], fx: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
@@ -58,7 +58,7 @@
 
   // ---------- Aktionen ----------
   function releasePibal(g) {
-    if (g.phase !== 'scout' || g.pibals.length >= 3) return false;
+    if (g.phase !== 'scout' || g.pibals.length >= T.launch.pilotLimit) return false;
     g.pibals.push({ x: 0, alt: 3, trail: [{ x: 0, alt: 3 }], t: 0 });
     g.events.push({ type: 'pibal' });
     return true;
@@ -66,6 +66,9 @@
   function setPlan(g, pts) { if (g.phase === 'scout') g.plan = pts.map(p => ({ x: p.x, alt: Math.max(0, p.alt) })); }
   function launch(g) {
     if (g.phase !== 'scout') return;
+    if (!g.pibals.length) releasePibal(g);
+    // Ein Startdruck zündet einen dosierten Stoß. Die Flamme heizt regulär, bis er verbraucht ist.
+    g.pulse = T.launch.pulseSim;
     g.phase = 'fly'; g.phaseT = 0;
     g.events.push({ type: 'launch' });
   }
@@ -166,7 +169,10 @@
 
   function stepBalloon(g, dt) {
     const L = g.L, st = g.st, b = st.balloon;
-    st.controls.burner = g.ctl.burner; st.controls.vent = g.ctl.vent;
+    if (g.ctl.vent) g.pulse = 0;
+    st.controls.burner = g.ctl.burner || g.pulse > 0;
+    st.controls.vent = g.ctl.vent;
+    g.pulse = Math.max(0, g.pulse - dt);
     // Physik bleibt unverändert: sie bekommt den Wind am Ballonort als eine einzige Schicht
     st.params.windLayers[0].speed = windAt(g, b.x, b.altitude);
     PH.balloon.step(st, dt, 0);
@@ -202,11 +208,12 @@
 
   /** Ein Bildschirm-Frame. dtReal in echten Sekunden. */
   function frame(g, dtReal) {
-    dtReal = Math.min(dtReal, 0.05);
+    dtReal = Math.min(dtReal, T.maxFrame);
     g.phaseT += dtReal;
     const L = g.L;
-    if (g.phase === 'scout') { g.scoutLeft -= dtReal; if (g.scoutLeft <= 0) launch(g); }
-    const simDt = dtReal * L.timeScale;
+    const scouting = g.phase === 'scout';
+    if (scouting && !g.pibals.length && g.phaseT >= T.launch.pilotDelay) releasePibal(g);
+    const simDt = dtReal * L.timeScale * (scouting ? T.launch.scoutSpeed : 1);
     const n = Math.max(1, Math.round(simDt / DT));
     const h = simDt / n;
     for (let i = 0; i < n; i++) {
