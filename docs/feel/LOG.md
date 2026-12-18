@@ -41,3 +41,9 @@ Das Fadenkreuz folgt einer Proberechnung mit demselben Wind und Fallmodell. Kreu
 Bei einem knappen Anflug warnen ein tiefer Doppelton und eine rote Kante. Treffer haben eigene Akkorde, Ringe und Papierschnipsel. Der Korb federt je nach Aufprall, bei einer Bruchlandung faltet sich die Hülle. Das Flugbuch lässt die Flugspur frei und vergleicht Bestwerte getrennt nach Steuerung. R funktioniert jederzeit. Die Aufnahme schneidet von der erfolgreichen Landung auf einen zweiten, missglückten Flug. Playwright hat auch Neustart vor der Auswertung, Start per Fingertipp, Ballast und Zurücksetzen bei 390 × 844 geprüft.
 
 [Vorher](05-vorher.webp) · [Nachher](05-nachher.webp) · [Chromium-Lauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50348922073)
+
+## 6 · Nachflug zu 5 · Der letzte Sandsack
+
+Der erste Landeanflug setzte im Versuch mit 3,04 m/s auf. Selbst alle drei Säcke zusammen reichten bei weit offenem Ventil nicht für die Wertung „sanft“. Jetzt fordert die Höhenhilfe die Landung etwas früher an und öffnet das Ventil erst weiter unten dauerhaft. In sechs Paaren mit sonst identischen Eingaben verringerte ein einzelner Sack im Sinkflug die Aufsetzgeschwindigkeit von 2,54–2,58 auf 2,44–2,48 m/s. Alle zwölf Flüge trafen Kreuz, Schlüssel und Wiese in 66,2–77,6 s. Das Nachher zeigt einen Tastaturflug mit zusätzlichem S beim Sinken, 382 Punkte in 74 s.
+
+[Vorher](06-vorher.webp) · [Nachher](06-nachher.webp) · [Chromium-Lauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50349557463)
