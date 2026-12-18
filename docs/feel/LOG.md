@@ -21,3 +21,11 @@ Vier Sekunden vor und vier nach dem Umbau. P nach 0,4 s, die Leertaste von 2 bis
 Die erste Sonde steigt nach 0,55 s von selbst, P schickt weitere. Kein Zwangsstart. Der Startknopf heizt für 8,6 simulierte Sekunden, ein geöffnetes Ventil bricht den Stoß ab. Der Korb bekommt keinen künstlichen Schubs.
 
 Alle Filme in diesem Log sind stumme Playwright-Aufnahmen mit identischen Eingaben pro Vergleich, 960 × 540 auf 768 × 432 verkleinert. Die letzte Tafel jedes Paars zeigt den neuen Stand. Die Zeitlupe der Physik wird für die Aufnahmen nicht verändert.
+
+## 2 · Nachlauf sichtbar machen
+
+[Vorher und nachher](02.mp4) · [Änderung](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/commit/1f6f2aba13d816c14e4c2ce72297fcb0cf32f321) · [Playwright](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50336267973)
+
+Der zweite Brennerstoß beginnt nach 1,6 s und endet bei 2,24 s. Dann fallen ein Sack und kurz darauf öffnet das Ventil. Die Flamme zündet mit einem kurzen tiefen Ton, zwei gefilterten Rauschanteilen, Licht und einer sich spannenden Hülle. Beim Ablassen steigen helle Streifen aus der Krone auf. Das Geräusch und der Rückstoß des abgeworfenen Sacks kommen sofort.
+
+Der gepunktete Pfeil ist die Korbposition in 3,25 s, wenn man jetzt loslässt. Eine Kopie des Zustands durchläuft dieselbe Ballonphysik samt Wind und restlichem Startstoß bis zum Aufsetzen. Ein Regressionstest prüft Vorhersage, unveränderten Originalzustand und das sofort reduzierte Gewicht bei stetiger Geschwindigkeit.
