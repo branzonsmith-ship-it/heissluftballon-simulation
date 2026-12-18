@@ -184,9 +184,16 @@
   function field(c,g,W,H){
     const L=g.L, k=cam.ppm, y=sy(0,1,H), X=x=>sx(x,1,W);
     const b=g.st.balloon;
-    const shadow=Math.min(1,Math.max(0,1-b.altitude/115));
-    c.save();c.globalAlpha=.52*shadow;
-    ellipse(c,X(b.x-b.altitude*.94)-V.playerScale(g,W,H)*5,y+1,V.playerScale(g,W,H)*10,2+shadow,'#221d28');c.restore();
+    const sun=scene.light;
+    const size=V.playerScale(g,W,H);
+    const shadow=Math.max(0,1-b.altitude/sun.fadeHeight);
+    c.save();c.globalAlpha=sun.cast*shadow;
+    const shadowX=X(b.x+b.altitude*sun.run), syGround=y+b.altitude*k*sun.skew;
+    c.translate(shadowX,syGround);c.rotate(Math.atan2(sun.skew,sun.run));
+    const radius=9*size*sun.run;
+    ellipse(c,radius,0,radius,1+size*sun.skew*6,sun.shadow);
+    ellipse(c,0,0,1.3*size,1.2,sun.shadow);
+    c.restore();
     if(L.lesson || L.free)return;
     const river=X(L.river.x0);
     const bank=X(L.river.x1), width=bank-river;
@@ -246,7 +253,8 @@
       for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);
       c.closePath(); c.fillStyle=color; c.fill();
     }
-    poly('#292330ce',-72,-3,-50,-5,-11,-4,18,0,-18,0);
+    const run=16*scene.light.run,dy=16*scene.light.skew;
+    poly(scene.light.shadow,-18,0,18,0,20+run,dy,-18+run,dy);
     c.save();
     // Elfenbeinfarbener Kombi mit Gepäckträger und einer Leiter auf dem Dach.
     poly('#302526',-23,-6,-22,-9,-11,-10,-4,-16,17,-16,21,-10,21,-3,-22,-3);

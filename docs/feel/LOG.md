@@ -182,3 +182,9 @@ Im [Vergleichsflug](https://github.com/branzonsmith-ship-it/heissluftballon-simu
 3. Der Ballon ist ein flaches Foto. Die Hülle skaliert beim Heizen und die Flamme wird auf die Außenhaut gemalt.
 4. Eine neue Windsonde kann eine alte Messung nicht mehr verändern. Die Leiter liest einen Momentanwert im Voraus aus der Mitte der Schicht.
 5. Die erste Fahrt ist von drei Übungen unterbrochen. Die Folgen des ersten Heizstoßes sollten im selben Flug zu sehen sein.
+
+## 20 · Kein freier Spalt unter der Stadt
+
+Die Reihenhaussiedlung und der frei schwebende Schuppen entfallen. Jedes Gebäude teilt sich jetzt eine Entfernungsebene mit seinem Fundament und dem Bewuchs. Zum ersten Mal bestimmt ein gemeinsamer Fluchtpunkt die senkrechte und waagerechte Verschiebung aller Ebenen. Im Steigflug folgt die Kamera einem Teil der Höhe, das Objektiv bleibt fest. Beim Zurückfahren skaliert auch die Hülle aus dieser Projektion. Die Aufnahmen zeigen die Anfahrt und fünf Schritte der Schlussfahrt. 2.212 geometrische Prüfungen decken sieben Abstände und vier Formate ab.
+
+[Vorher](20-vorher.webp) · [Nachher](20-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50370904635)

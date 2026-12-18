@@ -8,12 +8,12 @@
       places:{
         albuquerque:{name:'Albuquerque',hour:7.2,scene:{}},
         coast:{name:'Kalifornische Küste',hour:14,scene:{
-          kind:'coast',horizon:.565,blocks:[],layers:[],sky:['#263e80','#5788b8','#c1ccdf'],
+          kind:'coast',lighting:{run:1.04,skew:.073,cast:.51,warmth:.58},horizon:.565,blocks:[],layers:[],sky:['#263e80','#5788b8','#c1ccdf'],
           water:['#56729a','#438da7','#7ab7b2','#ebddb4'],sand:['#ecdfba','#fff1cb','#fff9da'],
           headland:.81, surf:.43, boat:.86, sail:61, shorePeriod:332, dunes:['#ead8ad','#d5a77e','#524231'],
         }},
         cappadocia:{name:'Kappadokien',hour:6,scene:{
-          kind:'valley',horizon:.617,blocks:[],sky:['#222648','#ac7080','#ffd695'],
+          kind:'valley',lighting:{run:2.65,skew:.125,cast:.8,warmth:1.17},horizon:.617,blocks:[],sky:['#222648','#ac7080','#ffd695'],
           layers:[{art:'mass', depth:.83,width:4410,height:642,x:428,opacity:.66,foot:'#4c2b43'}],
           breaks:.31, cones:[[.66,138,238,'#bb6f64','#7d4752'],[.46,75,126,'#ffb566','#713841']],
           sand:['#daa063','#fdd79c','#ffebb9'],dunes:['#e4ad55','#aa4530','#48202a'],
@@ -105,7 +105,11 @@
     },
     // Tiefen im Parallaxemodul. 0 ist die Ebene der Gondel, negative Werte liegen davor.
     plates: { fabric:'balloon', mesa:'S3-3', brush:'S5-1', mass:'S1-1' },
+    light: {run:2.24, skew:.093, cast:.72, shadow:'#24213a', fadeHeight:187, warmth:1},
+    localPlates: {dish:'game/art/dish.webp',cirrus:'game/art/cirrus.webp'},
     landscape: {
+      antenna:{x:-1128,depth:.584,width:258},
+      clouds:[[.972,.715,.416,.4,.06,.65],[.958,.897,.397,.194,.028,.37],[.982,.143,.465,.179,.023,.24]],
       layers: [
         {art:'mesa', depth:.82, width:3390, height:257, x:1114, opacity:.87, foot:'#563337'},
         {art:'brush', depth:-.73, width:306, height:32, x:14, opacity:1, foot:'#141416'},

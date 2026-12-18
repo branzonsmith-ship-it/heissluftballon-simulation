@@ -14,6 +14,9 @@ const pack = {
 for(const file of require('./plates.cjs')) {
   pack[file]='data:image/png;base64,'+fs.readFileSync(path.join(root,file),'base64');
 }
+for(const file of Object.values(HB.abq.tune.localPlates)) {
+  pack[file]='data:image/webp;base64,'+fs.readFileSync(path.join(dir,file),'base64');
+}
 for (const id of Object.keys(HB.abq.tune.regions.places)) {
   const profile='wind/profiles/'+id+'.json';
   pack[profile]=JSON.parse(read(profile));

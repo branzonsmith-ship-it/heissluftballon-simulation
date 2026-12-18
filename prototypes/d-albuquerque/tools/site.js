@@ -18,6 +18,11 @@ fs.copyFileSync(path.join(dir, 'game', 'modules.mjs'), path.join(out, 'game', 'm
 for (const f of ['wind/index.js', 'wind/importer.js', 'parallax/index.js', 'parallax/geometry.js']) copy(f);
 fs.copyFileSync(path.join(dir, 'game/ridge.webp'), path.join(out, 'game/ridge.webp'));
 for (const file of require('./plates.cjs')) copy(file);
+for(const file of Object.values(HB.abq.tune.localPlates)) {
+  const dest=path.join(out,file);
+  fs.mkdirSync(path.dirname(dest),{recursive:true});
+  fs.copyFileSync(path.join(dir,file),dest);
+}
 for (const id of Object.keys(HB.abq.tune.regions.places)) copy('wind/profiles/'+id+'.json');
 const files = [];
 (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); e.isDirectory() ? walk(f) : files.push(path.relative(out, f)); } })(out);

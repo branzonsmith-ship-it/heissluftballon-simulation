@@ -92,6 +92,7 @@
 
   function createScene(canvas, def) {
     const c = canvas.getContext('2d');
+    const sun={...HB.abq.tune.light,...def.lighting};
     const sky = ['#092470','#436eb6','#e1b5a4'];
     const core = HB.abq.parallax?.createScene(canvas, {
       view:{anchorY:0.5}, style:{grain:0}, atmosphere:{sky}, layers:[],
@@ -206,14 +207,68 @@
       }
       c.restore();
     }
+    // Die Aufnahmen liegen als Farbplatten vor. Kontur und Licht gehören zur Szene.
+    // Einmalig das Teleskop entlang der Schüssel und des Fundaments ausschneiden.
+    let cutout, veil;
+    function telescope() {
+      const cfg=def.antenna, img=HB.abq.images.dish;
+      const p=project(cfg.x,0,cfg.depth);
+      const w=cfg.width*p.k,h=w*464/616;
+      if(!img?.ready || p.x+w+h*sun.run<0 || p.x-w>W || p.y-h>H)return;
+      if(!cutout)cutout=plate(616,464,ctx=>{
+        ctx.beginPath();ctx.moveTo(2,464);ctx.lineTo(27,443);ctx.lineTo(112,436);
+        ctx.lineTo(116,423);ctx.lineTo(151,368);ctx.lineTo(117,345);
+        ctx.lineTo(98,311);
+        ctx.bezierCurveTo(-52,131,57,3,259,35);
+        ctx.bezierCurveTo(466,68,677,300,532,426);
+        ctx.lineTo(614,435);ctx.lineTo(616,464);ctx.closePath();
+        ctx.clip();ctx.drawImage(img,0,0);
+      });
+      const base=p.y, x=p.x-w*.5;
+      c.save();
+      const long=h*sun.run,dy=h*sun.skew;
+      c.fillStyle=sun.shadow;
+      c.globalAlpha=sun.cast;
+      c.beginPath();c.moveTo(x,base);c.lineTo(x+w*.78+long,base+dy);
+      c.quadraticCurveTo(x+w+long,base+dy,x+w*.58+long,base+dy*.57);
+      c.lineTo(x+w,base-1);c.closePath();c.fill();
+      c.globalAlpha=1;
+      c.drawImage(cutout,x,base-h,w,h+.6);
+      c.restore();
+    }
+    function cirrus() {
+      if(def.photo)return;
+      const img=HB.abq.images.cirrus;
+      if(!img?.ready)return;
+      if(!veil)veil=plate(img.width,img.height,(ctx,w,h)=>{
+        ctx.drawImage(img,0,0);
+        // Schwarz bleibt beim Negativmultiplizieren transparent. Der Rand verläuft weich.
+        ctx.globalCompositeOperation='destination-in';
+        ctx.fillStyle=gradient(ctx,0,h,'#0000','#000','#000','#000','#0000');ctx.fillRect(0,0,w,h);
+      });
+      c.save();c.globalCompositeOperation='screen';
+      for(const row of def.clouds) {
+        const [depth,x,y,width,height,opacity]=row;
+        const p=project(0,0,depth), ratio=p.k/((1-depth)*normal);
+        const w=W*width*ratio,h=H*height*ratio;
+        c.globalAlpha=opacity;
+        c.drawImage(veil,p.x+(x-.5)*W*ratio-w*.5,p.y-y*H*ratio-h*.5,w,h);
+      }
+      c.restore();
+    }
     function architecture(row) {
       const {x:origin,y,k}=project(0,0,row.depth);
       if(y>H+500*k)return;
       // Turm, Fundament und Bewuchs verändern ihre Lage zueinander nie.
       for(const [x,ht,span] of row.items) {
         const bx=project(x,0,row.depth).x;
-        if(bx+span*k*1.5<0 || bx>W)continue;
-        monolith(c,bx,y,span*k,ht*k,row.depth>def.grove);
+        if(bx+(span*1.5+ht*sun.run)*k<0 || bx>W)continue;
+        // Das Fundament bleibt samt seinem Schlagschatten in der Tiefe der Fassade.
+        const ex=bx+ht*k*sun.run,ey=y+ht*k*sun.skew;
+        shape(c,sun.shadow,bx,y,bx+span*k,y,ex+span*k,ey,ex,ey);
+        c.save(); c.translate(bx+span*k*1.39,0);c.scale(-1,1);
+        monolith(c,0,y,span*k,ht*k,row.depth>def.grove);
+        c.restore();
       }
       const w=def.woodWidth*k, h=def.woodHeight*k;
       c.fillStyle='#352634';c.fillRect(0,y-h*.13,W,h*.14);
@@ -250,7 +305,7 @@
     function tree(i,x,y,s) {
       const img=trees[Math.abs(i)%trees.length];
       c.imageSmoothingQuality='high';
-      c.save(); c.transform(1,0,2.7,.105,x,y); c.globalAlpha=.78;
+      c.save(); c.transform(1,0,-sun.run,-sun.skew,x,y); c.globalAlpha=sun.cast;
       c.drawImage(img,-s*.43,-s,s*.86,s); c.restore();
       c.drawImage(img,x-s*.43,y-s,s*.86,s);
       c.imageSmoothingQuality='low';
@@ -270,12 +325,13 @@
       bank(def.near,1.7,def.ridgePeriod*.46,['#172024','#07101c']);
     }
     const layers=[
-      [1,backdrop],[def.backshore,lake],
+      [1,backdrop],[.95,cirrus],[def.backshore,lake],
       [def.bank,()=>bank(def.bank,3,def.ridgePeriod,def.dunes||['#f8d471','#c09048','#67532d'])],
       [def.bank*2,()=>bank(def.bank*2,6,def.ridgePeriod*.8,['#7c7339','#3a431f','#1a2923'])],
       [def.near,foreground],
     ];
     if(!def.kind) {
+      layers.push([def.antenna.depth,telescope]);
       for(const row of def.blocks)layers.push([row.depth,()=>architecture(row)]);
       for(const row of def.trees)layers.push([row[0],()=>saltTrees(row)]);
     }
@@ -284,6 +340,7 @@
     layers.sort((a,b)=>b[0]-a[0]);
     if(core)for(const [depth,paint] of layers)core.addPainter(depth,paint);
     return {
+      light:sun,
       get horizon() {return def.kind?horizon:project(0,0,def.blocks.at(-1).depth).y;},
       setCamera(x,h,k) {X=x;alt=h;Z=k;core?.setCamera(x,h,k);},
       update(dt) {core?.update(dt);},

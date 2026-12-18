@@ -6,8 +6,15 @@
   for(const [id,file] of Object.entries(HB.abq.tune.plates)) {
     const path=source(file);
     const img=new Image();
+    img.onload=()=>{img.ready=true;};
     const base=new URL(globalThis.HB_ROOT || '../../',location.href);
     img.src=globalThis.HB_PACKAGE?.[path] || new URL(path,base).href;
+    images[id]=img;
+  }
+  for(const [id,file] of Object.entries(HB.abq.tune.localPlates)) {
+    const img=new Image();
+    img.onload=()=>{img.ready=true;};
+    img.src=globalThis.HB_PACKAGE?.[file] || new URL(file,location.href).href;
     images[id]=img;
   }
   HB.abq.images=images;
