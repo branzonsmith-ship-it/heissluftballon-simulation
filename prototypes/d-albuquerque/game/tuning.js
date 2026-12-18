@@ -8,7 +8,7 @@
       places:{
         albuquerque:{name:'Albuquerque',hour:7.2,scene:{}},
         coast:{name:'Kalifornische Küste',hour:14,scene:{
-          kind:'coast',lighting:{run:1.04,skew:.073,cast:.51,warmth:.58},horizon:.565,layers:[],sky:['#263e80','#5788b8','#c1ccdf'],
+          kind:'coast',clouds:null,lighting:{run:1.04,skew:.073,cast:.51,warmth:.58},horizon:.565,layers:[],sky:['#263e80','#5788b8','#c1ccdf'],
           water:['#56729a','#438da7','#7ab7b2','#ebddb4'],sand:['#ecdfba','#fff1cb','#fff9da'],
           capes:[
             {art:'sur',depth:.969,x:-2760,width:5210,part:.61,opacity:1,edge:true,slope:.35},
@@ -20,7 +20,7 @@
           headland:.81, surf:.49,shoreBend:.102, boat:.86, sail:61, shorePeriod:332, dunes:['#ead8ad','#d5a77e','#524231'],
         }},
         cappadocia:{name:'Kappadokien',hour:6,scene:{
-          kind:'valley',backshore:.578,lighting:{side:-1,run:2.65,skew:.125,cast:.8,warmth:1.17},horizon:.617,sky:['#222648','#ac7080','#ffd695'],
+          kind:'valley',clouds:{pixels:768,rows:86,depth:.981,drift:-.39,banks:[[23,-181,163,432,.53],[55,223,105,259,.4]]},backshore:.578,lighting:{side:-1,run:2.65,skew:.125,cast:.8,warmth:1.17},horizon:.617,sky:['#222648','#ac7080','#ffd695'],
           layers:[
             {art:'mass', depth:.86,width:6490,x:650,opacity:.38,foot:'#a1604d'},
             {art:'tuff', depth:.58,width:2530,crop:.605,x:256,opacity:.93,foot:'#46212a'},
@@ -144,23 +144,25 @@
     plates: { mass:'S1-1' },
     daylight: {
       climb:44, sunrise:16, edgeHeight:81, penumbra:32, length:1.04, indirect:.21,
-      start:.094, incline:.286, radius:.020, east:.84, travel:.064, bloom:19, glare:1, disc:'#fffbd8',
-      glints:71, seed:7521, flicker:2.25, reflect:.9,
-      sky:'#666bac', twilight:.34, rock:'#a897bb', floor:'#e0d9fa', linger:.69, feather:.26,
+      start:89, incline:94, radius:7.3, east:168, travel:27, depth:.989, bloom:17, glare:.88, disc:'#fffbd8',
+      glints:43, seed:7521, flicker:2.25, reflect:.9,
+      sky:'#666bac', twilight:.185, rock:'#aba1c2', floor:'#f0def0', linger:.69, feather:.26,
     },
     light: {side:1, run:2.24, skew:.093, cast:.72, shadow:'#24213a', fadeHeight:187, warmth:1},
     cranes: {
-      depth:.63, altitude:264, origin:727, speed:53, length:41, start:21, end:62, fade:3,
-      formation:[[0,0,1,1],[55,17,.89,3],[87,-12,.93,6],[133,26,.8,2],[146,-27,.87,5],[191,-37,.82,8]],
-      hz:1.55, lag:.49, angle:.43, elevation:.22, sweep:1.02, bob:.026, opacity:.84, far:.76,
-      rootX:96, rootY:15, pivot:26, joint:39,
+      depth:.956, altitude:3650, origin:4810, speed:203, length:90, start:14, end:61, fade:4,
+      formation:[[0,0,1,1],[176,61,.96,3],[334,-58,.93,6],[460,129,.8,2],[510,-96,.87,5],[720,-119,.82,8]],
+      hz:.81, lag:.49, sweep:.235, bob:.054, opacity:.58, ink:'#19243a',stroke:.146,minimum:.58,
     },
     localPlates: {
       sandia:'game/art/sandia.webp',tuff:'game/art/tuff.webp',
       sur:'game/art/sur.webp',cape:'game/art/cape.webp',promontory:'game/art/promontory.webp',
-      crane:'game/art/crane.webp',wing:'game/art/wing.webp',truck:'game/art/truck.webp',freight:'game/art/freight.webp',wheel:'game/art/wheel.webp',front:'game/art/front.webp',cirrus:'game/art/cirrus.webp'},
+      truck:'game/art/truck.webp',freight:'game/art/freight.webp',wheel:'game/art/wheel.webp',front:'game/art/front.webp'},
     landscape: {
-      clouds:[[.972,.715,.416,.4,.06,.65],[.958,.897,.397,.194,.028,.37],[.982,.143,.465,.179,.023,.24]],
+      clouds:{
+        pixels:960,rows:100,depth:.981,drift:.38,
+        banks:[[812,-226,137,360,.60],[831,149,164,287,.69],[419,253,162,200,.29]],
+      },
       layers: [],
       horizon:.561, far:.938,
       crest:{art:'sandia',depth:.938,x:90,width:13150,crop:.76,slope:-1.22,foot:'#152f5c'},

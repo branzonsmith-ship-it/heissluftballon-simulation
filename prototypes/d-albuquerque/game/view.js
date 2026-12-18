@@ -262,7 +262,7 @@
     if(g.plane.wait<=0) {
       const p=g.plane;
       c.save();c.translate(sx(p.x,1,W),sy(p.alt,1,H));c.scale(p.dir*cam.ppm,cam.ppm);
-      stroke(c,A.rim,2,-7,-3,-5,0,7,0);
+      stroke(c,'#635458',2,-7,-3,-5,0,7,0);
       stroke(c,ink,.7,-6,.8,6,.8);stroke(c,ink,1.6,-3,-2,2,0,-3,3);c.restore();
     }
     if(!g.replay && g.phase!=='done') for(const p of g.pibals){

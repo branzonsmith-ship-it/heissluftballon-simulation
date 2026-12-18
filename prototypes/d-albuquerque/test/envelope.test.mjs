@@ -41,6 +41,11 @@ E.render(2800,0,0,0,day,0);
 assert(red(frame)>before,'Direktes Morgenlicht fehlt');
 const right=frame.filter((n,i)=>i%4===0 && (i/4)%K.pixels>K.pixels*.5).reduce((a,b)=>a+b);
 assert(right>red(frame)*.5, 'Die Lichtquelle liegt rechts');
+const noon=HB.abq.daylight.position(day,(x,y,d)=>({x:110,y:385,k:(1-d)}));
+assert.equal(noon.r,T.daylight.radius);
+assert.equal(noon.x,110+T.daylight.east-T.daylight.travel);
+assert.equal(noon.y,385-T.daylight.start-T.daylight.incline);
+assert.equal(HB.abq.daylight.at({},T.daylight.sunrise,T.light).edge,0);
 assert.deepEqual(day,HB.abq.daylight.at({},T.daylight.climb,T.light));
 assert.notDeepEqual(draw(.2,0,0),cold);
 for(const angle of [-.4,-.17,0,.14,.4]) {

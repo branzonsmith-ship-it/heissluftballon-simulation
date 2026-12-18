@@ -7,17 +7,19 @@
     t+=def.offset||0;
     const dawn=!def.kind && !def.photo;
     const rise=dawn?smooth(t/K.climb):1;
-    const edge=dawn?K.edgeHeight*(1-t/K.sunrise):-K.penumbra;
+    const edge=dawn?K.edgeHeight*(1-rise/smooth(K.sunrise/K.climb)):-K.penumbra;
     const day=smooth(.5-edge/K.penumbra);
     const run=base.run*(1+(1-rise)*K.length);
     return {...base,t,dawn,edge,rise,day,run,castX:-base.side*run,cast:base.cast*(K.indirect+(1-K.indirect)*day)};
   }
-  function position(s,W,H,skyline) {
-    return {x:W*(K.east-K.travel*s.rise),y:skyline-H*(K.start+K.incline*s.rise),r:Math.min(W,H)*K.radius};
+  // Weltwinkel der Sonnenscheibe. Das Objektiv gilt auch für das Spiegelbild.
+  function position(s,project) {
+    const p=project(0,0,K.depth), unit=p.k/(1-K.depth);
+    return {x:p.x+unit*(K.east-K.travel*s.rise),y:p.y-unit*(K.start+K.incline*s.rise),r:unit*K.radius};
   }
-  function sunrise(c,s,W,H,skyline) {
+  function sunrise(c,s,project) {
     if(!s.dawn)return;
-    const {x,y,r}=position(s,W,H,skyline);
+    const {x,y,r}=position(s,project);
     const spread=r*K.bloom;
     const halo=c.createRadialGradient(x,y,r*.2,x,y,spread);
     halo.addColorStop(0,'#fff0c8');halo.addColorStop(.15,'#ffb067bf');
@@ -28,9 +30,9 @@
     c.restore();
   }
   // Schlieren liegen in der Wasserfläche und folgen dem Azimut der Sonne.
-  function reflection(c,s,W,H,top,depth) {
+  function reflection(c,s,project,top,depth) {
     if(!s.dawn||!s.day)return;
-    const {x,r}=position(s,W,H,top);
+    const {x,r}=position(s,project);
     const random=HB.abq.paper.rng(K.seed);
     c.save();c.clip();c.globalCompositeOperation='screen';
     for(let i=0;i<K.glints;i++) {
@@ -54,5 +56,5 @@
     c.globalAlpha=K.twilight*(1-s.rise);c.fillStyle=K.sky;c.fillRect(0,0,W,H);
     c.restore();
   }
-  HB.abq.daylight={at,sunrise,reflection,valley};
+  HB.abq.daylight={at,position,sunrise,reflection,valley};
 })(globalThis.HB);

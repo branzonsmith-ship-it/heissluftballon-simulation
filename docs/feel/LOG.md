@@ -330,3 +330,9 @@ Die [vorige Kontrollfahrt](https://github.com/branzonsmith-ship-it/heissluftball
 Der erste Vergleich zeigt den Höhengewinn und die Schlussfahrt. Jeder Bildstreifen behält jetzt das Seitenverhältnis der Quelle. Die Standfläche liegt auf seiner eigenen Tiefenebene. Ein Formatwechsel ersetzt sofort die alte Brennweite. Der Wagen belegt 32 statt 57 Spielmeter. Playwright misst Breite, Höhe und Fußpunkte der echten Zeichenvorgänge für drei Orte, drei Formate und sechs Kamerapositionen. Die Spiegelungen an den Bildrändern bleiben hier noch sichtbar.
 
 [Vorher](36-vorher.webp) · [Nachher](36-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50396924581)
+
+## 37 · Ein Grat, ein Fluss, drei Bäume
+
+Die freigestellten Midjourney-Motive der letzten Runde stehen einzeln. Am Rand läuft ihre Farbfläche aus. Die gespiegelten Berge, die Pappelreihe und die Sträucher entfallen. Die wenigen kahlen Bäume und ihre Schatten teilen sich eine Verzweigung und je einen festen Wurzelpunkt. Beide Flussufer treffen die Flugbahn an den Kollisionsgrenzen. Den Rest übernehmen eine dünne Uferkante und ein einziger Vordergrund. Alle drei Orte sind im Vergleich enthalten.
+
+[Vorher](37-vorher.webp) · [Nachher](37-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50397804224)

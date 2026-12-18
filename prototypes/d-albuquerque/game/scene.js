@@ -37,7 +37,7 @@
       }
       ctx.putImageData(im,0,0);
     }), 'repeat');
-    let X=0,alt=0,Z=1,W=0,H=0,ground=0,horizon=0,normal=1,project;
+    let X=0,alt=0,Z=1,W=0,H=0,ground=0,horizon=0,project;
     const localProject=(x,h)=>({x:W*.5+(x-X)*Z,y:H*.5+(alt-h)*Z,k:Z});
     // Für neue Orte genügt ein flaches Panorama. Vordergrund und Flugfeld bleiben getrennt.
     function backdrop() {
@@ -50,6 +50,7 @@
         c.drawImage(img,x,horizon-h,w,h);
       } else {
         c.fillStyle=gradient(c,0,horizon,...def.sky); c.fillRect(0,0,W,H);
+        cirrus();
       }
     }
     function coast() {
@@ -155,27 +156,55 @@
     function far() {
       const p=project(0,0,def.far);
       c.fillStyle=gradient(c,0,p.y,...def.dawn);c.fillRect(0,0,W,H);
-      light.sunrise(c,sun,W,H,p.y);
+      cirrus();
+      light.sunrise(c,sun,project);
+      HB.abq.flock.draw(c,project,sun.t,W);
       profile(def.crest);
     }
-    let veil;
-    function cirrus() {
-      if(def.photo)return;
-      const img=HB.abq.images.cirrus;
-      if(!img?.ready)return;
-      if(!veil)veil=plate(img.width,img.height,(ctx,w,h)=>{
-        ctx.drawImage(img,0,0);
-        // Schwarz bleibt beim Negativmultiplizieren transparent. Der Rand verläuft weich.
-        ctx.globalCompositeOperation='destination-in';
-        ctx.fillStyle=gradient(ctx,0,h,'#0000','#000','#000','#000','#0000');ctx.fillRect(0,0,w,h);
+    // Cirrus in weiter Entfernung. Zwei verschieden dichte Bänder haben
+    // dieselbe Beleuchtungsrichtung. Keine hintereinander gestempelten Fotos.
+    const haze=new Map();
+    function cloud(seed,K) {
+      if(haze.has(seed))return haze.get(seed);
+      const veil=plate(K.pixels,K.rows,(ctx,w,h)=>{
+        const rng=P.rng(seed);
+        const tones=Float32Array.from({length:1024},()=>rng()-.5);
+        function noise(x) {
+          const i=Math.floor(x), t=x-i, k=t*t*(3-2*t);
+          return tones[i&1023]*(1-k)+tones[(i+1)&1023]*k;
+        }
+        const data=ctx.createImageData(w,h),pixels=data.data;
+        for(let x=0;x<w;x++){
+          const u=x/w, fade=Math.sin(Math.PI*u);
+          const base=.49+.26*(u-.5)+.22*noise(4*u)+.05*noise(19*u)+.025*noise(92*u);
+          const depth=.16+.18*noise(u*8+32)+.064*noise(u*24);
+          for(let y=0;y<h;y++){
+            const air=(y/h-base)/depth;
+            const falloff=1-2.5*Math.abs(y/h-.5);
+            const lit=Math.max(0,Math.min(1,.68+air*.48));
+            const mist=.57+.56*noise(5*u+58)+.49*noise(u*9-y*.08+84)+.33*noise(32*u+y*.34)+.18*noise(136*u+y);
+            const a=(1-Math.abs(air)+mist*.57)*Math.max(0,falloff)*fade*fade*mist;
+            if(a<=0)continue;
+            const i=(y*w+x)*4;
+            pixels[i]=180+75*lit;pixels[i+1]=153+67*lit;pixels[i+2]=185+6*lit;
+            pixels[i+3]=255*a;
+          }
+        }
+        ctx.putImageData(data,0,0);
       });
-      c.save();c.globalCompositeOperation='screen';
-      for(const row of def.clouds) {
-        const [depth,x,y,width,height,opacity]=row;
-        const p=project(0,0,depth), ratio=p.k/((1-depth)*normal);
-        const w=normal*HB.abq.tune.camera.width*width*ratio,h=w*img.height/img.width;
+      haze.set(seed,veil);return veil;
+    }
+    function cirrus() {
+      const K=def.clouds;
+      if(def.photo||!K)return;
+      const p=project(0,0,K.depth), k=p.k/(1-K.depth);
+      c.save();
+      for(const [seed,x,y,width,opacity] of K.banks) {
+        const img=cloud(seed,K), w=k*width,h=w*img.height/img.width;
+        const left=p.x+(x+sun.t*K.drift)*k-w*.5;
+        if(left>W || left+w<0)continue;
         c.globalAlpha=opacity;
-        c.drawImage(veil,p.x+(x-.5)*HB.abq.tune.camera.width*normal*ratio-w*.5,p.y-y*HB.abq.tune.camera.height*normal*ratio-h*.5,w,h);
+        c.drawImage(img,left,p.y-y*k-h*.5,w,h);
       }
       c.restore();
     }
@@ -212,7 +241,7 @@
         x=>def.shoreBend*(.67*Math.sin(x*3.1)+.10*Math.cos(x*7.5))/(1+x*x*.51),def.bankSample);
       for(const point of bank)c.lineTo(point.x,point.y);
       c.lineTo(bank.at(-1).x,p.y-1);c.closePath();c.fill();
-      light.reflection(c,sun,W,H,p.y,depth);
+      light.reflection(c,sun,project,p.y,depth);
       bend();
     }
     // Ein abgestorbener Baum. Die Verzweigungen und deren Schatten entstehen
@@ -268,12 +297,11 @@
       c.fillStyle=gradient(c,p.y-row.height*p.k,row.height*p.k*1.7,...row.dye);c.fill();
     }
     const layers=[
-      [1,backdrop],[.95,cirrus],[def.backshore,lake],
+      [1,backdrop],[def.backshore,lake],
       [def.fore.depth,()=>ridge(def.fore)],
     ];
     if(!def.kind) {
       layers.push([def.bank.depth,()=>ridge(def.bank)]);
-      layers.push([HB.abq.tune.cranes.depth,()=>HB.abq.flock.draw(c,project,sun.t,W)]);
       for(const tree of def.trees)layers.push([tree[1],()=>snag(...tree)]);
     }
     for(const layer of def.layers)layers.push([layer.depth,()=>profile(layer)]);
@@ -295,7 +323,7 @@
         W=w;H=h;horizon=H*def.horizon;
         core?.setPixelRatio(canvas.width/W);
         const camera=HB.abq.projection.create(W,H,Z,horizon,core?.toScreen||localProject);
-        project=camera.project;normal=camera.normal;ground=project(0,0,0).y;
+        project=camera.project;ground=project(0,0,0).y;
         c.save();
         if(core)core.draw();
         else for(const [,paint] of back){c.save();paint();c.restore();}

@@ -43,7 +43,7 @@ fs.mkdirSync(out, { recursive: true });
     const snap = async name => {
       const buf = await page.screenshot({path: out + '/' + name + '.jpg', quality: 73});
       console.log(name, await page.locator('body').innerText());
-      if (process.env.PRINT_FRAMES && /^(opening|scouting|drift|spark|aim|mark|ridge|return|home|flare|last|replay|coast-aim|cappadocia-high|mobile|chart.*|weather.*|plan.*|study.*)$/.test(name)) {
+      if (process.env.PRINT_FRAMES && /^(opening|scouting|drift|spark|aim|mark|ridge|return|home|flare|last|replay|coast-aim|cappadocia-high|mobile|chart.*|weather.*|plan.*|study.*|flight-sun|quiet|load|lens.*)$/.test(name)) {
         for (const data of buf.toString('base64').match(/.{1,4096}/g)) console.log('frame-' + name + ' ' + data);
       }
     };
@@ -82,10 +82,18 @@ fs.mkdirSync(out, { recursive: true });
           }
           return native(img,...args);
         };
+        scene.setTime(35);
         for(const [x,a,k] of [[0,-96,1],[-330,5,1],[-492,63,1],[274,12,1],[0,-110,.72],[0,-130,.44]]) {
           const ppm=scale*k;
           poses=[];
           scene.setCamera(x,a,ppm);scene.draw(w,h);scene.drawFront();
+          if(!cfg.kind && x===0 && k===1) {
+            const camera=A.projection.create(w,h,ppm,h*cfg.horizon,
+              (u,v)=>({x:w*.5+(u-x)*ppm,y:h*.5+(a-v)*ppm,k:ppm}));
+            const disc=A.daylight.position(scene.light,camera.project);
+            const rgb=ctx.getImageData(Math.round(disc.x*dpr),Math.round(disc.y*dpr),1,1).data;
+            if(rgb[0]<231 || rgb[1]<225 || rgb[2]<194)throw Error('Sonnenscheibe verdeckt '+rgb);
+          }
           for(const row of rows){
             const dy=1-row.depth, s=dy/(dy+row.depth*k);
             const y=h*cfg.horizon+(h*.5+a*ppm-h*cfg.horizon)*s;
@@ -365,6 +373,14 @@ fs.mkdirSync(out, { recursive: true });
     await tap('b-bag');
     await advance(160);
     await snap('touch');
+    for(const [width,height] of [[1590,630],[390,844]]){
+      await page.setViewportSize({width,height});
+      await page.waitForFunction(()=>innerWidth===document.querySelector('canvas').width,null,{polling:50});
+      await advance(16);
+      if(!await page.evaluate(()=>Math.abs(HB.abq.projection.lens(innerWidth,innerHeight)-HB.abq.view.cam().ppm)<1e-6))
+        throw Error('Brennweite beim Drehen');
+      await snap('lens-'+width);
+    }
     if (await page.evaluate(() => !flight.tookOff || flight.sandbags !== flight.L.sandbags - 1)) throw Error('Touchsteuerung');
     await tap('reset');
     await advance(120);
