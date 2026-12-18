@@ -1,6 +1,6 @@
 # Albuquerque · Flugbuch
 
-[Albuquerque.zip](Albuquerque.zip) auspacken und `d-albuquerque.html` doppelklicken. [Steuerung und Tests](../../prototypes/d-albuquerque/README.md) · [Spielgefühl einstellen](../../prototypes/d-albuquerque/game/tuning.js)
+[Albuquerque.zip](Albuquerque.zip) auspacken und `d-albuquerque.html` doppelklicken. [16 Sekunden mit Spielton](Albuquerque.mp4) · [Steuerung und Tests](../../prototypes/d-albuquerque/README.md) · [Spielgefühl einstellen](../../prototypes/d-albuquerque/game/tuning.js)
 
 ![Der Ballon am Start. Auf der Fahrkarte und im Tal stehen Kreuz, Schlüssel und Fahne.](Start.jpg)
 
@@ -70,14 +70,21 @@ Die beiden vollständigen Chromium-Flüge mit Tastatur (1280 × 720) und Touch (
 
 Die Serverfassung der Ausgangsbranche kam während der Arbeit hinzu. [6d9ff8e](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/commit/6d9ff8eb9a6ec5c603b62c5df44de2a3bbfed15f) ist als zweiter Elternstand in den neuen Zweig eingeflossen. Beide Varianten verwenden dieselben Flugregeln und dieselbe Kamera. Beim Doppelklick läuft die gezeichnete Kulisse mit dem ruhigen Windprofil. Über HTTP stehen die vorhandenen Bildplatten, das Parallaxemodul und das orts- und zeitabhängige Albuquerque-Profil zur Verfügung. Eine laufende Fahrt behält ihr Windfeld.
 
+![Anflug aufs Kreuz in der Serverfassung](Anflug.jpg)
+
 ## Was die Tests zeigen
+
+[Offline und beide Eingabearten](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50352694637) · [Server und Tonspur](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50353111541)
+
+Der Zusammenschnitt zeigt sechs Ausschnitte aus einer Tastaturfahrt mit Flughilfe in der Offline-Fassung. Playwright zeichnet 25 Bilder pro Sekunde auf. Die Web-Audio-Knoten laufen für die Aufnahme auf derselben Uhr wie das Bild. Der fertige Film enthält die Klänge des Spiels. Die Vergleichsfilme sind stumm.
 
 | Prüfung | Beobachtung |
 | --- | --- |
-| Unterschiedliche Reaktionszeiten in der Offline-Fassung | 14 von 15 Läufen mit drei Sternen. Bei 50 Hz wurde auf jedes Signal mit derselben Verzögerung von 0 bis 1,4 s reagiert, in Schritten von 0,1 s. Bei 1,4 s verfehlte der Ballon die Wiese. |
+| Unterschiedliche Reaktionszeiten in der Offline-Fassung | 14 von 15 Läufen mit drei Sternen. Bei 50 Hz wurde auf jedes Signal mit derselben Verzögerung von 0 bis 1,4 s reagiert, in Schritten von 0,1 s. Bei 1,4 s blieben zwei Sterne. |
 | Freie Fahrt | Ein Flug mit festgehaltenen Druckzeiten und ohne Hilfe trifft beide Ziele mittig und landet nach 67,7 s sanft auf der Wiese. |
 | Fehlversuch | Nach sechs Sekunden das Ventil dauerhaft geöffnet, beim Aufprall die Karte abgebrochen. Nach R bleiben Startfeld und alle drei Säcke erhalten. |
 | Windprofil mit Böen | In der Vorführung bei 25, 30, 50, 60 und 120 Hz jeweils drei Sterne in 76,32 bis 76,43 s einschließlich der Erkundung. Die fünf Startwerte ändern den Verkehr, das Windprofil bleibt gleich. |
+| Serverfassung im Browser | Eine vollständige Tastaturfahrt anhand der sichtbaren Knöpfe. Nach 72,04 s ab Abheben stehen drei Sterne auf der Karte. Der Test zeichnet auf dem Server nur einzelne Bilder und ist keine Messung der Bildrate auf echten Geräten. |
 | Allgemeine Tests | Struktur, Physik, Lektionen, Wind und Parallaxe laufen durch. |
 
 Als Nächstes fünf Erstspieler ohne Einweisung beobachten. Nach zehn Sekunden sollen sie zeigen, wohin der Marker muss. Pro Person den ersten Dreier, freiwillige weitere Starts und die Präzision in der fünften Runde festhalten. Ein fester Reaktionszeitversuch misst weder Verständnis noch Lust auf eine weitere Runde.
