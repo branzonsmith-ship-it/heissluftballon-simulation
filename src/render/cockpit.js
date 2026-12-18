@@ -84,7 +84,7 @@
     box(ctx, x, y, w, h, 'II. Auftrieb – Gewicht');
     const target = Math.max(-0.35, Math.min(0.35, net / 150));
     tilt += (target - tilt) * Math.min(1, dt * 4);
-    const cx = x + w / 2, cy = y + 40, half = w * 0.36;
+    const cx = x + w / 2, cy = y + 48, half = w * 0.34;
     ctx.save();
     ctx.strokeStyle = ink(); ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy + 52); ctx.moveTo(cx - 16, cy + 52); ctx.lineTo(cx + 16, cy + 52); ctx.stroke();
@@ -94,7 +94,7 @@
     // links hängt das Gewicht (B), rechts zieht der Auftrieb (A) nach oben
     E.arrow(ctx, lx, ly, 0, 26, 'B');
     E.arrow(ctx, rx, ry, 0, -26, 'A');
-    E.label(ctx, `${net >= 0 ? '+' : '−'}${Math.round(Math.abs(net))} kg`, cx, cy + 70, { size: 16, color: net >= 0 ? warm() : cold() });
+    E.label(ctx, `${net >= 0 ? '+' : '−'}${Math.round(Math.abs(net))} kg`, cx, cy + 66, { size: 16, color: net >= 0 ? warm() : cold() });
     E.label(ctx, net >= 0 ? 'leichter als Luft' : 'schwerer als Luft', cx, y + h - 26, { size: 11, italic: true });
   }
 

@@ -15,10 +15,14 @@ Oberfläche. Physik so plausibel wie sinnvoll (Modell und Zahlen: `docs/physik.m
 
 ## Gestaltungsprinzipien (vom Team festgelegt)
 
-1. **Schritt für Schritt.** Sieben Tafeln. Jede führt genau eine Idee und höchstens ein neues Werkzeug ein.
+1. **Schritt für Schritt.** Sieben Lehrtafeln, dann Tafel VIII: der Parcours. Jede führt genau eine Idee und höchstens ein neues Werkzeug ein.
    Die nächste Tafel öffnet sich erst, wenn die Aufgabe gemeistert ist. Nichts zeigen, was noch nicht dran ist.
 2. **Wenig Text, wenig Knöpfe.** Einführungssatz blendet langsam ein und wieder aus. Danach nur: Aufgabe oben,
    ein Erzähler-Satz unten („Fig. 1. …“), der live sagt, was geschieht und warum (`src/ui/narrator.js`).
+4. **Parcours als Ziel.** Ein Ballon wirkt einfach und langsam – der Reiz ist, ihn durch einen Hindernis-
+   parcours zu steuern, nur mit Flamme, Ventil und der Wahl der Windschicht. Die Diagramme (Wärme, Waage,
+   Steigen, Winde, Strecke) sind das Cockpit, das man unter Zeitdruck lesen muss – so wird die Physik intuitiv.
+   Strecken sind Daten (`docs/parcours.md`), damit später echte Orte importiert werden können.
 3. **Kupferstich-Look.** Handkolorierter Stich des 18./19. Jh.: Papier, Druckerschwärze, Schraffur statt
    Flächen, zwei Lavierungen (Rötel = warm, Preußischblau = kalt), Serifenschrift IM Fell, Buchstaben-Legende
    (A, B), Nebenfiguren mit „Fig.“-Unterschrift. Alles selbst gezeichnet; Archivtafeln nur als Vorlage
@@ -50,12 +54,15 @@ src/render/             Canvas-Zeichnung (liest nur)
   engraving.js          Stich-Werkzeuge: Papier, hatch(), stipple(), label(), arrow()
   scene.js              Himmel, Wolken, Landschaft, Ballon, Luftteilchen, Kraftpfeile A/B
   figures.js            Nebenfiguren: Fig. 2 Luft-Waage, Fig. 3 Thermometer
+  course.js             Parcours-Szene: Parallaxe, Hindernisse, maßstäblicher Ballon
+  cockpit.js            Parcours-Instrumente I–V (Wärme, Waage, Steigen, Winde, Strecke)
 src/ui/                 DOM über dem Canvas
   dom.js                kleine Helfer
   narrator.js           narrate(state) → ein Satz in Alltagssprache (rein, in Node getestet)
   plate.js              Tafelkopf, Tafel-Leiste I–VII, Einführung, Aufgabe, Siegel „Gemeistert“
   controls.js           Flamme, Ventil, Zeit, Regler – nur was state.unlocked erlaubt
 src/lessons/            Lehrinhalte: registry.js (Liste + Fortschritt) und eine Datei pro Tafel
+src/courses/            Parcours: registry.js, play.js (Boden, Kollision, Ziel), eine Datendatei pro Strecke
 src/main.js             verdrahtet alles, Spielschleife (feste Physik-Schrittweite 1/60 s)
 styles/theme.css        Design-Tokens (Papier, Tinte, Lavierungen, Schrift) – auch für den Canvas
 styles/plate.css        Layout der Tafel
@@ -71,12 +78,13 @@ Ein einziges Objekt `state`. **Jedes Feld hat genau einen Besitzer, der es schre
 | Feld | Inhalt | schreibt |
 |---|---|---|
 | `time` | Simulationszeit (s) | physics |
-| `params` | groundTemp (K), windSpeed (m/s), volume (m³), emptyMass (kg), passengers | ui/controls (Regler), Tafel beim Laden |
+| `params` | groundTemp (K), windSpeed (m/s), windLayers ([{from,to,speed}] im Parcours), volume (m³), emptyMass (kg), passengers | ui/controls (Regler), Tafel beim Laden |
 | `balloon` | x, altitude (m), vx, vy (m/s), innerTemp (K), onGround, maxAltitude | physics |
 | `controls` | burner, vent, paused, timeScale | ui/controls (Tafel setzt Startwerte) |
 | `unlocked` | `controls: ['burner','vent','time']`, `params: ['passengers','groundTemp','volume','windSpeed']`, `figures: ['particles','lens','forces','band','scale','thermometer']` | main, aus `lesson.unlocks` |
 | `derived` | outsideTemp, pressure, rhoOut, rhoIn, mass, liftKg, netKg, equilibriumTemp, overheated, forces{buoyancy, innerAirWeight, weight, dragY, dragX, ground, netY} | physics |
 | `events` | `{type: 'liftoff'|'touchdown', time, …}` dieses Frames | physics schreibt, main leert |
+| `course` | `{def, crashed, crashReason, won, bestX}` nur in Tafel VIII | src/courses/play.js |
 | `lesson`, `lessonState` | aktive Tafel; deren Fortschritt `{task, progress 0–1, done, lesson, warn}` | main / die Tafel |
 
 Einheiten intern immer SI (K, m, s, kg, N). Umrechnung in °C nur in der Anzeige.
@@ -100,6 +108,11 @@ HB.lessons.register({
 });
 ```
 Dann in `tests/lessons.test.js` prüfen, dass die Tafel lösbar ist.
+
+**Parcours bauen** – neue Datei `src/courses/<id>.js` nach `docs/parcours.md`, Script-Tag nach
+`src/courses/play.js`, eine Tafel mit `mode: 'course', course: '<id>'`. In `tests/lessons.test.js`
+mit einem Höhenplan beweisen, dass die Strecke lösbar ist. Physik-Schritt bekommt die Bodenhöhe:
+`step(state, dt, groundHeight)`.
 
 **Erzähler-Sätze ändern** – `src/ui/narrator.js`. Regeln: Alltagssprache, eine Ursache und eine Wirkung,
 Zahlen nur in °C und kg, keine Fachwörter ohne Erklärung.

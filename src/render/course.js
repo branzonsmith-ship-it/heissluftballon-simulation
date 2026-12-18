@@ -10,7 +10,7 @@
   const warm = () => T.color('--warm', '#b4482c');
   const cold = () => T.color('--cold', '#2f4f73');
 
-  const PX = 5;              // px pro m
+  const PX = 3.6;            // px pro m
   const COCKPIT_H = 190;     // px, Instrumentenleiste unten
 
   function createCourseScene(canvas) {
@@ -36,16 +36,17 @@
       if (!cam.init || state.time === 0) { cam.x = b.x; cam.alt = b.altitude; cam.init = true; }
       cam.x += (b.x - cam.x) * Math.min(1, dt * 2.5);
       cam.alt += (b.altitude - cam.alt) * Math.min(1, dt * 2.5);
-      const focusAlt = Math.max(cam.alt + 13, viewH * 0.42 / PX); // Boden nicht zu hoch im Bild
+      // Ballonmitte bei 40 % von oben; solange er tief fliegt, bleibt der Boden sichtbar
+      const bottomAlt = Math.max(-10, cam.alt + 13 - 0.6 * viewH / PX);
       const toX = (x) => w * 0.36 + (x - cam.x) * PX;
-      const toY = (alt) => viewH * 0.5 - (alt - focusAlt) * PX;
+      const toY = (alt) => viewH - (alt - bottomAlt) * PX;
 
       ctx.save();
       ctx.beginPath(); ctx.rect(0, 0, w, viewH); ctx.clip();
       ctx.drawImage(bg, 0, 0, w, h);
       P().sky(ctx, w, Math.min(viewH, toY(0)), cam.alt);
       windClouds(ctx, w, def, toX, toY, state.time, cam);
-      for (const layer of def.backdrop || []) backdrop(ctx, w, toY, cam, layer);
+      for (const layer of def.backdrop || []) backdrop(ctx, w, viewH, toY, cam, layer);
       terrain(ctx, w, viewH, def, toX, toY, cam);
       for (const o of def.obstacles) obstacle(ctx, o, def, toX, toY, state, clock);
       goal(ctx, def, toX, toY);
@@ -76,9 +77,10 @@
     });
   }
 
-  function backdrop(ctx, w, toY, cam, L) {
+  function backdrop(ctx, w, viewH, toY, cam, L) {
     const r = E.rng(L.seed || 1);
-    const base = toY(0) - 4;
+    // Ferne Ebenen bewegen sich auch senkrecht weniger: Basis zwischen festem Horizont und echtem Boden
+    const base = viewH * 0.9 + (toY(0) - viewH * 0.9) * L.parallax - 4;
     const shift = cam.x * PX * L.parallax;
     ctx.save();
     const path = new Path2D();
@@ -95,7 +97,7 @@
         if (idx % 9 === 0) { path.lineTo(x + bw / 2, base - hh - 26); path.lineTo(x + bw, base - hh); } // Turm
       }
     } else {
-      const amp = L.height * PX * (L.kind === 'mountains' ? 0.5 : 0.35);
+      const amp = L.height * PX * (L.kind === 'mountains' ? 0.3 : 0.35);
       for (let x = 0; x <= w + 8; x += 8) {
         const wx = (x + shift) / 40;
         const y = base - amp * (0.55 + 0.3 * Math.sin(wx * 0.5 + L.seed) + 0.15 * Math.sin(wx * 1.7 + L.seed * 2) +
@@ -106,7 +108,7 @@
     path.lineTo(w, base + 2); path.lineTo(0, base + 2); path.closePath();
     ctx.fillStyle = paperC(); ctx.fill(path);
     ctx.clip(path);
-    ctx.globalAlpha = 0.25 + L.parallax * 0.5;
+    ctx.globalAlpha = 0.15 + L.parallax * 0.45;
     E.hatch(ctx, { x: 0, y: base - 300, w, h: 310 }, L.kind === 'skyline' ? Math.PI / 2 : -0.4, L.kind === 'skyline' ? 3 : 4, 0.6, ink());
     ctx.restore();
     ctx.save(); ctx.globalAlpha = 0.3 + L.parallax * 0.6; ctx.strokeStyle = ink(); ctx.lineWidth = 0.8; ctx.stroke(path); ctx.restore();

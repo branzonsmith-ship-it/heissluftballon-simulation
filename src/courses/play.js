@@ -89,10 +89,13 @@
   }
 
   /** Nächstes Hindernis voraus (für das Cockpit): {name, top, dist} */
-  function ahead(def, x, dir) {
-    const { rects } = shapes(def);
+  // Nur Hindernisse, die auf der aktuellen Höhe gefährlich werden können (Oberkante über dem Korb − 10 m)
+  function ahead(def, x, dir, alt) {
+    const { rects, segs } = shapes(def);
     let best = null;
-    for (const R of rects) {
+    const all = rects.concat(segs.map((S) => ({ x0: Math.min(S.ax, S.bx), x1: Math.max(S.ax, S.bx), y0: Math.min(S.ay, S.by), y1: Math.max(S.ay, S.by), name: S.name })));
+    for (const R of all) {
+      if (alt != null && (R.y1 < alt - 10 || R.y0 > alt + HEIGHT + 10)) continue;
       const dist = dir >= 0 ? R.x0 - x : x - R.x1;
       if (dist > 0 && dist < 250 && (!best || dist < best.dist)) best = { name: R.name, top: R.y1, bottom: R.y0, dist };
     }
