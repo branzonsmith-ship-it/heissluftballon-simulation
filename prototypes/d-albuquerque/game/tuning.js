@@ -18,7 +18,7 @@
       sandbags: 3, sandbagKg: 15, trialTurn: 54, trialLand: 88, trialBrake: 0.95,
       marker: { terminal: 7, air: 0.8, drift: 1.5, predictionStep: 0.1, sight: 150, every: 0.055 },
     },
-    start: { probeDelay: 0.45, probes: 3, probeSpeed: 7, trailStep: 1.5, impulse: 1.23, preheatGap: 3 },
+    start: { probeDelay: 0.45, probes: 3, probeSpeed: 7, trailStep: 1.5, trailOpacity: 0.78, trailFade: 1.15, impulse: 1.23, preheatGap: 3 },
     wind: { bands: 14, band: 25, calm: 0.8, hour: 7.2, liveCalm: 0.18, fullArrow: 5 },
     camera: {
       pixelRatio: 2, shortHeight: 430, ground: 0.283, floor: 104, shortFloor: 86, mapLeft: 0.22, mapLaunch: 0.642,
@@ -108,7 +108,8 @@
     },
     cue: {
       ruler: 0.43, base: 0.59, span: 300, windWidth: 18, liftScale: 14, verticalDeadband: 0.045,
-      verticalMax: 3, dropCycle: 2.2, leader: 32, compactLeader: 20, cueMargin: 28,
+      verticalMax: 3, dropCycle: 2.2, leader: 32, compactLeader: 20, cueMargin: 28, windOffset: 23, arrowScale: 1.72,
+      lineWidth: 1.4, darkThreshold: 4, minTicks: 1,
       aimRadius: 9, firstClimb: 4.8, coast: 0.32,
     },
   };

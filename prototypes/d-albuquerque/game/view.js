@@ -107,6 +107,7 @@
   // Kulisse (Himmel, Berge, Stadt, Bäume, Vordergrund) kommt aus der Szene: game/scene.js
   let scene = null;
   V.setScene = (sc) => { scene = sc; };
+  V.horizon = () => scene.horizon;
   const S = HB.abq.sim, ink = '#201719';
   function stroke(c, color, width, ...pts) {
     c.strokeStyle=color; c.lineWidth=width; c.beginPath(); c.moveTo(pts[0],pts[1]);
@@ -309,10 +310,15 @@
       stroke(c,A.rim,2,-7,-3,-5,0,7,0);
       stroke(c,ink,.7,-6,.8,6,.8);stroke(c,ink,1.6,-3,-2,2,0,-3,3);c.restore();
     }
-    if(g.phase==='scout')for(const p of g.pibals){
-      drawLine(c,p.trail,W,H,{color:A.rim,width:1.2,dash:[1,5],alpha:.8});
+    if(!g.replay && g.phase!=='done') for(const p of g.pibals){
+      // Beim Start läuft die Messung weiter. Die Spur verschwindet nach der höchsten Messschicht.
+      const above = p.alt - S.BANDS*S.BAND;
+      const fade = 1 - ease(above/(T.start.probeSpeed*g.L.timeScale*T.start.trailFade));
+      if(fade<=0)continue;
+      drawLine(c,p.trail,W,H,{color:A.rim,width:1.2,dash:[1,5],alpha:T.start.trailOpacity*fade});
       const x=sx(p.x,1,W), y=sy(p.alt,1,H);
-      stroke(c,ink,.7,x,y,x+1,y+11); ellipse(c,x,y,4.2,5.1,'#ffffef');
+      c.save(); c.globalAlpha=fade;
+      stroke(c,ink,.7,x,y,x+1,y+11); ellipse(c,x,y,4.2,5.1,'#ffffef'); c.restore();
     }
     for(const bag of g.drops) {
       c.save(); c.translate(sx(bag.x,1,W),sy(bag.alt,1,H)); c.rotate(bag.landed?1.4:bag.spin);

@@ -90,3 +90,11 @@ Ein leerer Kombi unter dem Mast. Mit dem Schlüssel am Korb blinken die Scheinwe
 Der Klang besteht aus wenigen gestimmten Schwebungen mit verschieden langen Pausen. Die Windrichtung am Korb wechselt den Tonvorrat. Ein tiefer Ton reagiert auf die Nähe von Leitungen, Flugzeug und Boden. Q schaltet den Ton stumm. Der Browserlauf prüft den Schalter, die Aufnahmen sind stumm.
 
 [Vorher](10-vorher.webp) · [Nachher](10-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50358646938)
+
+## 11 · Die Kurve noch einmal lesen
+
+Der Rückzoom endet auf der vollständigen Flugspur. L zeichnet sie im selben Bild aus den Messpunkten der letzten Fahrt viermal schneller nach. Leertaste hält an. Links und rechts springen zu Ereignissen, darunter dem ersten Steigen nach Brennschluss und dem Wechsel des Windes. Im Flug und in der Wiederholung blendet H die Instrumente aus. Keine Zeitleiste.
+
+Die zwölf Eingabeflüge testen zusätzlich, dass die Aufzeichnung Zeitpunkt und Zustand des Abwurfs festhält, dass ein Sprung vor und zurück denselben Messpunkt findet und dass das Ergebnis erhalten bleibt. Der Browser prüft Start per Berührung, Pause, Sprünge, Rückkehr und Abbruch.
+
+[Vorher](11-vorher.webp) · [Nachher](11-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50359117525)

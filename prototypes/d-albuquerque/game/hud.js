@@ -30,8 +30,10 @@
     c.save();
     c.shadowColor='#081025ed'; c.shadowBlur=3;
     c.lineWidth=1; c.strokeStyle=c.fillStyle=white;
-    c.globalAlpha=.52; line(c,x,y-h,x,y);
-    for(let i=0;i<=S.BANDS;i++) {
+    const levels = Math.min(S.BANDS, Math.max(C.minTicks, Object.keys(g.known).length,
+      Math.ceil(b.altitude/S.BAND),trim && g.phase==='fly'?Math.ceil(trim.target/S.BAND):0));
+    c.globalAlpha=.52; line(c,x,y-levels*step,x,y);
+    for(let i=0;i<=levels;i++) {
       const row=y-i*step;
       c.globalAlpha=.7; line(c,x,row,x+(i%4?4:9),row);
       if(g.known[i]==null || Math.abs(row-step/2-pos)<step*.65)continue;
@@ -66,8 +68,11 @@
     const b=g.st.balloon, [x,y]=V.toScreen(b.x,b.altitude,W,H);
     const scale=V.playerScale(g,W,H), u=S.windAt(g,b.x,b.altitude);
     // Zwei unabhängige Messungen. Der Korb kann bei der Umkehr noch gegen den örtlichen Wind treiben.
-    c.save(); c.strokeStyle=white; c.lineWidth=1.4; c.shadowColor='#071228'; c.shadowBlur=3;
-    wind(c,x+(Math.sign(u)||1)*(scale*8+23),y-scale*9,u,C.windWidth*1.72);
+    const onSalt=y-scale*9>V.horizon()+C.darkThreshold;
+    c.save(); c.strokeStyle=onSalt?ink:white; c.lineWidth=C.lineWidth;
+    c.shadowColor=onSalt?white:'#071228'; c.shadowBlur=3;
+    wind(c,x+(Math.sign(u)||1)*(scale*8+C.windOffset),y-scale*9,u,C.windWidth*C.arrowScale);
+    c.strokeStyle=white; c.shadowColor='#071228';
     if(Math.abs(b.vy)>C.verticalDeadband) {
       const len=C.liftScale*(.6+Math.min(1,Math.abs(b.vy)/C.verticalMax));
       arrow(c,x,y-24*scale-7-(b.vy<0?len:0),0,-Math.sign(b.vy)*len,4.5);
@@ -87,7 +92,7 @@
     if(onScreen && Math.abs(px-bx)<V.playerScale(g,W,H)*9+14 && by>=py-7)return;
     const label=!g.marker?'Abwurf':g.key?'Landung':'Schlüssel';
     c.save(); c.textAlign='center'; c.font='500 '+(small?12:14)+'px'+font;
-    const light=py<H*.645;
+    const light=(onScreen?py-8:Math.min(H*.68,py))<V.horizon();
     c.strokeStyle=c.fillStyle=light?white:ink; c.lineWidth=1.2;
     c.shadowColor=light?'#061531':'#ffedd2';c.shadowBlur=3;
     if(!onScreen) {
@@ -122,6 +127,7 @@
   }
   function draw(c,g,W,H,V,aim,trim,details) {
     if(g.phase==='done')return;
+    if(g.replay) { motion(c,g,W,H,V); return; }
     c.save(); c.textBaseline='middle'; c.textAlign='left';
     ladder(c,g,W,H,trim,details);
     if(g.phase==='fly')motion(c,g,W,H,V);

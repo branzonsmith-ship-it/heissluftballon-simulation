@@ -209,6 +209,7 @@
     const layers=[[.98,far],[def.grove,architecture],[def.salt,lake],[0,plain]];
     if (core) for (const [depth,paint] of layers) core.addPainter(depth,api=>{project=api.toScreen;paint();});
     return {
+      get horizon() { return horizon; },
       setCamera(x,h,k) { X=x; alt=h; Z=k; core?.setCamera(x,h,k); },
       update(dt) { core?.update(dt); },
       draw(w, h) {

@@ -187,13 +187,14 @@
     if (!r.soft) return r.sandbagsLeft ?
       'Beim nächsten Anflug einen Sandsack abwerfen, sobald der Korb sinkt.' :
       'Heb dir einen Sandsack auf. Er bremst den Fall beim Landeanflug.';
-    return trim ? 'T schaltet vor dem Start auf Handflug.' : '';
+    return '';
   }
 
   function showResult() {
     const r = g.result, el = $('result');
     const marker = r.marker == null ? 'kein Abwurf' : metres(r.marker) + ' vom Kreuz';
     const landing = r.reason === 'landed' ? metres(r.x) + ' vom Start' : 'außerhalb des Felds';
+    const touchdown = r.speed == null ? '' : '　·　' + (r.soft ? 'sanft' : 'hart') + ' mit ' + r.speed.toFixed(2).replace('.', ',') + ' m/s';
     const ending = {
       river: 'Tiefgang statt Auftrieb.',
       strom: 'Der Strom ist weg.',
@@ -207,7 +208,7 @@
       !r.soft ? 'Die Bodenprobe ist abgeschlossen.' : r.stars + ' von 3 Zielen');
     el.innerHTML = `<div class="report">
         <p class="lead">${status}</p>
-        <p class="facts">${marker}　·　${r.key ? 'Schlüssel an Bord' : 'Schlüssel am Mast'}　·　${landing}</p>
+        <p class="facts">${marker}　·　${r.key ? 'Schlüssel an Bord' : 'Schlüssel am Mast'}　·　${landing}${touchdown}</p>
         <p>${tip(r)}</p>
       </div>
       <div class="tools"><button id="b-again"><kbd>R</kbd>Nochmal</button><button id="b-replay"><kbd>L</kbd>Wiederholung</button><button id="b-demo"><kbd>A</kbd>Vorführung</button></div>`;
@@ -242,7 +243,7 @@
       else if (messageTime > 0) note = message;
       else if (g.phaseT < T.cue.firstClimb) {
         if (b.onGround) note = 'Zuerst wird die Luft warm.';
-        else if (!g.ctl.burner && b.vy > T.cue.coast) note = 'Brenner aus. Der Ballon steigt weiter.';
+        else if (b.vy > T.cue.coast && archive.cut) note = 'Nach dem Heizstoß steigt der Ballon weiter.';
       }
       else if (aim && !g.marker) note = 'Der Ring zeigt den Aufschlag.';
       else if (!trim && g.marker?.landed && !g.key && wind < 0 && b.x < 0) note = 'Oben weht der Wind zurück.';
@@ -294,6 +295,7 @@
     V.respond(p, step);
     V.updateCamera({...g, phaseT: T.camera.reveal + T.camera.pullback}, W, H, dt);
     V.draw(ctx, p, W, H, step);
+    if (!quiet) HB.abq.hud.draw(ctx, p, W, H, V);
     const hear = !player.paused && focused && !p.trimming;
     AU.loops(hear && p.ctl.burner, hear && p.ctl.vent, 0);
     AU.sky(player.paused ? g : p);

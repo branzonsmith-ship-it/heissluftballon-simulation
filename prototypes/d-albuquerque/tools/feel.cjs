@@ -52,7 +52,9 @@ fs.mkdirSync(out, { recursive: true });
     await advance(80);
     await snap('start');
     await k.press('p');
-    await advance(3200);
+    await advance(1250);
+    await snap('probe');
+    await advance(1950);
     await snap('pilot');
     await k.down('Space');
     await advance(320);
@@ -242,6 +244,54 @@ fs.mkdirSync(out, { recursive: true });
       console.log('Einzeldatei mit echtem Wind, ohne weitere Netzabrufe abgehoben');
       await packed.close();
     }
+    // Einen kurzen Ausschnitt über denselben Audiographen in einen Puffer rechnen.
+    await page.reload();
+    await page.waitForFunction(() => window.HB?.abq?.createWindField(HB.abq.level.windProfile).real, null, {polling:100});
+    const clip = await page.evaluate(async () => {
+      const rate = 24000;
+      const offline = new OfflineAudioContext(2, 8*rate, rate);
+      const Native = window.AudioContext;
+      window.AudioContext = class { constructor() { return offline; } };
+      const {audio,sim,level} = HB.abq;
+      const g = sim.create(level,5);
+      audio.start(); window.AudioContext = Native;
+      sim.launch(g);
+      audio.loops(true,false,0);
+      audio.sky(g);
+      const events = [
+        [.21, () => audio.sky(g)],
+        [1.22, () => audio.loops(false,false,0)],
+        [3.8, () => audio.blip('sandbag')],
+        [5.1, () => audio.blip('key')],
+        [6.8, () => audio.loops(false,true,0)],
+        [7.3, () => audio.loops(false,false,0)],
+      ];
+      for (const [t,fn] of events) offline.suspend(t).then(() => { fn(); offline.resume(); });
+      const rendered = await offline.startRendering();
+      const l = rendered.getChannelData(0), r = rendered.getChannelData(1);
+      const pcm = new Int16Array(l.length);
+      let peak=0, sustained=0;
+      for(let i=0;i<l.length;i++) {
+        const sample=(l[i]+r[i])*.5;
+        peak=Math.max(peak,Math.abs(l[i]),Math.abs(r[i]));
+        if(i>2*rate && i<3.6*rate)sustained=Math.max(sustained,Math.abs(sample));
+        pcm[i]=Math.round(32767*sample);
+      }
+      let bytes='';
+      for(const b of new Uint8Array(pcm.buffer))bytes+=String.fromCharCode(b);
+      return {rate,peak,sustained,pcm:btoa(bytes)};
+    });
+    if (!(clip.peak<1 && clip.peak>.01 && clip.sustained>.005)) throw Error('Audiopegel');
+    console.log('RESULT Audio', clip.peak, clip.sustained);
+    const pcm = Buffer.from(clip.pcm,'base64');
+    const header=Buffer.alloc(44);
+    header.write('RIFF',0); header.writeUInt32LE(pcm.length+36,4); header.write('WAVEfmt ',8);
+    header.writeUInt32LE(16,16); header.writeUInt16LE(1,20); header.writeUInt16LE(1,22);
+    header.writeUInt32LE(clip.rate,24); header.writeUInt32LE(clip.rate*2,28);
+    header.writeUInt16LE(2,32); header.writeUInt16LE(16,34); header.write('data',36); header.writeUInt32LE(pcm.length,40);
+    const wav=Buffer.concat([header,pcm]);
+    fs.writeFileSync(out+'/klang.wav',wav);
+    if(process.env.PRINT_FRAMES)for(const data of wav.toString('base64').match(/.{1,4096}/g)) console.log('sound-clip '+data);
     if (errors.length) throw Error(errors.join('\n'));
   } finally { await b.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });
