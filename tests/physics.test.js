@@ -77,5 +77,7 @@ test('Zufällige Eingaben über 20 Minuten: keine NaN, Temperatur in Grenzen', (
   }
 });
 
+require('./validation.test.js').registerValidationTests(test);
+
 if (failed) { console.log(`\n${failed} Test(s) fehlgeschlagen`); process.exit(1); }
 console.log('\nAlle Tests bestanden.');
