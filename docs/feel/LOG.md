@@ -167,9 +167,9 @@ Beide Tonproben enthalten dieselbe Folge aus Brenner, freier Fahrt, Sandsack, Sc
 
 [Vorher](19-vorher.webp) · [Nachher](19-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50368143060)
 
-## Aktueller Stand
+## Stand nach Schritt 19
 
-Im letzten Browserlauf gelangen alle drei Stationen und der Rundflug. Der programmierte Pilot drückte nach jedem sichtbaren Signal mit Verzögerung die entsprechende Taste. Der Marker lag 10,4 m vom Kreuz entfernt, der Korb landete nach 73,6 s mit 2,43 m/s und zwei verbliebenen Säcken 7,2 m von der Startmitte. Der Browser prüfte auch den Wechsel aus dem Freiflug in den Rundflug, eigene Tondateien und die gepackte HTML-Datei bei gesperrten Folgeabrufen.
+Im Browserlauf gelangen alle drei Stationen und der Rundflug. Der programmierte Pilot drückte nach jedem sichtbaren Signal mit Verzögerung die entsprechende Taste. Der Marker lag 10,4 m vom Kreuz entfernt, der Korb landete nach 73,6 s mit 2,43 m/s und zwei verbliebenen Säcken 7,2 m von der Startmitte. Der Browser prüfte auch den Wechsel aus dem Freiflug in den Rundflug, eigene Tondateien und die gepackte HTML-Datei bei gesperrten Folgeabrufen.
 
 Alle 16 simulierten Rundflüge mit verschiedenen Reaktionszeiten, Windmodellen und Beladungen trafen die drei Ziele in 66,2 bis 77,6 s. Das sind keine Erfolgsquoten von Neulingen. Im nächsten Spieltest nach zehn Sekunden das erste Ziel zeigen lassen. Danach beobachten, ob der zweite Flug eine bewusste Windumkehr enthält und ob beim fünften Flug noch ein Sack für die Landung übrig ist.
 
@@ -206,3 +206,15 @@ Eine räumliche Hülle mit Tiefenpuffer ersetzt die flache Textur. Ihr Grundvolu
 Die Sonde trägt eine Schicht erst beim Austritt in die Leiter ein. Sie misst die horizontale Verschiebung geteilt durch die verstrichene Simulationszeit. Eine weitere Sonde kann den Messwert erneuern. I zeigt vor dem Start die jüngste Drift und das erste Band mit deutlicher Gegenströmung. Die Methode greift das [Prinzip der Windbestimmung aus Ballonpositionen](https://www.weather.gov/epz/upperair) auf. Eine Aufstiegsgeschwindigkeit von 7 m/s relativ zur Luft ist hier eine Modellannahme. Die Strömung über dem Tal ist ein handgebautes Beispiel der [morgendlichen Box](https://www.weather.gov/abq/clifeatures_balloonfiesta).
 
 [Vorher](23-vorher.webp) · [Nachher](23-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50372823116)
+
+## 24 · Der erste Heizstoß zählt
+
+Das Kreuz liegt von Anfang an im Tal. Auf schmalen Bildschirmen zeigt ein kleines rotes Kreuz am Bildrand die Richtung. Der erste Heizstoß beginnt die Wertungsfahrt. Die drei einzelnen Versuche lassen sich weiterhin über F wählen. Der letzte Hinweis erscheint nur mit Höhenhilfe, solange der Korb nach dem Schlüsselfang mit einem Sack an Bord deutlich sinkt. Wer schon gebremst hat, sieht keine zweite Aufforderung.
+
+[Vorher](24-vorher.webp) · [Nachher](24-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50373211472)
+
+## Stand nach Schritt 24
+
+Im Browser genügte ein Tastendruck je Hinweis. Die Verzögerung bis zum Druck war vorgegeben, auch beim Bremsen. Der Marker lag 10,4 m vom Kreuz entfernt. Nach 73,6 s mit Schlüssel und zwei übrigen Säcken setzte der Korb 6,5 m von der Startmitte mit 2,44 m/s auf. Der Browser prüfte die freiwilligen Übungen, die Wiederholung, die Touchsteuerung, den Freiflug mit Profilwechsel, eigene Geräusche und den Start der Einzeldatei ohne weitere Netzabrufe.
+
+Die 16 simulierten Rundflüge mit verschiedenen Reaktionszeiten, Zuladungen und Windmodellen trafen alle drei Ziele in 66,2 bis 77,6 s. Das sagt wenig darüber aus, ob jemand beim ersten Mal das Kreuz richtig deutet. Beim nächsten Test nach zehn Sekunden das erste Ziel zeigen lassen. Den zweiten Flug ohne Zuruf beobachten und beim fünften fragen, wann der Wind kippt und wann der Korb umkehrt.
