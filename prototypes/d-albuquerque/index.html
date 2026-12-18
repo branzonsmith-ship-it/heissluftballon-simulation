@@ -85,6 +85,10 @@
     #flights section button {padding:0}
     #flights output {color:#ffd27c}
     #free {font-size:18px}
+    #mix label span {color:#bacadf}
+    #mix button {font-size:13px; margin-right:12px}
+    #sound-clear {color:#d5dfe8}
+    #flights #mix {min-width:215px}
     #flights :is(button,input,label,select) {touch-action:manipulation}
     @media(max-width:700px){#flights .sheet {flex-direction:column; gap:26px} #flights section{width:100%}}
   </style>
@@ -135,6 +139,18 @@
         <p>Optional Windprofil oder Open-Meteo-JSON in m/s und ein Querformat laden.</p>
         <output id="import-status"></output>
         <button id="free">Freiflug starten →</button>
+      </section>
+      <section id="mix">
+        <h2>Eigener Ton</h2>
+        <label>Musik　<span id="name-music">…</span><input id="in-music" type="file" accept="audio/*"></label>
+        <label>Brenner　<span id="name-burner">…</span><input id="in-burner" type="file" accept="audio/*"></label>
+        <label>Ventil　<span id="name-vent">…</span><input id="in-vent" type="file" accept="audio/*"></label>
+        <label>Sandsack　<span id="name-drop">…</span><input id="in-drop" type="file" accept="audio/*"></label>
+        <label>Landung　<span id="name-landing">…</span><input id="in-landing" type="file" accept="audio/*"></label>
+        <p>Die Musik setzt im oberen Wind ein. Musik, Brenner und Ventil laufen als Schleife.</p>
+        <button id="audition" disabled>Anhören</button>
+        <button id="sound-clear">Tondateien entfernen</button>
+        <output id="sound-status"></output>
       </section>
     </div>
   </div>

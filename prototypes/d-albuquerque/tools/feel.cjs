@@ -345,6 +345,36 @@ fs.mkdirSync(out, { recursive: true });
     const wav=Buffer.concat([header,pcm]);
     fs.writeFileSync(out+'/klang.wav',wav);
     if(process.env.PRINT_FRAMES)for(const data of wav.toString('base64').match(/.{1,4096}/g)) console.log('sound-clip '+data);
+    // Die Testdatei läuft durch denselben Dateidialog wie eine eigene Aufnahme.
+    await page.reload();
+    await page.waitForFunction(()=>window.HB?.abq?.profiles,null,{polling:100});
+    await page.evaluate(()=>{
+      const begin=AudioBufferSourceNode.prototype.start;
+      window.samples=0;
+      AudioBufferSourceNode.prototype.start=function(...args){
+        if(this.loop && Math.abs(this.buffer.duration-8)<.001)window.samples++;
+        return begin.apply(this,args);
+      };
+      window.advance(80);
+    });
+    await k.press('4'); await k.press('f');
+    await snap('mix');
+    for(const slot of ['music','burner']) {
+      const file=slot+'.wav';
+      await page.locator('#in-'+slot).setInputFiles({name:file,mimeType:'audio/wav',buffer:wav});
+      await page.waitForFunction(slot=>document.getElementById('name-'+slot).textContent===slot+'.wav',slot,{polling:50,timeout:6000});
+    }
+    await tap('audition'); await snap('listen');
+    if(await page.evaluate(()=>window.samples)!==1)throw Error('Vorhören');
+    await k.press('Escape');
+    await k.press('Space');await advance(4900);
+    if(await page.evaluate(()=>window.samples)!==2)throw Error('Eigener Brenner oder vorzeitige Musik');
+    await k.press('ArrowUp');await advance(10800);
+    // Ein zweiter kurzer Brennerstoß und der Musikeinsatz über dem Gegenwind.
+    if(await page.evaluate(()=>window.samples)!==4)throw Error('Musikeinsatz '+await page.evaluate(()=>window.samples));
+    await k.press('f');await tap('sound-clear');
+    if(!await page.locator('#audition').isDisabled())throw Error('Eigene Tondateien entfernen');
+    console.log('RESULT Musik und Brenner gesondert geladen, im Flug ausgelöst und entfernt');
     if (errors.length) throw Error(errors.join('\n'));
   } finally { await b.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

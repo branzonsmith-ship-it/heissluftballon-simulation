@@ -23,6 +23,7 @@
     $('sound').setAttribute('aria-label', muted ? 'Ton einschalten' : 'Stummschalten');
   }
   $('sound').onclick = toggleSound;
+  AU.bind();
   document.documentElement.style.setProperty('--fade', E.fade + 's');
   let W = 0, H = 0, g, keys = {}, pad = { burn: false, vent: false }, ap = null;
 
@@ -34,6 +35,7 @@
   let exercise=null, route=Lessons.entry(), menu=false;
   function showMenu(open) {
     menu=open;
+    AU.menu(open);
     $('flights').hidden=!open;
     $('menu').setAttribute('aria-expanded',open);
     if(open) {
@@ -91,6 +93,7 @@
 
   function newGame(auto) {
     if(auto)route='box';
+    AU.reset();
     archive = Replay.create(); player = null; $('playback').hidden = true; setQuiet(false);
     AU.loops(false, false, 0);
     ignition = pulse = messageTime = 0; keys = {}; pad.burn = pad.vent = false;
@@ -147,6 +150,7 @@
   $('b-survey').onclick=readWind;
   function ignite() {
     S.launch(g);
+    if(g.scan)g.scan.age=Math.max(g.scan.age,T.survey.hold-T.survey.fade);
     $('assist').hidden = true;
     messageTime=0;
     ignition = T.start.impulse;

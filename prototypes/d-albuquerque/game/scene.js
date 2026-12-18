@@ -174,7 +174,7 @@
       const p=project(0,0,depth), step=p.k*spacing;
       const y=horizon+1;
       for(let i=Math.floor(-p.x/step)-2;p.x+i*step<W+2*step;i++){
-        const rand=P.rng(def.trunkSeed+i*139);
+        const rand=P.rng(def.trunkSeed+Math.imul(i,0x9e3779b9)+Math.round(depth*65535));
         if(rand()<def.breaks)continue;
         const x=p.x+(i+rand()*.87)*step;
         const h=p.k*maxH*(.15+.85*rand()**1.8);

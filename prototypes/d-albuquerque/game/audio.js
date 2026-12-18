@@ -1,113 +1,182 @@
-// Klang mit WebAudio, ohne Dateien. Brenner = gefiltertes Rauschen.
-(function (HB) {
+// Luft, Gas, Stoff, Metall. Die Richtung der Luft öffnet beim Rückweg einmal die Musik.
+(function(HB) {
   'use strict';
-  const T = HB.abq.tune.sound;
-  let firing = false, venting = false, muted = false, audible = true;
-  let nextNote = 0, phrase = 0, high, airGain, dangerGain, bed;
-  let ac = null, master, noise, burnGain, ventGain, planeOsc, planeGain;
-  function noiseBuffer() {
-    const b = ac.createBuffer(1, ac.sampleRate * T.buffer, ac.sampleRate), d = b.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    return b;
+  const cfg=HB.abq.tune, T=cfg.sound, $=id=>document.getElementById(id);
+  const files={}, live={}, native={}, pending={};
+  let ac, master, noise, pan, muted=false, focused=true;
+  let firing=false, venting=false, played=false, preview=null, paused=false, cursor=0;
+  function gain(out,level=0) {
+    const node=ac.createGain();
+    node.gain.value=level;
+    node.connect(out);
+    return node;
   }
-  function loopNoise(filterType, freq, q) {
-    const src = ac.createBufferSource(); src.buffer = noise; src.loop = true;
-    const f = ac.createBiquadFilter(); f.type = filterType; f.frequency.value = freq; f.Q.value = q;
-    const g = ac.createGain(); g.gain.value = 0;
-    src.connect(f).connect(g).connect(master); src.start();
-    return g;
+  function aim(node,level,tau) {
+    node.gain.setTargetAtTime(level,ac.currentTime,tau);
   }
-  // Tonhöhen wechseln mit der Windrichtung. Unterschiedliche Pausen und Schwebungen
-  // lassen die Akkorde ineinanderlaufen. Alle Zeiten folgen der Audio-Uhr.
-  function bloom(t, hz, duration, pan) {
-    const M = T.air, port = ac.createStereoPanner?.();
-    if (port) { port.pan.value = pan; port.connect(bed); }
-    for (const [ratio, weight] of [[1,1],[1+M.detune,M.swell],[2,M.partial]]) {
-      const o = ac.createOscillator(), envelope = ac.createGain();
-      const peak = M.level * weight, end = t + duration;
-      o.frequency.value = hz * ratio;
-      envelope.gain.setValueAtTime(0,t);
-      envelope.gain.linearRampToValueAtTime(peak,t + duration*M.sustain);
-      envelope.gain.exponentialRampToValueAtTime(T.floor,end);
-      envelope.gain.linearRampToValueAtTime(0,end+T.tail);
-      o.connect(envelope).connect(port || bed);
-      o.start(t); o.stop(end+T.tail);
+  function volume() { if(ac)aim(master,muted||!focused?0:T.master,T.tail); }
+  function filtered(freq,q,loop=false,type='bandpass',target=master) {
+    const src=ac.createBufferSource(), tone=ac.createBiquadFilter(), level=gain(target);
+    src.buffer=noise;src.loop=loop;
+    tone.type=type;tone.frequency.value=freq;tone.Q.value=q;
+    src.connect(tone).connect(level);
+    return {src,level};
+  }
+  function bed(id,def,type,target) {
+    const {src,level}=filtered(def.hz,def.q,true,type,target);
+    native[id]=level;src.start(0,Math.random()*noise.duration);
+  }
+  function stop(take,fade=T.tail) {
+    if(!take || take.stopped)return;
+    const t=ac.currentTime;
+    take.stopped=true;
+    take.level.gain.cancelScheduledValues(t);
+    aim(take.level,0,fade);
+    take.src.stop(t+fade*6);
+  }
+  function play(slot,loop,fade,offset=0) {
+    const buffer=files[slot];
+    if(!ac || !buffer)return null;
+    const src=ac.createBufferSource(), level=gain(master);
+    src.buffer=buffer;src.loop=loop;src.connect(level);
+    const start=ac.currentTime;
+    src.start(start,offset%buffer.duration);
+    aim(level,T.samples[slot],fade);
+    return {src,level,start,offset};
+  }
+  function stopMusic(resume) {
+    const take=live.music;
+    if(take) {
+      cursor=resume?take.offset+ac.currentTime-take.start:0;
+      stop(take,resume?T.music.preview:T.music.exit);
+      live.music=null;
+    } else if(!resume)cursor=0;
+  }
+  function effect(slot,id,active,was,settings,click) {
+    if(active && !was) {
+      if(files[slot])live[slot]=play(slot,true,settings.on);
+      else A.blip(click);
     }
+    if(!active && was) {stop(live[slot],settings.off);live[slot]=null;}
+    const amount=settings.gain+Math.random()*(settings.flutter||0);
+    aim(native[id],active&&!files[slot]?amount:0,active?settings.on:settings.off);
   }
-  function volume() {
-    if (ac) master.gain.setTargetAtTime(muted || !audible ? 0 : T.master, ac.currentTime, T.tail);
+  function endPreview() {
+    stop(preview,T.music.preview);
+    preview=null;
+    $('audition').textContent='Anhören';
   }
-  const A = {
-    mute() { muted = !muted; volume(); return muted; },
-    focus(yes) { audible = yes; volume(); },
-    sky(g) {
-      if (!ac || !audible || muted) return;
-      const M = T.air, b = g.st.balloon, now = ac.currentTime;
-      const inAir = g.phase === 'fly';
-      const u = HB.abq.sim.windAt(g,b.x,b.altitude);
-      const above = Math.abs(u) < HB.abq.tune.wind.calm ? high : u > 0;
-      const stopped = g.phase === 'done';
-      if (inAir && high !== undefined && above !== high) nextNote = now;
-      high = above;
-      bed.gain.setTargetAtTime(stopped?0:1,now,stopped?M.fade:M.swell);
-      const drift = Math.min(1,Math.abs(u)/HB.abq.tune.wind.fullArrow);
-      airGain.gain.setTargetAtTime(stopped?0:M.breath*drift,now,M.swell);
-      dangerGain.gain.setTargetAtTime(inAir?M.danger*g.tension:0,now,M.soft);
-      if (stopped || now < nextNote) return;
-      const pitches = high ? M.high : M.low;
-      const interval = M.intervals[phrase%M.intervals.length];
-      bloom(now,pitches[phrase%pitches.length],interval+M.lift,Math.sign(u)*M.spread);
-      nextNote = now + interval;
-      phrase++;
+  const A={
+    mute(){muted=!muted;volume();return muted;},
+    focus(on){focused=on;volume();},
+    reset(){stopMusic(false);played=false;endPreview();},
+    menu(open) {
+      paused=open;
+      if(open) {
+        stopMusic(true);
+        if(ac)aim(native.air,0,T.air.swell);
+      } else {
+        endPreview();
+        if(played)live.music=play('music',true,T.music.preview,cursor);
+      }
     },
     start() {
-      if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
-      const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
-      ac = new C(); master = ac.createGain(); master.gain.value = muted || !audible ? 0 : T.master; master.connect(ac.destination);
-      noise = noiseBuffer();
-      bed = ac.createGain(); bed.connect(master);
-      nextNote = ac.currentTime + T.air.first;
-      airGain = loopNoise('bandpass', T.air.rumbleHz, T.fire.q);
-      dangerGain = ac.createGain(); dangerGain.gain.value = 0;
-      const pressure = ac.createOscillator(); pressure.frequency.value = T.air.swellHz;
-      pressure.connect(dangerGain).connect(master); pressure.start();
-      burnGain = loopNoise('lowpass', T.fire.hz, T.fire.q);
-      ventGain = loopNoise('highpass', T.gas.hz, T.gas.q);
-      planeOsc = ac.createOscillator(); planeOsc.type = 'sawtooth'; planeOsc.frequency.value = T.plane.minHz;
-      const pf = ac.createBiquadFilter(); pf.type = 'lowpass'; pf.frequency.value = T.plane.cutoff;
-      planeGain = ac.createGain(); planeGain.gain.value = 0;
-      planeOsc.connect(pf).connect(planeGain).connect(master); planeOsc.start();
+      if(ac) { if(ac.state==='suspended')ac.resume();return; }
+      const C=window.AudioContext||window.webkitAudioContext;
+      if(!C)return;
+      ac=new C();master=gain(ac.destination,muted||!focused?0:T.master);
+      noise=ac.createBuffer(1,ac.sampleRate*T.buffer,ac.sampleRate);
+      const samples=noise.getChannelData(0);
+      for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+      pan=ac.createStereoPanner?.();
+      if(pan)pan.connect(master);
+      bed('air',T.air,'bandpass',pan||master);
+      bed('fire',T.fire,'lowpass');
+      bed('gas',T.gas,'bandpass');
+      bed('plane',T.plane,'bandpass');
     },
-    loops(burn, vent, plane) {
-      if (!ac) return;
-      const t = ac.currentTime;
-      if (burn && !firing) A.blip('spark');
-      if (vent && !venting) A.blip('release');
-      firing = burn; venting = vent;
-      const { fire, gas, plane: air } = T;
-      burnGain.gain.setTargetAtTime(burn ? fire.gain + Math.random() * fire.flutter : 0, t, burn ? fire.on : fire.off);
-      ventGain.gain.setTargetAtTime(vent ? gas.gain : 0, t, vent ? gas.on : gas.off);
-      planeGain.gain.setTargetAtTime(plane * air.gain, t, air.slew);
-      planeOsc.frequency.setTargetAtTime(air.minHz + plane * air.sweep, t, air.slew);
+    sky(g) {
+      if(!ac || paused)return;
+      const b=g.st.balloon,u=HB.abq.sim.windAt(g,b.x,b.altitude);
+      const drift=Math.min(1,Math.abs(u)/cfg.wind.fullArrow);
+      const intensity=g.phase==='fly'?g.tension||0:0;
+      const M=T.air;
+      aim(native.air,g.phase==='done'?0:M.breath*drift+M.danger*intensity,M.swell);
+      pan?.pan.setTargetAtTime(Math.sign(u)*drift*M.spread,ac.currentTime,M.swell);
+      if(g.phase==='done') {
+        stopMusic(false);played=false;
+        return;
+      }
+      if(!files.music || played || g.L.lesson || g.phase!=='fly')return;
+      if(b.altitude<cfg.trim.windChange || (!g.L.free && u<cfg.wind.calm))return;
+      played=true;
+      live.music=play('music',true,T.music.enter);
+    },
+    loops(burn,vent,plane) {
+      if(!ac)return;
+      effect('burner','fire',burn,firing,T.fire,'spark');
+      effect('vent','gas',vent,venting,T.gas,'release');
+      aim(native.plane,plane*T.plane.gain,T.plane.slew);
+      firing=burn;venting=vent;
     },
     blip(kind) {
-      if (!ac) return;
-      const t = ac.currentTime;
-      const tone = (f0, f1, dur, type, vol, delay) => {
-        const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'sine';
-        o.frequency.setValueAtTime(f0, t + (delay || 0)); o.frequency.exponentialRampToValueAtTime(f1, t + (delay || 0) + dur);
-        g.gain.setValueAtTime(vol, t + (delay || 0)); g.gain.exponentialRampToValueAtTime(T.floor, t + (delay || 0) + dur);
-        o.connect(g).connect(master); o.start(t + (delay || 0)); o.stop(t + (delay || 0) + dur + T.tail);
+      if(!ac)return;
+      const slot=kind==='sandbag'?'drop':kind==='bump'?'landing':null;
+      if(slot && files[slot]) {
+        stop(live[slot]);
+        live[slot]=play(slot,false,T.attack);
+        return;
+      }
+      for(const [hz,duration,peak,lag,q] of T.hits[kind]||[]) {
+        const {src,level}=filtered(hz,q);
+        const t=ac.currentTime+lag;
+        level.gain.setValueAtTime(0,t);
+        level.gain.linearRampToValueAtTime(peak,t+T.attack);
+        level.gain.exponentialRampToValueAtTime(T.floor,t+duration);
+        src.start(t,Math.random()*(noise.duration-duration-T.tail));
+        src.stop(t+duration+T.tail);
+      }
+    },
+    bind() {
+      const status=$('sound-status'), slots=Object.keys(T.samples);
+      for(const slot of slots) {
+        const input=$('in-'+slot);
+        input.onchange=async()=>{
+          const file=input.files[0];if(!file)return;
+          A.start();
+          input.value='';
+          const ticket=pending[slot]=Symbol();
+          try {
+            if(!ac)throw Error('Web Audio fehlt.');
+            if(file.size>T.maxMB*1024*1024)throw Error('Maximal '+T.maxMB+' MB pro Datei.');
+            const audio=await ac.decodeAudioData(await file.arrayBuffer());
+            if(pending[slot]!==ticket)return;
+            if(slot==='music') {endPreview();stopMusic(false);played=false;}
+            files[slot]=audio;
+            $('name-'+slot).textContent=file.name;
+            status.textContent='Geladen für diese Sitzung.';
+            $('audition').disabled=!files.music;
+          } catch(err) {
+            if(pending[slot]===ticket)status.textContent='Ton konnte nicht geladen werden. '+err.message;
+          }
+        };
+      }
+      $('audition').onclick=()=>{
+        if(preview)return endPreview();
+        A.start();
+        preview=play('music',true,T.music.preview);
+        $('audition').textContent='Anhalten';
       };
-      const burst = (freq, dur, vol, type) => {
-        const s = ac.createBufferSource(); s.buffer = noise;
-        const f = ac.createBiquadFilter(); f.type = type || 'lowpass'; f.frequency.value = freq;
-        const g = ac.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(T.floor, t + dur);
-        s.connect(f).connect(g).connect(master); s.start(t); s.stop(t + dur + T.tail);
+      $('sound-clear').onclick=()=>{
+        A.reset();
+        for(const slot of slots) {
+          stop(live[slot]);
+          delete live[slot];delete files[slot];delete pending[slot];
+          $('name-'+slot).textContent='…';
+        }
+        $('audition').disabled=true;status.textContent='';
       };
-      for (const note of T.tones[kind] || []) tone(...note);
-      if (T.noise[kind]) burst(...T.noise[kind]);
     },
   };
-  HB.abq.audio = A;
-})(globalThis.HB = globalThis.HB || {});
+  HB.abq.audio=A;
+})(globalThis.HB);

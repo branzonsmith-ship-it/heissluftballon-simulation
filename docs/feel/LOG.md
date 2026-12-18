@@ -140,3 +140,9 @@ Die einzige Planung vor dem Start besteht darin, die Kurve der Sonde zu lesen. D
 Im Freiflug lassen sich Albuquerque, die kalifornische Küste und Kappadokien wählen. Die Kulisse kann ein eigenes Panorama sein. Ein lokales Schichtprofil oder ein stündlicher Open-Meteo-Export in m/s speist das gemeinsame Windmodul. Die Flugphysik nutzt dessen horizontale Komponente. Der Rundflug behält seinen Morgenwind, damit der Rückweg offen bleibt.
 
 [Vorher](17-vorher.webp) · [Nachher](17-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50367340959)
+
+## 18 · Vor dem Start wiegen, nach der Landung vergleichen
+
+G wechselt zwischen einem, zwei und drei Säcken. Das gemeinsame Physikmodul berechnet die nötige Temperatur und die verbleibende Kraft. Wer leichter startet, hat beim Abfangen weniger Reserve. P zeigt die gemessenen Strömungen und beim nächsten Versuch die letzte eigene Fahrt in Gold. Das Flugbuch vergleicht die Aufsetzgeschwindigkeit. Bei 30 Bildern pro Sekunde und 0,8 Sekunden Reaktion gelang der Rundflug mit allen drei Beladungen.
+
+[Vorher](18-vorher.webp) · [Nachher](18-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50367754396)
