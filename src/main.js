@@ -16,18 +16,33 @@
       if (!L || !HB.lessons.isOpen(L.id)) L = HB.lessons.current();
       state = HB.state.createState(JSON.parse(JSON.stringify(L.initial || {})));
       state.lesson = L;
+      if (L.mode === 'course') {
+        const def = HB.courses.get(L.course);
+        state.course = HB.courses.play.init(def);
+        state.params.windLayers = def.wind;
+        state.params.groundTemp = def.groundTemp;
+        state.balloon.x = def.start.x;
+        state.balloon.innerTemp = Math.max(state.balloon.innerTemp, state.params.groundTemp);
+      }
       state.unlocked = JSON.parse(JSON.stringify(L.unlocks));
-      HB.physics.balloon.computeDerived(state);
+      HB.physics.balloon.computeDerived(state, groundUnder());
       L.update(state, [], state.lessonState, 0);
       try { if (location.hash.slice(1) !== L.id) history.replaceState(null, '', '#' + L.id); } catch (e) { /* eingebettete Frames */ }
     },
     reset() { app.loadLesson(state.lesson.id); },
   };
 
+  // Bodenhöhe unter dem Ballon (nur im Parcours ungleich 0)
+  function groundUnder() {
+    return state.course ? HB.courses.play.supportAt(state.course.def, state.balloon.x) : 0;
+  }
+
   app.loadLesson(location.hash.slice(1));
 
   const stage = document.getElementById('stage');
-  const scene = HB.render.createScene(document.getElementById('scene'));
+  const canvas = document.getElementById('scene');
+  const scene = HB.render.createScene(canvas);
+  const courseScene = HB.render.createCourseScene(canvas);
   const panels = [
     HB.ui.createPlate(document.getElementById('plate'), app),
     HB.ui.createControls(document.getElementById('controls'), stage, app),
@@ -39,10 +54,11 @@
     const frameDt = Math.min(MAX_FRAME, (now - last) / 1000);
     last = now;
     let simDt = 0;
-    if (!state.controls.paused) {
+    const halted = state.course && (state.course.crashed || state.course.won);
+    if (!state.controls.paused && !halted) {
       acc += frameDt * state.controls.timeScale;
       while (acc >= PHYSICS_DT) {
-        HB.physics.balloon.step(state, PHYSICS_DT);
+        HB.physics.balloon.step(state, PHYSICS_DT, groundUnder());
         simDt += PHYSICS_DT;
         acc -= PHYSICS_DT;
       }
@@ -53,7 +69,8 @@
     if (st.done && !wasDone) HB.lessons.markMastered(state.lesson.id);
     state.events.length = 0;
 
-    scene.draw(state, frameDt);
+    (state.course ? courseScene : scene).draw(state, frameDt);
+    document.body.classList.toggle('mode-course', !!state.course);
     for (const p of panels) p.update(state, frameDt);
     requestAnimationFrame(frame);
   }

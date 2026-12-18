@@ -11,7 +11,13 @@ HB.lessons.register({
   },
   initial: { params: { windSpeed: 3 }, balloon: { innerTemp: 273.15 + 70 } },
   update(state, events, st) {
-    st.task = 'Fahre, wohin der Wind dich trägt.';
-    st.progress = null;
+    const x = Math.abs(state.balloon.x);
+    st.task = x < 300 ? `Fahre mit dem Wind 300 m weit (jetzt ${Math.round(x)} m).` : 'Frei fahren – oder weiter zum Parcours.';
+    st.progress = Math.min(1, x / 300);
+    if (x >= 300 && !st.done) {
+      st.done = true;
+      st.lesson = 'Seitwärts steuern kann ein Ballon nicht – nur die Höhe wählen. Der Wind macht den Rest. ' +
+        'Auf der nächsten Tafel brauchst du alles zugleich.';
+    }
   },
 });

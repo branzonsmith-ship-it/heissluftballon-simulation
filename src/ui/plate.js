@@ -20,6 +20,11 @@
       <figure class="caption">
         <figcaption><span class="fig">Fig. 1.</span> <span data-ref="caption"></span></figcaption>
       </figure>
+      <div class="seal fail plate-ui" data-ref="fail" hidden>
+        <p class="seal-title">Fehlgeschlagen.</p>
+        <p data-ref="fail-text"></p>
+        <button type="button" data-ref="retry">Noch einmal (R)</button>
+      </div>
       <div class="seal plate-ui" data-ref="seal" hidden>
         <div class="seal-mark" aria-hidden="true">✶</div>
         <p class="seal-title">Gemeistert.</p>
@@ -38,6 +43,7 @@
       const i = HB.lessons.index(app.getState().lesson.id);
       if (list[i + 1]) app.loadLesson(list[i + 1].id);
     });
+    ref(root, 'retry').addEventListener('click', () => app.reset());
     let dismissed = false;
     ref(root, 'stay').addEventListener('click', () => { dismissed = true; ref(root, 'seal').hidden = true; });
 
@@ -71,6 +77,10 @@
       bar.parentElement.hidden = st.progress == null;
       if (st.progress != null) bar.style.width = `${Math.round(st.progress * 100)}%`;
       ref(root, 'caption').textContent = HB.ui.narrate(state);
+
+      const fail = ref(root, 'fail');
+      fail.hidden = !st.failed;
+      if (st.failed) ref(root, 'fail-text').textContent = st.failed;
 
       const seal = ref(root, 'seal');
       if (st.done && !dismissed) {

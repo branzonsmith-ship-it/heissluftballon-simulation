@@ -225,9 +225,10 @@
   }
 
   // ---------- Der Ballon ----------
-  function balloon(ctx, x, basketY, state, inner, outer, dt, clock, showParticles, groundY) {
+  function balloon(ctx, x, basketY, state, inner, outer, dt, clock, showParticles, groundY, size) {
     const b = state.balloon, d = state.derived, c = state.controls;
-    const H = BALLOON_H;
+    const H = size || BALLOON_H;
+    const k = H / BALLOON_H; // Maßstab für Korb, Flamme, Linien
     const R = H * 0.3;
     const cy = basketY - H + R + 4;    // Mittelpunkt der Kuppel
     const neckY = cy + R * 1.7;        // unterer Rand der Hülle
@@ -350,7 +351,7 @@
     }
 
     // Seile, Brennerrahmen, Korb
-    const bw = 34, bh = 24;
+    const bw = 34 * k, bh = 24 * k;
     ctx.strokeStyle = ink(); ctx.lineWidth = 0.9;
     ctx.beginPath();
     ctx.moveTo(x - neckW, neckY); ctx.lineTo(x - bw / 2 + 1, basketY - bh);
@@ -361,14 +362,14 @@
     ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.ellipse(x, neckY, neckW, 3, 0, 0, Math.PI * 2); ctx.stroke();
 
-    if (c.burner) flame(ctx, x, basketY - bh - 4, clock);
+    if (c.burner) flame(ctx, x, basketY - bh - 4 * k, clock, k);
 
     // Menschen
     const n = state.params.passengers;
     for (let i = 0; i < n; i++) {
       const px = x - bw / 2 + ((i + 0.5) * bw) / n;
       ctx.fillStyle = paperC(); ctx.strokeStyle = ink(); ctx.lineWidth = 0.9;
-      ctx.beginPath(); ctx.arc(px, basketY - bh - 4, 3.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(px, basketY - bh - 4 * k, 3.2 * k, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
     // Korb mit Flechtwerk
     const basket = new Path2D();
@@ -383,9 +384,10 @@
     ctx.restore();
   }
 
-  function flame(ctx, x, y, clock) {
+  function flame(ctx, x, y, clock, k) {
+    k = k || 1;
     const f = 0.85 + 0.15 * Math.sin(clock * 37) + 0.08 * Math.sin(clock * 21);
-    const fh = 44 * f;
+    const fh = 44 * f * k;
     const p = new Path2D();
     p.moveTo(x - 7, y);
     p.bezierCurveTo(x - 12, y - fh * 0.4, x - 3, y - fh * 0.6, x + Math.sin(clock * 9) * 3, y - fh);
@@ -455,4 +457,6 @@
   function hash(n) { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
 
   HB.render.createScene = createScene;
+  // Bausteine, die auch der Parcours (src/render/course.js) nutzt
+  HB.render.parts = { sky, cloud, tree, house, balloon, flame, particles, hash, BALLOON_H };
 })(globalThis.HB = globalThis.HB || {});

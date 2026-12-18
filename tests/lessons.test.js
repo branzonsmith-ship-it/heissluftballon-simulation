@@ -15,27 +15,36 @@ const DT = 1 / 60;
 let failed = 0;
 const test = (name, fn) => { try { fn(); console.log('✓', name); } catch (e) { failed++; console.log('✗', name, '\n  ', e.message); } };
 
+// Wie src/main.js loadLesson()
 function load(L) {
   const s = HB.state.createState(JSON.parse(JSON.stringify(L.initial || {})));
   s.lesson = L; s.unlocked = JSON.parse(JSON.stringify(L.unlocks));
-  HB.physics.balloon.computeDerived(s);
+  if (L.mode === 'course') {
+    const def = HB.courses.get(L.course);
+    s.course = HB.courses.play.init(def);
+    s.params.windLayers = def.wind; s.params.groundTemp = def.groundTemp; s.balloon.x = def.start.x;
+    s.balloon.innerTemp = Math.max(s.balloon.innerTemp, s.params.groundTemp);
+  }
+  HB.physics.balloon.computeDerived(s, ground(s));
   return s;
 }
+const ground = (s) => (s.course ? HB.courses.play.supportAt(s.course.def, s.balloon.x) : 0);
 function run(s, seconds, policy) {
   for (let i = 0; i < seconds / DT; i++) {
     if (policy) policy(s);
-    HB.physics.balloon.step(s, DT);
+    HB.physics.balloon.step(s, DT, ground(s));
     s.lesson.update(s, s.events, s.lessonState, DT);
     s.events.length = 0;
     if (s.lessonState.done) return true;
+    if (s.lessonState.failed) return false;
   }
   return false;
 }
 
-test('Sieben Tafeln mit eindeutigen ids und römischen Nummern', () => {
+test('Acht Tafeln mit eindeutigen ids', () => {
   const list = HB.lessons.list();
-  assert.strictEqual(list.length, 7);
-  assert.strictEqual(new Set(list.map((l) => l.id)).size, 7);
+  assert.strictEqual(list.length, 8);
+  assert.strictEqual(new Set(list.map((l) => l.id)).size, 8);
 });
 
 test('Jede Tafel lädt, hat Aufgabe und Einführung', () => {
@@ -86,6 +95,32 @@ test('Tafel V ist bei 34 °C unlösbar, bei kühlem Wetter lösbar', () => {
   const cool = load(HB.lessons.get('wetter'));
   cool.params.groundTemp = 273.15 + 10;
   assert.ok(run(cool, 300, (st) => { st.controls.burner = true; }));
+});
+
+test('Parcours: Start ist frei, Ziel liegt auf ebenem Boden', () => {
+  const def = HB.courses.get('dorf'), P = HB.courses.play;
+  assert.strictEqual(P.hit(def, def.start.x, 0), null);
+  for (let x = def.goal.from; x <= def.goal.to; x += 5) assert.strictEqual(P.groundAt(def, x), 0);
+});
+
+test('Parcours: unter der Brücke ist Platz für den Ballon', () => {
+  const def = HB.courses.get('dorf'), P = HB.courses.play;
+  assert.strictEqual(P.hit(def, 922, 8), null);
+});
+
+test('Parcours ist mit einem einfachen Höhenplan lösbar', () => {
+  const s = load(HB.lessons.get('parcours'));
+  // Zielhöhe je Streckenabschnitt, Landung am Ende
+  const plan = (x) => (x < 1115 ? 80 : -1);
+  const ok = run(s, 1500, (st) => {
+    // Wie ein Mensch, der das Cockpit liest: Innentemperatur relativ zur Schwebe-Marke regeln
+    const b = st.balloon, target = plan(b.x), eq = st.derived.equilibriumTemp;
+    const wantVy = target < 0 ? (b.altitude > 25 ? -2.5 : -0.7) : Math.max(-1.5, Math.min(1.5, (target - b.altitude) / 20));
+    const wantT = eq + 6 * (wantVy - b.vy);
+    st.controls.burner = b.innerTemp < wantT;
+    st.controls.vent = b.innerTemp > wantT + 6;
+  });
+  assert.ok(ok, `nicht geschafft: ${s.lessonState.failed || 'Zeit abgelaufen'} bei x=${Math.round(s.balloon.x)} m, h=${Math.round(s.balloon.altitude)} m`);
 });
 
 if (failed) { console.log(`\n${failed} Test(s) fehlgeschlagen`); process.exit(1); }
