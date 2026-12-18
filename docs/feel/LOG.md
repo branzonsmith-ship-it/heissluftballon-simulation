@@ -324,3 +324,9 @@ Die [vorige Kontrollfahrt](https://github.com/branzonsmith-ship-it/heissluftball
 3. Der Himmel wiederholt eine Wolke in drei Formaten. Eine davon liegt vor der Sonnenscheibe. Der Schwarm sitzt dicht an der Gondel und flackert hell.
 4. Eine Spur der Sonde bleibt selbst nach dem Ausblenden der Instrumente übrig. Auf dem Touchscreen fehlt ein Schalter für die freie Sicht.
 5. Die Beladung springt von Kilogramm auf Stück. Wie viel der Ballon mit Menschen und Sandsäcken tatsächlich tragen muss, bleibt unsichtbar.
+
+## 36 · Eine Brennweite für alle Ausschnitte
+
+Der erste Vergleich zeigt den Höhengewinn und die Schlussfahrt. Jeder Bildstreifen behält jetzt das Seitenverhältnis der Quelle. Die Standfläche liegt auf seiner eigenen Tiefenebene. Ein Formatwechsel ersetzt sofort die alte Brennweite. Der Wagen belegt 32 statt 57 Spielmeter. Playwright misst Breite, Höhe und Fußpunkte der echten Zeichenvorgänge für drei Orte, drei Formate und sechs Kamerapositionen. Die Spiegelungen an den Bildrändern bleiben hier noch sichtbar.
+
+[Vorher](36-vorher.webp) · [Nachher](36-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50396924581)

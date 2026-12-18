@@ -193,20 +193,6 @@
     ellipse(c,0,0,1.3*size,1.2,sun.shadow);
     c.restore();
     if(L.lesson || L.free)return;
-    if(L.river) {
-      const river=X(L.river.x0);
-      const bank=X(L.river.x1), width=bank-river;
-      if (river<W+width && bank>-width) {
-        const current=c.createLinearGradient(0,y-18,0,y+H*.056);
-        current.addColorStop(0,'#8dc3c5'); current.addColorStop(.63,'#36558a'); current.addColorStop(1,'#21395c00');
-        c.beginPath(); c.moveTo(river+width*.93,y-23);
-        c.bezierCurveTo(river+width*.85,y-13,river,y-14,river,y);
-        c.quadraticCurveTo(river+5,y+15,river-width*.42,y+H*.06);
-        c.lineTo(bank-width*.21,y+H*.06);
-        c.bezierCurveTo(bank+width*.39,y-4,bank-width*.41,y-5,river+width*.93,y-23);
-        c.fillStyle=current; c.fill();
-      }
-    }
     for(const wire of L.lines){
       for(const wx of [wire.x0,wire.x1]){
         const x=X(wx);stroke(c,ink,1.8,x,y,x,y-wire.h*k-3);
@@ -359,6 +345,7 @@
       const a=K.shake*shake/cam.ppm;
       cam={...base,x:base.x+Math.sin(tremor*E.spring*2)*a,alt:base.alt+Math.sin(tremor*E.spring*3)*a};
     }
+    scene.setRiver(g.L.lesson || g.L.free ? null : g.L.river);
     scene.setCamera(cam.x,cam.alt,cam.ppm);
     scene.setTime(g.simT/g.L.timeScale);
     scene.update(dt); scene.draw(W,H);

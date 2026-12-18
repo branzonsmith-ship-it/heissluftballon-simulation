@@ -89,14 +89,14 @@ fs.mkdirSync(out, { recursive: true });
           for(const row of rows){
             const dy=1-row.depth, s=dy/(dy+row.depth*k);
             const y=h*cfg.horizon+(h*.5+a*ppm-h*cfg.horizon)*s;
-            const img=A.images[row.art],height=row.width*(row.crop??1)*img.height/img.width;
-            if(y-height*s*ppm>h || (row.edge && w/2+(row.x-x-row.width/2)*s*ppm>=w))continue;
+            const img=A.images[row.art],height=row.width*(row.crop??1)*img.height/Math.round(img.width*(row.part??1));
+            if(y-height*s*ppm>h || w/2+(row.x-x-row.width/2)*s*ppm>=w || w/2+(row.x-x+row.width/2)*s*ppm<=0)continue;
             const width=row.width*ppm*s, left=w*.5+(row.x-x)*ppm*s-width*.5;
             const seen=poses.filter(p=>p.layer===row);
             if(!seen.length)throw Error('Bild fehlt '+row.art);
             for(const q of seen) {
               const residual=(q.left-left)/width;
-              if(Math.abs(q.bottom-y)>1.1 || Math.abs(residual-Math.round(residual))*width>1.1)
+              if(Math.abs(q.bottom-y)>1.1 || Math.abs(residual)*width>1.1)
                 throw Error('Ebenenversatz '+JSON.stringify([row.art,q.bottom,y,residual,w]));
               count++;
             }

@@ -20,29 +20,6 @@
     return canvas;
   }
 
-  // Krumme, dürre Pappeln am alten Flussbett. Dieselbe Silhouette wirft den langen Schatten.
-  function trunk(seed) {
-    const rand = P.rng(seed);
-    return plate(130, 150, c => {
-      c.scale(0.25, 0.25);
-      function grow(x, y, len, a, r, n) {
-        const d = a + (rand() - 0.5) * 0.53, xx = x + len * Math.sin(d), yy = y - len * Math.cos(d);
-        c.strokeStyle = '#191822'; c.lineWidth = r; c.lineCap = 'round';
-        c.beginPath(); c.moveTo(x, y);
-        c.quadraticCurveTo(x + len * Math.sin(a) * 0.55, y - len * Math.cos(a) * 0.55, xx, yy);
-        c.stroke();
-        if (n <= 0) return;
-        grow(xx, yy, len * (0.63 + rand() * 0.19), d, r * 0.7, n - 1);
-        if (n < 7 || rand() < 0.7) {
-          const side = rand() > 0.5 ? 1 : -1;
-          grow(xx, yy, len * (0.48 + rand() * 0.29), d + side * (0.28 + rand() * 0.87), r * 0.5, n - 1);
-        }
-      }
-      grow(260, 595, 140, rand() * 0.22 - 0.11, 25, 8);
-      grow(260, 582, 54, 0.11, 14, 5);
-      shape(c, '#181722', 212,600, 246,580, 248,547, 267,543, 282,589, 306,600);
-    });
-  }
   function createScene(canvas, def) {
     const c = canvas.getContext('2d');
     const light=HB.abq.daylight,base={...HB.abq.tune.light,...def.lighting};
@@ -51,7 +28,6 @@
     const core = HB.abq.parallax?.createScene(canvas, {
       view:{anchorY:0.5}, style:{grain:0}, atmosphere:{sky}, layers:[],
     });
-    const trees = Array.from({length:6}, (_, i) => trunk(def.trunkSeed + i*113));
     const noise = P.rng(def.groveSeed);
     const grain = c.createPattern(plate(257,257,(ctx,w,h) => {
       const im = ctx.createImageData(w,h);
@@ -61,14 +37,6 @@
       }
       ctx.putImageData(im,0,0);
     }), 'repeat');
-    const brush = plate(1600,130,(ctx,w,h) => {
-      const r = P.rng(def.trunkSeed);
-      for(let i=0;i<9000;i++) {
-        const x=r()*w, y=h - (0.24 + 0.1*Math.cos(x/57) + 0.12*Math.sin(x/79) + 0.25*r()) * r()*h;
-        ctx.strokeStyle = r()>0.92 ? '#524631' : '#171f22'; ctx.lineWidth=1+r()*1.7;
-        ctx.beginPath(); ctx.moveTo(x,h); ctx.lineTo(x - r()*15,y); ctx.stroke();
-      }
-    });
     let X=0,alt=0,Z=1,W=0,H=0,ground=0,horizon=0,normal=1,project;
     const localProject=(x,h)=>({x:W*.5+(x-X)*Z,y:H*.5+(alt-h)*Z,k:Z});
     // Für neue Orte genügt ein flaches Panorama. Vordergrund und Flugfeld bleiben getrennt.
@@ -137,26 +105,53 @@
       shape(c,'#eee8c2',x+2,y-s*.77,x+s*.4,y,x+2,y);
       shape(c,'#2c415f',x-s*.5,y,x+s*.52,y,x+s*.3,y+1.6,x-s*.33,y+1.6);
     }
-    // Anker liegen wie der Korb in Metern, unabhängig vom Seitenverhältnis.
-    // Auf der Wasserseite enden die Klippen, landwärts schließen sie an.
+    // Seitlich des einzelnen Fotos die letzten Farbtöne bis aus dem
+    // Blickfeld führen. Ein eigener Grat je Seite, ohne gespiegelte Gipfel.
+    const margins=new Map();
+    function margin(img,side,layer,source,iw) {
+      const key=layer.art+':'+side;
+      if(margins.has(key))return margins.get(key);
+      const n=680, span=layer.edge ? 1.35 : .65;
+      const slope=layer.slope??-.24, rise=Math.max(0,slope*iw*span);
+      const h=Math.ceil(source+rise), rand=P.rng(img.width*side);
+      const edge=plate(n,h,(ctx,w,h)=>{
+        let tooth=0;
+        for(let i=0;i<w;i++){
+          const u=i/w, v=Math.min(1,u*7);
+          tooth=tooth*.88+(rand()-.5)*v;
+          const change=slope>0?rise*u:source*slope*u;
+          const cut=Math.floor(rand()*(1+12*v));
+          const dy=change+(Math.sin(u*11*side)+Math.sin(u*23)*.3)*v*source*.029+tooth;
+          const column=side<0?cut:iw-1-cut;
+          ctx.drawImage(img,column,0,1,source,i,h-source-dy,1,source+dy);
+        }
+      });
+      const info={edge,span};
+      margins.set(key,info);return info;
+    }
     function profile(layer) {
       const img=HB.abq.images[layer.art];
-      if(!img?.width)return;
-      const {left,y,width,height,source}=HB.abq.projection.place(project,layer,img);
-      if(y-height>H || width<=0)return;
+      if(!img?.ready)return;
+      const iw=Math.round(img.width*(layer.part??1));
+      const {left,y,width,height,source}=HB.abq.projection.place(project,layer,{width:iw,height:img.height});
+      if(width<=0 || (y-height>H && !layer.edge))return;
       c.save();c.globalAlpha=layer.opacity??1;
-      if(layer.foot) {c.fillStyle=layer.foot;c.fillRect(0,y-.8,W,H);}
-      const start=Math.floor(-left/width);
-      for(let i=layer.edge?Math.max(0,start):start;left+i*width<W;i++) {
-        const x=left+i*width;
-        c.save(); c.translate(x,y);
-        if(i%2){c.translate(width,0);c.scale(-1,1);}
-        // Beschnitt an der Basis. Die Oberkante enthält den ganzen Grat.
-        c.drawImage(img,0,0,img.width,source,-.33,-height,width+.66,height);
+      if(layer.foot) {c.fillStyle=layer.foot;c.fillRect(0,y-.45,W,H);}
+      for(const side of layer.edge?[1]:[-1,1]) {
+        const x=side<0?left:left+width, reach=side<0?x:W-x;
+        if(reach<=0)continue;
+        const {edge,span}=margin(img,side,layer,source,iw);
+        const w=width*span,h=edge.height*width/iw;
+        c.save();c.translate(x,y);c.scale(side,1);
+        const overlap=c.globalAlpha===1 ? 1.65 : .35;
+        c.drawImage(edge,-overlap,-h,w+overlap+.4,h);
+        if(reach>w)c.drawImage(edge,edge.width-1,0,1,edge.height,w,-h,reach-w,h);
         c.restore();
       }
+      if(left<W && left+width>0)c.drawImage(img,0,0,iw,source,left,y-height,width,height);
       c.restore();
     }
+    let river;
     function far() {
       const p=project(0,0,def.far);
       c.fillStyle=gradient(c,0,p.y,...def.dawn);c.fillRect(0,0,W,H);
@@ -184,26 +179,29 @@
       }
       c.restore();
     }
-    function riverbank() {
-      const {x:origin,y,k}=project(0,0,def.grove);
-      const w=def.woodWidth*k;
-      const img=HB.abq.images.bosque;
-      if(!img?.width)return;
-      c.save();
-      const h=w*img.height/img.width;
-      c.globalAlpha=def.foliage;
-      for(let i=Math.floor(-origin/w);origin+w*i<W;i++) {
-        c.save();c.translate(origin+w*i,y);
-        if(i%2){c.translate(w,0);c.scale(-1,1);}
-        c.drawImage(img,-.5,-h,w+1,h+.65);c.restore();
+    // Die beiden Ufer schneiden die Flugebene an den Kollisionsgrenzen.
+    // Weiter entfernt läuft der Mäander in den Spiegel des Rio Grande.
+    function bend() {
+      if(!river)return;
+      const K=def.bend, start=def.backshore-K.join;
+      const bank=(x,d)=>project(x-K.drift*d+K.sweep*Math.sin(d*K.turn),0,d);
+      const near=bank(river.x0,def.fore.depth),far=bank(river.x1,start);
+      if(far.y>H || Math.max(far.x,near.x)<-W)return;
+      const dye=gradient(c,far.y,Math.max(1,near.y-far.y),...K.dye);
+      c.beginPath();
+      for(const [x,a,b] of [[river.x0,start,0],[river.x0,0,def.fore.depth],[river.x1,def.fore.depth,0],[river.x1,0,start]]) {
+        for(let i=0;i<=K.samples;i++){
+          const p=bank(x,a+(b-a)*i/K.samples);
+          c.lineTo(p.x,p.y);
+        }
       }
-      c.restore();
+      c.closePath();c.fillStyle=dye;c.fill();
     }
     function lake() {
       if(def.kind==='coast')return coast();
       const p=project(0,0,def.backshore);
       const start=def.kind==='photo'?horizon:p.y;
-      c.fillStyle=gradient(c,start,Math.max(1,ground-start),...(def.sand||['#d59d63','#ecd2a2','#fff0c8']));
+      c.fillStyle=gradient(c,start,Math.max(1,ground-start),...(def.sand||['#d19c73','#f3d9ac','#ffedc5']));
       c.fillRect(0,start-.8,W,H);
       if(def.kind)return;
       const line=project(0,0,def.shore);
@@ -211,74 +209,72 @@
       c.fillStyle=gradient(c,p.y,depth,'#516490','#78b6b0','#ead4a6');
       c.beginPath(); c.moveTo(-W*2,p.y-1);
       const bank=HB.abq.projection.bank(project,def.shore,W,def.lakePeriod,
-        x=>def.shoreBend*(.35*Math.cos(x*7.7)+.12*Math.sin(x*18)),def.bankSample);
+        x=>def.shoreBend*(.67*Math.sin(x*3.1)+.10*Math.cos(x*7.5))/(1+x*x*.51),def.bankSample);
       for(const point of bank)c.lineTo(point.x,point.y);
       c.lineTo(bank.at(-1).x,p.y-1);c.closePath();c.fill();
       light.reflection(c,sun,W,H,p.y,depth);
+      bend();
     }
-    // Drei Gruppen markieren Entfernungen. Kronen, Stamm und Schlagschatten
-    // bekommen denselben projizierten Fußpunkt wie das Ufer.
-    function cottonwoods(depth,stands) {
-      const img=HB.abq.images.cottonwood;
-      if(!img?.width)return;
-      for(const [x,size,mirror] of stands){
-        const p=project(x,0,depth),h=size*p.k,w=h*img.width/img.height;
-        if(p.x<-w || p.x>W+w+sun.run*h || p.y>H+h)continue;
-        c.save();c.translate(p.x,p.y);
-        // Im Streiflicht ist die Stammprojektion dünner als ein Bildpunkt.
-        // Stamm und Krone getrennt zeichnen, damit der Schatten nicht flimmert.
-        const dx=h*sun.castX,dy=h*sun.skew,theta=Math.atan2(dy,dx);
-        c.save();c.globalAlpha=sun.cast;
-        c.fillStyle=c.strokeStyle=base.shadow;c.lineWidth=Math.max(.68,h*def.trunkWeight);
-        c.beginPath();c.moveTo(0,0);c.lineTo(dx,dy);c.stroke();
-        c.beginPath();c.ellipse(dx,dy,Math.abs(dx)*def.canopyWidth,h*def.canopyDepth,theta,0,Math.PI*2);
-        c.globalAlpha*=def.canopyShade;c.fill();c.restore();
-        c.scale(mirror,1);c.drawImage(img,-w*def.root,-h,w,h);
-        c.restore();
+    // Ein abgestorbener Baum. Die Verzweigungen und deren Schatten entstehen
+    // aus denselben Linien. Die Wurzel liegt genau auf der projizierten Ebene.
+    const limbs=[
+      [[0,0],[-.016,.22],[.025,.48],[.01,.70],[-.11,.89],[-.12,1]],
+      [[.019,.41],[-.10,.58],[-.25,.68],[-.315,.67]],
+      [[-.11,.582],[-.18,.79],[-.255,.83]],
+      [[-.175,.78],[-.19,.86]],
+      [[-.23,.67],[-.245,.72]],
+      [[.023,.49],[.15,.62],[.19,.76],[.29,.88]],
+      [[.14,.61],[.255,.679],[.31,.751]],
+      [[.21,.785],[.19,.872]],
+      [[.017,.652],[.04,.855],[.09,.94]],
+      [[-.085,.851],[-.167,.902],[-.21,.974]],
+    ];
+    function snag(x,d,size,lean) {
+      const p=project(x,0,d), h=size*p.k;
+      if(p.x<-h*.5 || p.x>W+h*sun.run || p.y-h>H)return;
+      c.save();c.translate(p.x,p.y);
+      for(const shadow of [true,false]){
+        c.fillStyle=shadow?base.shadow:def.bark;
+        c.globalAlpha=shadow?sun.cast:1;
+        const joint=([a,b])=>[(a*lean+(shadow?b*sun.castX:0))*h,b*h*(shadow?sun.skew:-1)];
+        for(const [j,row] of limbs.entries()){
+          const w=h*(j===0?.049:row.length>=4?.024:.011);
+          if(w<.22 && j>0)continue;
+          for(let i=1;i<row.length;i++){
+            const [u,v]=joint(row[i-1]),[a,b]=joint(row[i]);
+            const nx=-(b-v)/Math.hypot(a-u,b-v), ny=(a-u)/Math.hypot(a-u,b-v);
+            const r=w*(row.length-i)/row.length+.2,t=r-w/row.length;
+            shape(c,c.fillStyle,u-nx*r,v-ny*r,u+nx*r,v+ny*r,a+nx*t,b+ny*t,a-nx*t,b-ny*t);
+          }
+        }
+        if(!shadow)shape(c,def.bark,-.079*h,0,0,-.116*h,.07*h,0);
       }
+      c.restore();
     }
-    function saltTrees([depth,spacing,size]) {
-      const p=project(0,0,depth), step=spacing*p.k;
-      for(let i=Math.floor(-p.x/step)-1;p.x+i*step<W+step;i++) {
-        const r=P.rng(Math.imul(i+1,0x9e3779b9)+Math.round(depth*65535));
-        if(r()<.34)continue;
-        const x=p.x+(i+r()*.74)*step;
-        tree(i,x,p.y,size*(.7+r()*.65)*p.k);
-      }
-    }
-    function tree(i,x,y,s) {
-      const img=trees[Math.abs(i)%trees.length];
-      c.imageSmoothingQuality='high';
-      c.save(); c.transform(1,0,-sun.castX,-sun.skew,x,y); c.globalAlpha=sun.cast;
-      c.drawImage(img,-s*.43,-s,s*.86,s); c.restore();
-      c.drawImage(img,x-s*.43,y-s,s*.86,s);
-      c.imageSmoothingQuality='low';
-    }
-    function bank(depth,amp,period,palette) {
-      const p=project(0,0,depth);
-      const f=x=>p.y+amp*p.k*(Math.sin((x-p.x)/(period*p.k))+.4*Math.cos((x-p.x)/(period*p.k)*2.7));
+    // Ein geschwungenes Ufer aus einer einzigen Ebene. Keine Baumreihe,
+    // keine Spiegelkacheln. Der zweite Hang liegt näher als die Flugbahn.
+    function ridge(row) {
+      const p=project(0,0,row.depth);
+      if(p.y-row.height*p.k>H+1)return;
+      const f=x=>row.height*(.59+.34*Math.cos(x/row.period+row.phase)+.07*Math.sin(x/row.period*2.7));
+      const left=Math.floor(-p.x/(p.k*row.sample));
       c.beginPath();c.moveTo(-2,H+1);
-      for(let x=-2;x<W+10;x+=8)c.lineTo(x,f(x));
-      c.lineTo(W+1,H+1);c.closePath();
-      c.fillStyle=gradient(c,p.y-amp*p.k,amp*p.k*6,...palette);c.fill();
-    }
-    function foreground() {
-      const front=project(0,0,def.near), w=def.grassPeriod*front.k, h=def.reedHeight*front.k;
-      if(front.y-h>H)return;
-      for(let i=Math.floor(-front.x/w);front.x+i*w<W;i++)c.drawImage(brush,front.x+i*w,front.y-h*.86,w+1,h);
-      bank(def.near,1.7,def.ridgePeriod*.46,['#172024','#07101c']);
+      for(let i=left;i*row.sample*p.k+p.x<W+row.sample*p.k;i++){
+        const x=i*row.sample;
+        const fleck=row.tooth*(Math.sin(i*182.4)*.5+Math.sin(i*78.8)*.5);
+        c.lineTo(p.x+x*p.k,p.y-(f(x)+fleck)*p.k);
+      }
+      c.lineTo(W+2,H+1);c.closePath();
+      c.fillStyle=gradient(c,p.y-row.height*p.k,row.height*p.k*1.7,...row.dye);c.fill();
     }
     const layers=[
       [1,backdrop],[.95,cirrus],[def.backshore,lake],
-      [def.bank,()=>bank(def.bank,3,def.ridgePeriod,def.dunes||['#f8d471','#c09048','#67532d'])],
-      [def.bank*2,()=>bank(def.bank*2,6,def.ridgePeriod*.8,['#7c7339','#3a431f','#1a2923'])],
-      [def.near,foreground],
+      [def.fore.depth,()=>ridge(def.fore)],
     ];
     if(!def.kind) {
-      layers.push([def.grove,riverbank]);
+      layers.push([def.bank.depth,()=>ridge(def.bank)]);
       layers.push([HB.abq.tune.cranes.depth,()=>HB.abq.flock.draw(c,project,sun.t,W)]);
-      for(const [depth,stands] of def.stands||[])layers.push([depth,()=>cottonwoods(depth,stands)]);
-      for(const row of def.trees)layers.push([row[0],()=>saltTrees(row)]);
+      for(const tree of def.trees)layers.push([tree[1],()=>snag(...tree)]);
     }
     for(const layer of def.layers)layers.push([layer.depth,()=>profile(layer)]);
     layers.sort((a,b)=>b[0]-a[0]);
@@ -287,6 +283,7 @@
     if(core)for(const [depth,paint] of back)core.addPainter(depth,paint);
     return {
       light:sun,
+      setRiver(definition){river=definition;},
       setTime(t){ Object.assign(sun,light.at(def,t,base)); },
       get horizon() {
         if(def.kind==='valley')return project(0,0,def.backshore).y;
