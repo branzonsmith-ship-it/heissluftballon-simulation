@@ -43,3 +43,11 @@ P, dann ein bewusst zu langer Brennerstoß. Die helle Lasche zeigt den Wind am K
 Der Film vergleicht dieselbe Aufgabe in der Vorführung, jeweils am Abwurf ausgerichtet. Wegen der unterschiedlichen Zeiten und Manöver unterscheiden sich hier die Tastenfolgen. Der Musterflug braucht jetzt 73,2 s einschließlich der Erkundung. Die Physik rechnet in festen Schritten, die Uhr läuft sechsfach. Das Kreuz ist ein breites Stoffband, der Schlüssel hängt in einem sichtbaren Fangring. Die neue Wiese erlaubt eine Korrektur im unteren Wind.
 
 Mit Flughilfe blinkt der Marker kurz vor dem berechneten Abwurf. Der Spieler wirft selbst. Brenner und Ventil dosieren einen Stoß, wenn man beim Aufleuchten drückt. Die Hilfe bedient keine Taste von selbst. Ein weiterer Druck übernimmt die Steuerung. „Freie Fahrt“ schaltet die Dosierung nach dem Start und die Hinweise ab. In beiden Fällen muss der Ballon mit dem Höhenwind umkehren. Die Vorführung benutzt dieselben Signale mit 0,54 s Reaktionszeit. Die Tests prüfen das Ergebnis bei verschiedenen Bildraten.
+
+## 5 · Ein Schlüssel im Korb
+
+[Vorher und nachher](05.mp4) · [Änderung](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/commit/60c18547f7548dabde0beb4122b178d2964f2ed5) · [Playwright](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50338765574)
+
+Die beiden Fahrten zeigen denselben Moment am Pfahl. Die Kamera folgt mit getrennten Zeitkonstanten für Bewegung und Zoom. Beim Abwurf holt sie den Boden mit ins Bild. Der Schlüssel dreht sich aus dem Ring in den Korb. Ein aufsteigender Dreiklang, ein heller Kreis und Papierschnipsel markieren den Fang. Die Effekte laufen in Bildschirmzeit.
+
+Nahe an Fluss, Leitung oder Flugzeug und beim zu schnellen Sinken kurz vor dem Boden setzen ein Puls und eine rote Randtönung ein. Der Korb ruckt je nach Aufprall, bei Bruchlandungen fliegt der Hut weiter. Bei reduzierter Bewegung bleibt die Kamera erschütterungsfrei. Die Ergebniskarte unterscheidet beim Kreuz und beim Pfahl Randtreffer von mittigen und bewertet die Landung. R löscht auch ausstehende Töne und Meldungen. Die Karte kommt nach 1,42 s, der Neustart funktioniert sofort.
