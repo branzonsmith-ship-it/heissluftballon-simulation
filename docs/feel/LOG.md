@@ -35,3 +35,9 @@ Vier Momente aus demselben Flug. Brenner, Loslassen, Sack und Ventil. Die gepunk
 Das Fadenkreuz folgt einer Proberechnung mit demselben Wind und Fallmodell. Kreuz bei −345 m, größerer Fangbereich sichtbar am Mast. Die vor dem Start abschaltbare Höhenhilfe regelt nur die gewählte Höhe über Brenner und Ventil. Die Person am Korb entscheidet über Abwurf, Aufstieg, Abstieg und Landung. Vorher ist die Vorführung zu sehen, nachher ein Tastaturflug, der nur den Hinweisen auf den Tasten folgt. Sechs geskriptete Flüge mit 0,3 bis 1,4 s Reaktionszeit dauerten 66,0 bis 77,4 s.
 
 [Vorher](04-vorher.webp) · [Nachher](04-nachher.webp) · [Chromium-Lauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50347674947)
+
+## 5 · Landung und Wiederholung
+
+Bei einem knappen Anflug warnen ein tiefer Doppelton und eine rote Kante. Treffer haben eigene Akkorde, Ringe und Papierschnipsel. Der Korb federt je nach Aufprall, bei einer Bruchlandung faltet sich die Hülle. Das Flugbuch lässt die Flugspur frei und vergleicht Bestwerte getrennt nach Steuerung. R funktioniert jederzeit. Die Aufnahme schneidet von der erfolgreichen Landung auf einen zweiten, missglückten Flug. Playwright hat auch Neustart vor der Auswertung, Start per Fingertipp, Ballast und Zurücksetzen bei 390 × 844 geprüft.
+
+[Vorher](05-vorher.webp) · [Nachher](05-nachher.webp) · [Chromium-Lauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50348922073)
