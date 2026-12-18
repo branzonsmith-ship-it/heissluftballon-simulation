@@ -11,3 +11,9 @@ Ausgangspunkt [6d9ff8e](https://github.com/branzonsmith-ship-it/heissluftballon-
 5. **Kaum Rückmeldung im entscheidenden Moment.** Die Vögel melden sich dagegen beim selben Vorbeiflug achtmal. Nach der Landung folgen Wartezeit und ein Zettel über der Flugspur. Es fehlt ein direkter Vergleich der Versuche.
 
 Die Messungen unten sind technische Spieltests. Verständlichkeit, Lernerfolg und Lust auf einen zweiten Flug müssen mit Erstspielerinnen und Erstspielern geprüft werden.
+
+## 1 · Die erste Handlung
+
+Der erste Pilot startet nach 0,45 s. Weitere Ballone per P. Der blinkende Abwurf über dem Kreuz und die drei Stempel ersetzen Countdown und Aufgabenzettel. Der Startknopf heizt wirklich. Die Dauer lässt sich mit der Leertaste verlängern. Eigene Stoffbahnen und Rauten heben den Spieler aus den Bildplatten heraus. Die doppelte Papier- und Schattenebene im Spielbild ist entfernt. Gleiche Eingaben wie oben, auch bei 390 × 844 geprüft.
+
+[Vorher](01-vorher.webp) · [Nachher](01-nachher.webp) · [Chromium-Lauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50345446949)
