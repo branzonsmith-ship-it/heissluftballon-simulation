@@ -81,7 +81,7 @@
     disk(c,x,y,sz,col,2.4); icon(c,o.i,x,y,sz*0.63,o.i===1?ink:paper);
     if(g.phase==='scout') {
       // Ein Schleifenband fällt auf das Kreuz. Kein Leseschritt vor dem ersten Druck.
-      const q=(g.phaseT*0.52)%1, a=1-q;
+      const q=(g.phaseT*F.ribbonRate)%1, a=1-q;
       c.save(); c.globalAlpha=Math.min(1,q*7,a*6);
       c.translate(x+a*33,y-sz-5-a*65);
       line(c,paper,5,[0,0],[5,-8],[1,-15],[8,-25]); line(c,red,2.5,[0,0],[5,-8],[1,-15],[8,-25]);
@@ -160,5 +160,5 @@
     ticket(c,g,W,H,o); winds(c,g,W,H,V); beacon(c,g,W,H,V,o); aim(c,g,W,H,V);
     c.restore();
   }
-  HB.abq.hud={draw,goal};
+  HB.abq.hud={draw,goal,icon};
 })(globalThis.HB=globalThis.HB||{});

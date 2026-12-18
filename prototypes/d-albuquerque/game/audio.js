@@ -15,15 +15,20 @@
     src.connect(f).connect(g).connect(master); src.start();
     return g;
   }
+  const sounds = new Set();
+  function track(source) {
+    sounds.add(source);
+    source.onended=()=>sounds.delete(source);
+  }
   const A = {
     start() {
       if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
       const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
       ac = new C(); master = ac.createGain(); master.gain.value = T.volume; master.connect(ac.destination);
       noise = noiseBuffer();
-      burnGain = loopNoise('lowpass', T.burnerHz, 1.2);
-      rumble = loopNoise('bandpass', T.lowHz, 0.8);
-      ventGain = loopNoise('highpass', T.ventHz, 0.5);
+      burnGain = loopNoise('lowpass', T.burnerHz, T.burnerQ);
+      rumble = loopNoise('bandpass', T.lowHz, T.lowQ);
+      ventGain = loopNoise('highpass', T.ventHz, T.ventQ);
       planeOsc = ac.createOscillator(); planeOsc.type = 'sawtooth'; planeOsc.frequency.value = 85;
       const pf = ac.createBiquadFilter(); pf.type = 'lowpass'; pf.frequency.value = 400;
       planeGain = ac.createGain(); planeGain.gain.value = 0;
@@ -35,11 +40,18 @@
       if (burn && !burning) A.blip('fire');
       burning = burn;
       const ramp = burn ? T.attack : T.release;
-      burnGain.gain.setTargetAtTime(burn ? T.roar*(0.95+0.05*Math.sin(t*21)) : 0, t, ramp);
+      burnGain.gain.setTargetAtTime(burn ? T.roar*(1-T.roughness+T.roughness*Math.sin(t*T.flutter)) : 0, t, ramp);
       rumble.gain.setTargetAtTime(burn ? T.low : 0, t, ramp);
       ventGain.gain.setTargetAtTime(vent ? T.hiss : 0, t, ramp);
-      planeGain.gain.setTargetAtTime(plane*T.air, t, 0.2);
-      planeOsc.frequency.setTargetAtTime(80 + plane * 20, t, 0.2);
+      planeGain.gain.setTargetAtTime(plane*T.air, t, T.planeRamp);
+      planeOsc.frequency.setTargetAtTime(T.planeLow + plane*T.planeRise, t, T.planeRamp);
+    },
+    reset() {
+      if(!ac)return;
+      // Auch bereits geplante Noten der alten Runde verstummen beim Neustart.
+      for(const src of sounds) src.stop();
+      sounds.clear();
+      A.loops(false,false,0);
     },
     blip(kind) {
       if (!ac) return;
@@ -48,13 +60,13 @@
         const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'sine';
         o.frequency.setValueAtTime(f0, t + (delay || 0)); o.frequency.exponentialRampToValueAtTime(f1, t + (delay || 0) + dur);
         g.gain.setValueAtTime(vol || 0.2, t + (delay || 0)); g.gain.exponentialRampToValueAtTime(0.001, t + (delay || 0) + dur);
-        o.connect(g).connect(master); o.start(t + (delay || 0)); o.stop(t + (delay || 0) + dur + 0.05);
+        track(o); o.connect(g).connect(master); o.start(t + (delay || 0)); o.stop(t + (delay || 0) + dur + 0.05);
       };
       const burst = (freq, dur, vol, type) => {
         const s = ac.createBufferSource(); s.buffer = noise;
         const f = ac.createBiquadFilter(); f.type = type || 'lowpass'; f.frequency.value = freq;
         const g = ac.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        s.connect(f).connect(g).connect(master); s.start(t); s.stop(t + dur + 0.05);
+        track(s); s.connect(f).connect(g).connect(master); s.start(t); s.stop(t + dur + 0.05);
       };
       if (kind === 'north' || kind === 'south') {
         const notes = kind === 'north' ? [392,587] : [587,392];
@@ -68,20 +80,19 @@
         burst(1200,T.ignitionTime,T.ignition);
         tone(155,54,T.ignitionTime,'sine',T.ignition);
       }
-      if (kind === 'pibal') tone(300, 900, 0.25, 'sine', 0.15);
-      if (kind === 'sandbag') { burst(1100,0.12,0.36); tone(670,108,0.42,'triangle',0.15); }
-      if (kind === 'thud') burst(200, 0.25, 0.5);
-      if (kind === 'marker') tone(1400, 600, 0.6, 'triangle', 0.08);
-      if (kind === 'hit') { tone(523, 523, 0.15, 'square', 0.08); tone(659, 659, 0.15, 'square', 0.08, 0.12); tone(784, 784, 0.4, 'square', 0.08, 0.24); }
-      if (kind === 'miss') tone(300, 180, 0.4, 'triangle', 0.15);
-      if (kind === 'key') { tone(1568, 1568, 0.12, 'sine', 0.15); tone(2093, 2093, 0.3, 'sine', 0.15, 0.1); }
-      if (kind === 'zap') { burst(4000, 0.6, 0.4, 'highpass'); tone(120, 60, 0.6, 'sawtooth', 0.2); }
-      if (kind === 'splash') burst(900, 0.9, 0.6);
-      if (kind === 'bump') burst(300, 0.2, 0.35);
-      if (kind === 'birds') { for (let i = 0; i < 5; i++) tone(2400 + Math.random() * 800, 3000, 0.08, 'sine', 0.06, i * 0.07); }
-      if (kind === 'win') { [523, 659, 784, 1047].forEach((f, i) => tone(f, f, 0.3, 'triangle', 0.12, i * 0.12)); }
-      if (kind === 'launch') burst(500, 0.8, 0.25);
-      if (kind === 'crash') { burst(150, 0.8, 0.6); tone(400, 80, 0.8, 'sawtooth', 0.12); }
+      if(T.noise[kind])burst(...T.noise[kind]);
+      for(const note of T.tones[kind] || [])tone(...note);
+      if(kind==='beat') {
+        tone(115,48,T.beatLength,'sine',T.beat);
+        tone(96,54,T.beatLength,'sine',T.beat*0.68,T.beatLength);
+      }
+      if(kind==='birds')for(let i=0;i<T.flock;i++)
+        tone(2400+Math.random()*800,3000,0.08,'sine',T.chirp,i*0.07);
+      // Ein Dreiklang, der bei jedem Stempel weiter aufsteigt.
+      T.bells[kind]?.forEach((f,i)=>{
+        tone(f,f,T.bellTail,'triangle',T.bellGain,i*T.bellGap);
+        tone(f*2,f*2,T.bellTail*0.5,'sine',T.bellGain*T.harmonic,i*T.bellGap);
+      });
     },
   };
   HB.abq.audio = A;

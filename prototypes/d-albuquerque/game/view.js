@@ -11,7 +11,8 @@
   let crowd = null, specks = [], fx = [], cam = null, shake = 0;
 
   // ---------- Kamera ----------
-  const T = HB.abq.tuning, C = T.camera;
+  const T = HB.abq.tuning, C = T.camera, F = T.feedback;
+  const reduce = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
   const floor = (W,H) => H * (W < C.phoneWidth ? C.phoneFloor : C.floor);
   function overviewCam(W, H, L) {
     const ppm = W * (C.startX - C.targetX) / -L.target.x;
@@ -19,9 +20,18 @@
   }
   function flyCam(W, H, g) {
     const b = g.st.balloon;
-    const ppm = Math.min(H/125, W / (W < C.phoneWidth ? C.portraitWidth : C.flightWidth));
-    const lookAhead = Math.max(-C.leadMax, Math.min(C.leadMax, b.vx * C.lead));
-    return { x: b.x + lookAhead, alt: Math.max(b.altitude + C.lift, (floor(W,H)-H/2)/ppm), ppm };
+    const nominal = Math.min(H/C.maxScaleHeight,W/(W<C.phoneWidth ? C.portraitWidth : C.flightWidth));
+    const turn = Math.min(1, Math.abs(b.vy)*C.reveal);
+    const fit = H*(C.groundSafe-C.anchorMin)/Math.max(1,b.altitude);
+    // Bei Bodenaufgaben bleiben Kontaktpunkt und Korb im selben Ausschnitt.
+    const aim = !g.marker || !g.marker.landed || (b.vy<0 && b.altitude<C.span);
+    const ppm = Math.min(nominal*(1-turn*C.pullOut), aim ? Math.max(fit,nominal*C.minZoom) : Infinity);
+    const lead = Math.max(-C.leadMax,Math.min(C.leadMax,b.vx*C.lead));
+    const center = b.altitude + C.lift + b.vy*C.riseLead;
+    const rest = (floor(W,H)-H/2)/ppm;
+    const alt = aim ? Math.max(rest, b.altitude-(0.5-C.anchorMin)*H/ppm) : Math.max(rest,center);
+    return {x:b.x+lead,alt,ppm};
+
   }
   function lerpCam(a, b, t) {
     // Zoom logarithmisch überblenden, damit es sich wie eine Kamerafahrt anfühlt
@@ -38,13 +48,14 @@
     else target = lerpCam(flyCam(W, H, g), ov, ease((g.phaseT - C.endWait) / C.endEase));
     if (!cam || g.phase === 'scout') cam = target;
     else {
-      const k = Math.min(1, dt * C.follow);
-      cam = { x: cam.x + (target.x - cam.x) * k, alt: cam.alt + (target.alt - cam.alt) * k, ppm: cam.ppm + (target.ppm - cam.ppm) * k };
+      const k = 1-Math.exp(-dt*C.follow);
+      const z = 1-Math.exp(-dt*C.easeZoom);
+      cam = { x: cam.x + (target.x - cam.x) * k, alt: cam.alt + (target.alt - cam.alt) * k, ppm: cam.ppm + (target.ppm - cam.ppm) * z };
     }
-    shake = Math.max(0, shake - dt * 2.5);
+    shake = Math.max(0, shake - dt * F.shakeDecay);
     return cam;
   };
-  V.shake = (a) => { shake = Math.max(shake, a); };
+  V.shake = (a) => { if(!reduce?.matches)shake = Math.max(shake, a); };
   V.cam = () => cam;
 
   function sx(x, p, W) { return W / 2 + (x - cam.x) * cam.ppm * p; }
@@ -380,22 +391,74 @@
   }
 
   // ---------- Effekte ----------
+  let award=null, risk=0;
+  V.warning = value => { risk=value; };
+  V.stamp = function(x,alt,key=false) {
+    award = {x,alt,key,t:0};
+    V.burst(x,alt,'confetti',F.particles);
+  };
+  function drawStamp(c,g,W,H,dt) {
+    if(!award)return;
+    const a=award, t=a.t+=dt;
+    const [x,y]=V.toScreen(a.x,a.alt,W,H);
+    const k=Math.min(1,t/F.pulseTime);
+    c.save(); c.globalAlpha=1-k*k;
+    c.translate(x,y);
+    c.lineWidth=4*(1-k)+1; c.strokeStyle='#fff4c2';
+    const r=F.pulseSize*(1-(1-k)**2);
+    c.beginPath(); c.arc(0,0,r,0,Math.PI*2); c.stroke();
+    c.beginPath();
+    for(let i=0;i<12;i++){
+      c.rotate(Math.PI/6); c.moveTo(r*1.1,0); c.lineTo(r*1.35,0);
+    }
+    c.stroke(); c.restore();
+    if(a.key&&t<F.pickupTime) {
+      const b=g.st.balloon, [tx,ty]=V.toScreen(b.x,b.altitude,W,H);
+      const q=ease(t/F.pickupTime);
+      const f=Math.sin(Math.PI*q);
+      c.save(); c.translate(x+(tx-x)*q,y+(ty-y)*q-f*F.pickupArc); c.rotate(q*Math.PI*2);
+      const s=1+f*0.55-q*0.65;
+      c.scale(s,s);
+      P.cut(c,k=>k.arc(0,0,18,0,2*Math.PI),'#ffcf4c',{border:2,tone:false});
+      HB.abq.hud.icon(c,1,0,0,11,'#192538'); c.restore();
+    }
+    if(t>=Math.max(F.pulseTime,F.pickupTime))award=null;
+  }
+
+  // Der Hut ist aus Papier. Nur er fliegt nach einem Aufprall weiter.
+  function drawHat(c,x,y,age) {
+    const k=Math.min(1,age/F.hatTime);
+    c.save(); c.translate(x+k*F.hatDrift,y-F.hatRise*4*k*(1-k));
+    c.rotate(k*Math.PI*2.15);
+    P.cut(c,a=>{a.rect(-6,-9,12,8);a.rect(-13,-3,26,4);},'#ffd776',{border:1.5,tone:false});
+    c.fillStyle='#bc2f2a'; c.fillRect(-6,-6,12,3);
+    c.restore();
+  }
+
   V.burst = function (x, alt, kind, n) {
     const COL = { spark: ['#fff27a', '#ffb000', '#ffffff'], splash: ['#8fc4e8', '#ffffff', '#4f8fb8'], sand: ['#c9b48a', '#a68b5b'], confetti: ['#e94f37', '#f6c445', '#2e86ab', '#1b998b', '#6a4c93'], feather: ['#2b2b2b', '#777'] }[kind];
     for (let i = 0; i < n; i++) {
-      const a = Math.random() * Math.PI * 2, v = 2 + Math.random() * (kind === 'spark' ? 14 : 8);
-      fx.push({ x, alt, vx: Math.cos(a) * v, vy: Math.abs(Math.sin(a)) * v + (kind === 'splash' ? 5 : 0), life: 1, color: COL[i % COL.length], kind });
+      const a = Math.random() * Math.PI * 2, v = F.minSpeed + Math.random() * (kind === 'spark' ? F.sparkSpeed : F.speed);
+      fx.push({ x, alt, vx: Math.cos(a) * v, vy: Math.abs(Math.sin(a)) * v + (kind === 'splash' ? F.splash : 0), life: 1, color: COL[i % COL.length], kind });
     }
   };
   function stepFx(dt) {
-    for (const f of fx) { f.life -= dt * (f.kind === 'confetti' ? 0.35 : 0.9); f.vy -= (f.kind === 'confetti' || f.kind === 'feather' ? 2 : 9.8) * dt; f.vx *= 1 - dt; f.x += f.vx * dt; f.alt += f.vy * dt; }
+    for (const f of fx) {
+      f.life -= dt * (f.kind==='confetti'?F.confettiFade:F.fade);
+      f.vy -= F.gravity * (f.kind==='spark'?F.sparkFall:1) * dt;
+      f.vx *= Math.exp(-dt*F.drag);
+      f.x += f.vx*dt; f.alt += f.vy*dt;
+    }
     fx = fx.filter((f) => f.life > 0);
   }
   function drawFx(ctx, W, H) {
     for (const f of fx) {
       ctx.globalAlpha = Math.max(0, Math.min(1, f.life * 1.5)); ctx.fillStyle = f.color;
       const x = sx(f.x, 1, W), y = sy(f.alt, 1, H);
-      if (f.kind === 'spark') ctx.fillRect(x - 1.5, y - 1.5, 3, 3); else ctx.fillRect(x - 3, y - 1.5, 6, 3);
+      ctx.save(); ctx.translate(x,y); ctx.rotate(f.life*F.flutter+f.vx);
+      if(f.kind==='confetti')ctx.fillRect(-4,-2,8,4*Math.cos(f.vy));
+      else ctx.fillRect(-3,-1.5,6,3);
+      ctx.restore();
     }
     ctx.globalAlpha = 1;
   }
@@ -423,10 +486,15 @@
   V.draw = function (ctx, g, W, H, dtReal) {
     const L = g.L;
     if (!crowd) crowd = makeCrowd(L);
-    const simDt = Math.min(dtReal, 0.05) * L.timeScale;
-    updateSpecks(g, W, H, simDt); stepFx(simDt * 0.5);
+    const simDt = Math.min(dtReal, T.maxFrame) * L.timeScale;
+    updateSpecks(g, W, H, simDt); stepFx(dtReal);
     ctx.save();
-    if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * 14, (Math.random() - 0.5) * shake * 14);
+    if(shake>0) {
+      const d=shake*shake*F.shakePx,t=g.phaseT*F.shakeHz;
+      ctx.translate(Math.sin(t)*d,Math.cos(t*0.7)*d);
+      // Kleiner Überstand, damit an den Rändern kein altes Bild stehen bleibt.
+      ctx.translate(-d,-d);ctx.scale(1+2*d/W,1+2*d/H);
+    }
     scene.setCamera(cam.x, cam.alt, cam.ppm); scene.update(dtReal); scene.draw();
     drawTraffic(ctx, g, W, H, false);
     drawGround(ctx, g, W, H);
@@ -447,25 +515,38 @@
     const lit = g.phase==='fly' && g.st.controls.burner;
     fire += ((lit?1:0)-fire)*(1-Math.exp(-(lit?T.flame.attack:T.flame.release)*dtReal));
     recoil *= Math.exp(-T.flame.settle*dtReal);
-    let tilt = recoil;
-    if (g.phase === 'done' && g.result && (g.result.reason === 'strom' || g.result.reason === 'flugzeug')) tilt = Math.sin(g.phaseT * 30) * 0.05 * Math.max(0, 1 - g.phaseT);
-    if (g.phase === 'done' && g.result && !g.result.soft && g.result.reason === 'landed') tilt = 0.35 * Math.min(1, g.phaseT * 3);
+    const reason=g.result?.reason;
+    const accident=['strom','flugzeug','river'].includes(reason) || (reason==='landed'&&!g.result.soft);
+    let tilt=recoil;
+    if(accident) {
+      const a=ease(g.phaseT/F.length);
+      tilt+=F.crashTilt*a+Math.sin(g.phaseT*F.crashRate)*F.crashTwist*(1-a);
+    }
     const by = sy(b.altitude, 1, H) + (g.result && g.result.reason === 'river' ? 1.0 * s : 0);
     drawBalloon(ctx, sx(b.x, 1, W), by, s, {
       player: true, time: g.phaseT,
       colors: g.result && g.result.reason === 'strom' ? ['#3b3b3b', '#555'] : ['#ffb32f', '#c62922'], pattern: 2,
-      burn: g.st.controls.burner && g.phase === 'fly', heat, vent: g.ctl.vent && g.phase === 'fly', bags: g.sandbags, key: g.key, people: true, tilt,
+      burn: g.st.controls.burner && g.phase === 'fly', heat, vent: g.st.controls.vent && g.phase === 'fly', bags: g.sandbags, key: g.key && (!award?.key||award.t>=F.pickupTime), people: true, tilt,
     });
     drawPlane(ctx, g, W, H);
     drawFx(ctx, W, H);
+    drawStamp(ctx,g,W,H,dtReal);
+    if(accident)drawHat(ctx,sx(b.x,1,W),by-s*2,g.phaseT);
     scene.drawFront();
     ctx.restore();
     P.grain(ctx, W, H, T.print.grain);
     const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
     vg.addColorStop(0, 'rgba(60,40,20,0)'); vg.addColorStop(1, 'rgba(24,22,44,' + T.print.vignette + ')');
     ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    if(risk>F.warningMin) {
+      const pulse=reduce?.matches?1:0.65+0.35*Math.cos(g.phaseT*F.warningPulse);
+      const edge=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.hypot(W,H)*0.5);
+      edge.addColorStop(0.52,'#d7263d00');edge.addColorStop(1,'#e31e12');
+      ctx.save();ctx.globalAlpha=pulse*risk*F.maxVignette;
+      ctx.fillStyle=edge;ctx.fillRect(0,0,W,H);ctx.restore();
+    }
   };
 
-  V.reset = function () { fire=0; recoil=0; fx = []; specks = []; cam = null; shake = 0; };
+  V.reset = function () { award=null; risk=0; fire=0; recoil=0; fx = []; specks = []; cam = null; shake = 0; };
   HB.abq.view = V;
 })(globalThis.HB = globalThis.HB || {});

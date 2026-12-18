@@ -29,7 +29,12 @@
     .row { display:flex; justify-content:space-between; padding:5px; border-bottom:1px dashed #956844; }
     .lesson { margin:14px 0; line-height:1.35; font-style:italic }
     #result button { display:inline-flex; margin:4px 1px; }
-    .legend { display:none }
+    #result { border-top:7px solid var(--red); box-shadow:6px 9px #192538aa; }
+    #result h2 { font-size:clamp(22px,5vw,32px); }
+    #result .row b { color:#186146 }
+    #caption { top:22%; white-space:nowrap; }
+    #headline { white-space:nowrap; }
+    @media(max-height:440px){ #result {padding:10px; font-size:14px} .lesson {margin:8px 0} }
     [hidden] { display:none!important }
     @media(max-width:760px),(max-height:440px) {
       .dock { gap:6px; bottom:max(4vh,env(safe-area-inset-bottom)); }
