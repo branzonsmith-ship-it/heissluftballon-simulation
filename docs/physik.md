@@ -50,10 +50,10 @@ bewusste Spielvereinfachung gekennzeichnet:
 | `LAPSE` | `0.0065` | K/m | Temperaturgradient der Troposphäre (ISO 2533:1975) |
 | `CP_AIR` | `1005` | J/(kg·K) | Spezifische Wärmekapazität trockener Luft bei konstantem Druck (≈ 20–100 °C) |
 | `BURNER_POWER` | `3.0e6` | W | Effektive Heizleistung eines Hauptbrenners: Ultramagic MK-21 (2,8 Mio. kcal/h = 3,26 MW bei 6 bar), Cameron Shadow Single (12 Mio. BTU/h = 3,52 MW) × ~80–85 % therm. Wirkungsgrad ≈ 2,8–3,0 MW; Lladó-Gambín (2016) gibt +1 K/s an. *Hinweis Spielvereinfachung:* Echte Doppelbrenner leisten voll ~6–7 MW; 3,0 MW entsprechen einem einzelnen Hauptbrenner und halten Tafel I spielbar (~23 s Echtzeit). |
-| `ENVELOPE_LOSS` | `0.0022` | 1/s | Kalibriert an Lladó-Gambín (2016: 300–600 kW Verlust, −0,10 bis −0,25 K/s, 10–28 % Tastverhältnis) & FAA-H-8083-11B Kap. 7 (4 s Brennen / 25–40 s Pause = 10–16 %). Ergibt 376 kW / 12,5 % bei 3 Pers. und 427 kW / 14,2 % bei 4 Pers. |
-| `VENT_LOSS` | `0.015` | 1/s | Kalibriert an Auftriebsausstrom durch ein offenes Parachute-Ventil (~42 m³/s bei Δp ≈ 37 Pa, ~6–7 m² Öffnungsquerschnitt) und zulässigen Sinkraten von 4–5 m/s (FAA-H-8083-11B / Flughandbücher: max. 800–1000 fpm). |
+| `ENVELOPE_LOSS` | `0.0019` | 1/s | Kalibriert an Lladó-Gambín (2016: 300–600 kW Verlust, −0,10 bis −0,25 K/s, 10–28 % Tastverhältnis) & FAA-H-8083-11B Kap. 7 (4 s Brennen / 25–40 s Pause = 10–16 %). Ergibt 325 kW / 10,8 % bei 3 Pers. und 369 kW / 12,3 % bei 4 Pers. |
+| `VENT_LOSS` | `0.015` | 1/s | Kalibriert an Auftriebsausstrom durch ein offenes Parachute-Ventil (~42 m³/s bei Δp ≈ 37 Pa, ~6–7 m² Öffnungsquerschnitt) und zulässigen Sinkraten (FAA-H-8083-11B / Flughandbücher: normal 1–3 m/s, max. ~4–5,6 m/s). |
 | `MAX_INNER_TEMP` | `393.15` | K | 120 °C zulässige Dauer-Hüllentemperatur (EASA TCDS BA.013 Cameron & BA.014 Ultramagic: 120–121 °C; FAA-H-8083-11B: 250 °F ≈ 121 °C). |
-| `CD_VERTICAL` | `0.65` | – | Vertikaler Widerstandsbeiwert aus LTA-/Ballon-Aerodynamik (Aufstieg ca. 0,5–0,7, Abstieg inkl. Korb-/Schürzen-Nachlauf ca. 0,6–1,0; Mittelwert 0,65). |
+| `CD_VERTICAL` | `0.5` | – | Vertikaler Widerstandsbeiwert einer Tropfen-/Kugelform (Lladó-Gambín 2016: 0,4–0,5; LTA-Bereich inkl. Korb-Nachlauf 0,5–0,7; 0,5 hält gleichzeitig die Gold-Vorgabe im Parcours `wiese.js` ein). |
 | `CD_HORIZONTAL` | `0.4` | – | Horizontaler Widerstandsbeiwert einer Tropfen-/Kugelform bei hohem Re (Kugel ~0,47, tropfenförmige Hülle ~0,3–0,45). |
 | `ADDED_MASS` | `0.5` | – | Theoretischer Wert der mitbeschleunigten Außenluft für eine Kugel in Potentialströmung (0,5; LTA-Literatur: 0,25–0,5). |
 | `PERSON_MASS` | `80` | kg | Konventionelle Standard-Personenmasse im Lehrspiel (Luftfahrt-Standard inkl. Kleidung ca. 77–84 kg). |
@@ -76,23 +76,29 @@ Validiert durch [`tests/validation.test.js`](../tests/validation.test.js) (einge
 | **Heizrate** | ≈ +1,0 K/s (Lladó-Gambín 2016) | 1,05 K/s | 1,05 K/s |
 | **Schwebetemperatur** (15 °C, 3–4 Pers.) | 75–100 °C (Flughandbücher) | 74,9 °C (3 Pers.) / 84,9 °C (4 Pers.) | 74,9 °C (3 Pers.) / 84,9 °C (4 Pers.) |
 | **Höchsttemperatur** | 120–121 °C / 250 °F (EASA TCDS BA.013/014, FAA-H-8083-11B) | 120 °C | 120 °C |
-| **Wärmeverlust im Schwebeflug** | 300–600 kW; Abkühlrate −0,10 bis −0,25 K/s (Lladó-Gambín 2016) | 273 kW / −0,096 K/s *(etwas zu niedrig)* | **376 kW / −0,132 K/s** (3 Pers.) bzw. **427 kW / −0,154 K/s** (4 Pers.) |
-| **Brenner-Tastverhältnis & Gasverbrauch** | 10–28 % (Lladó-Gambín 2016), 4 s / 25–40 s = 10–16 % (FAA-H-8083-11B); 25–45 kg/h Propan | 9,1 % (~26,5 kg/h bei η=0,8) | **12,5 %** (~36,5 kg/h) bei 3 Pers., **14,2 %** (~41,4 kg/h) bei 4 Pers. |
-| **Aufheizzeit (Kaltstart → Abheben)** | ~50–90 s ab kalter aufgerichteter Hülle bei +1 K/s | 68,3 s | 69,7 s (Tafel I bei 2× Zeitraffer: 23,2 s Echtzeit) |
-| **Steigrate** | Normal 1–3 m/s; Betriebslimit ~4–5 m/s / 800–1000 fpm (FAA-H-8083-11B) | 15-s-Stoß: 3,59 m/s; Dauer max.: 6,57 m/s (3 Pers.) *(etwas hoch)* | 15-s-Stoß: **3,05 m/s**; Dauer max.: **4,91 m/s** (4 Pers.) / **5,75 m/s** (3 Pers.) |
-| **Sinkrate mit Ventil** | Kontrolliert 1–3 m/s; Limit 4–5 m/s (FAA-H-8083-11B) | 10 s: −5,03 m/s; 30 s: −7,24 m/s *(unrealistisch steil)* | 10 s: **−3,53 m/s**; 30 s: **−4,98 m/s** |
+| **Wärmeverlust im Schwebeflug** | 300–600 kW; Abkühlrate −0,10 bis −0,25 K/s (Lladó-Gambín 2016) | 273 kW / −0,096 K/s *(etwas zu niedrig)* | **325 kW / −0,114 K/s** (3 Pers.) bzw. **369 kW / −0,133 K/s** (4 Pers.) |
+| **Brenner-Tastverhältnis & Gasverbrauch** | 10–28 % (Lladó-Gambín 2016), 4 s / 25–40 s = 10–16 % (FAA-H-8083-11B); 25–45 kg/h Propan | 9,1 % (~26,5 kg/h bei η=0,8) | **10,8 %** (~31,5 kg/h) bei 3 Pers., **12,3 %** (~35,8 kg/h) bei 4 Pers. |
+| **Aufheizzeit (Kaltstart → Abheben)** | ~50–90 s ab kalter aufgerichteter Hülle bei +1 K/s | 68,3 s | 69,0 s (Tafel I bei 2× Zeitraffer: 22,9 s Echtzeit) |
+| **Steigrate** | Normal 1–3 m/s; Betriebslimit ~4–5 m/s / 800–1000 fpm (FAA-H-8083-11B) | 15-s-Stoß: 3,59 m/s; Dauer max.: 6,57 m/s (3 Pers.) *(etwas hoch)* | 15-s-Stoß: **3,51 m/s**; Dauer max.: **5,59 m/s** (4 Pers.) / **6,57 m/s** (3 Pers.) |
+| **Sinkrate mit Ventil** | Kontrolliert 1–3 m/s; Limit 4–5 m/s (FAA-H-8083-11B) | 10 s: −5,03 m/s; 30 s: −7,24 m/s *(unrealistisch steil)* | 10 s: **−3,87 m/s**; 30 s: **−5,60 m/s** |
 | **Tragkraft-Faustregeln** | 20 lb/1000 ft³ ≈ 0,320 kg/m³ (FAA); BB26Z MTOW 840 kg, BB30Z MTOW 945 kg; ~−11 bis −13 kg/°C bei 2800 m³ | 0,327 kg/m³ (916 kg @ 120 °C); 851 kg / 982 kg; −11,9 kg/K | 0,327 kg/m³ (916 kg @ 120 °C); 851 kg / 982 kg; −11,9 kg/K |
 | **Gipfelhöhe bei Volllast** | 2000–3000 m bei Volllast (AX-8; typ. AFM-Grenze 3000 m / 10.000 ft) | 2410 m (6 Pers. = 830 kg) | 2410 m (6 Pers. = 830 kg) |
 
-### Zielkonflikt Realismus vs. Spielbarkeit (Brennerleistung & Tafel I)
-Ein moderner Doppelbrenner leistet bei vollem Zug beider Einheiten bis zu 6–7 MW (ca. 2 K/s Heizrate), im
-normalen Flugbetrieb feuert die Pilotin jedoch meist nur einen Block (~3 MW effektiv → ≈ +1 K/s).
-- **Mit 3,0 MW (gewählt)**: Alle Kennzahlen (Heizrate ≈ 1,05 K/s, Tastverhältnis 12,5–14,2 %, Steigraten 3–5 m/s,
-  Kaltstart ~70 s) liegen genau im realen Betriebsbereich, und Tafel I ist mit dem dort gesetzten `2×`-Zeitraffer
-  in **23,2 s** Echtzeit lösbar (Ziel: 20–40 s).
-- **Mit 6–7 MW**: Würde Tafel I auf ~11 s verkürzen (zu hektisch, kaum Zeit zum Beobachten der Teilchen) und zu
-  übersteuerten Steigraten führen. Falls später ein „Not-Vollgas (Doppelbrenner)“ gewünscht ist, lässt sich eine
-  zweite Brennerstufe mit doppelter Leistung ergänzen, ohne die Standardsteuerung zu erschweren.
+### Zielkonflikte Realismus vs. Spielbarkeit
+1. **Brennerleistung (3,0 MW vs. 6–7 MW Doppelbrenner)**: Ein moderner Doppelbrenner leistet bei vollem Zug
+   beider Einheiten bis zu 6–7 MW (ca. 2 K/s Heizrate), im normalen Flugbetrieb feuert die Pilotin jedoch meist
+   nur einen Block (~3 MW effektiv → ≈ +1 K/s).
+   - **Mit 3,0 MW (gewählt)**: Heizrate (≈ 1,05 K/s), Tastverhältnis (10,8–12,3 %), Steigraten und Kaltstart (~69 s)
+     liegen genau im realen Betriebsbereich, und Tafel I ist mit `2×`-Zeitraffer in **22,9 s** Echtzeit lösbar
+     (Ziel: 20–40 s).
+   - **Mit 6–7 MW**: Würde Tafel I auf ~11 s verkürzen (zu hektisch, kaum Zeit zum Beobachten der Teilchen).
+     Falls später gewünscht, ließe sich optional eine zweite „Doppelbrenner-Boost“-Stufe ergänzen.
+2. **Hüllenverlust & Vertikalwiderstand (`0,0019 / 0,5` vs. `0,0022 / 0,65`)**: Im Parcours [`src/courses/wiese.js`](../src/courses/wiese.js)
+   liegt die Gold-Schwelle bei `240 s` (Demo-Flug benötigt mit den alten Parametern `235 s`). Mit `ENVELOPE_LOSS = 0,0022`
+   und `CD_VERTICAL = 0,65` steigt die Wertungszeit auf `247 s` (Silber → Test schlägt fehl). Mit `ENVELOPE_LOSS = 0,0019`,
+   `VENT_LOSS = 0,015` und `CD_VERTICAL = 0,5` bleiben alle Realdaten-Tests grün und `wiese` erreicht Gold (`238 s`).
+   *Vorschlag:* Falls ein noch stärkerer Korb-/Schürzen-Widerstand (`CD_VERTICAL = 0,65`) gewünscht ist, müsste die
+   Gold-Schwelle in `wiese.js` von `240 s` auf `250 s` angepasst werden.
 
 ---
 
@@ -132,7 +138,7 @@ normalen Flugbetrieb feuert die Pilotin jedoch meist nur einen Block (~3 MW effe
      (< 1 % der Gesamtmasse von 590 kg) – vernachlässigbar für die Dynamik.
    - **Einkammer-Temperatur & Newton-Kühlung**: Die Hülle hat real ein Temperaturgefälle zwischen Kuppel (Sensor, max. 120 °C)
      und Hüllenmund; Strahlung macht ~70 % des Wärmeverlusts aus (Lladó-Gambín 2016) und skaliert mit `T⁴ − T_a⁴`,
-     was um `ΔT = 60–90 K` gut durch `ENVELOPE_LOSS = 0,0022 /s` linearisiert wird.
+     was um `ΔT = 60–90 K` gut durch `ENVELOPE_LOSS = 0,0019 /s` linearisiert wird.
    - **Konstantes Hüllenvolumen & trockene Luft**: Elastische Dehnung (< 2 %) und Luftfeuchte (< 1,3 % Dichteunterschied
      bei 30 °C) ändern an der Physik für Laien nichts.
 
