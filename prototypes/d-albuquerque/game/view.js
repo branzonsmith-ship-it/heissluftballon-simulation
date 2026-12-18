@@ -83,7 +83,12 @@
     }
     let target;
     if (g.phase === 'scout') target = ov;
-    else if (g.phase === 'fly') target = lerpCam(ov, flyCam(W, H, g), ease(g.phaseT / K.takeoff));
+    else if (g.phase === 'fly') {
+      target=flyCam(W,H,g);
+      // Startbild fährt mit dem Korb. Erst in Fahrt sanft zum Vorhalt übergehen.
+      const u=ease((g.phaseT-K.hold)/K.takeoff);
+      target.x+=(g.st.balloon.x+ov.x-target.x)*(1-u);
+    }
     else target = lerpCam(flyCam(W, H, g), ov, ease((g.phaseT - K.reveal) / K.pullback));
     if (!cam || g.phase === 'scout') cam = target;
     else {
@@ -221,13 +226,12 @@
     const D=T.car, photos=HB.abq.images;
     if(!photos.truck?.ready || !photos.freight?.ready)return;
     const origin=sx(g.L.field.x1+D.park,1,W),y=sy(0,1,H)+D.drop*cam.ppm;
-    const width=Math.min(D.max,Math.max(D.min,cam.ppm*D.width));
+    const width=cam.ppm*D.width;
     const s=width/D.source;
     const age=g.result?.home&&!reduced?Math.max(0,g.phaseT-D.wait):0;
     const f=ease(age/D.drive);
-    const stop=sx(g.st.balloon.x,1,W)+width*D.stop;
-    const shift=Math.min(0,stop-origin)*f;
-    const x=origin+shift;
+    const shift=Math.min(0,g.st.balloon.x+D.width*D.stop-g.L.field.x1-D.park)*f;
+    const x=origin+shift*cam.ppm;
     if(x < -width || x>W+width)return;
     const brake=Math.max(0,age-D.drive);
     const jolt=Math.sin(brake*D.beat)*Math.exp(-brake*D.decay);
@@ -249,7 +253,7 @@
     c.restore();
     c.drawImage(photos.truck,0,0,D.source,D.height);
     for(const [id,cx,cy,r] of D.wheels)if(photos[id]?.ready) {
-      c.save();c.translate(cx,cy);c.rotate(-shift/(D.radius*s));
+      c.save();c.translate(cx,cy);c.rotate(-shift*D.source/(D.radius*D.width));
       c.drawImage(photos[id],-r,-r,r*2,r*2);c.restore();
     }
     c.restore();

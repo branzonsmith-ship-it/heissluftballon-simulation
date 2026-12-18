@@ -56,6 +56,49 @@ fs.mkdirSync(out, { recursive: true });
     await advance(2300);
     if(!await page.evaluate(()=>flight.pibals.length===1 && flight.latest))throw Error('Keine automatische Sonde');
     await snap('scouting');
+    // Die gerasterten Fußpunkte messen. Auch die echte Parallaxe und DPR durchlaufen.
+    await page.evaluate(()=>{
+      const A=HB.abq;
+      let count=0;
+      for(const [w,h,dpr] of [[960,540,1],[390,844,2],[1400,600,1.25]]) {
+        const cv=document.createElement('canvas'), ctx=cv.getContext('2d');
+        cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+        const scale=A.projection.lens(w,h), cfg=A.tune.landscape;
+        const scene=A.createScene(cv,cfg), native=ctx.drawImage.bind(ctx);
+        let poses;
+        ctx.drawImage=function(img,...args) {
+          const id=Object.keys(A.images).find(k=>A.images[k]===img);
+          const layer=cfg.layers.find(l=>l.art===id);
+          if(layer && args.length===4) {
+            const m=ctx.getTransform(), [x,y,sw,sh]=args;
+            const bottom=(m.d*(y+sh)+m.f)/dpr;
+            const left=(m.a*x+m.e)/dpr;
+            poses.push({layer,bottom,left});
+          }
+          return native(img,...args);
+        };
+        for(const [x,a,k] of [[0,-96,1],[-330,5,1],[-492,63,1],[274,12,1],[0,-110,.72],[0,-130,.44]]) {
+          const ppm=scale*k;
+          poses=[];
+          scene.setCamera(x,a,ppm);scene.draw(w,h);scene.drawFront();
+          for(const row of cfg.layers){
+            const dy=1-row.depth, s=dy/(dy+row.depth*k);
+            const y=h*cfg.horizon+(h*.5+a*ppm-h*cfg.horizon)*s;
+            if(y-row.height*s*ppm>h)continue;
+            const width=row.width*ppm*s, left=w*.5+(row.x-x)*ppm*s-width*.5;
+            const seen=poses.filter(p=>p.layer===row);
+            if(!seen.length)throw Error('Bild fehlt '+row.art);
+            for(const q of seen) {
+              const residual=(q.left-left)/width;
+              if(Math.abs(q.bottom-y)>1.1 || Math.abs(residual-Math.round(residual))*width>1.1)
+                throw Error('Ebenenversatz '+JSON.stringify([row.art,q.bottom,y,residual,w]));
+              count++;
+            }
+          }
+        }
+      }
+      console.log('RESULT Auflagepunkte',count);
+    });
     await k.press('1'); await advance(80);
     await snap('lift');
     await k.press('Space'); await advance(1870);

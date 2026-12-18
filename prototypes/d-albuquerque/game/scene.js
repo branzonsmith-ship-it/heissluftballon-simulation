@@ -116,11 +116,18 @@
       const depth=Math.max(1,ground-horizon);
       c.fillStyle=gradient(c,horizon,depth,...def.water); c.fillRect(0,horizon,W,H);
       const p=project(0,0,def.surf);
-      const edge=x=>p.y+depth*(.22*Math.sin((x-p.x)/p.k/def.shorePeriod)+.05*Math.cos((x-p.x)/p.k/110));
+      const bank=HB.abq.projection.bank(project,def.surf,W,def.shorePeriod,
+        x=>-def.shoreBend*(Math.sin(x)+.15*Math.cos(x*3)),def.bankSample);
+      function edge(x) {
+        let i=1;
+        while(i<bank.length-1 && bank[i].x<x)i++;
+        const a=bank[i-1],b=bank[i];
+        return a.y+(b.y-a.y)*clamp((x-a.x)/Math.max(.1,b.x-a.x),0,1);
+      }
       function spit(dye,offset) {
-        c.beginPath(); c.moveTo(-2,H);
-        for(let x=-2;x<=W+10;x+=8)c.lineTo(x,edge(x)+offset);
-        c.lineTo(W,H); c.closePath(); c.fillStyle=dye; c.fill();
+        c.beginPath(); c.moveTo(-W*2,H);
+        for(const point of bank)c.lineTo(point.x,point.y+offset);
+        c.lineTo(bank.at(-1).x,H); c.closePath(); c.fillStyle=dye; c.fill();
       }
       // Der dünne Dunststreifen verliert sich am Rand der marinen Luftmasse.
       const fog=def.mist;
@@ -231,12 +238,11 @@
       const line=project(0,0,def.shore);
       const depth=Math.max(1,line.y-p.y);
       c.fillStyle=gradient(c,p.y,depth,'#516490','#78b6b0','#ead4a6');
-      c.beginPath(); c.moveTo(0,p.y-1);
-      for(let x=0;x<=W+16;x+=16) {
-        const v=(x-line.x)/(def.lakePeriod*line.k);
-        c.lineTo(x,line.y-depth*(.32+.22*Math.cos(v*7.7)+.08*Math.sin(v*18)));
-      }
-      c.lineTo(W,p.y-1);c.closePath();c.fill();
+      c.beginPath(); c.moveTo(-W*2,p.y-1);
+      const bank=HB.abq.projection.bank(project,def.shore,W,def.lakePeriod,
+        x=>def.shoreBend*(.35*Math.cos(x*7.7)+.12*Math.sin(x*18)),def.bankSample);
+      for(const point of bank)c.lineTo(point.x,point.y);
+      c.lineTo(bank.at(-1).x,p.y-1);c.closePath();c.fill();
       light.reflection(c,sun,W,H,p.y,depth);
     }
     function saltTrees([depth,spacing,size]) {
@@ -283,7 +289,9 @@
     }
     for(const layer of def.layers)layers.push([layer.depth,()=>strip(layer)]);
     layers.sort((a,b)=>b[0]-a[0]);
-    if(core)for(const [depth,paint] of layers)core.addPainter(depth,paint);
+    // Negative Tiefen gehören vor Korb, Sonde und Landefeld.
+    const back=layers.filter(([d])=>d>=0),front=layers.filter(([d])=>d<0);
+    if(core)for(const [depth,paint] of back)core.addPainter(depth,paint);
     return {
       light:sun,
       setTime(t){ Object.assign(sun,light.at(def,t,base)); },
@@ -300,11 +308,12 @@
         project=camera.project;normal=camera.normal;ground=project(0,0,0).y;
         c.save();
         if(core)core.draw();
-        else for(const [,paint] of layers){c.save();paint();c.restore();}
+        else for(const [,paint] of back){c.save();paint();c.restore();}
         c.restore();
         light.valley(c,sun,W,H,project(0,0,def.far).y,ground);
       },
       drawFront() {
+        for(const [,paint] of front){c.save();paint();c.restore();}
         c.save(); c.globalAlpha=def.grain; c.fillStyle=grain; c.fillRect(0,0,W,H); c.restore();
       },
     };

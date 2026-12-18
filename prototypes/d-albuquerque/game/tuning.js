@@ -12,7 +12,7 @@
           water:['#56729a','#438da7','#7ab7b2','#ebddb4'],sand:['#ecdfba','#fff1cb','#fff9da'],
           tide:{swell:2.9,width:4,tempo:.58,seed:405,glints:734,sparkle:1.9,glimmer:.6,x:.68,span:.36,ray:25},
           mist:{height:285,fade:840},
-          headland:.81, surf:.43, boat:.86, sail:61, shorePeriod:332, dunes:['#ead8ad','#d5a77e','#524231'],
+          headland:.81, surf:.49,shoreBend:.102, boat:.86, sail:61, shorePeriod:332, dunes:['#ead8ad','#d5a77e','#524231'],
         }},
         cappadocia:{name:'Kappadokien',hour:6,scene:{
           kind:'valley',backshore:.54,lighting:{side:-1,run:2.65,skew:.125,cast:.8,warmth:1.17},horizon:.617,sky:['#222648','#ac7080','#ffd695'],
@@ -63,7 +63,7 @@
     camera: {
       pixelRatio: 2, shortHeight: 430, ground: 0.243, floor: 92, shortFloor: 75,
       width: 666, height: 399, aspect: 0.72, mapLaunch: 0.658,
-      verticalFollow:.155, look: 13, lookMax: 64, lookFraction: 0.12, follow: 4.3, takeoff: 5.4, headroom: 44,
+      verticalFollow:.205, look: 10, lookMax: 55, lookFraction: 0.11, follow: 3.65, hold:3.2, takeoff: 9.4, headroom: 44,
       reveal: 0.72, pullback: 3.1, mapPad: 0.145, reportHeight: 0.45, reportLift: 0.246,
       maxEndScale: 0.78, shake: 2.45, decay: 2.5,
     },
@@ -93,7 +93,7 @@
       stroke: '#fffce7', shadow: '#151831', alpha: 0.58,
     },
     car: {
-      park:34,drop:3.3,width:57,min:41,max:115,stop:.89,wait:.32,drive:2.1,
+      park:34,drop:3.3,width:57,stop:.89,wait:.32,drive:2.1,
       source:602,height:280, radius:43, wheels:[['wheel',177.5,241,28.5],['front',512.5,238.5,29]],
       pivotX:186,pivotY:153,beat:13,road:5,decay:3.3,swing:.068,shock:11,
     },
@@ -140,12 +140,12 @@
       layers: [
         {art:'mesa', depth:.87, width:3890, height:211, x:1114, opacity:.64, foot:'#563337'},
         {art:'hill', depth:.82, width:5670, height:151, x:760, opacity:1, mirror:true,foot:'#2e2634'},
-        {art:'brush', depth:-.73, width:306, height:28, x:14, opacity:.89, foot:'#141416'},
+        {art:'brush', depth:-.73, width:402, height:36, x:14, opacity:.89, foot:'#141416'},
       ],
       plateHeight:.79, summit:.265, foot:.964, horizon:.573, far:.949,
       woodWidth:1290, woodHeight:16, lakePeriod:1560, ridgePeriod:139, grassPeriod:271,
       bank:-.26, near:-.87, reedHeight:14, grain:.048,
-      backshore:.80, grove:.57, shore:.64,
+      backshore:.80, grove:.55, shore:.625, bankSample:11, shoreBend:.104,
       trees:[[.46,154,22],[.26,231,20]],
       groveSeed:4723, trunkSeed:78,
     },

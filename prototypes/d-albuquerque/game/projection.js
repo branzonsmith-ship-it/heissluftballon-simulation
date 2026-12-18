@@ -22,5 +22,19 @@
     }
     return {project,normal};
   }
-  HB.abq.projection={create,lens};
+  // Schnitt einer Strömungs- oder Uferlinie mit der Bodenebene.
+  // Weltkoordinaten vor der Projektion abtasten, damit die Bögen beim Kamerazug
+  // nicht um das Bildzentrum gedehnt werden.
+  function bank(project,depth,width,period,fn,step,offset=0) {
+    const p=project(0,0,depth),samples=[];
+    const first=Math.floor(((-width-p.x)/p.k-offset)/step);
+    const last=Math.ceil(((2*width-p.x)/p.k-offset)/step);
+    for(let i=first;i<=last;i++) {
+      const x=i*step+offset;
+      const d=Math.min(.99,Math.max(.01,depth+fn(x/period)));
+      samples.push(project(x,0,d));
+    }
+    return samples;
+  }
+  HB.abq.projection={create,lens,bank};
 })(globalThis.HB);
