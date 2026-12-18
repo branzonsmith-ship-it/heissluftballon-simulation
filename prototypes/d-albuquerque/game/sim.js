@@ -135,6 +135,19 @@
     g.smoke = g.smoke.filter(s => s.age < 45);
   }
 
+  function advanceMarker(m, g, t, dt) {
+    const M = g.L.marker;
+    m.vy += (-M.terminal - m.vy) * Math.min(1, dt / M.air);
+    m.vx += (g.wind.wind(m.x, m.alt, t).u - m.vx) * Math.min(1, dt / M.drift);
+    m.alt += m.vy * dt; m.x += m.vx * dt;
+  }
+  // Ein zweiter, rein rechnerischer Wurf. Das Fadenkreuz folgt dem Wind, keine Zielkorrektur.
+  function impact(g) {
+    const b = g.st.balloon, dt = g.L.marker.predictionStep;
+    const m = { x: b.x, alt: b.altitude, vx: b.vx, vy: b.vy };
+    for (let t = g.simT; m.alt > 0; t += dt) advanceMarker(m, g, t, dt);
+    return { x: m.x, hit: Math.abs(m.x - g.L.target.x) <= g.L.target.r };
+  }
   function falling(g, dt) {
     const L = g.L;
     for (const d of g.drops) {
@@ -145,9 +158,7 @@
     }
     const m = g.marker;
     if (m && !m.landed) {
-      m.vy += (-7 - m.vy) * Math.min(1, dt / 0.8);
-      m.vx += (windAt(g, m.x, m.alt) - m.vx) * Math.min(1, dt / 1.5);
-      m.alt += m.vy * dt; m.x += m.vx * dt;
+      advanceMarker(m, g, g.simT, dt);
       if (m.alt <= 0) {
         m.alt = 0; m.landed = true; m.dist = Math.abs(m.x - L.target.x);
         g.events.push({ type: 'markerLanded', dist: m.dist, hit: m.dist <= L.target.r });
@@ -167,7 +178,7 @@
       markerHit: !!(g.marker && g.marker.landed && g.marker.dist <= L.target.r),
       key: g.key,
       home: reason === 'landed' && inField,
-      soft: reason === 'landed' && (g.lastTouch || 0) < 2.5,
+      soft: reason === 'landed' && (g.lastTouch || 0) < L.soft,
       sandbagsLeft: g.sandbags,
       x: b.x, time: g.simT,
     };
@@ -191,7 +202,7 @@
     }
     st.events.length = 0;
 
-    if (g.tookOff && b.onGround && !g.ctl.burner) { g.groundT += dt; if (g.groundT > 10) return finish(g, 'landed'); }
+    if (g.tookOff && b.onGround && !g.ctl.burner) { g.groundT += dt; if (g.groundT > L.settle) return finish(g, 'landed'); }
     else g.groundT = 0;
 
     for (const w of L.lines) {
@@ -202,7 +213,7 @@
     if (b.x > L.world.x1) return finish(g, 'berge');
     if (b.x < L.world.x0) return finish(g, 'weg');
 
-    if (!g.key && Math.abs(b.x - L.pole.x) < 5 && b.altitude > L.pole.h - 1.5 && b.altitude < L.pole.h + 2.5) {
+    if (!g.key && Math.abs(b.x - L.pole.x) <= L.keyReach && b.altitude >= L.pole.h - L.keyDown && b.altitude <= L.pole.h + L.keyUp) {
       g.key = true; g.events.push({ type: 'key' });
     }
     const bd = g.birds;
@@ -255,5 +266,5 @@
     return points;
   }
 
-  HB.abq.sim = { forecast, create, frame, releasePibal, launch, dropSandbag, dropMarker, windAt, DT, ENVELOPE_TOP, BAND, BANDS };
+  HB.abq.sim = { impact, forecast, create, frame, releasePibal, launch, dropSandbag, dropMarker, windAt, DT, ENVELOPE_TOP, BAND, BANDS };
 })(globalThis.HB = globalThis.HB || {});

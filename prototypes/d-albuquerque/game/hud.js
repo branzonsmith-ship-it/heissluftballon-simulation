@@ -155,14 +155,30 @@
     P.cut(c, p => { p.moveTo(w/2, y); p.lineTo(w/2 + 11, y - 6); p.lineTo(w/2 + 11, y + 6); }, A.ink, { border:1, tone:false });
     c.restore();
   }
-  function draw(c, g, W, H, V) {
+  function sight(c, g, W, H, V, aim) {
+    const b = g.st.balloon;
+    const [x, y] = V.toScreen(aim.x, 0, W, H);
+    const [bx, by] = V.toScreen(b.x, b.altitude, W, H);
+    if (y > H - T.camera.shortFloor) return;
+    c.save(); c.lineWidth = 2; c.strokeStyle = A.rim; c.setLineDash([3,5]);
+    c.beginPath(); c.moveTo(bx, by); c.lineTo(x, y); c.stroke(); c.setLineDash([]);
+    c.lineWidth = 3; c.strokeStyle = A.ink; c.beginPath(); c.ellipse(x, y + 3, 12, 6, 0, 0, Math.PI*2); c.stroke();
+    c.strokeStyle = aim.hit ? A.gold : A.rim; c.lineWidth = 2; c.stroke();
+    if (aim.hit) {
+      P.cut(c, p => {p.moveTo(x, y - 9); p.lineTo(x - 9, y - 22); p.lineTo(x + 9, y - 22);}, A.green, {border:2,tone:false});
+    }
+    c.restore();
+  }
+
+  function draw(c, g, W, H, V, aim, trim) {
     if (g.phase === 'done') return;
     c.save(); c.textAlign = 'left'; c.textBaseline = 'alphabetic';
     const obs = objectives(g), next = obs.findIndex(o => !o.ok && !o.missed);
     route(c, W, H, obs, next, g.phase === 'scout');
     ladder(c, g, W, H);
     if (g.phase === 'fly') motion(c, g, W, H, V);
-    if (next >= 0) goal(c, g, W, H, V, obs[next], next);
+    if (aim) sight(c, g, W, H, V, aim);
+    if (next >= 0 && !aim?.hit) goal(c, g, W, H, V, obs[next], next);
     c.restore();
   }
   HB.abq.hud = { draw, objectives };

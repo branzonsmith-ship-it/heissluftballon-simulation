@@ -1,0 +1,80 @@
+// node prototypes/d-albuquerque/test/feel.test.mjs
+// Getrennte Prüfungen für Vorhersage, Ballast, Reaktion und vollständige Flüge.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { createWindField } from '../../../wind/index.js';
+const require = createRequire(import.meta.url);
+for (const name of ['state','physics/constants','physics/atmosphere','physics/balloon']) require('../../../src/' + name);
+for (const name of ['wind','tuning','level','sim','trim']) require('../game/' + name);
+const { sim: S, trim: Tr, level: L, tune: T } = globalThis.HB.abq;
+const field = createWindField(JSON.parse(readFileSync(new URL('../../../wind/profiles/albuquerque.json', import.meta.url))));
+const fallback = HB.abq.createWindField;
+const real = () => ({ wind: (x,h,t) => field.wind(x,h,T.wind.hour * 3600 + t) });
+const tick = (g, fps) => { S.frame(g, 1 / fps); g.events.length = 0; };
+
+function physics() {
+  const g = S.create(L, 3), b = g.st.balloon;
+  S.launch(g); g.ctl.burner = true;
+  tick(g, 60);
+  assert(b.onGround, 'Brenner erzeugt keinen Sprung');
+  for (let i = 0; i < 80; i++) tick(g, 60);
+  assert(!b.onGround);
+  g.ctl.burner = false;
+  const before = JSON.stringify(g), path = S.forecast(g);
+  assert.equal(JSON.stringify(g), before, 'Prognose muss rein sein');
+  const end = path.at(-1), vy = b.vy;
+  for (let i = 0; i < Math.round(60 * T.forecast.seconds); i++) tick(g, 60);
+  assert(b.vy > vy, 'Steigt nach Brennschluss weiter');
+  assert(Math.hypot(b.x - end.x, b.altitude - end.alt) < 1, 'Freiflug auf einen Meter genau');
+  const net = g.st.derived.netKg, snap = { ...b };
+  assert(S.dropSandbag(g));
+  assert.deepEqual(b, snap);
+  assert(Math.abs(g.st.derived.netKg - net - L.sandbagKg) < 1e-6);
+  for (let i = 1; i < L.sandbags; i++) assert(S.dropSandbag(g));
+  assert(!S.dropSandbag(g));
+  const impact = S.impact(g);
+  assert(S.dropMarker(g)); assert(!S.dropMarker(g));
+  for (let i = 0; i < 300 && !g.marker.landed; i++) tick(g, 60);
+  assert(g.marker.landed && Math.abs(impact.x - g.marker.x) < 1);
+  for (let i = 0; i < 120; i++) tick(g, 60);
+  assert(Object.keys(g.known).length === S.BANDS);
+}
+
+// Der Regler kennt keine Ziele. Der Test drückt nach jedem sichtbaren Signal genau einmal.
+function flight(fps, reaction, seed) {
+  const g = S.create(L, seed), b = g.st.balloon, trim = Tr.create();
+  const actions = [];
+  let wait = null, turned = false;
+  S.launch(g);
+  for (let f = 0; f < fps * 100 && !g.result; f++) {
+    if (b.vx > 1) turned = true;
+    if (wait == null) {
+      const ready = [
+        () => Math.abs(b.x - L.target.x) < L.marker.sight && S.impact(g).hit,
+        () => g.marker.landed,
+        () => b.x >= L.pole.x + T.trim.descendOffset,
+        () => g.key && b.x <= T.trim.landAt,
+      ][actions.length];
+      if (ready?.()) wait = Math.round(reaction * fps);
+    }
+    if (wait != null && --wait <= 0) {
+      if (!actions.length) S.dropMarker(g);
+      else Tr.choose(trim, actions.length === 1 ? 1 : -1, g.phaseT);
+      actions.push(g.phaseT); wait = null;
+    }
+    Object.assign(g.ctl, Tr.control(trim, b.altitude, b.vy, g.phaseT, L.timeScale));
+    if (g.phaseT < T.start.impulse) { g.ctl.burner = true; g.ctl.vent = false; }
+    tick(g, fps);
+  }
+  const elapsed = g.simT / L.timeScale;
+  console.log(fps, reaction, elapsed.toFixed(1), g.result?.stars, g.result?.reason);
+  assert(turned && actions.length === 4);
+  assert.equal(g.result?.stars, 3);
+  assert(elapsed >= 60 && elapsed <= 90);
+}
+for (const wind of [fallback, real]) {
+  HB.abq.createWindField = wind;
+  physics();
+  for (const [fps, reaction, seed] of [[25, 0.3, 5], [30, 0.8, 7], [60, 1.4, 9]]) flight(fps, reaction, seed);
+}

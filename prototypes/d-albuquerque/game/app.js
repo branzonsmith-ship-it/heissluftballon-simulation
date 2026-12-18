@@ -4,7 +4,8 @@
   const T = HB.abq.tune, S = HB.abq.sim, V = HB.abq.view, AU = HB.abq.audio, $ = (id) => document.getElementById(id);
   const cv = $('cv'), ctx = cv.getContext('2d');
   HB.abq.paper.init(ctx);
-  let ignition = 0;
+  let ignition = 0, assist = T.trim.enabled, trim, aim, aimTime, lastCue = '';
+  document.documentElement.style.setProperty('--beat', T.cue.blink + 's');
   let W = 0, H = 0, g, keys = {}, pad = { burn: false, vent: false }, ap = null, told = {}, cheer = 0;
 
   function resize() {
@@ -19,6 +20,10 @@
     ignition = 0; cheer = 0; keys = {}; pad.burn = pad.vent = false;
     $('headline').style.opacity = 0;
     g = S.create(HB.abq.level, (Math.random() * 1e9) | 0);
+    trim = assist && !auto ? HB.abq.trim.create() : null;
+    aim = null; aimTime = 0;
+    $('assist').hidden = !!auto;
+    $('assist').setAttribute('aria-pressed', assist);
     V.reset(); V.setScene(HB.abq.createScene(cv, HB.abq.level.scene));
     told = {}; ap = auto ? HB.abq.autopilot.create() : null;
     $('result').hidden = true; $('scout').hidden = false; $('pad').hidden = true; $('reset').hidden = true;
@@ -35,9 +40,19 @@
   // ---------- Eingabe ----------
   function ignite() {
     S.launch(g);
+    $('assist').hidden = true;
     ignition = T.start.impulse;
   }
 
+  function toggleAssist() {
+    if (g.phase !== 'scout' || ap) return;
+    assist = !assist; trim = assist ? HB.abq.trim.create() : null;
+    $('assist').setAttribute('aria-pressed', assist);
+  }
+  $('assist').onclick = toggleAssist;
+  function choose(dir) {
+    if (trim && g.phase === 'fly') HB.abq.trim.choose(trim, dir, g.phaseT);
+  }
   function down(k) {
     AU.start();
     if (k === 'r') return newGame(false);
@@ -45,8 +60,11 @@
     if (g.phase === 'scout') {
       if ([' ', 'enter', 'arrowup', 'w'].includes(k)) return ignite();
       if (k === 'p') return S.releasePibal(g);
+      if (k === 't') return toggleAssist();
     }
     if (g.phase === 'fly') {
+      if ([' ', 'arrowup', 'w'].includes(k)) choose(1);
+      if (k === 'v' || k === 'arrowdown') choose(-1);
       if (k === 's' || k === 'b') S.dropSandbag(g);
       if (k === 'm') S.dropMarker(g);
     }
@@ -55,7 +73,7 @@
   window.addEventListener('keydown', (e) => {
     const k = e.key.toLowerCase();
     if ([' ', 'arrowup', 'arrowdown'].includes(k)) e.preventDefault();
-    if (!keys[k]) down(k);
+    if (!e.repeat && !keys[k]) down(k);
     keys[k] = true;
   });
   window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
@@ -63,7 +81,7 @@
 
   const hold = (id, field) => {
     const el = $(id);
-    el.addEventListener('pointerdown', (e) => { e.preventDefault(); AU.start(); pad[field] = true; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointerdown', (e) => { e.preventDefault(); AU.start(); choose(field === 'burn' ? 1 : -1); pad[field] = true; el.setPointerCapture(e.pointerId); });
     for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(ev, () => { pad[field] = false; });
   };
   hold('b-burn', 'burn'); hold('b-vent', 'vent');
@@ -135,22 +153,51 @@
     $('b-again').onclick = () => newGame(false); $('b-demo').onclick = () => newGame(true);
   }
 
+  // Die Hinweise markieren nur ein Bedienfeld. Keine Aktion erfolgt ohne Eingabe.
+  function cues(g, b, dt) {
+    let next = '';
+    aimTime -= dt;
+    if (g.phase === 'fly') {
+      if (!g.marker && !b.onGround && Math.abs(b.x - g.L.target.x) < g.L.marker.sight) {
+        if (aimTime <= 0 || !aim) { aim = S.impact(g); aimTime = g.L.marker.every; }
+        if (aim.hit) next = 'marker';
+      } else aim = null;
+      if (trim && g.marker?.landed) {
+        if (!g.key && trim.target < T.trim.windChange && b.x < g.L.target.x + T.trim.climbCue) next = 'burn';
+        if (!g.key && trim.target >= T.trim.windChange && b.x >= g.L.pole.x + T.trim.descendOffset) next = 'vent';
+        if (g.key && trim.target > 0 && b.x <= T.trim.landAt) next = 'vent';
+      }
+    } else aim = null;
+    if (next !== lastCue) {
+      if (lastCue) $('b-' + lastCue).classList.remove('cue');
+      if (next) $('b-' + next).classList.add('cue');
+      lastCue = next;
+    }
+  }
+
   // ---------- Schleife ----------
   let last = performance.now();
   function loop(now) {
     const dt = Math.min(T.clock.maxFrame, (now - last) / 1000); last = now;
+    const b = g.st.balloon;
     if (ap) HB.abq.autopilot.control(ap, g);
     else {
-      g.ctl.burner = g.phase === 'fly' && !!(ignition > 0 || keys[' '] || keys['arrowup'] || keys['w'] || pad.burn);
-      g.ctl.vent = g.phase === 'fly' && !!(keys['arrowdown'] || keys['v'] || pad.vent);
+      const burn = !!(ignition > 0 || keys[' '] || keys['arrowup'] || keys['w'] || pad.burn);
+      const vent = !!(keys['arrowdown'] || keys['v'] || pad.vent);
+      const active = g.phase === 'fly';
+      const correction = trim && active && HB.abq.trim.control(trim, b.altitude, b.vy, g.phaseT, g.L.timeScale);
+      g.ctl.burner = active && !vent && (burn || !!correction?.burner);
+      g.ctl.vent = active && (vent || (!burn && !!correction?.vent));
+      // Einzelne kurze Korrekturen der Höhenhilfe sollen weder rattern noch blitzen.
+      g.trimming = !!correction && !burn && !vent && g.phaseT >= trim.pulseUntil;
     }
     ignition = Math.max(0, ignition - dt);
     S.frame(g, dt);
     for (const e of g.events) handle(e);
     g.events.length = 0;
 
+    cues(g, b, dt);
     // Lehrmomente aus dem Flug
-    const b = g.st.balloon;
     if (g.phase === 'fly') {
       if (g.ctl.burner) { g.burnHeld = (g.burnHeld || 0) + dt; if (g.burnHeld > 1.5 && b.vy < 0.3 && !b.onGround) once('delay', 'Geduld! Die Luft in der Hülle muss erst warm werden. Ein Ballon reagiert immer mit Verspätung.', 5); }
       else g.burnHeld = 0;
@@ -161,10 +208,12 @@
     g.cheer = cheer = Math.max(0, cheer - dt);
     const planeNear = g.plane.wait > 0 ? 0 : Math.max(0, 1 - Math.abs(g.plane.x - b.x) / T.sound.plane.range);
     const flying = g.phase === 'fly';
-    AU.loops(flying && g.ctl.burner, flying && g.ctl.vent, flying ? planeNear : 0);
+    const fire = flying && g.ctl.burner && !g.trimming;
+    const vent = flying && g.ctl.vent && !g.trimming;
+    AU.loops(fire, vent, flying ? planeNear : 0);
 
-    $('b-burn').setAttribute('aria-pressed', g.ctl.burner);
-    $('b-vent').setAttribute('aria-pressed', g.ctl.vent);
+    $('b-burn').setAttribute('aria-pressed', fire);
+    $('b-vent').setAttribute('aria-pressed', vent);
     $('bags').textContent = 'Ballast ' + '•'.repeat(g.sandbags); $('b-bag').disabled = g.sandbags === 0;
     $('b-marker').disabled = !!g.marker || b.onGround;
     capT -= dt; if (capT <= 0) $('caption').style.opacity = 0;
@@ -173,7 +222,7 @@
     V.respond(g, dt);
     V.updateCamera(g, W, H, dt);
     V.draw(ctx, g, W, H, dt);
-    HB.abq.hud.draw(ctx, g, W, H, V);
+    HB.abq.hud.draw(ctx, g, W, H, V, aim, trim);
     requestAnimationFrame(loop);
   }
   // Start: sofort über file:// (dort laden keine ES-Module), sonst sobald game/modules.mjs die echten Module eingesetzt hat

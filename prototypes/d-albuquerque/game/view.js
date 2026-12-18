@@ -11,7 +11,7 @@
   const F = T.feel;
   let fire = 0, exhaust = 0, trajectory = [], refresh = 0, lastBags, lastBurn, lastVent;
   V.respond = (g, dt) => {
-    const active = g.phase === 'fly', burn = active && g.ctl.burner, vent = active && g.ctl.vent;
+    const active = g.phase === 'fly' && !g.trimming, burn = active && g.ctl.burner, vent = active && g.ctl.vent;
     const easeTo = (v, on) => v + (Number(on) - v) * (1 - Math.exp(-dt * (on ? F.attack : F.decay)));
     fire = easeTo(fire, burn); exhaust = easeTo(exhaust, vent);
     refresh -= dt;
@@ -276,6 +276,13 @@
     ctx.fillStyle = 'rgba(255,255,255,0.6)';
     for (let i = 0; i < 6; i++) { const wx = rx0 + (rx1 - rx0) * (i + 0.5) / 6 + Math.sin(g.phaseT * 2 + i) * 3; ctx.fillRect(wx, y0 + 4 + (i % 2) * 4, 10, 2); }
     }
+    // Der Landestreifen liegt exakt zwischen den beiden Feldgrenzen.
+    if (g.key) {
+      const start = sx(L.field.x0, 1, W), span = (L.field.x1 - L.field.x0) * cam.ppm;
+      P.cut(ctx, p => p.rect(start, y0, span, 12), A.green, { border: 2, tone:false });
+      ctx.fillStyle = A.rim;
+      for (let x = start + 5; x < start + span - 10; x += 22) ctx.fillRect(x, y0 + 5, 10, 2);
+    }
     // Ziel-Kreuz
     const tx = sx(L.target.x, 1, W), tr = Math.max(19, L.target.r * cam.ppm);
     P.cut(ctx, (c) => c.ellipse(tx, y0 + 4, tr * 1.1, 10, 0, 0, Math.PI * 2), '#f7f2e6', { border: 1 });
@@ -295,12 +302,23 @@
     }
     // Pfahl mit Schlüssel
     const px = sx(L.pole.x, 1, W), ph = L.pole.h * cam.ppm;
+    if (!g.key && g.marker?.landed) {
+      const rw = L.keyReach * cam.ppm, rh = L.keyUp * cam.ppm;
+      ctx.save(); ctx.translate(px, y0 - ph); ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = A.rim; ctx.lineWidth = 2.5;
+      ctx.strokeRect(-rw, -rh, rw * 2, 2 * rh); ctx.restore();
+    }
     P.cut(ctx, (c) => c.rect(px - 0.3 * cam.ppm, y0 - ph, 0.6 * cam.ppm, ph), '#8a5a35', { border: 1.2 });
     P.cut(ctx, (c) => c.rect(px - 2.6 * cam.ppm, y0 - 1.6 * cam.ppm, 5.2 * cam.ppm, 1.2 * cam.ppm), '#3a6ea5', { border: 1 }); // das Auto zum Gewinnen
     if (!g.key) {
       const glint = 0.6 + 0.4 * Math.sin(g.phaseT * 6);
       ctx.save(); ctx.fillStyle = 'rgba(255,215,0,' + glint + ')';
-      ctx.beginPath(); ctx.arc(px, y0 - ph - 0.5 * cam.ppm, Math.max(3, 0.6 * cam.ppm), 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.beginPath(); ctx.arc(px, y0 - ph, Math.max(4, cam.ppm * 4), 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.translate(px, y0 - ph); ctx.scale(Math.min(1, cam.ppm / 2), Math.min(1, cam.ppm / 2));
+      ctx.rotate(-0.4); ctx.beginPath(); ctx.arc(-6, 0, 5, 0, Math.PI * 2);
+      ctx.moveTo(-1, 0); ctx.lineTo(10, 0); ctx.lineTo(10, 6); ctx.moveTo(5, 0); ctx.lineTo(5, 4);
+      ctx.strokeStyle = A.ink; ctx.lineWidth = 6; ctx.stroke();
+      ctx.strokeStyle = A.gold; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
     }
     // Stromleitung
     for (const w of L.lines) {
@@ -523,7 +541,7 @@
     const by = sy(b.altitude, 1, H) + (g.result && g.result.reason === 'river' ? 1.0 * s : 0);
     drawBalloon(ctx, sx(b.x, 1, W), by, s, {
       colors: g.result && g.result.reason === 'strom' ? ['#3b3b3b', '#555'] : [A.red, A.rim], pattern: 4, time: g.phaseT,
-      burn: g.ctl.burner && g.phase === 'fly', heat, vent: g.ctl.vent && g.phase === 'fly', bags: g.sandbags, key: g.key, people: true, tilt,
+      burn: g.ctl.burner && g.phase === 'fly' && !g.trimming, heat, vent: g.ctl.vent && g.phase === 'fly' && !g.trimming, bags: g.sandbags, key: g.key, people: true, tilt,
     });
     if (g.phase === 'scout') drawPibals(ctx, g, W, H);
     drawPlane(ctx, g, W, H);

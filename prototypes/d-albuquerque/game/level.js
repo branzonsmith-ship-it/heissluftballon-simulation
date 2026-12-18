@@ -12,7 +12,7 @@
     timeScale: HB.abq.tune.clock.rate,
     groundTemp: 281.15,    // 8 °C, früher Morgen
     volume: 2800, emptyMass: 340, passengers: 2,
-    sandbags: 3, sandbagKg: 15,
+    ...HB.abq.tune.course,
 
     // Windprofil im Format des Wind-Moduls (docs/handoffs/d-wind-parallax.md)
     windProfile: { layers: [
@@ -20,15 +20,6 @@
       { from: 110, to: 165, speed: 0.4 },   // Zwischenschicht: fast still
       { from: 165, to: null, speed: 5.5 },  // oben: nach Norden (rechts)
     ] },
-
-    field: { x0: -75, x1: 75 },           // Fiesta-Wiese: Start und Ziel
-    target: { x: -470, r: 16 },           // Kreuz für den Marker
-    pole: { x: 200, h: 9 },               // Pfahl mit Autoschlüssel
-    river: { x0: -1000, x1: -860 },       // Rio Grande
-    lines: [{ x0: 470, x1: 610, h: 15 }], // Stromleitung
-    world: { x0: -1180, x1: 1000 },       // dahinter: Fluss-Wald bzw. Sandia-Berge
-    plane: { alt: 330, every: 70 },       // Kleinflugzeug, Spielzeit-Sekunden zwischen Überflügen
-    chimneys: [-640, -320, -210, 120, 300, 620],
 
     // Kulisse im Format des Parallaxe-Moduls (docs/handoffs/d-wind-parallax.md). depth = Parallaxe-Faktor.
     scene: { layers: [

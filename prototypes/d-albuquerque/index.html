@@ -52,7 +52,15 @@
       #pad button,#scout button { flex-direction:row; min-height:43px; font-size:13px }
       #pad button span { display:none }
     }
-    @media(prefers-reduced-motion:reduce) { * { transition:none !important } }
+    #assist { position:fixed; left:16px; bottom:26px; min-height:36px; font-size:14px; padding:0 10px }
+    #assist[aria-pressed=true]::before { content:'✓'; color:#16775e }
+    #assist[aria-pressed=false]::before { content:'○' }
+    @media (max-width:740px) { #assist { left:50%; transform:translateX(-50%); bottom:92px; min-height:31px; font-size:13px } }
+    @media (max-height:430px) { #assist { top:9px; left:10px; bottom:auto; transform:none } }
+    button.cue { position:relative; outline:3px solid #fff3d4; outline-offset:3px }
+    button.cue::after { content:''; position:absolute; border:10px solid transparent; border-top:12px solid #fff3d4; left:calc(50% - 10px); top:-23px; animation:hop var(--beat) ease-in-out infinite alternate; filter:drop-shadow(0 2px var(--ink)) }
+    @keyframes hop { to { transform:translateY(-7px) } }
+    @media(prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important } }
   </style>
 </head>
 <body>
@@ -73,6 +81,7 @@
     <button id="b-bag" aria-label="Sandsack abwerfen, S"><svg viewBox="0 0 24 24"><path d="M7 1h10l-2 5H9Zm2 7h6c5 4 10 15-3 15S4 12 9 8"/></svg><span id="bags">Ballast</span><kbd>S</kbd></button>
     <button id="b-marker" class="red" aria-label="Marker abwerfen, M"><svg viewBox="0 0 26 28"><path d="m3 17 3-3 7 5 7-5 3 3-6 4 6 4-3 3-7-5-7 5-3-3 6-4ZM11 0h4v8h4l-6 6-6-6h4Z"/></svg><span>Marker</span><kbd>M</kbd></button>
   </div>
+  <button id="assist" title="Höhenhilfe hält die gewählte Höhe mit Brenner und Ventil. T für Handsteuerung.">Höhenhilfe</button>
   <button id="reset" title="Neu starten (R)" aria-label="Neu starten, R" hidden><svg viewBox="0 0 24 24"><path d="M4 5a10 10 0 1 1-2 11l3-1a7 7 0 1 0 2-8l3 3H1V1Z"/></svg></button>
   <div class="sr" id="caption" role="status"></div>
   <div id="headline" style="opacity:0" aria-live="polite"></div>
@@ -86,6 +95,7 @@
   <script src="game/tuning.js"></script>
   <script src="game/level.js"></script>
   <script src="game/sim.js"></script>
+  <script src="game/trim.js"></script>
   <script src="game/autopilot.js"></script>
   <script src="game/paper.js"></script>
   <script src="game/scene.js"></script>

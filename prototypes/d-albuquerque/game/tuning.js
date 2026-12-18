@@ -3,7 +3,22 @@
 (function (HB) {
   'use strict';
   HB.abq.tune = {
-    clock: { rate: 8, maxFrame: 0.05, step: 1 / 60, loadTimeout: 6 },
+    clock: { rate: 8.5, maxFrame: 0.05, step: 1 / 60, loadTimeout: 6 },
+    // Höhenhilfe hält nur die vom Spieler gewählte Stufe. Die Geometrie kennt sie nicht.
+    trim: {
+      enabled: true, lower: 55, upper: 196, approach: 18, land: -4, extra: 32, limit: 340,
+      pulse: 0.13, maxSpeed: 2, slope: 0.05, ahead: 12, margin: 1.2, final: 24,
+      climbCue: 95, descendOffset: 4, landAt: 84, windChange: 130,
+    },
+    course: {
+      field: { x0: -94, x1: 94 }, target: { x: -345, r: 39 }, pole: { x: 165, h: 17 },
+      river: { x0: -1000, x1: -860 }, lines: [{ x0: 555, x1: 695, h: 15 }],
+      world: { x0: -1180, x1: 1000 }, plane: { alt: 330, every: 70 },
+      chimneys: [-640, -320, -210, 120, 300, 620],
+      keyReach: 10, keyUp: 5, keyDown: 5, settle: 7, soft: 2.5,
+      sandbags: 3, sandbagKg: 15, trialTurn: 54, trialLand: 52,
+      marker: { terminal: 7, air: 0.8, drift: 1.5, predictionStep: 0.1, sight: 150, every: 0.055 },
+    },
     start: { probeDelay: 0.45, probes: 3, probeSpeed: 7, trailStep: 1.5, impulse: 1.23, preheatGap: 3 },
     wind: { bands: 14, band: 25, calm: 0.8, hour: 7.2, liveCalm: 0.18, fullArrow: 5, streakCount: 19, streakLength: 4, drift: 0.52 },
     camera: {

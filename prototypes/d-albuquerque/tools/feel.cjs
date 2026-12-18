@@ -73,7 +73,10 @@ fs.mkdirSync(out, { recursive: true });
     await snap('turn');
     await advance(4600);
     await snap('sink');
-    await k.press('a');
+    // Separater Handflug. Die Entscheidungen hier sehen nur die hervorgehobene Taste.
+    await k.press('r');
+    await advance(1000);
+    await k.press('Space');
     await advance(80);
     await page.waitForLoadState('networkidle');
     const until = async (stage, name) => {
@@ -94,9 +97,48 @@ fs.mkdirSync(out, { recursive: true });
       await advance(120);
       await snap(name);
     };
-    for (const stage of ['approach', 'mark', 'pole', 'key', 'landing']) await until(stage, stage);
+    const follow = async (control, key, reaction, name) => {
+      await page.evaluate(id => {
+        for (let i = 0; i < 1400; i++) {
+          if (document.getElementById(id).classList.contains('cue')) return;
+          window.advance(40, false);
+        }
+        throw Error('Kein Hinweis für ' + id + ' ' + JSON.stringify(window.flight.result));
+      }, 'b-' + control);
+      await advance(reaction);
+      if (name) await snap(name);
+      await k.down(key);
+      await advance(120);
+      await k.up(key);
+      await advance(120);
+    };
+    await until('approach', 'approach');
+    await follow('marker', 'm', 880, 'aim');
+    await until('mark', 'mark');
+    await follow('burn', 'Space', 620);
+    await follow('vent', 'ArrowDown', 860, 'return');
+    await until('pole', 'pole');
+    await until('key', 'key');
+    await follow('vent', 'ArrowDown', 720, 'home');
+    await until('landing', 'landing');
+    const score = await page.evaluate(() => window.flight.result);
+    const seconds = score.time / await page.evaluate(() => window.flight.L.timeScale);
+    if (score.stars !== 3 || seconds < 60 || seconds > 90) throw Error(JSON.stringify(score));
     console.log('RESULT', await page.evaluate(() => window.flight.result));
     await k.press('r');
+    await advance(120);
+    await k.press('t');
+    await k.down('Space');
+    await advance(1200);
+    await k.up('Space');
+    await advance(3500);
+    await k.down('ArrowDown');
+    await advance(2200);
+    await k.up('ArrowDown');
+    await advance(3000);
+    await snap('bump');
+    await k.press('r');
+    await k.press('t');
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForFunction(() => innerWidth === document.querySelector('canvas').width, null, { polling: 50 });
     await advance(2000);
