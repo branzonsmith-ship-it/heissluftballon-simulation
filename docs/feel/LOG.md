@@ -24,7 +24,7 @@ Vier Sekunden vor und vier nach dem Umbau. P nach 0,4 s, die Leertaste von 2 bis
 
 Die erste Sonde steigt nach 0,55 s von selbst, P schickt weitere. Kein Zwangsstart. Der Startknopf heizt für 8,6 simulierte Sekunden, ein geöffnetes Ventil bricht den Stoß ab. Der Korb bekommt keinen künstlichen Schubs.
 
-Die sechs Vergleiche sind stumme Playwright-Aufnahmen mit 10 Bildern pro Sekunde, von 960 × 540 auf 768 × 432 verkleinert. Zuerst läuft der alte Stand, dann der neue. Die Vergleiche 1 bis 3 und 6 verwenden dieselben Tastenfolgen. Für 4 und 5 sind die Vorführungen am selben Ereignis geschnitten. Jeder Stand läuft im eigenen Spieltempo.
+Die sieben Vergleiche sind stumme Playwright-Aufnahmen mit 10 Bildern pro Sekunde, von 960 × 540 auf 768 × 432 verkleinert. Zuerst läuft der alte Stand, dann der neue. Die Vergleiche 1 bis 3, 6 und 7 verwenden dieselben Tastenfolgen. Für 4 und 5 sind die Vorführungen am selben Ereignis geschnitten. Jeder Stand läuft im eigenen Spieltempo.
 
 ## 2 · Nachlauf sichtbar machen
 
@@ -63,3 +63,21 @@ Nahe an Fluss, Leitung oder Flugzeug und beim zu schnellen Sinken kurz vor dem B
 Im ersten Bild war der Ring noch leer. Jetzt finden sich Kreuz, Schlüssel und Fahne schon vor dem Abheben in der Landschaft wieder. Der nächste Schritt ist auf der Fahrkarte farbig hinterlegt. Nach einem Treffer am Kreuz bleibt der Boden noch 0,69 s im Bild.
 
 Die beiden vollständigen Chromium-Flüge mit Tastatur (1280 × 720) und Touch (390 × 844) verwenden die sichtbaren Hinweise, ohne den Spielzustand auszulesen. Beide erreichten nach 69,16 s ab Abheben die Karte mit drei Sternen. Die Version auf dem schmalen Bildschirm ist die eigenständige HTML-Datei. Geprüft wurden auch der nächste Start und das Nachfüllen der drei Säcke.
+
+## 7 · Zwei Fassungen derselben Strecke
+
+[Vorher und nachher](07.mp4) · [Integration](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/commit/0723fd0ac63dfe4a99290a25234dbe553bfeac2c) · [Playwright](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50352694637)
+
+Die Serverfassung der Ausgangsbranche kam während der Arbeit hinzu. [6d9ff8e](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/commit/6d9ff8eb9a6ec5c603b62c5df44de2a3bbfed15f) ist als zweiter Elternstand in den neuen Zweig eingeflossen. Beide Varianten verwenden dieselben Flugregeln und dieselbe Kamera. Beim Doppelklick läuft die gezeichnete Kulisse mit dem ruhigen Windprofil. Über HTTP stehen die vorhandenen Bildplatten, das Parallaxemodul und das orts- und zeitabhängige Albuquerque-Profil zur Verfügung. Eine laufende Fahrt behält ihr Windfeld.
+
+## Was die Tests zeigen
+
+| Prüfung | Beobachtung |
+| --- | --- |
+| Unterschiedliche Reaktionszeiten in der Offline-Fassung | 14 von 15 Läufen mit drei Sternen. Bei 50 Hz wurde auf jedes Signal mit derselben Verzögerung von 0 bis 1,4 s reagiert, in Schritten von 0,1 s. Bei 1,4 s verfehlte der Ballon die Wiese. |
+| Freie Fahrt | Ein Flug mit festgehaltenen Druckzeiten und ohne Hilfe trifft beide Ziele mittig und landet nach 67,7 s sanft auf der Wiese. |
+| Fehlversuch | Nach sechs Sekunden das Ventil dauerhaft geöffnet, beim Aufprall die Karte abgebrochen. Nach R bleiben Startfeld und alle drei Säcke erhalten. |
+| Windprofil mit Böen | In der Vorführung bei 25, 30, 50, 60 und 120 Hz jeweils drei Sterne in 76,32 bis 76,43 s einschließlich der Erkundung. Die fünf Startwerte ändern den Verkehr, das Windprofil bleibt gleich. |
+| Allgemeine Tests | Struktur, Physik, Lektionen, Wind und Parallaxe laufen durch. |
+
+Als Nächstes fünf Erstspieler ohne Einweisung beobachten. Nach zehn Sekunden sollen sie zeigen, wohin der Marker muss. Pro Person den ersten Dreier, freiwillige weitere Starts und die Präzision in der fünften Runde festhalten. Ein fester Reaktionszeitversuch misst weder Verständnis noch Lust auf eine weitere Runde.
