@@ -1,7 +1,7 @@
 // Darstellung: Seitenansicht als 2.5D-Papiercollage mit Parallaxe-Ebenen. Liest den Spielzustand nur.
 (function (HB) {
   'use strict';
-  const P = HB.abq.paper, T = HB.abq.tune, K = T.camera, A = T.art;
+  const T = HB.abq.tune, K = T.camera, A = T.art;
   const V = {};
   const VIS = A.size;           // Ballon etwas größer zeichnen als echt (Lesbarkeit); Kollision bleibt echt
 
@@ -74,13 +74,12 @@
   V.updateCamera = function (g, W, H, dt) {
     const ov = overviewCam(W, H, g.L);
     if (g.phase === 'done') {
-      const room = W >= K.reportMin ? K.report : 0;
       const left = Math.min(g.L.target.x, ...g.track.map(p => p.x));
       const right = Math.max(g.L.pole.x, ...g.track.map(p => p.x));
       const max = Math.max(1, g.st.balloon.maxAltitude);
-      const ppm = Math.min((W - room) * (1 - 2 * K.mapPad) / (right - left), H * (room ? K.reportHeight : K.narrowHeight) / max);
-      ov.x = (left + right) / 2 - room / (2 * ppm);
-      ov.alt = H * (room ? K.reportLift : K.narrowLift) / ppm; ov.ppm = ppm;
+      const ppm = Math.min(W * (1 - 2 * K.mapPad) / (right - left), H * K.reportHeight / max);
+      ov.x = (left + right) / 2;
+      ov.alt = H * K.reportLift / ppm; ov.ppm = ppm;
     }
     let target;
     if (g.phase === 'scout') target = ov;
@@ -187,7 +186,17 @@
   function field(c,g,W,H){
     const L=g.L, k=cam.ppm, y=sy(0,1,H), X=x=>sx(x,1,W);
     const river=X(L.river.x0);
-    c.fillStyle='#447491';c.fillRect(river,y-5,(L.river.x1-L.river.x0)*k,17);
+    const bank=X(L.river.x1), width=bank-river;
+    if (river<W+width && bank>-width) {
+      const current=c.createLinearGradient(0,y-18,0,y+H*.056);
+      current.addColorStop(0,'#8dc3c5'); current.addColorStop(.63,'#36558a'); current.addColorStop(1,'#21395c00');
+      c.beginPath(); c.moveTo(river+width*.93,y-23);
+      c.bezierCurveTo(river+width*.85,y-13,river,y-14,river,y);
+      c.quadraticCurveTo(river+5,y+15,river-width*.42,y+H*.06);
+      c.lineTo(bank-width*.21,y+H*.06);
+      c.bezierCurveTo(bank+width*.39,y-4,bank-width*.41,y-5,river+width*.93,y-23);
+      c.fillStyle=current; c.fill();
+    }
     for(const wire of L.lines){
       for(const wx of [wire.x0,wire.x1]){
         const x=X(wx);stroke(c,ink,1.8,x,y,x,y-wire.h*k-3);
@@ -297,7 +306,7 @@
     ctx.restore();
   }
 
-  // Vordere Papierkante. Yuccas und Kies liegen unterhalb der Spielfläche.
+  // Die Gondel bleibt auch am oberen Umkehrpunkt erkennbar.
   V.playerScale = function(g,W,H,ppm=cam?.ppm || 1) {
     const scout = Math.min(H*A.scoutHeight,A.maxHeight,W*A.scoutWidth);
     const flight = Math.max(ppm*VIS*24,Math.min(A.minHeight,H*A.flightHeight,W*A.flightWidth));

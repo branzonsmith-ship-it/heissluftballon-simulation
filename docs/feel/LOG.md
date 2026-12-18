@@ -66,3 +66,11 @@ Der Browserlauf spielt mit den echten Modulen per Tastatur, prüft die Vorführu
 - Zwei Versuche ohne Hilfestellung beobachten. Abwurf, Höhenwechsel, Schlüssel und Landung getrennt protokollieren.
 - Nach dem Ergebnis kurz warten. Wer drückt von sich aus auf „Nochmal“?
 - Beim fünften Flug Zielabstand, Aufsetzgeschwindigkeit und Zahl der Sandsäcke mit dem ersten erfolgreichen Flug vergleichen. Danach fragen, was beim Loslassen des Brenners passiert und womit sich der Fall sofort bremsen lässt.
+
+## 08 · Eine Bühne für die Windumkehr
+
+Der erste Blick hatte fünf Rivalen für den eigenen Ballon. Jetzt gibt es nur die Sonde und den Korb. Eine generierte Bergaufnahme bildet den Hintergrund. Pappeln, die Schatten auf dem Salz, der Messschuppen, die Turmgruppe und die Böschung ziehen unabhängig daran vorbei. Die Sonne bleibt rechts. Der Hang ist beim Start frei, die hohen Türme rücken beim Richtungswechsel ins Bild. Die Instrumente bleiben für diesen Vergleich noch unverändert.
+
+Der Eingabeflug trifft alle drei Ziele in 73,6 s. Auch die einzelne HTML-Datei hebt ohne Netzabrufe mit den echten Modulen ab.
+
+[Vorher](08-vorher.webp) · [Nachher](08-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50357194020)

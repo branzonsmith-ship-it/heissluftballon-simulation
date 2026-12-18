@@ -175,9 +175,11 @@
     }
     function tree(i,x,y,s) {
       const img=trees[Math.abs(i)%trees.length];
+      c.imageSmoothingQuality="high";
       c.save(); c.transform(1,0,2.7,0.105,x,y); c.globalAlpha=0.78;
       c.drawImage(img,-s*0.43,-s,s*0.86,s); c.restore();
       c.drawImage(img,x-s*0.43,y-s,s*0.86,s);
+      c.imageSmoothingQuality='low';
     }
     function plain() {
       const p=project(0,0,0);

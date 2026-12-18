@@ -25,12 +25,11 @@
       pixelRatio: 2, shortHeight: 430, ground: 0.283, floor: 104, shortFloor: 86, mapLeft: 0.22, mapLaunch: 0.642,
       width: 432, aspect: 0.76, look: 14, lookMax: 66, lookFraction: 0.15, high: 6,
       altitudeFit: 0.42, zoomLimit: 0.31, follow: 6.1, takeoff: 2.4, focus: 0.10, headroom: 71,
-      reveal: 0.66, pullback: 2.15, mapPad: 0.09, report: 396, reportMin: 790,
-      reportHeight: 0.54, reportLift: 0.26, narrowHeight: 0.30, narrowLift: 0.33, shake: 3.1, decay: 2.5,
+      reveal: 0.66, pullback: 2.15, mapPad: 0.09, reportHeight: 0.49, reportLift: 0.22, shake: 3.1, decay: 2.5,
     },
     // Rückmeldung in Echtzeit. Nur die Auslöser beziehen sich auf Meter und m/s.
     feedback: {
-      stamp: 1.15, resultDelay: 1.05, cheer: 1.8, victory: 3.2,
+      notice: 2.4, resultDelay: 1.45,
       bump: 1.18, fullBump: 4.2, squash: 0.21, spring: 22, settle: 5.2, flop: 0.55,
       near: 62, danger: 29, descent: 1.65, wire: 12, air: 36, warning: 0.23, pulse: 8,
       nearMiss: 18, bullseye: 6, keyPulse: 5, glint: 0.4, skyTrail: 0.7, fade: 0.15,
@@ -47,7 +46,7 @@
     },
     forecast: { seconds: 2.8, points: 11, step: 0.125, refresh: 0.066, width: 1.35, minLength: 10, opacity: 0.78 },
     feel: {
-      bloom: 0.85, expand: 0.018, contract: 0.016, attack: 23, decay: 5.6, pulse: 13,
+      tap: 0.08, bloom: 0.85, expand: 0.018, contract: 0.016, attack: 23, decay: 5.6, pulse: 13,
       breath: 0.15, heatGlow: 0.55, bagPulse: 0.58, flame: 7.7, flicker: 31, flutter: 0.16, hot: 42, range: 40,
       plume: 22, ventFlow: 3.2, bagSize: 8, trimBrightness: 0.52,
     },
@@ -91,6 +90,10 @@
       scoutWidth: 0.208, flightHeight: 0.139, flightWidth: 0.17, heroEnd: 32, flagRate: 6, wingRate: 10,
       paperShadow: 0, rim: '#fff9e7', ink: '#131b28', red: '#da4524', sky: '#326594', gold: '#ffcb5b', green: '#246352',
     },
-    cue: { blink: 0.41, hop: 7, dropCycle: 1.65, beat: 4, badge: 20, cursor: 9, verticalDeadband: 0.045, verticalMax: 3, liftScale: 14, flutter: 6 },
+    cue: {
+      ruler: 0.43, base: 0.59, span: 300, windWidth: 18, liftScale: 14, verticalDeadband: 0.045,
+      verticalMax: 3, dropCycle: 2.2, leader: 32, compactLeader: 20, cueMargin: 28, windLabel: 0.62,
+      aimRadius: 9, firstClimb: 4.8, coast: 0.32, targetFade: 2, liftMargin: 25,
+    },
   };
 })(globalThis.HB = globalThis.HB || {});

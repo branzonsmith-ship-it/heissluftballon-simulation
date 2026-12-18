@@ -132,7 +132,7 @@ fs.mkdirSync(out, { recursive: true });
     const seconds = score.time / await page.evaluate(() => window.flight.L.timeScale);
     if (!score.soft || score.stars !== 3 || seconds < 60 || seconds > 90) throw Error(JSON.stringify(score));
     console.log('RESULT', JSON.stringify(score));
-    await advance(1900);
+    await advance(3300);
     if (!await page.locator('#result').isVisible()) throw Error('Flugbuch fehlt');
     await snap('ticket');
     const tap = async id => {

@@ -1,176 +1,133 @@
-// Drei Stempel für den Flug. Dasselbe Zeichen hängt über dem nächsten Ziel und auf der Bordkarte.
+// Instrumente in der Bildebene. Messwerte und Zielhöhe haben verschiedene Zeiger.
 (function (HB) {
   'use strict';
-  const P = HB.abq.paper, S = HB.abq.sim, T = HB.abq.tune, A = T.art, C = T.cue;
-  const colors = [A.red, '#9d5309', A.green];
-
-  function objectives(g) {
-    const m = g.marker, L = g.L;
-    return [
-      { x: L.target.x, h: 0, ok: m?.landed && m.dist <= L.target.r, missed: m?.landed && m.dist > L.target.r },
-      { x: L.pole.x, h: L.pole.h, ok: g.key },
-      { x: 0, h: 0, ok: g.result?.home },
-    ];
+  const T = HB.abq.tune, S = HB.abq.sim, C = T.cue;
+  const white = '#fffdf5', ink = '#151d29', amber = '#ffd36e';
+  const font = ' "Helvetica Neue",Helvetica,Arial,sans-serif';
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const decimal = x => x.toFixed(1).replace('.', ',');
+  function line(c,x,y,u,v) {
+    c.beginPath(); c.moveTo(x,y); c.lineTo(u,v); c.stroke();
   }
-  function stamp(c, i, x, y, radius, active, ok, missed) {
-    c.save(); c.translate(x, y); c.scale(radius / 20, radius / 20);
-    const color = ok ? A.green : colors[i];
-    P.cut(c, p => p.arc(0, 0, 18, 0, 2 * Math.PI), active || ok ? color : A.rim, { border: 2, edge: A.rim, tone: false });
-    c.fillStyle = c.strokeStyle = active || ok ? A.rim : color;
-    c.lineWidth = 4; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath();
-    if (ok) { c.moveTo(-9, 0); c.lineTo(-2, 7); c.lineTo(10, -7); }
-    else if (!i) { c.moveTo(-7, -7); c.lineTo(7, 7); c.moveTo(-7, 7); c.lineTo(7, -7); }
-    else if (i === 1) {
-      c.rotate(-0.65); c.lineWidth = 3.5; c.arc(-6, 0, 5, 0, 2 * Math.PI);
-      c.moveTo(-1, 0); c.lineTo(11, 0); c.lineTo(11, 5); c.moveTo(6, 0); c.lineTo(6, 3);
-    } else {
-      c.lineWidth = 3; c.moveTo(-6, 10); c.lineTo(-6, -10); c.lineTo(10, -6); c.lineTo(-6, 0); c.fill();
+  function arrow(c,x,y,dx,dy,head) {
+    c.save(); c.translate(x,y); c.rotate(Math.atan2(dy,dx));
+    const len=Math.hypot(dx,dy);
+    line(c,0,0,len,0);
+    c.beginPath(); c.moveTo(len-head,-head*.62); c.lineTo(len,0); c.lineTo(len-head,head*.62); c.stroke();
+    c.restore();
+  }
+  function wind(c,x,y,u,w) {
+    if(Math.abs(u)<T.wind.calm) {
+      c.beginPath(); c.arc(x,y,1.8,0,Math.PI*2); c.stroke(); return;
     }
-    c.stroke();
-    if (missed) { c.strokeStyle = A.ink; c.beginPath(); c.moveTo(-14, 14); c.lineTo(14, -14); c.stroke(); }
-    c.restore();
+    const length = Math.sign(u)*w*(.44+.56*Math.min(1,Math.abs(u)/T.wind.fullArrow));
+    arrow(c,x-length/2,y,length,0,Math.min(w*.22,5));
   }
-
-  function route(c, W, H, obs, next, scout) {
-    const small = W < A.compact, r = Math.min(C.badge, W / 22, H / 20);
-    const x = small ? W / 2 : W - 4.65 * r, y = 16 + r;
-    c.save(); c.translate(x, y); c.rotate(0.018);
-    c.setLineDash([3, 5]); c.strokeStyle = A.rim; c.lineWidth = 2.5;
-    c.beginPath(); c.moveTo(-3 * r, 0); c.lineTo(3 * r, 0); c.stroke(); c.setLineDash([]);
-    obs.forEach((o, i) => stamp(c, i, (i - 1) * 3 * r, 0, i === next ? r : r * 0.76, i === next, o.ok, o.missed));
-    c.restore();
-  }
-
-  function goal(c, g, W, H, V, o, i) {
-    const [x, y] = V.toScreen(o.x, o.h, W, H);
-    const r = Math.min(C.badge, W / 23, H / 22), pad = r + 12;
-    const xmin = Math.min(108, W * 0.224);
-    const px = Math.max(xmin, Math.min(W - pad, x));
-    const py = Math.max(pad * 2.4, Math.min(H * 0.59, y - 3.2 * r));
-    const outside = Math.abs(px - x) > 1 || y > H - T.camera.shortFloor || y < 0;
-    const [bx, by] = V.toScreen(g.st.balloon.x, g.st.balloon.altitude, W, H);
-    const close = Math.abs(bx - px) < V.playerScale(g, W, H) * 10 + r && by > py - r;
-    if (close && !outside) return;
+  function ladder(c,g,W,H,trim,details) {
+    const b=g.st.balloon, small=W<T.art.compact;
+    const x=small?16:Math.max(28,W*.032), y=C.base*H, h=Math.min(C.span,H*C.ruler);
+    const step=h/S.BANDS, pos=y-h*clamp(b.altitude/(S.BANDS*S.BAND),0,1);
     c.save();
-    if (outside) {
-      c.translate(px, py); c.rotate(Math.atan2(y - py, x - px));
-      P.cut(c, p => { p.moveTo(r, -7); p.lineTo(r + 11, 0); p.lineTo(r, 7); }, colors[i], { border: 2, tone: false });
-      c.restore(); stamp(c, i, px, py, r, true); return;
+    c.shadowColor='#081025ed'; c.shadowBlur=3;
+    c.lineWidth=1; c.strokeStyle=c.fillStyle=white;
+    c.globalAlpha=.52; line(c,x,y-h,x,y);
+    for(let i=0;i<=S.BANDS;i++) {
+      const row=y-i*step;
+      c.globalAlpha=.7; line(c,x,row,x+(i%4?4:9),row);
+      if(g.known[i]==null || Math.abs(row-step/2-pos)<step*.65)continue;
+      c.globalAlpha=.86; wind(c,x+22,row-step/2,g.known[i],C.windWidth);
     }
-    c.strokeStyle = A.rim; c.lineWidth = 2; c.setLineDash([2, 5]);
-    c.beginPath(); c.moveTo(px, py); c.lineTo(x, y); c.stroke(); c.setLineDash([]);
-    const phase = (g.phaseT % C.dropCycle) / C.dropCycle;
-    if (i === 0 && !g.marker) {
-      const my = py + r + (y - py - r) * Math.min(1, phase * 1.35) ** 1.3;
-      c.globalAlpha = Math.min(1, (1 - phase) * 5);
-      P.cut(c, p => { p.moveTo(x, my); p.lineTo(x - 6, my - 9); p.lineTo(x + 6, my - 9); }, A.red, { border: 1.5, tone: false });
+    c.globalAlpha=1;
+    if(trim && g.phase==='fly') {
+      const target=y-h*clamp(trim.target/(S.BANDS*S.BAND),0,1);
+      c.fillStyle=amber;
+      c.beginPath(); c.moveTo(x-1,target); c.lineTo(x-8,target-3.5); c.lineTo(x-8,target+3.5); c.fill();
+    }
+    c.fillStyle=white; c.lineWidth=1.6;
+    line(c,x-3,pos,x+8,pos);
+    wind(c,x+22,pos,S.windAt(g,b.x,b.altitude),C.windWidth+3);
+    c.font='500 '+(small?14:16)+'px'+font;
+    c.fillText(Math.round(b.altitude)+' m',x+39,pos);
+    if(details) {
+      const u=S.windAt(g,b.x,b.altitude);
+      c.font='400 '+(small?11:13)+'px'+font;
+      const rows=['Innen    '+decimal(b.innerTemp-273.15)+' °C',
+        'Wind    '+(u<0?'← ':'→ ')+decimal(Math.abs(u))+' m/s',
+        'Vertikal    '+(b.vy>0?'+':'')+decimal(b.vy)+' m/s'];
+      if(trim && g.phase==='fly') rows.push('Soll    '+Math.max(0,trim.target)+' m');
+      const start = y - h - rows.length * 17;
+      const atRight = start < 64;
+      if (atRight) c.textAlign = 'right';
+      rows.forEach((v,i)=>c.fillText(v,atRight?W-x:x,(atRight?66:start)+i*(small?15:17)));
     }
     c.restore();
-    stamp(c, i, px, py, r + Math.sin(g.phaseT * C.beat), true);
   }
-
-  function motion(c, g, W, H, V) {
-    const b = g.st.balloon, u = S.windAt(g, b.x, b.altitude);
-    const [x, y] = V.toScreen(b.x, b.altitude, W, H);
-    const s = V.playerScale(g, W, H);
-    const dir = Math.sign(u), rising = Math.sign(b.vy);
-    // Waagerechter Windsack = Luft am Korb, auch wenn der Ballon noch andersherum fährt.
-    c.save(); c.translate(x, y - 8 * s);
-    if (Math.abs(u) < T.wind.liveCalm) {
-      c.translate(-s * 9, 0);
-      P.cut(c, p => p.arc(0, 0, 4, 0, Math.PI * 2), A.ink, { border:2, tone:false });
+  function motion(c,g,W,H,V) {
+    const b=g.st.balloon, [x,y]=V.toScreen(b.x,b.altitude,W,H);
+    const scale=V.playerScale(g,W,H), u=S.windAt(g,b.x,b.altitude);
+    // Zwei unabhängige Messungen. Der Korb kann bei der Umkehr noch gegen den örtlichen Wind treiben.
+    c.save(); c.strokeStyle=white; c.lineWidth=1.4; c.shadowColor='#071228'; c.shadowBlur=3;
+    wind(c,x+(Math.sign(u)||1)*(scale*8+23),y-scale*9,u,C.windWidth*1.72);
+    if(Math.abs(b.vy)>C.verticalDeadband) {
+      const len=C.liftScale*(.6+Math.min(1,Math.abs(b.vy)/C.verticalMax));
+      arrow(c,x,y-24*scale-7-(b.vy<0?len:0),0,-Math.sign(b.vy)*len,4.5);
+    }
+    c.restore();
+  }
+  function destination(c,g,W,H,V,aim) {
+    const L=g.L,b=g.st.balloon;
+    if((g.marker && !g.marker.landed) || aim?.hit) return;
+    const target=!g.marker ? L.target : g.key ? {x:0} : L.pole;
+    const [x,y]=V.toScreen(target.x,target.h||0,W,H);
+    const [bx,by]=V.toScreen(b.x,b.altitude,W,H);
+    const small=W<T.art.compact, reach=small?C.compactLeader:C.leader;
+    const low=H-Math.max(76,H*.14);
+    const px=clamp(x,C.cueMargin,W-C.cueMargin), py=Math.min(y-reach,low);
+    const onScreen=x===px && y<=low+reach;
+    if(onScreen && Math.abs(px-bx)<V.playerScale(g,W,H)*9+14 && by>=py-7)return;
+    const label=!g.marker?'Abwurf':g.key?'Landung':'Schlüssel';
+    c.save(); c.textAlign='center'; c.font='500 '+(small?12:14)+'px'+font;
+    const light=py<H*.645;
+    c.strokeStyle=c.fillStyle=light?white:ink; c.lineWidth=1.2;
+    c.shadowColor=light?'#061531':'#ffedd2';c.shadowBlur=3;
+    if(!onScreen) {
+      const dir=x<px?-1:1;
+      const Y=Math.min(H*.68,py);
+      if(x===px) arrow(c,px,Y,0,15,4);
+      else arrow(c,px-dir*15,Y,dir*16,0,4);
+      c.fillText(label,clamp(px-dir*54,55,W-55),Y-1);
     } else {
-      c.scale(dir, 1);
-      const n = Math.min(1, Math.abs(u) / T.wind.fullArrow);
-      const end = 15 + C.liftScale * n, wave = Math.sin(g.phaseT * C.flutter) * 2;
-      c.translate(s * 7.4 + 3, 0);
-      P.cut(c, p => {
-        p.moveTo(0, -4); p.lineTo(end - 8, wave - 4); p.lineTo(end - 8, wave - 9);
-        p.lineTo(end + 4, wave); p.lineTo(end - 8, wave + 9); p.lineTo(end - 8, wave + 4);
-        p.lineTo(0, 4); p.closePath();
-      }, dir < 0 ? A.red : A.sky, { border: 2, tone: false });
-    }
-    c.restore();
-
-    // Die kurze senkrechte Nadel zeigt die momentane Steigrate, keine Steuerempfehlung.
-    c.save(); c.translate(x, y - s * 24 - (rising < 0 ? 31 : 17));
-    if (Math.abs(b.vy) <= C.verticalDeadband) {
-      P.cut(c, p => p.rect(-7, -2, 14, 4), A.ink, { border:2, tone:false });
-    } else {
-      c.scale(1, -rising);
-      const end = C.liftScale * Math.min(1, Math.abs(b.vy) / C.verticalMax);
-      P.cut(c, p => {
-        p.moveTo(-3, -4); p.lineTo(3, -4); p.lineTo(3, end); p.lineTo(9, end);
-        p.lineTo(0, end + 11); p.lineTo(-9, end); p.lineTo(-3, end); p.closePath();
-      }, rising > 0 ? A.green : A.ink, { border: 2, tone: false });
+      const top=py-8;
+      if(Math.abs(x-bx)>54 || by<top-12)c.fillText(label,clamp(x,46,W-46),top);
+      if(!g.marker) {
+        const t=(g.phaseT/C.dropCycle)%1;
+        const yy=py+(reach-16)*t*t;
+        c.globalAlpha=1-t**4;
+        arrow(c,x,yy,0,10,3.8);
+      } else line(c,x,py,x,y-11);
     }
     c.restore();
   }
-
-  function ladder(c, g, W, H, trim) {
-    const height = Math.min(252, H * 0.43), dy = height / S.BANDS, w = Math.min(46, W * 0.095);
-    const x = 14 + w / 2, bottom = H * 0.68;
-    c.save(); c.translate(x, bottom);
-    P.cut(c, p => p.rect(-w/2, -height - 6, w, height + 12), A.rim, {border:1, tone:false});
-    for (let i = 0; i < S.BANDS; i++) {
-      const y = -(i + 0.5) * dy, u = g.known[i];
-      c.save(); c.translate(0, y);
-      if (u == null || Math.abs(u) < T.wind.calm) {
-        c.fillStyle = u == null ? '#ccbb99' : A.ink;
-        c.fillRect(u == null ? -1 : -5, -1, u == null ? 2 : 10, 2);
-      } else {
-        c.scale(Math.sign(u) * w / 46, Math.min(1, dy / 14));
-        c.fillStyle = u > 0 ? A.sky : A.red;
-        c.fillRect(-12, -1.5, 20, 3);
-        c.beginPath(); c.moveTo(5, -5); c.lineTo(14, 0); c.lineTo(5, 5); c.fill();
-      }
-      c.restore();
-    }
-    if (trim && g.phase === 'fly') {
-      // Zielhöhe der Hilfe links in Gold, gemessener Wind rechts am dunklen Zeiger.
-      const ty = -Math.min(height, Math.max(0, trim.target) * dy / S.BAND);
-      P.cut(c, p => {p.moveTo(-w/2 + 2, ty); p.lineTo(-w/2 - 11, ty - 6); p.lineTo(-w/2 - 11, ty + 6);}, A.gold, {border:1.5,edge:A.ink,tone:false});
-    }
-    const y = -Math.min(height, g.st.balloon.altitude * dy / S.BAND);
-    const u = S.windAt(g, g.st.balloon.x, g.st.balloon.altitude);
-    c.save(); c.translate(0, y);
-    const r = Math.min(w * 0.49, C.cursor * 2);
-    P.cut(c, p => p.rect(-w/2 - 2, -C.cursor, w + 4, C.cursor * 2), A.ink, { border: 1.5, tone: false });
-    c.scale(Math.sign(u) || 1, 1); c.fillStyle = A.rim;
-    if (Math.abs(u) < T.wind.liveCalm) c.fillRect(-6, -1, 12, 2);
-    else {
-      c.fillRect(-r + 3, -1.6, r * 2 - 11, 3.2);
-      c.beginPath(); c.moveTo(r - 10, -5); c.lineTo(r - 2, 0); c.lineTo(r - 10, 5); c.fill();
-    }
-    c.restore();
-    P.cut(c, p => { p.moveTo(w/2, y); p.lineTo(w/2 + 11, y - 6); p.lineTo(w/2 + 11, y + 6); }, A.ink, { border:1, tone:false });
-    c.restore();
-  }
-  function sight(c, g, W, H, V, aim) {
-    const b = g.st.balloon;
-    const [x, y] = V.toScreen(aim.x, 0, W, H);
-    const [bx, by] = V.toScreen(b.x, b.altitude, W, H);
-    if (y > H - T.camera.shortFloor) return;
-    c.save(); c.lineWidth = 2; c.strokeStyle = A.rim; c.setLineDash([3,5]);
-    c.beginPath(); c.moveTo(bx, by); c.lineTo(x, y); c.stroke(); c.setLineDash([]);
-    c.lineWidth = 3; c.strokeStyle = A.ink; c.beginPath(); c.ellipse(x, y + 3, 12, 6, 0, 0, Math.PI*2); c.stroke();
-    c.strokeStyle = aim.hit ? A.gold : A.rim; c.lineWidth = 2; c.stroke();
-    if (aim.hit) {
-      P.cut(c, p => {p.moveTo(x, y - 9); p.lineTo(x - 9, y - 22); p.lineTo(x + 9, y - 22);}, A.green, {border:2,tone:false});
+  function sight(c,g,W,H,V,aim) {
+    const b=g.st.balloon,[x,y]=V.toScreen(aim.x,0,W,H),[bx,by]=V.toScreen(b.x,b.altitude,W,H);
+    if(y>H-T.camera.shortFloor)return;
+    c.save(); c.lineWidth=1.2; c.strokeStyle=ink; c.setLineDash([2,4]); line(c,bx,by,x,y);
+    c.setLineDash([]); c.lineWidth=1.7; c.beginPath(); c.ellipse(x,y,C.aimRadius,C.aimRadius*.52,0,0,Math.PI*2);
+    c.fillStyle=aim.hit?amber:white; c.fill(); c.stroke();
+    if(aim.hit) {
+      c.textAlign='center'; c.font='600 14px'+font; c.fillStyle=ink;
+      c.shadowColor=white;c.shadowBlur=3;c.fillText('M',x,y-17);
     }
     c.restore();
   }
-
-  function draw(c, g, W, H, V, aim, trim) {
-    if (g.phase === 'done') return;
-    c.save(); c.textAlign = 'left'; c.textBaseline = 'alphabetic';
-    const obs = objectives(g), next = obs.findIndex(o => !o.ok && !o.missed);
-    route(c, W, H, obs, next, g.phase === 'scout');
-    ladder(c, g, W, H, trim);
-    if (g.phase === 'fly') motion(c, g, W, H, V);
-    if (aim) sight(c, g, W, H, V, aim);
-    if (next >= 0 && !aim?.hit) goal(c, g, W, H, V, obs[next], next);
+  function draw(c,g,W,H,V,aim,trim,details) {
+    if(g.phase==='done')return;
+    c.save(); c.textBaseline='middle'; c.textAlign='left';
+    ladder(c,g,W,H,trim,details);
+    if(g.phase==='fly')motion(c,g,W,H,V);
+    destination(c,g,W,H,V,aim);
+    if(aim)sight(c,g,W,H,V,aim);
     c.restore();
   }
-  HB.abq.hud = { draw, objectives };
-})(globalThis.HB = globalThis.HB || {});
+  HB.abq.hud={draw};
+})(globalThis.HB);
