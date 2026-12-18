@@ -313,8 +313,10 @@
         light.valley(c,sun,W,H,project(0,0,def.far).y,ground);
       },
       drawFront() {
+        c.save();c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
         for(const [,paint] of front){c.save();paint();c.restore();}
         c.save(); c.globalAlpha=def.grain; c.fillStyle=grain; c.fillRect(0,0,W,H); c.restore();
+        c.restore();
       },
     };
   }
