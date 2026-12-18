@@ -29,3 +29,9 @@ Die Nadel über der Hülle folgt der echten Steigrate. Der waagerechte Pfeil fol
 Vier Momente aus demselben Flug. Brenner, Loslassen, Sack und Ventil. Die gepunktete Linie zeigt den Korbboden nach 2,8 s freier Fahrt bei geschlossenen Ventilen, mit dem echten Windfeld. Ein Abwurf färbt sie kurz gelb. Der Modellzustand wird ausschließlich für die Prognose kopiert. Das geänderte Korbgewicht steht sofort fest, es gibt keinen Geschwindigkeitssprung. Der Gasstoß setzt mit einem Knacken ein, das Ventil zischt. Ton ist in den WebP-Aufnahmen nicht enthalten.
 
 [Vorher](03-vorher.webp) · [Nachher](03-nachher.webp) · [Chromium-Lauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50346827056)
+
+## 4 · Wurf, Wende, Heimkehr
+
+Das Fadenkreuz folgt einer Proberechnung mit demselben Wind und Fallmodell. Kreuz bei −345 m, größerer Fangbereich sichtbar am Mast. Die vor dem Start abschaltbare Höhenhilfe regelt nur die gewählte Höhe über Brenner und Ventil. Die Person am Korb entscheidet über Abwurf, Aufstieg, Abstieg und Landung. Vorher ist die Vorführung zu sehen, nachher ein Tastaturflug, der nur den Hinweisen auf den Tasten folgt. Sechs geskriptete Flüge mit 0,3 bis 1,4 s Reaktionszeit dauerten 66,0 bis 77,4 s.
+
+[Vorher](04-vorher.webp) · [Nachher](04-nachher.webp) · [Chromium-Lauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50347674947)
