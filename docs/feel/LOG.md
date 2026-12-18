@@ -296,3 +296,9 @@ Der Ton für den richtigen Abwurf und die Empfehlung für den nächsten Tastendr
 K zeigt einen Querschnitt. Höhe im Bild, Zeit auf der unteren Linie. Jeder Punkt setzt die Rechnung mit der erreichten Temperatur, Geschwindigkeit und Masse fort. Gerechnet wird mit einer Kopie der Ballonphysik und den Messungen der Sonde. Im ungemessenen Bereich endet die Linie. Im Flug steuert nur die erste Höhenwahl, die weiteren Punkte bleiben Tinte. Bei erneutem Öffnen wartet der Korb in der Luft. Der Test nach 14 s ergibt 19,65 m Abstand zwischen Schätzung und Flug. Der erste Browser-Versuch überprüft auch die Eingabe per Touch.
 
 [Vorher](33-vorher.webp) · [Nachher](33-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50389154866)
+
+## 34 · Ein Tal, drei verschiedene Morgen
+
+N wechselt den Modellwind am Boden, R behält denselben Morgen. Ein zweites Profil vertieft den Talwind. Beim dritten liegt ein schmales Band zwischen zwei gleichgerichteten Strömungen. Die neue Messhöhe von 375 m erfasst auch das Nachsteigen in Kappadokien. In der Karte ist die Spielzeit ablesbar und der letzte Entwurf bleibt in der Luft sichtbar. Der Rückblick misst die Drift vom Abwurf bis zur Wende. Bei 25 und 60 Hz erreichten die drei Testflüge nach 62,5 bis 76,5 Sekunden beide Ziele. Der unveränderte erste Kurs scheiterte bei beiden anderen Winden.
+
+[Vorher](34-vorher.webp) · [Nachher](34-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50389740239)

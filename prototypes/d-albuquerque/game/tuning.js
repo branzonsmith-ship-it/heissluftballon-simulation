@@ -21,11 +21,11 @@
           headland:.81, surf:.49,shoreBend:.102, boat:.86, sail:61, shorePeriod:332, dunes:['#ead8ad','#d5a77e','#524231'],
         }},
         cappadocia:{name:'Kappadokien',hour:6,scene:{
-          kind:'valley',backshore:.54,lighting:{side:-1,run:2.65,skew:.125,cast:.8,warmth:1.17},horizon:.617,sky:['#222648','#ac7080','#ffd695'],
+          kind:'valley',backshore:.578,lighting:{side:-1,run:2.65,skew:.125,cast:.8,warmth:1.17},horizon:.617,sky:['#222648','#ac7080','#ffd695'],
           layers:[
             {art:'mass', depth:.86,width:5410,height:956,x:490,opacity:.59,foot:'#a1604d'},
-            {art:'tuff', depth:.714,width:2900,height:493,x:-130,opacity:.91,mirror:true,foot:'#512942'},
-            {art:'hill',depth:.56,width:2450,height:128,x:-262,opacity:.96,mirror:true,foot:'#c7815d'},
+            {art:'tuff', depth:.675,width:2720,height:431,x:-130,opacity:1,mirror:true,foot:'#57281f'},
+            {art:'needles',depth:.58,width:1460,height:199,x:63,opacity:1,mirror:true,foot:'#39252a'},
           ],
           sand:['#daa063','#fdd79c','#ffebb9'],dunes:['#e4ad55','#aa4530','#48202a'],
         }},
@@ -158,6 +158,7 @@
       rootX:96, rootY:15, pivot:26, joint:39,
     },
     localPlates: {
+      cottonwood:'game/art/cottonwood.webp',needles:'game/art/needles.webp',
       sandia:'game/art/sandia.webp',bosque:'game/art/bosque.webp',tuff:'game/art/tuff.webp',
       sur:'game/art/sur.webp',mist:'game/art/mist.webp',cape:'game/art/cape.webp',promontory:'game/art/promontory.webp',
       crane:'game/art/crane.webp',wing:'game/art/wing.webp',truck:'game/art/truck.webp',freight:'game/art/freight.webp',wheel:'game/art/wheel.webp',front:'game/art/front.webp',hill:'game/art/hill.webp',cirrus:'game/art/cirrus.webp'},
@@ -171,10 +172,15 @@
       horizon:.561, far:.938, panoramaMin:1.13,
       crest:['sandia',.938,-.05,1.106,.151,1],basin:'#242c57',
       dawn:['#102d73','#3058a2','#788fc3','#f7be96','#f29958'],
-      woodWidth:330, woodHeight:37, foliage:.89, lakePeriod:1560, ridgePeriod:139, grassPeriod:271,
+      woodWidth:521, woodHeight:44, foliage:.89, lakePeriod:1560, ridgePeriod:139, grassPeriod:271,
       bank:-.26, near:-.87, reedHeight:14, grain:.048,
       backshore:.80, grove:.562, shore:.602, bankSample:11, shoreBend:.104,
-      trees:[[.36,220,16],[.17,303,9]],
+      trees:[[.38,398,13]],
+      root:.54, trunkWeight:.028, canopyDepth:.049, canopyWidth:.18, canopyShade:.67,
+      stands:[
+        [.34,[[-622,19,1],[-585,31,-1],[-564,15,-1],[-202,29,1],[236,23,-1],[661,18,1]]],
+        [.13,[[-502,32,1],[-478,19,-1],[346,29,1],[365,17,-1],[960,26,-1]]],
+      ],
       groveSeed:4723, trunkSeed:78,
     },
     envelope3d: {

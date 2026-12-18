@@ -1,4 +1,4 @@
-// Windprofil und Kulisse sind unabhängig. Der Parcours bleibt an die Morgenströmung gebunden.
+// Windprofil und Kulisse sind unabhängig. Ein Wetterwechsel setzt den Rundflug zurück.
 (function(HB) {
   'use strict';
   const T=HB.abq.tune, K=T.regions;

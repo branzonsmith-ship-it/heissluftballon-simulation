@@ -39,6 +39,8 @@ assert.deepEqual(p.preview.end,upper);
 assert.equal(JSON.stringify([g,tr]),original);
 g.wind=live;
 S.launch(g);
+const ignition=P.origin(g,tr,T.start.impulse);
+assert(!P.project(ignition,g.known,L.timeScale,55,1).landed,'Beim Anheizen noch am Boden');
 for(let i=0;i<14*30;i++) {
   const b=g.st.balloon;
   Object.assign(g.ctl,R.control(tr,b.altitude,b.vy,g.phaseT,L.timeScale));

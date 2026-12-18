@@ -56,6 +56,7 @@ fs.mkdirSync(out, { recursive: true });
     await advance(2300);
     if(!await page.evaluate(()=>flight.pibals.length===1 && flight.latest))throw Error('Keine automatische Sonde');
     await snap('scouting');
+    await page.waitForFunction(()=>Object.keys(HB.abq.tune.localPlates).every(k=>HB.abq.images[k]?.ready),null,{polling:50});
     // Die gerasterten Fußpunkte messen. Auch die echte Parallaxe und DPR durchlaufen.
     await page.evaluate(()=>{
       const A=HB.abq;
@@ -63,7 +64,8 @@ fs.mkdirSync(out, { recursive: true });
       for(const [w,h,dpr] of [[960,540,1],[390,844,2],[1400,600,1.25]]) {
         const cv=document.createElement('canvas'), ctx=cv.getContext('2d');
         cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
-        const scale=A.projection.lens(w,h), cfg=A.tune.landscape;
+        for(const cfg of [A.tune.landscape,{...A.tune.landscape,...A.tune.regions.places.cappadocia.scene}]) {
+        const scale=A.projection.lens(w,h);
         const scene=A.createScene(cv,cfg), native=ctx.drawImage.bind(ctx);
         let poses;
         ctx.drawImage=function(img,...args) {
@@ -96,6 +98,7 @@ fs.mkdirSync(out, { recursive: true });
             }
           }
         }
+      }
       }
       console.log('RESULT Auflagepunkte',count);
     });
@@ -405,7 +408,7 @@ fs.mkdirSync(out, { recursive: true });
         const sim = HB.abq.sim, frame = sim.frame;
         sim.frame = (g, dt) => { frame(g, dt); window.flight = g; };
       });
-      await packed.waitForFunction(()=>['hill','cirrus','truck','front','wheel','freight'].every(k=>HB.abq.images[k]?.ready));
+      await packed.waitForFunction(()=>Object.keys(HB.abq.tune.localPlates).every(k=>HB.abq.images[k]?.ready));
       await packed.waitForFunction(() => window.flight?.pibals.length && flight.wind.real);
       await packed.keyboard.press('Space');
       await packed.waitForFunction(() => flight.tookOff && flight.st.balloon.altitude > 4);
@@ -429,6 +432,22 @@ fs.mkdirSync(out, { recursive: true });
       await k.press('Space');await advance(2900);await k.press('r');await advance(180);
       if(!await page.evaluate(day=>flight.L.morning===day && !flight.plan,day))throw Error('Wetter nach Neustart');
     }
+    // Von Hand gezeichneter Kurs mit festgehaltenen Eingabezeiten.
+    // Keine Abfrage der jeweils optimalen Position und kein Zugriff auf den Wind.
+    await k.press('4');await advance(7000);await k.press('k');await advance(100);
+    const press=async (key,n)=>{for(let i=0;i<n;i++)await k.press(key);};
+    await k.press('Enter');await press('ArrowUp',2);await press('ArrowRight',17);
+    await k.press('Enter');await press('ArrowDown',3);await press('ArrowRight',7);
+    await k.press('Enter');await k.press('ArrowDown');await advance(180);await snap('study-chart');
+    await k.press('Space');await advance(13860);await snap('study-marker');
+    await k.press('m');await advance(1110);await press('ArrowUp',2);
+    await advance(7530);await snap('study-loop');await advance(23500);
+    await press('ArrowDown',3);await advance(6400);await snap('study-inbound');
+    await advance(14940);await k.press('ArrowDown');await advance(1950);
+    await k.press('s');await advance(7200);await snap('study-record');
+    const measured=await page.evaluate(()=>({fixes:flight.plan.map(p=>p.end.x),result:flight.result}));
+    console.log('RESULT Entwurf',JSON.stringify(measured));
+    if(measured.fixes.length!==4 || !measured.result?.success)throw Error('Flug nach eigenem Entwurf');
     // Einen kurzen Ausschnitt über denselben Audiographen in einen Puffer rechnen.
     await page.reload();
     await page.waitForFunction(() => window.HB?.abq?.createWindField(HB.abq.level.windProfile).real, null, {polling:100});

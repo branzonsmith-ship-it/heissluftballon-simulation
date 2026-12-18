@@ -242,7 +242,7 @@
   function toggleAssist() {
     if (g.phase !== 'scout' || ap) return;
     assist = !assist; trim = assist ? HB.abq.trim.create(g.L) : null;
-    g.requested=trim?.target;
+    g.requested=trim?.target;g.plan=null;
     $('assist').setAttribute('aria-pressed', assist);
     modeLabel();
   }
@@ -315,6 +315,7 @@
     if ([' ', 'arrowup', 'arrowdown'].includes(k)) e.preventDefault();
     if (!g) return;
     if (k === 'enter' && e.target.tagName === 'BUTTON') return;
+    if (chart && k===' ' && e.target.tagName==='BUTTON') { e.target.click();return; }
     if (chart && e.repeat && ['arrowleft','arrowright'].includes(k))mapKey(k);
     if (!e.repeat && !keys[k]) down(k);
     keys[k] = true;

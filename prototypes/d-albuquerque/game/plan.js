@@ -12,7 +12,7 @@
   }
   function origin(g,trim,impulse) {
     return {st:structuredClone(g.st),trim:{...trim},time:g.phase==='scout'?0:g.phaseT,
-      impulse:g.phase==='scout'?T.start.impulse:impulse,ground:g.phase==='scout'};
+      impulse:g.phase==='scout'?T.start.impulse:impulse,ground:!g.tookOff && g.st.balloon.onGround};
   }
   function project(start,known,scale,target,seconds) {
     const state=structuredClone(start);

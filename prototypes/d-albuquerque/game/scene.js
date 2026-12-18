@@ -233,6 +233,27 @@
       c.lineTo(bank.at(-1).x,p.y-1);c.closePath();c.fill();
       light.reflection(c,sun,W,H,p.y,depth);
     }
+    // Drei Gruppen markieren Entfernungen. Kronen, Stamm und Schlagschatten
+    // bekommen denselben projizierten Fußpunkt wie das Ufer.
+    function cottonwoods(depth,stands) {
+      const img=HB.abq.images.cottonwood;
+      if(!img?.width)return;
+      for(const [x,size,mirror] of stands){
+        const p=project(x,0,depth),h=size*p.k,w=h*img.width/img.height;
+        if(p.x<-w || p.x>W+w+sun.run*h || p.y>H+h)continue;
+        c.save();c.translate(p.x,p.y);
+        // Im Streiflicht ist die Stammprojektion dünner als ein Bildpunkt.
+        // Stamm und Krone getrennt zeichnen, damit der Schatten nicht flimmert.
+        const dx=h*sun.castX,dy=h*sun.skew,theta=Math.atan2(dy,dx);
+        c.save();c.globalAlpha=sun.cast;
+        c.fillStyle=c.strokeStyle=base.shadow;c.lineWidth=Math.max(.68,h*def.trunkWeight);
+        c.beginPath();c.moveTo(0,0);c.lineTo(dx,dy);c.stroke();
+        c.beginPath();c.ellipse(dx,dy,Math.abs(dx)*def.canopyWidth,h*def.canopyDepth,theta,0,Math.PI*2);
+        c.globalAlpha*=def.canopyShade;c.fill();c.restore();
+        c.scale(mirror,1);c.drawImage(img,-w*def.root,-h,w,h);
+        c.restore();
+      }
+    }
     function saltTrees([depth,spacing,size]) {
       const p=project(0,0,depth), step=spacing*p.k;
       for(let i=Math.floor(-p.x/step)-1;p.x+i*step<W+step;i++) {
@@ -273,6 +294,7 @@
     if(!def.kind) {
       layers.push([def.grove,riverbank]);
       layers.push([HB.abq.tune.cranes.depth,()=>HB.abq.flock.draw(c,project,sun.t,W)]);
+      for(const [depth,stands] of def.stands||[])layers.push([depth,()=>cottonwoods(depth,stands)]);
       for(const row of def.trees)layers.push([row[0],()=>saltTrees(row)]);
     }
     for(const layer of def.layers)layers.push([layer.depth,()=>strip(layer)]);
