@@ -24,7 +24,8 @@
     const turn = Math.min(1, Math.abs(b.vy)*C.reveal);
     const fit = H*(C.groundSafe-C.anchorMin)/Math.max(1,b.altitude);
     // Bei Bodenaufgaben bleiben Kontaktpunkt und Korb im selben Ausschnitt.
-    const aim = !g.marker || !g.marker.landed || (b.vy<0 && b.altitude<C.span);
+    const hold = award && !award.key && award.t<C.holdDrop;
+    const aim = !g.marker || !g.marker.landed || hold || (b.vy<0 && b.altitude<C.span);
     const ppm = Math.min(nominal*(1-turn*C.pullOut), aim ? Math.max(fit,nominal*C.minZoom) : Infinity);
     const lead = Math.max(-C.leadMax,Math.min(C.leadMax,b.vx*C.lead));
     const center = b.altitude + C.lift + b.vy*C.riseLead;
@@ -152,8 +153,8 @@
     ctx.restore();
     if (o.player && o.vent) {
       for (let i=0;i<4;i++) {
-        const q=(o.time*2+i*0.27)%1, px=x+(i-1.5)*s*1.8, y0=y-(24+q*T.flame.ventHeight)*s;
-        ctx.save();ctx.globalAlpha=(1-q)*0.92;ctx.strokeStyle='#fffae4';ctx.lineWidth=0.65*s;
+        const q=(o.time*T.flame.ventRate+i*0.27)%1, px=x+(i-1.5)*s*1.8, y0=y-(24+q*T.flame.ventHeight)*s;
+        ctx.save();ctx.globalAlpha=(1-q)*T.flame.ventOpacity;ctx.strokeStyle='#fffae4';ctx.lineWidth=0.65*s;
         ctx.beginPath();ctx.moveTo(px,y0);ctx.quadraticCurveTo(px-2*s,y0-2*s,px+s,y0-4*s);ctx.stroke();ctx.restore();
       }
     }
@@ -266,6 +267,8 @@
       ctx.setLineDash([6,8]);ctx.strokeStyle='#fff3d4';ctx.stroke();
       ctx.setLineDash([]);ctx.fillStyle='#ffcb49';ctx.beginPath();
       ctx.arc(px,cy,Math.min(16,ry),0,Math.PI*2);ctx.fill();
+      ctx.lineCap=ctx.lineJoin='round';
+      HB.abq.hud.icon(ctx,1,px,cy,Math.min(T.cues.keySize,ry*0.69),'#192538');
       ctx.restore();
     }
     // Stromleitung
@@ -422,7 +425,7 @@
       P.cut(c,k=>k.arc(0,0,18,0,2*Math.PI),'#ffcf4c',{border:2,tone:false});
       HB.abq.hud.icon(c,1,0,0,11,'#192538'); c.restore();
     }
-    if(t>=Math.max(F.pulseTime,F.pickupTime))award=null;
+    if(t>=Math.max(F.pulseTime,F.pickupTime,C.holdDrop))award=null;
   }
 
   // Der Hut ist aus Papier. Nur er fliegt nach einem Aufprall weiter.
@@ -519,7 +522,7 @@
     const accident=['strom','flugzeug','river'].includes(reason) || (reason==='landed'&&!g.result.soft);
     let tilt=recoil;
     if(accident) {
-      const a=ease(g.phaseT/F.length);
+      const a=ease(g.phaseT/F.crashTime);
       tilt+=F.crashTilt*a+Math.sin(g.phaseT*F.crashRate)*F.crashTwist*(1-a);
     }
     const by = sy(b.altitude, 1, H) + (g.result && g.result.reason === 'river' ? 1.0 * s : 0);

@@ -1,4 +1,4 @@
-// Vorher/nachher im echten Browser. TAKE=1..5, BEFORE=Git-Revision (Standard HEAD^).
+// Vorher/nachher im echten Browser. TAKE=1..6, BEFORE=Git-Revision (Standard HEAD^).
 // Die Uhr steuert nur die Bildfolge. Alle Aktionen gehen durch die normalen Tasten.
 const { chromium } = require('playwright');
 const { execFileSync } = require('node:child_process');
@@ -19,11 +19,9 @@ const scenes = {
   3: { start: 4400, seconds: 4, keys: [[0,'p'],[2000,'+Space'],[4500,'-Space']] },
   4: { start: 0, seconds: 4, keys: [[0,'a']], event: 'marker' },
   5: { start: 0, seconds: 4, keys: [[0,'a']], event: 'key' },
+  6: { start: 0, seconds: 4, keys: [[400,'p'],[2500,'Space']] },
 };
 const files = [];
-const emit = (label, buf) => {
-  if (process.env.GITHUB_ACTIONS) for (const line of buf.toString('base64').match(/.{1,4096}/g)) console.log(label + ' ' + line);
-};
 async function run(browser, html, label, test) {
   const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
   const errors = [];
@@ -31,11 +29,10 @@ async function run(browser, html, label, test) {
   // Identische Kulisse. Nur der Zufallsgenerator und die Bildschirmuhr sind festgesetzt.
   await page.clock.install({ time: new Date('2026-03-20T07:00:00Z') });
   await page.clock.pauseAt(new Date('2026-03-20T07:00:01Z'));
-  await page.setContent('<script>let seed=71; Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);</script>' + html);
+  await page.setContent(html.replace('<head>', '<head><script>let seed=71; Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);</script>'));
   await page.clock.fastForward(20);
   const snap = async name => {
-    const buf = await page.screenshot({path: path.join(out, name + '.jpg'), quality: 79});
-    emit('shot-' + name, buf);
+    await page.screenshot({path: path.join(out, name + '.jpg'), quality: 79});
   };
   if (label === 'nachher') await snap('start');
   let {start, seconds, keys, event} = test;
@@ -74,7 +71,7 @@ async function run(browser, html, label, test) {
     await page.clock.fastForward(20);
     if (t>=start && (t-start)%100===0 && take) {
       const buf = await page.screenshot({type:'jpeg', quality:87});
-      if (label==='nachher' && t===start+(take===5?1900:1200)) emit('shot-action',buf);
+      if (label==='nachher' && t===start+(take===5?1900:1200)) fs.writeFileSync(path.join(out,'action.jpg'),buf);
       files.push(buf);
     }
   }
@@ -97,7 +94,6 @@ async function run(browser, html, label, test) {
     if (take) {
       const file = path.join(out, '0'+take+'.mp4');
       execFileSync(process.env.FFMPEG || 'ffmpeg', ['-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate','10','-vcodec','mjpeg','-i','-','-vf','scale=768:432','-an','-vcodec','libx264','-preset','medium','-crf','28','-pix_fmt','yuv420p','-movflags','+faststart',file], {input:Buffer.concat(files)});
-      emit('movie-take',fs.readFileSync(file));
     }
   } finally { await browser.close(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

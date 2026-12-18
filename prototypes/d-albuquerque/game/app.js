@@ -156,7 +156,7 @@
     if(!r.home)return r.x>g.L.field.x1?'Zu weit rechts. Öffne das Ventil früher, damit dich der untere Wind zurückträgt.':
       'Zu weit links. Bleib beim Rückweg etwas länger im oberen Wind.';
     if(!r.soft)return 'Der Brenner braucht Vorlauf. Zum sanften Landen schon beim Sinken kurz heizen.';
-    if(g.aid.enabled)return 'Unten nach links, oben nach rechts, unten wieder heim. Schaffst du die Box auch in „Freie Fahrt“?';
+    if(g.aid.enabled)return 'Unten nach links, oben nach rechts, unten wieder heim. Schaffst du die Box auch ohne Flughilfe?';
     return r.sandbagsLeft===g.L.sandbags?'Die ganze Box, sanft gelandet und noch alle Säcke am Korb.':'Schaffst du die Box mit allen Säcken am Korb?';
   }
   function showResult() {
@@ -166,7 +166,7 @@
       river:'Badefahrt im Rio Grande', strom:'Kurzschluss', flugzeug:'Federlesen',
       berge:'Ab in die Sandia-Berge', weg:'Zu weit nach Süden',
     })[r.reason];
-    const row=(what,ok,how)=>`<div class="row"><span>${what}</span><b>${how} ${ok?'★':'–'}</b></div>`;
+    const row=(what,ok,how)=>`<div class="row"><span>${what}</span><b class="${ok?'hit':'miss'}">${how} ${ok?'★':'–'}</b></div>`;
     el.innerHTML=`<h2>${title}</h2>
       ${row('Kreuz',r.markerHit,!r.markerHit?'verfehlt':r.marker<=g.L.target.center?'mittig':'getroffen')}
       ${row('Schlüssel',r.key,!r.key?'verpasst':g.closest<T.route.poleCenter?'mittig':'erwischt')}

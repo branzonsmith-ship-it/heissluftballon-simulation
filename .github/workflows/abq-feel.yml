@@ -26,10 +26,14 @@ jobs:
       - run: |
           node prototypes/d-albuquerque/tools/bundle.js
           export FFMPEG="$RUNNER_TEMP/flight/node_modules/@ffmpeg-installer/linux-x64/ffmpeg"
-          export TAKE=$(git log -1 --format=%s | sed -n 's/^Feel \([1-5]\).*/\1/p')
+          export TAKE=$(git log -1 --format=%s | sed -n 's/^Feel \([1-6]\).*/\1/p')
           export NODE_PATH="$RUNNER_TEMP/flight/node_modules" CHROME="$(which google-chrome)"
           cd prototypes/d-albuquerque
-          if [ -n "$TAKE" ]; then node tools/flight.js; fi
+          if [ -n "$TAKE" ]; then
+            node tools/flight.js
+            base64 -w 4096 "dist/0$TAKE.mp4" | sed 's/^/movie-take /'
+            base64 -w 4096 "dist/action.jpg" | sed 's/^/shot-action /'
+          fi
           cd dist
           zip -q Albuquerque.zip d-albuquerque.html
           unzip -t Albuquerque.zip
@@ -40,7 +44,7 @@ jobs:
       - if: always()
         run: |
           cd prototypes/d-albuquerque/dist
-          for shot in scout-keys flame-keys aim-keys landing-keys aim-touch landing-touch; do
+          for shot in scout-keys aim-touch landing-touch; do
             if [ -f "$shot.jpg" ]; then base64 -w 4096 "$shot.jpg" | sed "s/^/shot-$shot /"; fi
           done
       - uses: actions/upload-artifact@v4

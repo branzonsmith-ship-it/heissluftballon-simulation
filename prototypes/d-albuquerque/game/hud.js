@@ -69,7 +69,7 @@
     const col=[red,gold,'#1b7355'][o.i];
     if(o.i===1 && px>=20 && px<=W-20 && py<=H*0.8) {
       // Der Ring selbst ist der Fangbereich. Der Korbboden muss ihn schneiden.
-      icon(c,1,px,py,12,ink);
+      // Das Schlüsselsymbol wird auch beim Erkunden direkt am Pfahl gezeichnet.
       return;
     }
     if(!edge)line(c,paper,3,[x,y],[px,py-4]);
@@ -81,9 +81,15 @@
     disk(c,x,y,sz,col,2.4); icon(c,o.i,x,y,sz*0.63,o.i===1?ink:paper);
     if(g.phase==='scout') {
       // Ein Schleifenband fällt auf das Kreuz. Kein Leseschritt vor dem ersten Druck.
+      const [home,base]=V.toScreen(g.L.field.x0,0,W,H);
+      // Kleines Wimpelzeichen am linken Rand der Startwiese. Alle drei Stempel haben ein Gegenstück.
+      const size=Math.min(F.flagSize,W*0.029);
+      line(c,ink,2,[home,base],[home,base-size*1.6]);
+      disk(c,home,base-size*1.75,size,'#176448',1.5);
+      icon(c,2,home,base-size*1.75,size*0.65,paper);
       const q=(g.phaseT*F.ribbonRate)%1, a=1-q;
       c.save(); c.globalAlpha=Math.min(1,q*7,a*6);
-      c.translate(x+a*33,y-sz-5-a*65);
+      c.translate(x+a*F.ribbonShift,y-sz-5-a*F.ribbonFall);
       line(c,paper,5,[0,0],[5,-8],[1,-15],[8,-25]); line(c,red,2.5,[0,0],[5,-8],[1,-15],[8,-25]);
       disk(c,0,0,4.5,red,1.6); c.restore();
     }

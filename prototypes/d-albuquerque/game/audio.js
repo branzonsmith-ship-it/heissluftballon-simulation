@@ -69,16 +69,15 @@
         track(s); s.connect(f).connect(g).connect(master); s.start(t); s.stop(t + dur + 0.05);
       };
       if (kind === 'north' || kind === 'south') {
-        const notes = kind === 'north' ? [392,587] : [587,392];
-        notes.forEach((f,i)=>tone(f,f,0.5,'sine',T.shift,i*0.17));
+        const notes = kind === 'north' ? T.notes : [...T.notes].reverse();
+        notes.forEach((f,i)=>tone(f,f,T.shiftTime,'sine',T.shift,i*T.shiftGap));
       }
       if (kind === 'cue') {
-        tone(784,784,0.2,'sine',T.cue);
-        tone(1047,1047,0.32,'sine',T.cue,0.1);
+        T.cueNotes.forEach((f,i)=>tone(f,f,T.cueTime*(1+0.6*i),'sine',T.cue,i*T.cueGap));
       }
       if (kind === 'fire') {
-        burst(1200,T.ignitionTime,T.ignition);
-        tone(155,54,T.ignitionTime,'sine',T.ignition);
+        burst(T.fireNoise,T.ignitionTime,T.ignition);
+        tone(...T.pitch,T.ignitionTime,'sine',T.ignition);
       }
       if(T.noise[kind])burst(...T.noise[kind]);
       for(const note of T.tones[kind] || [])tone(...note);

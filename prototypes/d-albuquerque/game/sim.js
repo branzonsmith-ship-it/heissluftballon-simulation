@@ -4,8 +4,8 @@
   'use strict';
   const PH = HB.physics, T = HB.abq.tuning;
   const DT = 1 / 60;             // Physik-Schritt in Spielzeit
-  const ENVELOPE_TOP = 24;
-  const BAND = 25, BANDS = 14;  // Windleiter: 14 Bänder à 25 m (0–350 m)       // m über Korbboden (echte Größe, für Kollisionen)
+  const ENVELOPE_TOP = 24; // m über Korbboden (echte Größe, für Kollisionen)
+  const BAND = 25, BANDS = 14;  // Windleiter: 14 Bänder à 25 m (0–350 m)
 
   // Wind kommt aus dem Wind-Modul (game/wind.js, später das echte aus der Handoff-Datei)
   function windAt(g, x, h) { return g.wind.wind(x, h, g.simT).u; }
@@ -137,7 +137,7 @@
       if(Math.abs(error)<=L.target.r && (Math.abs(error)<=Math.abs(b.vx)*lead || error*b.vx>=0))
         a.cue='marker';
     } else if(!a.enabled) return;
-    else if(!a.climbed && b.vx<0 && b.x<=A.climbAt && b.altitude<110) {
+    else if(!a.climbed && b.vx<0 && b.x<=A.climbAt && b.altitude<A.climbCeiling) {
       a.cue='burn';
     } else if(!a.vented && b.vx>0 && b.altitude>A.cueHeight) {
       if(g.simT>=a.next) { a.next=g.simT+A.refreshSim; a.pass=pass(g); }
@@ -198,10 +198,10 @@
     const L = g.L;
     for (const p of g.pibals) {
       if (p.alt > 900) continue;
-      p.t += dt; p.alt += 4 * dt; p.x += windAt(g, p.x, p.alt) * dt;
+      p.t += dt; p.alt += T.launch.pilotRise * dt; p.x += windAt(g, p.x, p.alt) * dt;
       const band = Math.floor(p.alt / BAND);
       if (band < BANDS && g.known[band] == null) { g.known[band] = windAt(g, p.x, (band + 0.5) * BAND); g.events.push({ type: 'learned', band }); }
-      if (p.t > 2.5) { p.t = 0; p.trail.push({ x: p.x, alt: p.alt }); }
+      if (p.t > T.launch.trailSim) { p.t = 0; p.trail.push({ x: p.x, alt: p.alt }); }
     }
     for (const t of g.traffic) {
       t.timer -= dt;
