@@ -4,7 +4,7 @@
   'use strict';
   HB.abq = HB.abq || {};
   HB.abq.tuning = {
-    timeScale: 6, maxFrame: 0.05, maxDpr: 2,
+    timeScale: 6, maxFrame: 0.05, maxDpr: 2, startHour: 7.2,
     launch: { pilotDelay: 0.55, pulseSim: 8.6, scoutSpeed: 2.4, pilotLimit: 3, pilotRise: 4, trailSim: 2.5 },
     route: {
       field: {x0:-98,x1:101}, target: {x:-320,r:44,center:9},

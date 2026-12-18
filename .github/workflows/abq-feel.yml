@@ -8,7 +8,7 @@ permissions:
 jobs:
   flight:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,20 +28,24 @@ jobs:
           export FFMPEG="$RUNNER_TEMP/flight/node_modules/@ffmpeg-installer/linux-x64/ffmpeg"
           export NODE_PATH="$RUNNER_TEMP/flight/node_modules" CHROME="$(which google-chrome)"
           cd prototypes/d-albuquerque
-          unzip -t ../../docs/feel/Albuquerque.zip
-          unzip -p ../../docs/feel/Albuquerque.zip d-albuquerque.html | cmp - dist/d-albuquerque.html
-          for film in ../../docs/feel/0*.mp4; do
-            "$FFMPEG" -v error -xerror -i "$film" -f null -
+          node tools/site.js > /dev/null
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/site > /dev/null 2>&1 &
+          trap 'kill "$!" || true' EXIT
+          cd dist
+          zip -q Albuquerque.zip d-albuquerque.html
+          unzip -t Albuquerque.zip
+          sha256sum Albuquerque.zip
+          base64 -w 4096 Albuquerque.zip | sed 's/^/movie-zip /'
+          cd ..
+          TAKE=7 node tools/flight.js
+          base64 -w 4096 dist/07.mp4 | sed 's/^/movie-take /'
+          for shot in action flug mobil; do
+            base64 -w 4096 "dist/$shot.jpg" | sed "s/^/shot-$shot /"
           done
-          node tools/reel.js
-          base64 -w 4096 dist/Albuquerque.mp4 | sed 's/^/movie-reel /'
-          node test/browser.test.js
-      - if: always()
-        run: |
-          cd prototypes/d-albuquerque/dist
-          for shot in bump-keys; do
-            if [ -f "$shot.jpg" ]; then base64 -w 4096 "$shot.jpg" | sed "s/^/shot-$shot /"; fi
-          done
+          node test/realwind.test.mjs
+      - run: |
+          export NODE_PATH="$RUNNER_TEMP/flight/node_modules" CHROME="$(which google-chrome)"
+          node prototypes/d-albuquerque/test/browser.test.js
       - uses: actions/upload-artifact@v4
         if: always()
         with:

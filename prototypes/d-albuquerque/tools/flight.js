@@ -1,4 +1,4 @@
-// Vorher/nachher im echten Browser. TAKE=1..6, BEFORE=Git-Revision (Standard HEAD^).
+// Vorher/nachher im echten Browser. TAKE=1..7, BEFORE=Git-Revision (Standard HEAD^).
 // Die Uhr steuert nur die Bildfolge. Alle Aktionen gehen durch die normalen Tasten.
 const { chromium } = require('playwright');
 const { execFileSync } = require('node:child_process');
@@ -20,6 +20,7 @@ const scenes = {
   4: { start: 0, seconds: 4, keys: [[0,'a']], event: 'marker' },
   5: { start: 0, seconds: 4, keys: [[0,'a']], event: 'key' },
   6: { start: 0, seconds: 4, keys: [[400,'p'],[2500,'Space']] },
+  7: { start: 0, seconds: 4, keys: [[400,'p'],[2000,'Space']] },
 };
 const files = [];
 async function run(browser, html, label, test) {
@@ -29,7 +30,15 @@ async function run(browser, html, label, test) {
   // Identische Kulisse. Nur der Zufallsgenerator und die Bildschirmuhr sind festgesetzt.
   await page.clock.install({ time: new Date('2026-03-20T07:00:00Z') });
   await page.clock.pauseAt(new Date('2026-03-20T07:00:01Z'));
-  await page.setContent(html.replace('<head>', '<head><script>let seed=71; Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);</script>'));
+  const seed='let seed=71; Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);';
+  if(take===7 && label==='nachher') {
+    await page.addInitScript({content:seed});
+    await page.goto(process.env.URL||'http://127.0.0.1:8000/');
+    await page.evaluate(async()=>{ await import('./game/modules.mjs'); await HB.abq.online; });
+    assert.ok(await page.evaluate(()=>HB.abq.createWindField(HB.abq.level.windProfile).real));
+  } else {
+    await page.setContent(html.replace('<head>', '<head><script>'+seed+'</script>'));
+  }
   await page.clock.fastForward(20);
   const snap = async name => {
     await page.screenshot({path: path.join(out, name + '.jpg'), quality: 79});

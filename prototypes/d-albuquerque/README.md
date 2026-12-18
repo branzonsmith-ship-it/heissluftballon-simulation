@@ -46,3 +46,11 @@ Für einen Vergleich `TAKE` auf 1 bis 6 setzen. `BEFORE` ist die frühere Revisi
 ```sh
 TAKE=6 BEFORE=bca2785909290b986c065660e1ceb51faefe45db node tools/flight.js
 ```
+
+## Serverfassung
+
+Bei HTTP lädt [game/modules.mjs](game/modules.mjs) das Windprofil aus `wind/` mit Böen und Tagesgang sowie die Albuquerque-Bildplatten aus `sandbox/` über `parallax/`. Die Startzeit steht in [game/tuning.js](game/tuning.js). Ein bereits gestarteter Flug wechselt nie das Windfeld. Per Doppelklick und in der einzelnen HTML-Datei läuft die gezeichnete Papierkulisse mit dem ruhigen Schichtprofil aus dem Level.
+
+- In der Repo-Wurzel `python3 -m http.server` starten und `/prototypes/d-albuquerque/` öffnen.
+- `node prototypes/d-albuquerque/tools/site.js` packt die Serverfassung in `dist/site/`.
+- `node prototypes/d-albuquerque/test/realwind.test.mjs` prüft fünf Flüge mit dem Windprofil von Albuquerque.

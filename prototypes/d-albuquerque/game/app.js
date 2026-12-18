@@ -239,6 +239,17 @@
     HB.abq.hud.draw(ctx, g, W, H, V);
     requestAnimationFrame(loop);
   }
+  // Bildplatten und Wind werden bei HTTP im Hintergrund geladen. Im laufenden
+  // Flug bleiben das Feld und die Messwerte dieser Runde unangetastet.
+  HB.abq.modulesReady = function () {
+    if(g.phase!=='scout')return;
+    const field=HB.abq.createWindField(g.L.windProfile);
+    const scene=HB.abq.createScene(cv,g.L.scene);
+    g.wind=field;
+    for(const i of Object.keys(g.known))g.known[i]=S.windAt(g,0,(Number(i)+0.5)*S.BAND);
+    V.setScene(scene);
+    return scene.ready;
+  };
   newGame(false);
   requestAnimationFrame(loop);
 })(globalThis.HB = globalThis.HB || {});

@@ -100,5 +100,8 @@
   <script src="game/hud.js"></script>
   <script src="game/audio.js"></script>
   <script src="game/app.js"></script>
+  <script type="module">
+    if (location.protocol==='http:' || location.protocol==='https:') await import('./game/modules.mjs');
+  </script>
 </body>
 </html>

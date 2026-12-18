@@ -241,7 +241,7 @@
     ctx.save(); ctx.strokeStyle = '#d7263d'; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.moveTo(tx - tr, y0 + 1); ctx.lineTo(tx + tr, y0 + 7); ctx.moveTo(tx + tr, y0 + 1); ctx.lineTo(tx - tr, y0 + 7); ctx.stroke(); ctx.restore();
     // Häuser mit Kaminen
-    for (const cx of L.chimneys) {
+    if (!scene.real) for (const cx of L.chimneys) {
       const x = sx(cx, 1, W), s = cam.ppm; if (x < -60 || x > W + 60) continue;
       P.cut(ctx, (c) => { c.rect(x - 7 * s, y0 - 6 * s, 12 * s, 6 * s); c.rect(x + 2 * s, y0 - 9 * s, 2 * s, 3 * s); }, '#e0a36f', { border: 1.5 });
       ctx.fillStyle = '#5a3b2a'; ctx.fillRect(x - 4 * s, y0 - 4 * s, 2 * s, 2 * s); ctx.fillRect(x - 0.5 * s, y0 - 4 * s, 2 * s, 2 * s);
@@ -498,8 +498,11 @@
       // Kleiner Überstand, damit an den Rändern kein altes Bild stehen bleibt.
       ctx.translate(-d,-d);ctx.scale(1+2*d/W,1+2*d/H);
     }
-    scene.setCamera(cam.x, cam.alt, cam.ppm); scene.update(dtReal); scene.draw();
-    drawTraffic(ctx, g, W, H, false);
+    scene.setCamera(cam.x,cam.alt,cam.ppm);
+    scene.update(dtReal);
+    const plates=scene.syncTraffic?.(g.traffic);
+    scene.draw();
+    if(!plates)drawTraffic(ctx,g,W,H,false);
     drawGround(ctx, g, W, H);
     drawSmoke(ctx, g, W, H);
     if (g.phase !== 'done') drawPibals(ctx, g, W, H);
@@ -537,7 +540,7 @@
     if(accident)drawHat(ctx,sx(b.x,1,W),by-s*2,g.phaseT);
     scene.drawFront();
     ctx.restore();
-    P.grain(ctx, W, H, T.print.grain);
+    if(!scene.real)P.grain(ctx, W, H, T.print.grain);
     const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
     vg.addColorStop(0, 'rgba(60,40,20,0)'); vg.addColorStop(1, 'rgba(24,22,44,' + T.print.vignette + ')');
     ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
