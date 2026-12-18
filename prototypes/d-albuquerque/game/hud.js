@@ -58,9 +58,13 @@
   function goal(c, g, W, H, V, o, i) {
     const [x, y] = V.toScreen(o.x, o.h, W, H);
     const r = Math.min(C.badge, W / 23, H / 22), pad = r + 12;
-    const px = Math.max(x < 0 ? 88 : pad, Math.min(W - pad, x));
-    const py = Math.max(pad * 3, Math.min(H * 0.63, y - 3.2 * r));
-    const outside = Math.abs(px - x) > 1 || y > H || y < 0;
+    const xmin = Math.min(108, W * 0.224);
+    const px = Math.max(xmin, Math.min(W - pad, x));
+    const py = Math.max(pad * 2.4, Math.min(H * 0.59, y - 3.2 * r));
+    const outside = Math.abs(px - x) > 1 || y > H - T.camera.shortFloor || y < 0;
+    const [bx, by] = V.toScreen(g.st.balloon.x, g.st.balloon.altitude, W, H);
+    const close = Math.abs(bx - px) < V.playerScale(g, W, H) * 10 + r && by > py - r;
+    if (close && !outside) return;
     c.save();
     if (outside) {
       c.translate(px, py); c.rotate(Math.atan2(y - py, x - px));
@@ -77,6 +81,44 @@
     }
     c.restore();
     stamp(c, i, px, py, r + Math.sin(g.phaseT * C.beat), true);
+  }
+
+  function motion(c, g, W, H, V) {
+    const b = g.st.balloon, u = S.windAt(g, b.x, b.altitude);
+    const [x, y] = V.toScreen(b.x, b.altitude, W, H);
+    const s = V.playerScale(g, W, H);
+    const dir = Math.sign(u), rising = Math.sign(b.vy);
+    // Waagerechter Windsack = Luft am Korb, auch wenn der Ballon noch andersherum fährt.
+    c.save(); c.translate(x, y - 8 * s);
+    if (Math.abs(u) < T.wind.liveCalm) {
+      c.translate(-s * 9, 0);
+      P.cut(c, p => p.arc(0, 0, 4, 0, Math.PI * 2), A.ink, { border:2, tone:false });
+    } else {
+      c.scale(dir, 1);
+      const n = Math.min(1, Math.abs(u) / T.wind.fullArrow);
+      const end = 15 + C.liftScale * n, wave = Math.sin(g.phaseT * C.flutter) * 2;
+      c.translate(s * 7.4 + 3, 0);
+      P.cut(c, p => {
+        p.moveTo(0, -4); p.lineTo(end - 8, wave - 4); p.lineTo(end - 8, wave - 9);
+        p.lineTo(end + 4, wave); p.lineTo(end - 8, wave + 9); p.lineTo(end - 8, wave + 4);
+        p.lineTo(0, 4); p.closePath();
+      }, dir < 0 ? A.red : A.sky, { border: 2, tone: false });
+    }
+    c.restore();
+
+    // Die kurze senkrechte Nadel zeigt die momentane Steigrate, keine Steuerempfehlung.
+    c.save(); c.translate(x, y - s * 24 - (rising < 0 ? 31 : 17));
+    if (Math.abs(b.vy) <= C.verticalDeadband) {
+      P.cut(c, p => p.rect(-7, -2, 14, 4), A.ink, { border:2, tone:false });
+    } else {
+      c.scale(1, -rising);
+      const end = C.liftScale * Math.min(1, Math.abs(b.vy) / C.verticalMax);
+      P.cut(c, p => {
+        p.moveTo(-3, -4); p.lineTo(3, -4); p.lineTo(3, end); p.lineTo(9, end);
+        p.lineTo(0, end + 11); p.lineTo(-9, end); p.lineTo(-3, end); p.closePath();
+      }, rising > 0 ? A.green : A.ink, { border: 2, tone: false });
+    }
+    c.restore();
   }
 
   function ladder(c, g, W, H) {
@@ -99,6 +141,17 @@
       c.restore();
     }
     const y = -Math.min(height, g.st.balloon.altitude * dy / S.BAND);
+    const u = S.windAt(g, g.st.balloon.x, g.st.balloon.altitude);
+    c.save(); c.translate(0, y);
+    const r = Math.min(w * 0.49, C.cursor * 2);
+    P.cut(c, p => p.rect(-w/2 - 2, -C.cursor, w + 4, C.cursor * 2), A.ink, { border: 1.5, tone: false });
+    c.scale(Math.sign(u) || 1, 1); c.fillStyle = A.rim;
+    if (Math.abs(u) < T.wind.liveCalm) c.fillRect(-6, -1, 12, 2);
+    else {
+      c.fillRect(-r + 3, -1.6, r * 2 - 11, 3.2);
+      c.beginPath(); c.moveTo(r - 10, -5); c.lineTo(r - 2, 0); c.lineTo(r - 10, 5); c.fill();
+    }
+    c.restore();
     P.cut(c, p => { p.moveTo(w/2, y); p.lineTo(w/2 + 11, y - 6); p.lineTo(w/2 + 11, y + 6); }, A.ink, { border:1, tone:false });
     c.restore();
   }
@@ -108,6 +161,7 @@
     const obs = objectives(g), next = obs.findIndex(o => !o.ok && !o.missed);
     route(c, W, H, obs, next, g.phase === 'scout');
     ladder(c, g, W, H);
+    if (g.phase === 'fly') motion(c, g, W, H, V);
     if (next >= 0) goal(c, g, W, H, V, obs[next], next);
     c.restore();
   }

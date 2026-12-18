@@ -18,14 +18,20 @@
   }
   function flyCam(W, H, g) {
     const b = g.st.balloon;
-    const ppm = Math.max(W, H * K.aspect) / K.width;
-    const lookAhead = Math.max(-K.lookMax, Math.min(K.lookMax, b.vx * K.look));
-    return { x: b.x + lookAhead, alt: Math.max(b.altitude + K.high, (H * 0.5 - floor(W, H)) / ppm), ppm };
+    // Beim Aufstieg Boden und Ziel im Bild halten. Im Hochflug bleibt der Randzeiger.
+    const normal = Math.max(W, H * K.aspect) / K.width;
+    const ppm = Math.min(normal, Math.max(normal * K.zoomLimit, H * K.altitudeFit / Math.max(1, b.altitude)));
+    const lead = Math.min(K.lookMax, W * K.lookFraction / ppm);
+    const look = Math.max(-lead, Math.min(lead, b.vx * K.look));
+    const focus = Math.max(H * (0.5 - K.focus), V.playerScale(g, W, H) * 24 + K.headroom);
+    const alt = Math.max(b.altitude + (focus - H / 2) / ppm + K.high, (H * 0.5 - floor(W, H)) / ppm);
+    return { x: b.x + look, alt, ppm };
   }
   function lerpCam(a, b, t) {
     // Zoom logarithmisch überblenden, damit es sich wie eine Kamerafahrt anfühlt
     const ppm = Math.exp(Math.log(a.ppm) * (1 - t) + Math.log(b.ppm) * t);
-    return { x: a.x + (b.x - a.x) * t, alt: a.alt + (b.alt - a.alt) * t, ppm };
+    return { x: (a.x * a.ppm * (1 - t) + b.x * b.ppm * t) / ppm,
+      alt: (a.alt * a.ppm * (1 - t) + b.alt * b.ppm * t) / ppm, ppm };
   }
   const ease = (t) => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
 
@@ -37,8 +43,8 @@
     else target = lerpCam(flyCam(W, H, g), ov, ease((g.phaseT - K.reveal) / K.pullback));
     if (!cam || g.phase === 'scout') cam = target;
     else {
-      const k = Math.min(1, dt * K.follow);
-      cam = { x: cam.x + (target.x - cam.x) * k, alt: cam.alt + (target.alt - cam.alt) * k, ppm: cam.ppm + (target.ppm - cam.ppm) * k };
+      const k = 1 - Math.exp(-dt * K.follow);
+      cam = lerpCam(cam, target, k);
     }
     shake = Math.max(0, shake - dt * K.decay);
     return cam;
@@ -258,7 +264,7 @@
 
   // ---------- Luftbewegung sichtbar machen ----------
   function updateSpecks(g, W, H, simDt) {
-    const want = 34;
+    const want = T.wind.streakCount;
     const tl = V.toWorld(0, 0, W, H), br = V.toWorld(W, H, W, H);
     while (specks.length < want) specks.push({ x: tl.x + Math.random() * (br.x - tl.x), alt: br.alt + Math.random() * (tl.alt - br.alt), a: Math.random() * 6, c: Math.random() });
     for (const s of specks) {
@@ -273,9 +279,9 @@
     ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineCap = 'round'; ctx.lineWidth = 2;
     for (const s of specks) {
       const u = HB.abq.sim.windAt(g, s.x, s.alt);
-      if (Math.abs(u) < 0.8) continue;
-      const x = sx(s.x, 1, W), y = sy(s.alt, 1, H), len = Math.min(40, Math.abs(u) * 6) * Math.sign(u);
-      ctx.globalAlpha = 0.35 + 0.4 * Math.abs(Math.sin(s.a * 0.5));
+      if (Math.abs(u) < T.wind.calm) continue;
+      const x = sx(s.x, 1, W), y = sy(s.alt, 1, H), len = Math.min(40, Math.abs(u) * T.wind.streakLength) * Math.sign(u);
+      ctx.globalAlpha = T.wind.drift * Math.abs(Math.sin(s.a * 0.5));
       ctx.beginPath(); ctx.moveTo(x - len, y); ctx.lineTo(x, y); ctx.stroke();
     }
     ctx.restore();
@@ -374,14 +380,14 @@
   function foreground(c, W, H) {
     const y = sy(0, 1, H);
     if (y > H - 12) return;
-    const dx = (cam.x * cam.ppm * 1.3) % 310, r = P.rng(618);
+    const dx = cam.x * cam.ppm * 1.3, r = P.rng(618);
     c.save();
     for (const [a, col] of [[0.24, '#8a3e2d'], [0.49, '#442637'], [0.75, '#192c39']]) {
       const row = y + a * (H - y);
       c.fillStyle = col; c.beginPath(); c.moveTo(-2, H);
-      for (let x = -340; x < W + 360; x += 22) {
+      for (let x = Math.floor(dx / 22) * 22 - 22; x < W + dx + 44; x += 22) {
         const pos = x - dx;
-        c.lineTo(pos, row + Math.sin(x / 130 + a * 16) * 7 + r() * 5);
+        c.lineTo(pos, row + Math.sin(x / 130 + a * 16) * 7 + Math.sin(x * 31) * 3);
       }
       c.lineTo(W + 5, H); c.fill();
     }
@@ -425,6 +431,13 @@
     ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   };
 
+  V.playerScale = function (g, W, H) {
+    const min = Math.min(H * A.scoutHeight, A.maxHeight, W * 0.46);
+    const flight = Math.min(A.minHeight, H * 0.27, W * 0.32);
+    const zoom = g.phase === 'scout' ? 0 : ease(g.phaseT / K.takeoff);
+    return Math.max(cam.ppm * VIS, (min + (flight - min) * zoom) / 24);
+  };
+
   function drawPlay(ctx, g, W, H, real) {
     drawGround(ctx, g, W, H, real);
     drawSmoke(ctx, g, W, H);
@@ -434,8 +447,7 @@
     drawDrops(ctx, g, W, H);
     // Spielerballon
     const b = g.st.balloon, d = g.st.derived;
-    const min = Math.min(H * A.scoutHeight, A.maxHeight), zoom = g.phase === 'scout' ? 0 : ease(g.phaseT / K.takeoff);
-    const s = Math.max(cam.ppm * VIS, (min + (A.minHeight - min) * zoom) / 24);
+    const s = V.playerScale(g, W, H);
     const heat = Math.max(0, Math.min(1, (b.innerTemp - d.outsideTemp - 42) / 40));
     let tilt = 0;
     if (g.phase === 'done' && g.result && (g.result.reason === 'strom' || g.result.reason === 'flugzeug')) tilt = Math.sin(g.phaseT * 30) * 0.05 * Math.max(0, 1 - g.phaseT);
