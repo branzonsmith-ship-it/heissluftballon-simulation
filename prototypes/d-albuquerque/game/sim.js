@@ -16,26 +16,6 @@
     return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
   }
 
-  const COLORS = [
-    ['#e94f37', '#f6c445'], ['#2e86ab', '#f4f1de'], ['#6a4c93', '#ffca3a'], ['#1b998b', '#f46036'],
-    ['#ff595e', '#1982c4'], ['#8ac926', '#2b2d42'], ['#f7b801', '#7678ed'], ['#d62246', '#fdfffc'],
-  ];
-
-  function makeTraffic(L, r) {
-    const list = [];
-    for (let i = 0; i < D.balloons; i++) {
-      const front = false; // nichts verdeckt den eigenen Ballon
-      const high = r() < 0.5;
-      const alt = high ? 175 + r() * 120 : 25 + r() * 75;
-      list.push({
-        x: L.world.x0 + r() * (L.world.x1 - L.world.x0), alt, targetAlt: alt, vy: 0,
-        z: front ? 1.25 : 0.35 + r() * 0.25, colors: COLORS[(i * 3) % COLORS.length],
-        pattern: i % 4, timer: 30 + r() * 90, burn: 0,
-      });
-    }
-    return list;
-  }
-
   function create(L, seed) {
     const st = HB.state.createState({
       params: { groundTemp: L.groundTemp, windLayers: [{ from: -1e9, to: null, speed: 0 }], volume: L.volume,
@@ -49,11 +29,10 @@
       L, st, r, wind: HB.abq.createWindField(L.windProfile), phase: 'scout', phaseT: 0, simT: 0,
       ctl: { burner: false, vent: false },
       sandbags: L.sandbags, marker: null, key: false, tookOff: false, groundT: 0,
-      pibals: [], known: {}, track: [], drops: [], smoke: [], fx: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
-      traffic: makeTraffic(L, r),
+      pibals: [], known: {}, track: [], drops: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
       birds: { x: D.birdX, alt: D.birdAlt, vx: D.birdSpeed, n: D.flock, scatter: 0, near: false },
       plane: { x: L.world.x1 + 600, alt: L.plane.alt, dir: -1, wait: D.aircraftWait },
-      result: null, tension: 0, trackT: 0, smokeT: 0,
+      result: null, tension: 0, trackT: 0,
     };
   }
 
@@ -103,20 +82,6 @@
   // Dekoration einmal pro Bild bewegen. Ballon und Abwürfe behalten ihre kleinen Zeitschritte.
   function scenery(g, dt) {
     const L = g.L;
-    for (const t of g.traffic) {
-      t.timer -= dt;
-      if (t.timer < 0) {
-        t.timer = 40 + g.r() * 100;
-        t.targetAlt = t.alt > 140 ? 25 + g.r() * 70 : 180 + g.r() * 110; // fliegen selbst die Box
-      }
-      const want = Math.max(-1.2, Math.min(1.2, (t.targetAlt - t.alt) * 0.05));
-      t.vy += (want - t.vy) * Math.min(1, dt * 0.1);
-      t.burn = t.vy < want - 0.2 ? 1 : Math.max(0, t.burn - dt);
-      t.alt += t.vy * dt; t.x += windAt(g, t.x, t.alt) * dt;
-      const span = L.world.x1 - L.world.x0 + 400;
-      if (t.x < L.world.x0 - 200) t.x += span;
-      if (t.x > L.world.x1 + 200) t.x -= span;
-    }
     const bd = g.birds;
     bd.x += bd.vx * dt; bd.scatter = Math.max(0, bd.scatter - dt * D.scatterEnd);
     if (bd.x < L.world.x0 - 100) { bd.x = L.world.x1 + 100; bd.alt = 40 + g.r() * 120; }
@@ -126,13 +91,6 @@
       pl.x += pl.dir * D.aircraftSpeed * dt;
       if (pl.x < L.world.x0 - 320 || pl.x > L.world.x1 + 320) pl.wait = L.plane.every * (1 + (2 * g.r() - 1) * D.aircraftJitter);
     }
-    g.smokeT += dt;
-    if (g.smokeT > D.plumeSpacing) {
-      g.smokeT = 0;
-      for (const cx of L.chimneys) g.smoke.push({ x: cx + 3, alt: 9, age: 0 });
-    }
-    for (const s of g.smoke) { s.age += dt; s.alt += D.plumeSpeed * dt; s.x += windAt(g, s.x, s.alt) * dt; }
-    g.smoke = g.smoke.filter(s => s.age < D.plumeLife);
   }
 
   function advanceMarker(m, g, t, dt) {

@@ -7,8 +7,6 @@
   HB.abq = HB.abq || {};
   HB.abq.level = {
     id: 'albuquerque',
-    title: 'Albuquerque',
-    subtitle: 'Die Box',
     timeScale: HB.abq.tune.clock.rate,
     groundTemp: 281.15,    // 8 °C, früher Morgen
     volume: 2800, emptyMass: 340, passengers: 2,
@@ -21,16 +19,7 @@
       { from: 165, to: null, speed: 5.5 },  // oben: nach Norden (rechts)
     ] },
 
-    // Kulisse im Format des Parallaxe-Moduls (docs/handoffs/d-wind-parallax.md). depth = Parallaxe-Faktor.
-    scene: { layers: [
-      { shape: 'sky', depth: 0, colors: ['#8fb8d8', '#f3c9a3', '#f7e3c3'] },
-      { shape: 'sun', depth: 0.05, x: 900, h: 260, r: 46, color: '#ffd27a' },
-      { shape: 'clouds', depth: 0.15, color: '#fffaf0', drift: 5, seed: 11 },
-      { shape: 'ridge', depth: 0.1, color: '#d3aabb', seed: 21, base: 420, peak: 260, peakX: 300, peakW: 900, rough: 120 },   // Sandia Mountains
-      { shape: 'ridge', depth: 0.2, color: '#c08ea3', seed: 22, base: 190, peak: 150, peakX: -200, peakW: 700, rough: 80 },
-      { shape: 'mesas', depth: 0.35, color: '#d4a38a', seed: 31 },
-      { shape: 'trees', depth: 0.85, color: '#6f8f3e', color2: '#8aa04a', seed: 51, x0: -1250, x1: 1100, denseBelow: -700 }, // Pappeln am Rio Grande
-      { shape: 'scrub', depth: 1.6, color: '#4e7d3a', color2: '#a3a85a', ground: '#c9a36b', seed: 61 },
-    ] },
+    // Tiefen der Landschaft sind unabhängig von der Ballonphysik.
+    scene: HB.abq.tune.landscape,
   };
 })(globalThis.HB = globalThis.HB || {});

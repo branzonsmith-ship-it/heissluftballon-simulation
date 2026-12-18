@@ -31,19 +31,6 @@
     c.restore();
   }
 
-  function title(c, W, H) {
-    const scale = Math.min(1.45, W / 850, H / 490);
-    c.save(); c.translate(W * 0.035, H * 0.05); c.scale(scale, scale); c.rotate(-0.04);
-    c.fillStyle = A.rim; c.font = '900 31px Georgia, serif'; c.lineJoin = 'round';
-    c.strokeStyle = A.ink; c.lineWidth = 6;
-    c.strokeText('ALBUQUERQUE', 0, 35); c.fillText('ALBUQUERQUE', 0, 33);
-    c.strokeStyle = A.rim; c.lineWidth = 0.9; c.strokeText('ALBUQUERQUE', 0, 33);
-    P.cut(c, p => { p.moveTo(0, 45); p.lineTo(191, 44); p.lineTo(181, 56); p.lineTo(191, 66); p.lineTo(0, 65); }, A.red, { border: 1.3, tone: false });
-    c.font = 'bold 12px Georgia, serif'; c.fillStyle = A.rim;
-    c.fillText('B A L L O O N   F I E S T A', 12, 59);
-    c.restore();
-  }
-
   function route(c, W, H, obs, next, scout) {
     const small = W < A.compact, r = Math.min(C.badge, W / 22, H / 20);
     const x = small ? W / 2 : W - 4.65 * r, y = 16 + r;
@@ -52,7 +39,6 @@
     c.beginPath(); c.moveTo(-3 * r, 0); c.lineTo(3 * r, 0); c.stroke(); c.setLineDash([]);
     obs.forEach((o, i) => stamp(c, i, (i - 1) * 3 * r, 0, i === next ? r : r * 0.76, i === next, o.ok, o.missed));
     c.restore();
-    if (scout && !small && H > T.camera.shortHeight) title(c, W, H);
   }
 
   function goal(c, g, W, H, V, o, i) {

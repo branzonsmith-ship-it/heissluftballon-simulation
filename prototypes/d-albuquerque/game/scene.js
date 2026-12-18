@@ -1,108 +1,227 @@
-// Platzhalter für das Parallaxe-Modul aus docs/handoffs/d-wind-parallax.md.
-// Gleiche Schnittstelle: createScene(canvas, sceneJSON) → { setCamera(x, h, zoom), update(dt), draw() }.
-// sceneJSON.layers: [{ shape, depth, color, seed, … }]. depth = Parallaxe-Faktor (0 = Himmel, 1 = Spielebene,
-// > 1 = Vordergrund, wird mit drawFront() nach dem Spiel gezeichnet). Weiß nichts von Ballons oder Physik.
+// Sechs getrennte Entfernungsebenen. Der Fluchtpunkt wandert beim Aufstieg langsamer als die Ebene am Korb.
 (function (HB) {
   'use strict';
   const P = HB.abq.paper;
+  const ridge = new Image();
+  ridge.src = globalThis.HB_PACKAGE?.ridge || new URL('game/ridge.webp', location.href).href;
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  function gradient(c, y, h, ...colors) {
+    const g = c.createLinearGradient(0, y, 0, y + h);
+    colors.forEach((v, i) => g.addColorStop(i / (colors.length - 1), v));
+    return g;
+  }
+  function shape(c, color, ...xy) {
+    c.beginPath(); c.moveTo(xy[0], xy[1]);
+    for (let i = 2; i < xy.length; i += 2) c.lineTo(xy[i], xy[i + 1]);
+    c.closePath(); c.fillStyle = color; c.fill();
+  }
+  function plate(w, h, fn) {
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    fn(canvas.getContext('2d'), w, h);
+    return canvas;
+  }
 
-  function createScene(canvas, sceneJSON) {
-    const ctx = canvas.getContext('2d');
-    const cam = { x: 0, h: 0, zoom: 1 };
-    let t = 0;
-    const W = () => canvas.clientWidth, H = () => canvas.clientHeight;
-    const sx = (x, p) => W() / 2 + (x - cam.x) * cam.zoom * p;
-    // Ferne Ebenen hängen am Horizont statt am Boden, ihre Höhen schrumpfen mit der Tiefe (Luftperspektive).
-    const sy = (h, p) => {
-      if (p >= 0.8) return H() / 2 + (cam.h - h) * cam.zoom * p;
-      const ground = H() / 2 + cam.h * cam.zoom, horizon = Math.min(ground, H() * 0.62 + (ground - H() * 0.62) * 0.2);
-      const base = ground * p + horizon * (1 - p);
-      return base - h * Math.sqrt(cam.zoom) * Math.pow(p, 0.6) * 0.7;
-    };
-
-    // Formen einmal aus Startwert erzeugen
-    const layers = sceneJSON.layers.map((L) => {
-      const r = P.rng(L.seed || 1), o = Object.assign({}, L);
-      if (L.shape === 'ridge') o.pts = P.tornRidge(r, -3000 / L.depth, 3000 / L.depth, 35 / L.depth, 0, L.rough || 100, 9)
-        .map(([x, y]) => [x, L.base + y + L.peak * Math.exp(-Math.pow((x - L.peakX) / L.peakW, 2))]);
-      if (L.shape === 'mesas') { o.items = []; for (let x = -2000; x < 2000; x += 260 + r() * 300) o.items.push({ x, w: 120 + r() * 240, h: 30 + r() * 45 }); }
-      if (L.shape === 'town') { o.items = []; for (let x = -1800; x < 1800; x += 18 + r() * 30) o.items.push({ x, w: 14 + r() * 22, h: 8 + r() * 22 }); }
-      if (L.shape === 'clouds') { o.items = []; for (let i = 0; i < 4; i++) o.items.push({ x: -2400 + r() * 4800, alt: 900 + r() * 700, w: 120 + r() * 220, seed: r() * 1e6 }); }
-      if (L.shape === 'trees') {
-        o.items = [];
-        for (let x = L.x0; x < L.x1; x += 22 + r() * 50) {
-          const dense = L.denseBelow != null && x < L.denseBelow;
-          if (dense || r() < 0.35) o.items.push({ x, h: (dense ? 16 : 9) + r() * 10, w: 10 + r() * 10, c: r() });
+  // Krumme, dürre Pappeln am alten Flussbett. Dieselbe Silhouette wirft den langen Schatten.
+  function trunk(seed) {
+    const rand = P.rng(seed);
+    return plate(130, 150, c => {
+      c.scale(0.25, 0.25);
+      function grow(x, y, len, a, r, n) {
+        const d = a + (rand() - 0.5) * 0.53, xx = x + len * Math.sin(d), yy = y - len * Math.cos(d);
+        c.strokeStyle = '#191822'; c.lineWidth = r; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(x, y);
+        c.quadraticCurveTo(x + len * Math.sin(a) * 0.55, y - len * Math.cos(a) * 0.55, xx, yy);
+        c.stroke();
+        if (n <= 0) return;
+        grow(xx, yy, len * (0.63 + rand() * 0.19), d, r * 0.7, n - 1);
+        if (n < 7 || rand() < 0.7) {
+          const side = rand() > 0.5 ? 1 : -1;
+          grow(xx, yy, len * (0.48 + rand() * 0.29), d + side * (0.28 + rand() * 0.87), r * 0.5, n - 1);
         }
       }
-      if (L.shape === 'scrub') { o.items = []; for (let x = -1600; x < 1600; x += 60 + r() * 120) o.items.push({ x, kind: r() < 0.5 ? 'cactus' : 'bush', h: 4 + r() * 5, s: r() }); }
-      return o;
+      grow(260, 595, 140, rand() * 0.22 - 0.11, 25, 8);
+      grow(260, 582, 54, 0.11, 14, 5);
+      shape(c, '#181722', 212,600, 246,580, 248,547, 267,543, 282,589, 306,600);
     });
+  }
+  function woodland(seed) {
+    const r = P.rng(seed);
+    return plate(1800, 144, (c, w, h) => {
+      for (let i = 0; i < 4200; i++) {
+        const x = r() * w;
+        const y = 52 + i * 0.023 + 21 * Math.sin(x / 177) + 10 * Math.cos(x / 46) + 29 * r();
+        const radius = 4 + r() * 13;
+        c.fillStyle = P.mix('#272930', '#695350', r() * 0.7 + 0.3 - i / 14500);
+        c.beginPath(); c.arc(x, y, radius, 0, Math.PI * 2); c.fill();
+        c.fillStyle = 'rgba(255,191,99,0.42)';
+        for (let k = 0; k < 10; k++) {
+          const a = r() * 1.65;
+          c.fillRect(x + Math.cos(a) * radius - r() * 3, y - Math.sin(a) * radius, 1 + r() * 2, 1.3);
+        }
+      }
+    });
+  }
+  function monolith(c, x, y, w, h, distant) {
+    // Ein Strich pro Etage, alle Fenster bleiben dunkel.
+    const d = w * 0.37, top = y - h;
+    c.save(); c.translate(x, top);
+    c.globalAlpha = distant ? 0.54 : 0.91;
+    const sun = gradient(c, 0, h, '#e8996c','#ffbe82','#e3b296');
+    const shade = gradient(c, 0, h, '#6d4242','#97635c','#c29580');
+    shape(c, shade, 0,0,w,-d*0.18,w,h,0,h);
+    shape(c, sun, w,-d*0.18,w+d,0,w+d,h,w,h);
+    c.fillStyle = 'rgba(36,25,38,.22)';
+    const stories = Math.max(8, Math.floor(h / (w * 0.08)));
+    for (let i = 1; i < stories; i++) {
+      const row = i * h / stories;
+      shape(c, 'rgba(43,21,30,.19)', 0,row,w,row-d*0.18,w,row-d*0.18+0.7,0,row+0.7);
+      if (i % 7 === 0) c.fillRect(w, row-d*0.18, d, 0.55);
+    }
+    for (let i = 1; i < 9; i++) c.fillRect(w * i / 9, 0, 0.52, h);
+    c.restore();
+  }
+  function shed(c, x, y, w) {
+    c.save(); c.translate(x,y); c.scale(w/42,w/42);
+    shape(c, '#332a32', -60,-3, -9,-1, 0,-12, 12,-4, 0,0,-42,0);
+    c.fillStyle = '#ffdc89'; c.fillRect(0,-7,34,7);
+    shape(c,'#ffeeb1',34,0,34,-7,38,-13,42,-7,42,0);
+    shape(c,'#d33a1e',0,-7,4,-13,38,-13,34,-7);
+    c.fillStyle='#411e23'; c.fillRect(36.8,-4.5,2.4,4.5);
+    c.fillStyle='#af2a19';
+    for(let i=2;i<34;i+=2) c.fillRect(i,-10,0.36,3);
+    c.restore();
+  }
 
-    function drawLayer(L) {
-      const p = L.depth, w = W(), h = H(), z = cam.zoom;
-      if (L.shape === 'sky') {
-        const g = ctx.createLinearGradient(0, 0, 0, h);
-        L.colors.forEach((c, i) => g.addColorStop(i / (L.colors.length - 1), c));
-        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = P.tone(); ctx.globalAlpha = 0.2; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1;
-      } else if (L.shape === 'sun') {
-        P.cut(ctx, (c) => c.arc(sx(L.x, p), sy(L.h, p), L.r, 0, Math.PI * 2), L.color, { border: 3 });
-      } else if (L.shape === 'clouds') {
-        for (const cl of L.items) {
-          const x = sx(cl.x + t * (L.drift || 0), p), y = sy(cl.alt, p), cw = cl.w * z * p * 2.2;
-          if (x < -cw || x > w + cw) continue;
-          const r = P.rng(cl.seed | 0), blobs = [];
-          for (let i = 0; i < 5; i++) blobs.push([x + (i - 2) * cw * 0.18, y - r() * cw * 0.12, cw * (0.14 + r() * 0.1)]);
-          P.cut(ctx, (c) => { for (const [bx, by, br] of blobs) { c.moveTo(bx + br, by); c.arc(bx, by, br, 0, Math.PI * 2); } c.rect(x - cw * 0.45, y - 2, cw * 0.9, cw * 0.1); }, L.color, { border: 0, tone: false });
+  function createScene(canvas, def) {
+    const c = canvas.getContext('2d');
+    const sky = ['#092470','#436eb6','#e1b5a4'];
+    const core = HB.abq.parallax?.createScene(canvas, {
+      view:{anchorY:0.5}, style:{grain:0}, atmosphere:{sky,farScale:def.farScale}, layers:[],
+    });
+    const trees = Array.from({length:6}, (_, i) => trunk(def.trunkSeed + i*113));
+    const woods = woodland(def.groveSeed);
+    const noise = P.rng(def.groveSeed);
+    const grain = c.createPattern(plate(257,257,(ctx,w,h) => {
+      const im = ctx.createImageData(w,h);
+      for (let i=0;i<im.data.length;i+=4) {
+        const v = noise() * 255;
+        im.data[i] = im.data[i+1] = im.data[i+2] = v; im.data[i+3] = 255;
+      }
+      ctx.putImageData(im,0,0);
+    }), 'repeat');
+    const brush = plate(1600,130,(ctx,w,h) => {
+      const r = P.rng(def.trunkSeed);
+      for(let i=0;i<9000;i++) {
+        const x=r()*w, y=h - (0.24 + 0.1*Math.cos(x/57) + 0.12*Math.sin(x/79) + 0.25*r()) * r()*h;
+        ctx.strokeStyle = r()>0.92 ? '#524631' : '#171f22'; ctx.lineWidth=1+r()*1.7;
+        ctx.beginPath(); ctx.moveTo(x,h); ctx.lineTo(x - r()*15,y); ctx.stroke();
+      }
+    });
+    let X=0, alt=0, Z=1, W=0, H=0, ground=0, horizon=0, project;
+    function localProject(x, h, depth) {
+      const k = Z * (depth < 0 ? 1 - depth * 0.5 : 1 + (def.farScale - 1) * depth);
+      return { x:W/2+(x-X*(1-depth))*k, y:H/2-(h-alt*(1-depth))*k, k };
+    }
+    function far() {
+      const h = Math.max(W/2.65, H*def.plateHeight) * clamp(1 + 0.095*Math.log(Z*490/W),.94,1.14);
+      const w = h * 3, y = horizon - h*def.foot;
+      const x = clamp(W*def.summit - 0.255*w - X * Z * def.pan, W-w-1, 0);
+      if (ridge.width) {
+        c.drawImage(ridge, x, y, w, h);
+        if (y > 0) {
+          c.drawImage(ridge,0,0,ridge.width,1,x,0,w,y+1);
+          c.fillStyle=gradient(c,0,y,'#071940','#0a245300'); c.fillRect(0,0,W,y);
         }
-      } else if (L.shape === 'ridge') {
-        const pts = L.pts;
-        P.cut(ctx, (c) => { c.moveTo(sx(pts[0][0], p), h + 10); for (const [x, y] of pts) c.lineTo(sx(x, p), sy(y, p)); c.lineTo(sx(pts[pts.length - 1][0], p), h + 10); c.closePath(); }, L.color, { border: 2 });
-      } else if (L.shape === 'mesas') {
-        const y0 = sy(0, p);
-        for (const m of L.items) {
-          const x = sx(m.x, p), mw = m.w * z * p, mh = y0 - sy(m.h * 1.4, p);
-          if (x + mw < 0 || x - mw > w) continue;
-          P.cut(ctx, (c) => { c.moveTo(x - mw * 0.6, y0); c.lineTo(x - mw * 0.4, y0 - mh); c.lineTo(x + mw * 0.4, y0 - mh * 0.97); c.lineTo(x + mw * 0.6, y0); c.closePath(); }, L.color, { border: 1.5 });
-        }
-      } else if (L.shape === 'town') {
-        const y2 = sy(0, p);
-        P.cut(ctx, (c) => {
-          c.moveTo(0, h + 5); c.lineTo(0, y2);
-          for (const b of L.items) {
-            const x = sx(b.x, p); if (x < -40 || x > w + 40) continue;
-            const bw = b.w * z * p, bh = y2 - sy(b.h, p);
-            c.lineTo(x, y2); c.lineTo(x, y2 - bh); c.lineTo(x + bw, y2 - bh); c.lineTo(x + bw, y2);
-          }
-          c.lineTo(w, y2); c.lineTo(w, h + 5); c.closePath();
-        }, L.color, { border: 1.5 });
-      } else if (L.shape === 'trees') {
-        const yt = sy(0, p), s = z * p;
-        for (const tr of L.items) {
-          const x = sx(tr.x, p); if (x < -40 || x > w + 40) continue;
-          const sway = Math.sin(t * 0.8 + tr.x) * 0.6;
-          P.cut(ctx, (c) => { c.rect(x - 0.6 * s, yt - tr.h * 0.45 * s, 1.2 * s, tr.h * 0.45 * s); c.ellipse(x + sway, yt - tr.h * 0.65 * s, tr.w * 0.5 * s, tr.h * 0.38 * s, 0, 0, Math.PI * 2); }, tr.c < 0.5 ? L.color : L.color2, { border: 1.5 });
-        }
-      } else if (L.shape === 'scrub') {
-        const y0 = sy(0, p), s = z * p;
-        if (y0 > h + 40) return;
-        for (const f of L.items) {
-          const x = sx(f.x, p); if (x < -80 || x > w + 80) continue;
-          if (f.kind === 'cactus') P.cut(ctx, (c) => { c.rect(x - 0.5 * s, y0 - f.h * s, s, f.h * s); c.rect(x - 1.6 * s, y0 - f.h * 0.7 * s, 1.1 * s, 0.6 * s); c.rect(x - 1.6 * s, y0 - f.h * 0.95 * s, 0.6 * s, f.h * 0.3 * s); }, L.color, { border: 2 });
-          else P.cut(ctx, (c) => c.ellipse(x, y0, f.h * 0.9 * s, f.h * 0.5 * s, 0, Math.PI, 0), L.color2, { border: 2 });
-        }
-        P.cut(ctx, (c) => c.rect(-10, y0, w + 20, h - y0 + 20), L.ground, { border: 2, sx: 0, sy: -3 });
+      } else {
+        c.fillStyle=gradient(c,0,horizon,...sky); c.fillRect(0,0,W,horizon);
+        shape(c,'#d17438',0,horizon-H*0.16,W*0.25,horizon-H*0.33,W*0.67,horizon,0,horizon);
       }
     }
-
+    function architecture() {
+      for(const [x,ht,span] of def.blocks) {
+        const distant = ht < 150;
+        const {x:bx,k}=project(x,0,distant?def.grove:def.middle);
+        if (bx + span*k*1.5 < 0 || bx > W) continue;
+        monolith(c,bx,horizon+1,span*k,ht*k,distant);
+      }
+      const {x,k}=project(0,0,def.grove);
+      const w=Math.max(W*0.56, 440*k), h=w*0.08;
+      for(let i=Math.floor(-x/w);x+i*w<W;i++) {
+        c.drawImage(woods,x+w*i,horizon-h*0.78,w+1,h);
+      }
+    }
+    function lake() {
+      c.fillStyle = gradient(c,horizon,Math.max(1,ground-horizon), '#f2ce9f','#e8d7b4','#fff0c8');
+      c.fillRect(0,horizon,W,H);
+      // Ufer in der Ferne. Der eigentliche Fluss liegt in der Spielebene.
+      const offset=project(0,0,def.far).x;
+      c.beginPath(); c.moveTo(0,horizon);
+      for(let x=0;x<=W+16;x+=16) {
+        c.lineTo(x,horizon+H*(.011+.008*Math.cos((x-offset)/W*7.7)+.002*Math.cos((x-offset)/W*18)));
+      }
+      c.lineTo(W,horizon); c.closePath();
+      c.fillStyle=gradient(c,horizon,H*.021,'#6b86ac','#7fc4b9','#dad6a3'); c.fill();
+      const p=project(0,0,def.salt), y=horizon+(ground-horizon)*0.46;
+      // Eine einzelne Messstation mit einem Schatten, der viel größer ist als das Haus.
+      shed(c, p.x+76*p.k, y, clamp(23*p.k,16,96));
+      for(let i=-16;i<=17;i++) {
+        const x=p.x+(i*82+Math.sin(i*81)*29-34)*p.k;
+        if(x < -120 || x>W+120 || i===1 || i===2 || i%6===0) continue;
+        const s=(12+Math.sin(i*24)*6)*p.k;
+        const ty=y+(Math.sin(i*3.4)*0.24+0.12)*(ground-horizon);
+        tree(i, x,ty,s);
+      }
+    }
+    function tree(i,x,y,s) {
+      const img=trees[Math.abs(i)%trees.length];
+      c.save(); c.transform(1,0,2.7,0.105,x,y); c.globalAlpha=0.78;
+      c.drawImage(img,-s*0.43,-s,s*0.86,s); c.restore();
+      c.drawImage(img,x-s*0.43,y-s,s*0.86,s);
+    }
+    function plain() {
+      const p=project(0,0,0);
+      const y=ground, k=p.k;
+      for(const [i,t] of [-950,-792,-617,-545,-464,-232,-154,116,261,405,435,642,706].entries()) {
+        const tx=p.x+t*k;
+        if (tx < -100 || tx > W+220) continue;
+        const h = (24+10*Math.sin(24*i))*k;
+        tree(i+3, tx, y-H*0.019, h);
+      }
+      const a=project(0,0,def.bank);
+      const top=y+H*0.044;
+      const bottom=y+H*0.155;
+      function bank(y, amp, period, color, pan) {
+        const f=x=>y+amp*(Math.sin((x-pan)/period)+0.4*Math.cos((x-pan)/period*2.7));
+        c.beginPath(); c.moveTo(-2,H+1);
+        for(let x=-2;x<W+10;x+=8) c.lineTo(x,f(x));
+        c.lineTo(W+1,H+1);c.closePath();c.fillStyle=color;c.fill();
+      }
+      bank(top,H*.012,W*.31,gradient(c,top,H*.082,'#f8d471','#c09048','#67532d'),a.x);
+      bank(top+H*.049,H*.026,W*.23,gradient(c,top,H*.12,'#7c7339','#3a431f','#1a2923'),a.x*1.1);
+      const front=project(0,0,def.near);
+      const w=Math.max(520, 350*front.k), h=H*def.reedHeight;
+      for(let i=Math.floor(-front.x/w);front.x+i*w<W;i++) c.drawImage(brush,front.x+i*w,bottom-h*.86,w+1,h);
+      bank(bottom,H*.008,W*.14,gradient(c,bottom,H*.142,'#172024','#07101c'),front.x);
+    }
+    const layers=[[.98,far],[def.grove,architecture],[def.salt,lake],[0,plain]];
+    if (core) for (const [depth,paint] of layers) core.addPainter(depth,api=>{project=api.toScreen;paint();});
     return {
-      setCamera(x, h, zoom) { cam.x = x; cam.h = h; cam.zoom = zoom; },
-      update(dt) { t += dt; },
-      draw() { for (const L of layers) if (L.depth < 1) drawLayer(L); },
-      drawFront() { for (const L of layers) if (L.depth > 1) drawLayer(L); },
+      setCamera(x,h,k) { X=x; alt=h; Z=k; core?.setCamera(x,h,k); },
+      update(dt) { core?.update(dt); },
+      draw(w, h) {
+        W=w; H=h; ground=H/2+alt*Z;
+        horizon=H*def.horizon+(ground-H*0.717)*def.rise;
+        horizon=Math.min(ground-H*0.06,horizon);
+        c.save();
+        if(core){core.setPixelRatio(canvas.width/W);core.draw();}
+        else {project=localProject; for(const [,paint] of layers)paint();}
+        c.restore();
+      },
+      drawFront() {
+        c.save(); c.globalAlpha=def.grain; c.fillStyle=grain; c.fillRect(0,0,W,H); c.restore();
+      },
     };
   }
-  HB.abq = HB.abq || {};
-  HB.abq.createScene = createScene;
-})(globalThis.HB = globalThis.HB || {});
+  HB.abq.createScene=createScene;
+})(globalThis.HB);

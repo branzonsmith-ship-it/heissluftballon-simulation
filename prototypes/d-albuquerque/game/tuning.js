@@ -22,11 +22,11 @@
     start: { probeDelay: 0.45, probes: 3, probeSpeed: 7, trailStep: 1.5, impulse: 1.23, preheatGap: 3 },
     wind: { bands: 14, band: 25, calm: 0.8, hour: 7.2, liveCalm: 0.18, fullArrow: 5, streakCount: 19, streakLength: 4, streakLimit: 40, drift: 0.52, fade: 0.8 },
     camera: {
-      pixelRatio: 2, shortHeight: 430, ground: 0.265, floor: 108, shortFloor: 82, mapLeft: 0.225, mapLaunch: 0.63,
-      width: 490, aspect: 0.98, look: 12, lookMax: 70, lookFraction: 0.16, high: 6,
-      altitudeFit: 0.35, zoomLimit: 0.52, follow: 5.2, takeoff: 1.16, focus: 0.10, headroom: 71,
-      reveal: 0.66, pullback: 1.05, mapPad: 0.09, report: 396, reportMin: 790,
-      reportHeight: 0.54, reportLift: 0.26, narrowHeight: 0.30, narrowLift: 0.33, shake: 7, decay: 2.5,
+      pixelRatio: 2, shortHeight: 430, ground: 0.283, floor: 104, shortFloor: 86, mapLeft: 0.22, mapLaunch: 0.642,
+      width: 432, aspect: 0.76, look: 14, lookMax: 66, lookFraction: 0.15, high: 6,
+      altitudeFit: 0.42, zoomLimit: 0.31, follow: 6.1, takeoff: 2.4, focus: 0.10, headroom: 71,
+      reveal: 0.66, pullback: 2.15, mapPad: 0.09, report: 396, reportMin: 790,
+      reportHeight: 0.54, reportLift: 0.26, narrowHeight: 0.30, narrowLift: 0.33, shake: 3.1, decay: 2.5,
     },
     // Rückmeldung in Echtzeit. Nur die Auslöser beziehen sich auf Meter und m/s.
     feedback: {
@@ -45,9 +45,9 @@
       birdX: 300, birdAlt: 70, birdSpeed: -3, aircraftSpread: 40, aircraftJitter: 0.3,
       aircraftHit: 16, cableMargin: 6, envelope: 24, bagTerminal: 25, bagDrag: 0.2, bagSpin: 4,
     },
-    forecast: { seconds: 2.8, points: 11, step: 0.125, refresh: 0.066, width: 3, minLength: 10, opacity: 0.88 },
+    forecast: { seconds: 2.8, points: 11, step: 0.125, refresh: 0.066, width: 1.35, minLength: 10, opacity: 0.78 },
     feel: {
-      bloom: 0.85, expand: 0.047, contract: 0.044, attack: 23, decay: 5.6, pulse: 13,
+      bloom: 0.85, expand: 0.018, contract: 0.016, attack: 23, decay: 5.6, pulse: 13,
       breath: 0.15, heatGlow: 0.55, bagPulse: 0.58, flame: 7.7, flicker: 31, flutter: 0.16, hot: 42, range: 40,
       plume: 22, ventFlow: 3.2, bagSize: 8, trimBrightness: 0.52,
     },
@@ -77,14 +77,19 @@
         splash: [900, 0.89, 0.55], bump: [340, 0.23, 0.38], crash: [160, 0.9, 0.64],
       },
     },
+    // Tiefen im Parallaxemodul. 0 ist die Ebene der Gondel, negative Werte liegen davor.
+    landscape: {
+      plateHeight: 0.79, summit: 0.265, foot: 0.964, horizon: 0.621, pan: 0.054, rise: 0.17,
+      far: 0.82, grove: 0.67, middle: 0.43, salt: 0.25, bank: -0.44, near: -0.88,
+      farScale: 0.57, grain: 0.085, reedHeight: 0.067, flat: '#f4e3bb',
+      blocks: [[-885,121,22],[-825,167,35],[-785,88,21],[-727,214,31],[-661,134,25],
+               [246,94,19],[285,161,29],[327,213,40],[392,139,28],[468,260,32],[532,148,19]],
+      groveSeed: 4723, trunkSeed: 78,
+    },
     art: {
-      size: 1.35, minHeight: 115, scoutHeight: 0.255, maxHeight: 205, compact: 620,
-      scoutWidth: 0.46, flightHeight: 0.27, flightWidth: 0.32, distantFade: 0.55,
-      gradient: ['#165781', '#58a7bc', '#ffd69a', '#ff995d'], rim: '#fff3d4', ink: '#172c3e',
-      red: '#d93627', sky: '#176383', gold: '#ffba28', green: '#16775e', ground: '#c06838',
-      haze: 0.41, mist: 0.36, shade: 0.12, bloom: 0.4, grain: 0.095, vignette: 0.12,
-      sunX: 0.76, sunY: 0.255, sunRadius: 62, skyline: 1.22, paperShadow: 0.35, heroEnd: 44, crowdBounce: 0.6, breeze: 1.5,
-      flagRate: 9, crowdRate: 5, waveRate: 2, propellerRate: 40, wingRate: 14, streamerRate: 12,
+      size: 1.25, minHeight: 76, scoutHeight: 0.151, maxHeight: 165, compact: 620,
+      scoutWidth: 0.208, flightHeight: 0.139, flightWidth: 0.17, heroEnd: 32, flagRate: 6, wingRate: 10,
+      paperShadow: 0, rim: '#fff9e7', ink: '#131b28', red: '#da4524', sky: '#326594', gold: '#ffcb5b', green: '#246352',
     },
     cue: { blink: 0.41, hop: 7, dropCycle: 1.65, beat: 4, badge: 20, cursor: 9, verticalDeadband: 0.045, verticalMax: 3, liftScale: 14, flutter: 6 },
   };
