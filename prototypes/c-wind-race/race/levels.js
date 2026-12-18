@@ -26,7 +26,7 @@
       { type: 'drop', x: 440, w: 30, label: 'Hof' },
       { type: 'finish', x: 760, w: 70, label: 'Landewiese' },
     ],
-    start: { x: 0 }, bounds: [-200, 1000], medals: [0, 0, 0], viewTop: 160,
+    start: { x: 0 }, bounds: [-200, 1000], medals: [42, 55, 75], viewTop: 95,
   });
 
   L.push({
@@ -50,7 +50,7 @@
       { type: 'pickup', kind: 'passenger', who: 'Frau Beck', x: 480, w: 40, label: 'Frau Beck' },
       { type: 'deliver', x: 100, w: 40, label: 'Zuhause' },
     ],
-    start: { x: 100 }, bounds: [-250, 800], medals: [0, 0, 0], viewTop: 170,
+    start: { x: 100 }, bounds: [-250, 800], medals: [68, 88, 120], viewTop: 95,
   });
 
   L.push({
@@ -79,13 +79,13 @@
       { type: 'drop', x: 780, w: 34, label: 'Mühle' },
       { type: 'finish', x: 980, w: 70, label: 'Landewiese' },
     ],
-    start: { x: 0 }, bounds: [-200, 1200], medals: [0, 0, 0], viewTop: 190,
+    start: { x: 0 }, bounds: [-200, 1200], medals: [64, 82, 110], viewTop: 95,
   });
 
   L.push({
     id: 'fluss', title: 'Über den Fluss',
     intro: 'Den Schäfer vom Hügel holen, über den Fluss bringen, zurück zum Anleger.',
-    groundTemp: 273.15 + 18, timeScale: 5,
+    groundTemp: 273.15 + 18, timeScale: 6,
     wind: [
       { from: 0, to: 40, speed: -2 },
       { from: 40, to: 75, speed: 1.5 },
@@ -106,13 +106,13 @@
       { type: 'deliver', x: 830, w: 40, label: 'Markt' },
       { type: 'finish', x: 110, w: 60, label: 'Anleger' },
     ],
-    start: { x: 0 }, bounds: [-200, 1350], medals: [0, 0, 0], viewTop: 230,
+    start: { x: 0 }, bounds: [-200, 1350], medals: [100, 130, 170], viewTop: 95,
   });
 
   L.push({
     id: 'sturm', title: 'Sturm über der Stadt',
     intro: 'Paket vom Dach holen, in den Park werfen, Gast vom Hochhaus abholen.',
-    groundTemp: 273.15 + 10, timeScale: 5,
+    groundTemp: 273.15 + 10, timeScale: 6,
     wind: [
       { from: 0, to: 30, speed: 2 },
       { from: 30, to: 60, speed: 0.8 },
@@ -138,7 +138,7 @@
       { type: 'pickup', kind: 'passenger', who: 'Herr Kahl', x: 900, w: 22, label: 'Herr Kahl' },
       { type: 'finish', x: 1290, w: 70, label: 'Landeplatz' },
     ],
-    start: { x: 0 }, bounds: [-200, 1500], medals: [0, 0, 0], viewTop: 230,
+    start: { x: 0 }, bounds: [-200, 1500], medals: [140, 190, 270], viewTop: 95,
   });
 
   HB.race = HB.race || {};

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prototyp C – Windschicht-Lieferrennen</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #e9e5da; font-family: system-ui, -apple-system, Segoe UI, sans-serif; color: #1e2a33; }
+    #cv { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+    #touch { position: fixed; right: 12px; top: 34px; display: flex; gap: 8px; }
+    #touch button { font: 600 13px system-ui; padding: 10px 12px; border-radius: 10px; border: 1px solid #0003; background: #fffd; cursor: pointer; user-select: none; -webkit-user-select: none; }
+    #touch #t-burner { background: #ffcf8a; } #touch #t-vent { background: #cfe3ff; }
+    #overlay { position: fixed; left: 50%; top: 110px; transform: translateX(-50%); background: #fffffff2; border-radius: 16px; padding: 18px 28px; text-align: center; box-shadow: 0 10px 40px #0003; min-width: 320px; }
+    #overlay h2 { margin: 0 0 6px; font-size: 30px; } #overlay .big { font: 700 40px ui-monospace, Menlo, monospace; margin: 4px 0; }
+    #overlay .quip { font-style: italic; color: #555; } #overlay .keys { margin-top: 12px; } #overlay .small { font-size: 12px; color: #666; }
+    #lobby { position: fixed; inset: 0; background: #f4f1e8; overflow: auto; padding: 22px 30px; box-sizing: border-box; }
+    #lobby h1 { margin: 0 0 4px; font-size: 26px; } #lobby .sub { margin: 0 0 18px; color: #555; max-width: 900px; }
+    .cols { display: grid; grid-template-columns: 260px 1fr 1fr; gap: 20px; align-items: start; }
+    .lvl, .env { display: grid; width: 100%; text-align: left; border: 2px solid #d8d3c4; background: #fff; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; font: inherit; }
+    .lvl { grid-template-columns: 1fr auto; } .lvl span { font-family: ui-monospace, monospace; } .lvl i { grid-column: 1 / 3; font-style: normal; font-size: 12px; }
+    .sel { border-color: #e0752d; box-shadow: 0 0 0 2px #e0752d55; }
+    .medal.Gold { color: #b8860b; } .medal.Silber { color: #708090; } .medal.Bronze { color: #a0522d; }
+    #lobby-wind { width: 100%; height: 300px; border: 1px solid #d8d3c4; border-radius: 8px; display: block; }
+    .env small { color: #555; } .bar { height: 7px; background: #eee; border-radius: 4px; margin: 6px 0 2px; overflow: hidden; } .bar span { display: block; height: 100%; background: #2ecc71; } .bar.heat span { background: #e74c3c; }
+    #go { font: 700 18px system-ui; padding: 12px 24px; border-radius: 12px; border: 0; background: #e0752d; color: #fff; cursor: pointer; margin-top: 8px; }
+    ul { padding-left: 18px; margin: 6px 0; } .hint { font-size: 13px; color: #555; line-height: 1.5; }
+    kbd { background: #fff; border: 1px solid #bbb; border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <canvas id="cv"></canvas>
+  <div id="touch">
+    <button id="t-burner">Brenner</button><button id="t-vent">Ventil</button><button id="t-drop">Abwurf</button>
+    <button id="t-restart">↻</button><button id="t-lobby">≡</button>
+  </div>
+  <div id="overlay" hidden></div>
+
+  <section id="lobby" hidden>
+    <h1>Windschicht-Lieferrennen <small style="font-weight:400;color:#888">· Prototyp C</small></h1>
+    <p class="sub">Du kannst nur hoch und runter. Nach links oder rechts trägt dich allein der Wind – und der weht in jeder Höhe anders.
+      Die Hülle reagiert träge: wer erst bremst, wenn er da ist, ist schon vorbei. Lies die Diagramme, plane voraus, liefere schnell.</p>
+    <div class="cols">
+      <div><div id="levels"></div></div>
+      <div>
+        <p id="lvl-intro" style="font-weight:600;margin:0 0 8px"></p>
+        <canvas id="lobby-wind"></canvas>
+        <ul id="lvl-stops"></ul>
+        <p id="lvl-medals" class="hint"></p>
+      </div>
+      <div>
+        <p style="font-weight:600;margin:0 0 8px">Hülle wählen</p>
+        <div id="envs"></div>
+        <button id="go">Los (Enter)</button>
+        <p class="hint"><kbd>Leertaste</kbd>/<kbd>↑</kbd> Brenner · <kbd>↓</kbd> Ventil · <kbd>F</kbd> Paket abwerfen · <kbd>R</kbd> Neustart · <kbd>Esc</kbd> Vorraum · <kbd>M</kbd> Ton<br>
+          Halte der Reihe nach anfahren. Landen = im Feld sanft aufsetzen und kurz stehen. Zu hart = Hopser, viel zu hart = Bruch.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gemeinsame Physik und Streckenfunktionen aus dem Hauptspiel (nicht verändert) -->
+  <script src="../../src/state.js"></script>
+  <script src="../../src/physics/constants.js"></script>
+  <script src="../../src/physics/atmosphere.js"></script>
+  <script src="../../src/physics/balloon.js"></script>
+  <script src="../../src/courses/registry.js"></script>
+  <script src="../../src/courses/play.js"></script>
+  <!-- Prototyp C -->
+  <script src="race/levels.js"></script>
+  <script src="race/sim.js"></script>
+  <script src="race/crash.js"></script>
+  <script src="race/autopilot.js"></script>
+  <script src="race/view.js"></script>
+  <script src="race/audio.js"></script>
+  <script src="race/app.js"></script>
+</body>
+</html>

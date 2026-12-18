@@ -67,7 +67,7 @@
       falling: [], // Pakete in der Luft
       toasts: [], fx: [], // für die Darstellung: {kind, x, y, t}
       ghost: [], crash: null, crashReason: '', crashKey: '',
-      bonks: 0, hops: 0, time: 0, result: null,
+      bonks: 0, hops: 0, time: 0, result: null, splits: [],
       input: { burner: false, vent: false, drop: false },
     };
     if (def.startCargo) { run.parcels = def.startCargo.parcels || 0; for (const w of def.startCargo.people || []) run.aboard.push(w); }
@@ -265,6 +265,7 @@
   }
 
   function advance(run, msg) {
+    run.splits.push(run.time);
     run.stopIdx++;
     if (msg) toast(run, msg, 'good');
     if (run.stopIdx >= run.def.stops.length) {

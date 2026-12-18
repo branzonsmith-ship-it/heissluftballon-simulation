@@ -13,7 +13,7 @@
   function create(run, hit) {
     const b = run.state.balloon, hull = run.hull;
     const nx = hit.nx || 0, ny = hit.ny == null ? 1 : hit.ny;
-    const power = hit.soft ? 2 : 6 + (hit.speed || 2) * 2.2;
+    const power = hit.soft ? 2 : 4.5 + (hit.speed || 2) * 1.6;
     const r0 = hull[0].r;
     const ex = b.x, ey = b.altitude + hull[0].dy;
     const bvx = b.vx, bvy = b.vy;
@@ -37,11 +37,14 @@
       const head = pt(b.x + (i - 0.5) * 0.4, b.altitude + 1.9, vx + (Math.random() - 0.5) * 3, vy + 1.5, 0.3, 'head', { who: i });
       const feet = pt(b.x + (i - 0.5) * 0.4, b.altitude + 0.4, vx, vy, 0.25, 'feet', { who: i });
       pts.push(head, feet);
-      cons.push({ a: pts.length - 2, b: pts.length - 1, len: 1.6, k: 1 });
+      cons.push({ a: pts.length - 2, b: pts.length - 1, len: 2.2, k: 1 });
     }
     for (let i = 0; i < run.parcels; i++) {
       pts.push(pt(b.x, b.altitude + 0.6, bvx + kx * 0.7 + (Math.random() - 0.5) * 8, bvy + ky * 0.7 + 3 + Math.random() * 6, 0.35, 'parcel', { rot: 0, vr: (Math.random() - 0.5) * 20 }));
     }
+    // Sandsäcke und Korbsplitter
+    for (let i = 0; i < 2; i++) pts.push(pt(b.x + (i ? 0.8 : -0.8), b.altitude + 0.5, bvx + kx * 0.6 + (i ? 3 : -3), bvy + ky * 0.6 + 4 + Math.random() * 4, 0.3, 'sand', { rot: 0, vr: (Math.random() - 0.5) * 14 }));
+    if ((hit.speed || 0) > 3) for (let i = 0; i < 5; i++) pts.push(pt(b.x, b.altitude + 0.4, bvx + kx * 0.5 + (Math.random() - 0.5) * 12, bvy + ky * 0.5 + Math.random() * 9, 0.15, 'shard', { rot: Math.random() * 6, vr: (Math.random() - 0.5) * 30 }));
     let pin = null;
     if (hit.snag) {
       // Leitung: das nähere Korbende bleibt am Draht hängen
@@ -52,7 +55,9 @@
     }
     const sparks = [];
     if (pin) for (let i = 0; i < 40; i++) sparks.push(spark(pin.x, pin.y));
-    return { pts, cons, pin, sparks, t: 0, r0, bounces: 0, sound: [], shake: 1, key: run.crashKey, snagT: 0 };
+    // Bei harten Treffern reißt ein Seil: die Hülle trudelt allein davon
+    const snapRope = !hit.snag && (hit.speed || 0) > 2.5 ? (Math.random() < 0.5 ? 1 : 2) : 0;
+    return { pts, cons, pin, sparks, t: 0, r0, bounces: 0, sound: [], shake: 1, key: run.crashKey, snagT: 0, snapRope, ropeGone: false };
   }
 
   function spark(x, y) {
@@ -73,7 +78,10 @@
     for (let s = 0; s < sub; s++) {
       for (const p of C.pts) {
         let ay = -GRAV;
-        if (p.kind === 'envelope') ay = C.t < 1.2 ? GRAV * 0.25 : -GRAV * 0.35; // Hülle schwebt erst, dann sackt sie
+        if (p.kind === 'envelope') {
+          ay = C.t < 1.4 ? GRAV * 0.3 : -GRAV * 0.3; // Hülle schwebt erst, dann sackt sie
+          p.vx += (HB.physics.atmosphere.windAt(0, p.y, def.wind) - p.vx) * dt * 1.2; // und der Wind nimmt sie mit
+        }
         const drag = p.kind === 'envelope' ? 1.6 : 0.05;
         p.vx -= p.vx * drag * dt; p.vy -= p.vy * drag * dt;
         p.vy += ay * dt;
@@ -104,6 +112,7 @@
       }
       for (const k of C.sparks) { k.vy -= GRAV * dt; k.x += k.vx * dt; k.y += k.vy * dt; k.life -= dt; }
     }
+    if (C.snapRope && !C.ropeGone && C.t > 0.25) { C.cons[C.snapRope].k = 0; C.ropeGone = true; C.sound.push('snap'); }
     if (C.pin) {
       C.snagT += realDt;
       if (C.snagT > 0.15 && Math.random() < 0.25) for (let i = 0; i < 4; i++) C.sparks.push(spark(C.pin.x, C.pin.y));
