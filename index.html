@@ -3,10 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Heißluftballon-Simulation</title>
+  <title>Wie fliegt ein Heißluftballon?</title>
+  <meta name="description" content="Interaktive Simulation: Warum steigt ein Heißluftballon?">
+  <link rel="stylesheet" href="styles/theme.css">
+  <link rel="stylesheet" href="styles/layout.css">
 </head>
 <body>
-  <canvas id="sim"></canvas>
-  <script type="module" src="src/main.js"></script>
+  <header class="app-header">
+    <h1>Wie fliegt ein Heißluftballon?</h1>
+    <section id="scenario" class="scenario" aria-label="Szenario"></section>
+  </header>
+
+  <main class="stage">
+    <canvas id="scene" aria-label="Simulation eines Heißluftballons"></canvas>
+  </main>
+
+  <aside class="sidebar">
+    <section class="panel"><h2>Steuerung</h2><div id="controls"></div></section>
+    <section class="panel"><h2>Messwerte</h2><div id="readouts"></div></section>
+    <section class="panel"><h2>Luft-Lupe</h2><div id="air-lens"></div></section>
+    <section class="panel"><h2>Verlauf</h2><div id="chart"></div></section>
+    <section class="panel"><h2>Bedingungen</h2><div id="parameters"></div></section>
+  </aside>
+
+  <!--
+    Klassische Skripte statt ES-Module, damit index.html auch per Doppelklick (file://) läuft.
+    Reihenfolge ist wichtig: Kern → Physik → Darstellung → UI → Szenarien → main.
+  -->
+  <script src="src/state.js"></script>
+  <script src="src/physics/constants.js"></script>
+  <script src="src/physics/atmosphere.js"></script>
+  <script src="src/physics/balloon.js"></script>
+  <script src="src/render/theme.js"></script>
+  <script src="src/render/scene.js"></script>
+  <script src="src/ui/dom.js"></script>
+  <script src="src/ui/controls.js"></script>
+  <script src="src/ui/parameters.js"></script>
+  <script src="src/ui/readouts.js"></script>
+  <script src="src/ui/air-lens.js"></script>
+  <script src="src/ui/chart.js"></script>
+  <script src="src/ui/scenario-panel.js"></script>
+  <script src="src/scenarios/registry.js"></script>
+  <script src="src/scenarios/free-flight.js"></script>
+  <script src="src/scenarios/lift-off.js"></script>
+  <script src="src/scenarios/hold-altitude.js"></script>
+  <script src="src/scenarios/soft-landing.js"></script>
+  <script src="src/scenarios/morning-flight.js"></script>
+  <script src="src/scenarios/ceiling.js"></script>
+  <script src="src/main.js"></script>
 </body>
 </html>
