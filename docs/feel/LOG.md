@@ -134,3 +134,9 @@ Die erste Station braucht einen Heizstoß. In der zweiten Station muss der Spiel
 Die einzige Planung vor dem Start besteht darin, die Kurve der Sonde zu lesen. Die Entscheidung, wann der Ballon steigen soll, fällt in der Luft. Der Browser spielt alle Versuche mit Tastendrücken durch, bevor er den üblichen Rundflug prüft.
 
 [Vorher](16-vorher.webp) · [Nachher](16-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50365614984)
+
+## 17 · Ein Ort, zwei unabhängige Dateien
+
+Im Freiflug lassen sich Albuquerque, die kalifornische Küste und Kappadokien wählen. Die Kulisse kann ein eigenes Panorama sein. Ein lokales Schichtprofil oder ein stündlicher Open-Meteo-Export in m/s speist das gemeinsame Windmodul. Die Flugphysik nutzt dessen horizontale Komponente. Der Rundflug behält seinen Morgenwind, damit der Rückweg offen bleibt.
+
+[Vorher](17-vorher.webp) · [Nachher](17-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50367340959)

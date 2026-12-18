@@ -37,6 +37,12 @@
       marker: { terminal: 7, air: 0.8, drift: 1.5, predictionStep: 0.1, sight: 150, every: 0.055 },
     },
     start: { probeDelay: 0.45, probes: 3, probeSpeed: 7, trailStep: 1.5, trailOpacity: 0.78, trailFade: 1.15, impulse: 1.23, preheatGap: 3 },
+    survey: {
+      hold:5.8, appear:.22, fade:1.2, spread:.92, step:136, minWidth:100, stagger:.618, stride:2, margin:74,
+      stroke:1.1, baseLength:7, length:4.7, maxLength:49, head:3.3, point:1.5, opacity:.57,
+      wind:'#fffce8', outline:'#162342', blur:2, trace:'#ffd47e', traceOpacity:.91,
+      routeWidth:1.6, dash:[5,4], fix:4.5, minGap:.8,
+    },
     wind: { bands: 14, band: 25, calm: 0.8, hour: 7.2, liveCalm: 0.18, fullArrow: 5 },
     camera: {
       pixelRatio: 2, shortHeight: 430, ground: 0.243, floor: 92, shortFloor: 75,

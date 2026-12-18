@@ -28,7 +28,7 @@
     return {
       L, st, r, wind: HB.abq.createWindField(L.windProfile), phase: 'scout', phaseT: 0, simT: 0,
       ctl: { burner: false, vent: false },
-      sandbags: L.sandbags, marker: null, key: false, tookOff: false, groundT: 0,
+      preparedTemp: st.balloon.innerTemp, capacity: L.sandbags, sandbags: L.sandbags, marker: null, key: false, tookOff: false, groundT: 0,
       pibals: [], known: {}, track: [], drops: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
       plane: { x: L.world.x1 + 600, alt: L.plane.alt, dir: -1, wait: D.aircraftWait },
       result: null, tension: 0, trackT: 0,
@@ -36,6 +36,19 @@
   }
 
   // ---------- Aktionen ----------
+  // Ein leichterer Korb braucht weniger Vorwärme. Auch mit einem Sack bleibt der
+  // Ballon beim Aufrüsten knapp unter seiner neuen Gleichgewichtstemperatur.
+  function setLoad(g,n) {
+    if(g.phase!=='scout' || g.L.lesson || !Number.isInteger(n) || n<1 || n>g.capacity)return false;
+    g.sandbags=n;
+    g.L={...g.L,sandbags:n};
+    const st=g.st;
+    st.params.emptyMass=g.L.emptyMass+n*g.L.sandbagKg;
+    PH.balloon.computeDerived(st,0);
+    st.balloon.innerTemp=Math.min(g.preparedTemp,st.derived.equilibriumTemp-T.survey.minGap);
+    PH.balloon.computeDerived(st,0);
+    return true;
+  }
   function releasePibal(g) {
     if (g.phase !== 'scout' || g.pibals.length >= T.start.probes) return false;
     g.pibals.push({ x: 0, alt: D.pilotBase, trail: [{ x: 0, alt: D.pilotBase }], t: 0 });
@@ -242,5 +255,5 @@
     return points;
   }
 
-  HB.abq.sim = { impact, forecast, create, frame, releasePibal, launch, dropSandbag, dropMarker, windAt, DT, ENVELOPE_TOP, BAND, BANDS };
+  HB.abq.sim = { impact, forecast, create, frame, setLoad, releasePibal, launch, dropSandbag, dropMarker, windAt, DT, ENVELOPE_TOP, BAND, BANDS };
 })(globalThis.HB = globalThis.HB || {});

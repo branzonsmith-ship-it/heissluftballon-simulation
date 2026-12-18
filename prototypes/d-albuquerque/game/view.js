@@ -384,7 +384,10 @@
       drawLine(c,g.track,W,H,{...style,width:style.width+1.25,color:R.shadow,alpha:R.alpha});
       drawLine(c,g.track,W,H,{...style,color:R.stroke});
     }
-    if(!quiet)ghost(c,g,W,H);
+    if(!quiet) {
+      HB.abq.survey.draw(c,g,W,H,V);
+      ghost(c,g,W,H);
+    }
     objects(c,g,W,H);
     const b=g.st.balloon;
     balloon(c,sx(b.x,1,W),sy(b.altitude,1,H),V.playerScale(g,W,H),g);

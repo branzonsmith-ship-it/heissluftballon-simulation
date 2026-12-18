@@ -51,8 +51,17 @@
       #caption {max-width:53vw; font-size:13px}
       .report .facts {font-size:12px}
     }
+    @media(max-width:760px) {
+      .corner {top:2px}
+      .corner kbd {display:none}
+      #caption, .report {top:48px}
+      .tools {gap:0}
+      .tools button {padding:0 6px}
+      #pad button {font-size:clamp(11px,3.55vw,14px)}
+    }
     @media(max-height:430px) {body {--top:2px} .tools {bottom:env(safe-area-inset-bottom)} }
     @media(prefers-reduced-motion:reduce) {button {transition:none}}
+    body:has(#flights:not([hidden])) > :is(.corner,.tools,#caption,#result) {visibility:hidden}
     #flights {position:fixed; z-index:4; inset:0; overflow:auto; background:linear-gradient(100deg,#06112af5,#101931e8 57%,#1524449e); touch-action:pan-y}
     #flights .sheet {display:flex; flex-wrap:wrap; gap:5vw; margin:clamp(60px,14vh,200px) 7vw 70px}
     #flights section {flex:1; min-width:200px}
@@ -63,7 +72,7 @@
     @media(max-width:620px) {
       .corner {gap:0}
       .corner button {min-width:36px;padding:0 6px}
-      #caption {max-width:49vw}
+      #caption {max-width:78vw}
     }
     #flights select,#flights label {display:block; position:relative; font:inherit; color:inherit;
         border:0; border-bottom:1px solid #ffffff50; height:45px; line-height:45px; padding:0;
@@ -84,12 +93,14 @@
   <canvas id="cv" tabindex="-1" aria-label="Marker aufs Kreuz werfen, den Schlüssel vom Mast holen und wieder am Start landen."></canvas>
   <div id="scout" class="tools">
     <button id="b-pibal"><kbd>P</kbd>Windsonde</button>
+    <button id="b-load" title="Weniger Gewicht verkürzt das Aufheizen. Jeder Sack ist eine Reserve für die Landung."><kbd>G</kbd><span id="load">Ballast</span></button>
     <button id="b-go"><kbd>↑</kbd>Abheben</button>
   </div>
   <div id="pad" class="tools" hidden>
     <button id="b-burn" aria-label="Brenner, Pfeil nach oben oder Leertaste"><kbd>↑</kbd>Brenner</button>
     <button id="b-vent" aria-label="Ventil, Pfeil nach unten"><kbd>↓</kbd>Ventil</button>
     <button id="b-bag" aria-label="Sandsack abwerfen, S"><kbd>S</kbd><span id="bags">Ballast</span></button>
+    <button id="b-survey" title="Gemessene Winde und die vorige Route einblenden"><kbd>P</kbd>Wind</button>
     <button id="b-marker" aria-label="Marker abwerfen, M"><kbd>M</kbd>Abwurf</button>
   </div>
   <div id="playback" class="tools" hidden>
@@ -157,6 +168,7 @@
   <script src="game/hud.js"></script>
   <script src="game/replay.js"></script>
   <script src="game/audio.js"></script>
+  <script src="game/survey.js"></script>
   <script src="game/regions.js"></script>
   <script src="game/lessons.js"></script>
   <script src="game/app.js"></script>

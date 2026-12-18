@@ -70,6 +70,9 @@ fs.mkdirSync(out, { recursive: true });
     await snap('probe');
     await advance(1950);
     await snap('pilot');
+    await k.press('g'); await advance(120); await snap('load');
+    if(!await page.evaluate(()=>flight.sandbags===1 && flight.st.params.emptyMass===flight.L.emptyMass+flight.L.sandbagKg && flight.pibals.length>0))throw Error('Zuladung');
+    await k.press('g'); await k.press('g');
     await k.down('Space');
     await advance(320);
     await snap('spark');
@@ -202,6 +205,9 @@ fs.mkdirSync(out, { recursive: true });
     await tap('b-again');
     await advance(120);
     if (await page.evaluate(() => flight.phase !== 'scout')) throw Error('Neustart über Flugbuch');
+    await advance(5100); await k.press('p'); await advance(1250);
+    await snap('survey');
+    if(!await page.evaluate(()=>flight.previous?.track.length && flight.scan && Object.keys(flight.known).length>5))throw Error('Vergleichsspur');
     await k.press('t');
     if(await page.locator('#assist').getAttribute('aria-pressed')!=='false')throw Error('Handflug nicht aktiv');
     await k.down('Space');
@@ -247,13 +253,20 @@ fs.mkdirSync(out, { recursive: true });
       await snap(shot);
       await k.press('f');
     }
+    const meteo=await page.evaluate(()=>{
+      const sample={hourly:{time:['2026-03-03T07:00'],wind_speed_10m:[4],wind_direction_10m:[270]},hourly_units:{wind_speed_10m:'m/s'}};
+      const profile=HB.abq.regions.imported(sample);
+      sample.hourly_units.wind_speed_10m='km/h';
+      try {HB.abq.regions.imported(sample);return false;}catch {return profile.layers[0].speed===4;}
+    });
+    if(!meteo)throw Error('Open-Meteo');
     await page.locator('#weather').setInputFiles({name:'wind.json',mimeType:'application/json',
       buffer:Buffer.from(JSON.stringify({layers:[{from:-100,to:null,speed:3.25}]}))});
     await page.waitForFunction(()=>document.getElementById('wind-name').textContent==='wind.json',null,{polling:50,timeout:3000});
     await page.locator('#panorama').setInputFiles(__dirname+'/../game/ridge.webp');
     await page.waitForFunction(()=>document.getElementById('photo-name').textContent==='ridge.webp',null,{polling:50,timeout:3000});
     await tap('free');await advance(1600);
-    if(!await page.evaluate(()=>Math.abs(flight.wind.wind(0,0,0).u-3.25)<1e-8 && flight.L.scene.kind==='photo'))throw Error('Dateiimport');
+    if(!await page.evaluate(()=>Math.abs(flight.wind.wind(0,50,0).u-3.25)<1e-8 && flight.wind.wind(0,0,0).u<3.25 && flight.L.scene.kind==='photo'))throw Error('Dateiimport');
     await k.press('4');await advance(160);
     if(!await page.evaluate(()=>!flight.L.free && flight.wind.wind(0,0,0).u<0))throw Error('Rundflug nach Freiflug');
     // Beim lokalen Standardlauf außerdem die einzelne HTML-Datei ohne externe Abrufe spielen.

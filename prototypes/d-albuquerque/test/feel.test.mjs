@@ -42,11 +42,15 @@ function physics() {
 }
 
 // Der Regler kennt keine Ziele. Der Test drückt nach jedem sichtbaren Signal genau einmal.
-function flight(fps, reaction, seed, brake = false) {
+function flight(fps, reaction, seed, brake = false, bags=L.sandbags) {
   const g = S.create(L, seed), b = g.st.balloon, trim = Tr.create();
+  assert(S.setLoad(g,bags));
+  assert.equal(g.st.params.emptyMass,L.emptyMass+bags*L.sandbagKg);
+  assert(g.st.derived.netKg<0);
   const actions = [], tape = R.create();
   let wait = null, turned = false;
   S.launch(g);
+  assert(!S.setLoad(g,1));
   for (let f = 0; f < fps * 100 && !g.result; f++) {
     if (b.vx > 1) turned = true;
     if (wait == null) {
@@ -81,7 +85,7 @@ function flight(fps, reaction, seed, brake = false) {
   const player = R.play(tape), saved = JSON.stringify(g);
   player.at = marker.t;
   const drop = R.sample(player,g);
-  assert(!drop.key && drop.marker && !drop.marker.landed && drop.sandbags===L.sandbags);
+  assert(!drop.key && drop.marker && !drop.marker.landed && drop.sandbags===bags);
   R.skip(player,1);
   assert(player.at>marker.t && R.sample(player,g).track.length>drop.track.length);
   R.skip(player,-1);
@@ -92,6 +96,7 @@ function flight(fps, reaction, seed, brake = false) {
 for (const wind of [fallback, real]) {
   HB.abq.createWindField = wind;
   physics();
+  for(let n=1;n<L.sandbags;n++)assert.equal(flight(30,.8,5,true,n).sandbagsLeft,n-1);
   for (const [fps, reaction, seed] of [[25, 0.3, 5], [30, 0.8, 7], [60, 1.4, 9]]) {
     const unbraked = flight(fps, reaction, seed);
     const braked = flight(fps, reaction, seed, true);

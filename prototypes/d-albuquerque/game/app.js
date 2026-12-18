@@ -27,7 +27,8 @@
   let W = 0, H = 0, g, keys = {}, pad = { burn: false, vent: false }, ap = null;
 
   // Der Wechsel zwischen den Versuchen erfordert keine neue Seite.
-  const Lessons=HB.abq.lessons;
+  const Lessons=HB.abq.lessons, survey=HB.abq.survey;
+  let load=HB.abq.level.sandbags, prior=null;
   let freeLevel=null,sceneDef=null;
   HB.abq.regions.bind(level=>{ freeLevel=level; select('free'); });
   let exercise=null, route=Lessons.entry(), menu=false;
@@ -38,6 +39,7 @@
     if(open) {
       setQuiet(false);
       keys={}; pad.burn=pad.vent=false; AU.loops(false,false,0);
+      $('flights').scrollTop=0;
       $('back').focus();
     } else $('cv').focus();
   }
@@ -96,6 +98,13 @@
     const level=route==='free'?freeLevel:HB.abq.level;
     exercise=level.free || route==='box'?null:Lessons.create(route,level);
     g=exercise?.g || S.create(level, (Math.random() * 1e9) | 0);
+    if(!exercise && !auto) {
+      S.setLoad(g,load);
+      if(!g.L.free)g.previous=prior;
+    }
+    $('load').textContent='Ballast · '+g.sandbags*g.L.sandbagKg+' kg';
+    $('b-pibal').innerHTML='<kbd>P</kbd>Windsonde';
+    $('b-load').hidden=!!auto;
     trim = assist && !auto ? HB.abq.trim.create() : null;
     aim = null; aimTime = 0;
     $('assist').hidden = !!auto;
@@ -122,9 +131,24 @@
   }
 
   // ---------- Eingabe ----------
+  function weigh() {
+    if(ap || !S.setLoad(g,g.sandbags%g.capacity+1))return;
+    load=g.sandbags;
+    $('load').textContent='Ballast · '+load*g.L.sandbagKg+' kg';
+    const gap=g.st.derived.equilibriumTemp-g.st.balloon.innerTemp;
+    notice(load+(load===1?' Sack':' Säcke')+'    ·    Noch '+gap.toFixed(1).replace('.',',')+' °C bis zum Schweben');
+  }
+  function readWind() {
+    if(ap || g.phase==='done')return;
+    if(g.phase==='scout')S.releasePibal(g);
+    survey.pulse(g);
+  }
+  $('b-load').onclick=weigh;
+  $('b-survey').onclick=readWind;
   function ignite() {
     S.launch(g);
     $('assist').hidden = true;
+    messageTime=0;
     ignition = T.start.impulse;
   }
 
@@ -163,9 +187,10 @@
       if(advance || (!exercise.finished && act))tryAction();
       return;
     }
+    if (k==='p' || k==='e')return readWind();
     if (g.phase === 'scout') {
       if ([' ', 'enter', 'arrowup', 'w'].includes(k)) return ignite();
-      if (k === 'p') return S.releasePibal(g);
+      if (k === 'g') return weigh();
       if (k === 't') return toggleAssist();
     }
     if (g.phase === 'fly') {
@@ -198,7 +223,7 @@
   hold('b-burn', 'burn'); hold('b-vent', 'vent');
   $('b-bag').addEventListener('click', () => S.dropSandbag(g));
   $('b-marker').addEventListener('click', () => S.dropMarker(g));
-  $('b-pibal').addEventListener('click', () => { AU.start(); S.releasePibal(g); });
+  $('b-pibal').addEventListener('click', () => { AU.start(); readWind(); });
   // Der Startknopf verschwindet beim Druck. Ein einzelner Feuerstoß reicht zum Abheben.
   $('b-go').addEventListener('click', () => { AU.start(); if (g.phase === 'scout') ignite(); });
   $('reset').onclick = () => newGame(false);
@@ -207,7 +232,13 @@
   function handle(e) {
     const b = g.st.balloon, L = g.L;
     switch (e.type) {
-      case 'pibal': if (!ap) AU.blip('pibal'); $('b-pibal').disabled = g.pibals.length >= T.start.probes; break;
+      case 'pibal':
+        if(!ap) {
+          AU.blip('pibal');
+          if(g.phase==='scout' && g.previous && !g.scan)survey.pulse(g);
+        }
+        if(g.pibals.length>=T.start.probes)$('b-pibal').innerHTML='<kbd>P</kbd>Wind lesen';
+        break;
       case 'launch':
         $('scout').hidden = true; $('pad').hidden = false; $('reset').hidden = false;
         break;
@@ -239,6 +270,7 @@
   const metres = n => Math.abs(n).toFixed(1).replace('.', ',') + ' m';
   function finish(reason) {
     const b = g.st.balloon;
+    if(!g.L.free && !ap)prior=survey.remember(g);
     $('pad').hidden = true; $('info').hidden = true; setQuiet(false);
     if (reason === 'strom') {
       AU.blip('zap'); V.bump(1);
@@ -270,6 +302,11 @@
     const marker = r.marker == null ? 'kein Abwurf' : metres(r.marker) + ' vom Kreuz';
     const landing = r.reason === 'landed' ? metres(r.x) + ' vom Start' : 'außerhalb des Felds';
     const touchdown = r.speed == null ? '' : '　·　' + (r.soft ? 'sanft' : 'hart') + ' mit ' + r.speed.toFixed(2).replace('.', ',') + ' m/s';
+    const previous=g.previous?.result;
+    const reserve=(r.sandbagsLeft*g.L.sandbagKg)+' kg Ballast übrig';
+    const delta=previous?.speed!=null && r.speed!=null ? (r.speed-previous.speed) : null;
+    const comparison=delta!=null && Math.abs(delta)>=.01 ?
+      '　·　'+Math.abs(delta).toFixed(2).replace('.',',')+' m/s '+(delta<0?'langsamer':'schneller')+' aufgesetzt als zuvor':'';
     const ending = {
       river: 'Tiefgang statt Auftrieb.',
       strom: 'Der Strom ist weg.',
@@ -284,6 +321,7 @@
     el.innerHTML = `<div class="report">${g.L.free ? freeReport : `
         <p class="lead">${status}</p>
         <p class="facts">${marker}　·　${r.key ? 'Schlüssel an Bord' : 'Schlüssel am Messwagen'}　·　${landing}${touchdown}</p>
+        <p class="facts">${reserve}${comparison}</p>
         <p>${tip(r)}</p>`}
       </div>
       <div class="tools"><button id="b-again"><kbd>R</kbd>Nochmal</button><button id="b-replay"><kbd>L</kbd>Wiederholung</button><button id="b-demo"><kbd>A</kbd>Vorführung</button></div>`;
@@ -328,6 +366,8 @@
       if (ap) note = 'Vorführung';
     }
     if(g.L.free && g.phase!=='done')note=messageTime>0?message:g.L.label;
+    if(g.phase==='scout' && messageTime>0)note=message;
+    else if(g.scan && g.previous && !next && !messageTime)note='Gold    ·    Letzter Flug';
     if ($('caption').textContent !== note) $('caption').textContent = note;
     if (next !== lastCue) {
       if (lastCue) $('b-' + lastCue).classList.remove('cue');
@@ -399,6 +439,7 @@
     ignition = Math.max(0, ignition - dt);
     pulse = Math.sign(pulse) * Math.max(0, Math.abs(pulse) - dt);
     S.frame(g, dt);
+    survey.tick(g,dt);
     Replay.record(archive, g);
     for (const e of g.events) handle(e);
     g.events.length = 0;
