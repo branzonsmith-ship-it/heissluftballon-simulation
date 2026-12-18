@@ -90,23 +90,11 @@
     c.restore();
   }
 
-  function shed(c, x, y, w) {
-    c.save(); c.translate(x,y); c.scale(w/42,w/42);
-    shape(c, '#332a32', -60,-3, -9,-1, 0,-12, 12,-4, 0,0,-42,0);
-    c.fillStyle = '#ffdc89'; c.fillRect(0,-7,34,7);
-    shape(c,'#ffeeb1',34,0,34,-7,38,-13,42,-7,42,0);
-    shape(c,'#d33a1e',0,-7,4,-13,38,-13,34,-7);
-    c.fillStyle='#411e23'; c.fillRect(36.8,-4.5,2.4,4.5);
-    c.fillStyle='#af2a19';
-    for(let i=2;i<34;i+=2) c.fillRect(i,-10,0.36,3);
-    c.restore();
-  }
-
   function createScene(canvas, def) {
     const c = canvas.getContext('2d');
     const sky = ['#092470','#436eb6','#e1b5a4'];
     const core = HB.abq.parallax?.createScene(canvas, {
-      view:{anchorY:0.5}, style:{grain:0}, atmosphere:{sky,farScale:def.farScale}, layers:[],
+      view:{anchorY:0.5}, style:{grain:0}, atmosphere:{sky}, layers:[],
     });
     const trees = Array.from({length:6}, (_, i) => trunk(def.trunkSeed + i*113));
     const woods = woodland(def.groveSeed);
@@ -127,11 +115,8 @@
         ctx.beginPath(); ctx.moveTo(x,h); ctx.lineTo(x - r()*15,y); ctx.stroke();
       }
     });
-    let X=0, alt=0, Z=1, W=0, H=0, ground=0, horizon=0, project;
-    function localProject(x, h, depth) {
-      const k = Z * (depth < 0 ? 1 - depth * 0.5 : 1 + (def.farScale - 1) * depth);
-      return { x:W/2+(x-X*(1-depth))*k, y:H/2-(h-alt*(1-depth))*k, k };
-    }
+    let X=0,alt=0,Z=1,W=0,H=0,ground=0,horizon=0,normal=1,project;
+    const localProject=(x,h)=>({x:W*.5+(x-X)*Z,y:H*.5+(alt-h)*Z,k:Z});
     // Für neue Orte genügt ein flaches Panorama. Vordergrund und Flugfeld bleiben getrennt.
     function backdrop() {
       if(!def.kind)return far();
@@ -150,21 +135,21 @@
       c.beginPath(); c.moveTo(W,horizon); c.lineTo(0,horizon);
       for(let x=0;x<W+12;x+=8) {
         const u=(x-d.x)/d.k;
-        const height=Math.max(0,42*Math.sin(u/179-1.6)+16*Math.cos(u/71)+7*Math.sin(u/22));
+        const height=Math.max(0,144*Math.sin(u/606-1.6)+56*Math.cos(u/238)+24*Math.sin(u/74));
         c.lineTo(x,horizon-d.k*height);
       }
       c.lineTo(W,horizon); c.closePath(); c.fillStyle=gradient(c,horizon-85,85,'#4e6693','#9499b4'); c.fill();
       const depth=Math.max(1,ground-horizon);
       c.fillStyle=gradient(c,horizon,depth,...def.water); c.fillRect(0,horizon,W,H);
       const p=project(0,0,def.surf);
-      const edge=x=>horizon+depth*(.59+.22*Math.sin((x-p.x)/p.k/def.shorePeriod)+.05*Math.cos((x-p.x)/p.k/74));
+      const edge=x=>p.y+depth*(.22*Math.sin((x-p.x)/p.k/def.shorePeriod)+.05*Math.cos((x-p.x)/p.k/110));
       function spit(dye,offset) {
         c.beginPath(); c.moveTo(-2,H);
         for(let x=-2;x<=W+10;x+=8)c.lineTo(x,edge(x)+offset);
         c.lineTo(W,H); c.closePath(); c.fillStyle=dye; c.fill();
       }
       spit('#e7ffef81',-4); spit(gradient(c,horizon,depth,...def.sand),0);
-      const ship=project(75,0,def.boat), x=ship.x, y=horizon+depth*.086;
+      const ship=project(156,0,def.boat), x=ship.x, y=ship.y;
       const s=def.sail*ship.k;
       shape(c,'#fff9e0',x,y-s,x-s*.38,y,x,y);
       shape(c,'#eee8c2',x+2,y-s*.77,x+s*.4,y,x+2,y);
@@ -172,7 +157,7 @@
     }
     function spires([depth,spacing,maxH,sun,shade]) {
       const p=project(0,0,depth), step=p.k*spacing;
-      const y=horizon+1;
+      const y=p.y;
       for(let i=Math.floor(-p.x/step)-2;p.x+i*step<W+2*step;i++){
         const rand=P.rng(def.trunkSeed+Math.imul(i,0x9e3779b9)+Math.round(depth*65535));
         if(rand()<def.breaks)continue;
@@ -191,133 +176,125 @@
       }
     }
     function far() {
-      const h = Math.max(W/2.65, H*def.plateHeight) * clamp(1 + 0.095*Math.log(Z*490/W),.94,1.14);
-      const w = h * 3, y = horizon - h*def.foot;
-      const x = clamp(W*def.summit - 0.255*w + (project(0,0,def.far).x-W/2), W-w-1, 0);
-      if (ridge.width) {
-        c.drawImage(ridge, x, y, w, h);
-        if (y > 0) {
+      const p=project(0,0,def.far);
+      const h=Math.max(W/2.5,H*def.plateHeight)*p.k/(normal*(1-def.far));
+      const w=h*3,y=p.y-h*def.foot;
+      const x=clamp(p.x-w*(.255+(.5-def.summit)*W/(Math.max(W/2.5,H*def.plateHeight)*3)),W-w-1,0);
+      if(ridge.width) {
+        c.drawImage(ridge,x,y,w,h);
+        if(y>0) {
           c.drawImage(ridge,0,0,ridge.width,1,x,0,w,y+1);
-          c.fillStyle=gradient(c,0,y,'#071940','#0a245300'); c.fillRect(0,0,W,y);
+          c.fillStyle=gradient(c,0,y,'#071940','#0a245300');c.fillRect(0,0,W,y);
         }
       } else {
-        c.fillStyle=gradient(c,0,horizon,...sky); c.fillRect(0,0,W,horizon);
-        shape(c,'#d17438',0,horizon-H*0.16,W*0.25,horizon-H*0.33,W*0.67,horizon,0,horizon);
+        c.fillStyle=gradient(c,0,p.y,...sky); c.fillRect(0,0,W,p.y);
+        shape(c,'#d17438',0,p.y-H*.16,W*.25,p.y-H*.33,W*.67,p.y,0,p.y);
       }
+      c.fillStyle='#956049';c.fillRect(0,p.y-1,W,H);
     }
-    // Alle Anker und Breiten folgen derselben Projektion wie das Flugfeld.
-    // Eine Kachel hat eine feste Breite in Metern und kann den ganzen Horizont ausfüllen.
     function strip(layer) {
       const img=HB.abq.images[layer.art];
       if(!img?.width)return;
-      const p=project(layer.x,0,layer.depth);
-      const width=p.k*layer.width;
-      const height=layer.height?p.k*layer.height:width*img.height/img.width;
-      const y=horizon+(ground-horizon)*layer.base;
-      const step=width*(layer.gap||1);
-      const start=p.x-width/2;
-      c.save();
-      c.globalAlpha=layer.opacity;
-      for(let x=start+Math.floor(-start/step)*step;x<W;x+=step) {
-        if(x+width<=0)continue;
-        c.drawImage(img,x,y-height,width+(layer.gap?0:1),height+.7);
-        if(layer.foot) {
-          c.fillStyle=layer.foot;
-          c.fillRect(x,y,width+1,H);
-        }
+      const {x:anchor,y,k}=project(layer.x,0,layer.depth);
+      const width=k*layer.width,height=k*layer.height, left=anchor-width/2;
+      if(y-height>H)return;
+      c.save(); c.globalAlpha=layer.opacity;
+      // Eine durchgehende Schürze schließt auch bei nichtganzzahligem Zoom ab.
+      if(layer.foot) {c.fillStyle=layer.foot;c.fillRect(0,y-1,W,H);}
+      for(let x=left+Math.floor(-left/width)*width;x<W;x+=width) {
+        c.drawImage(img,x,y-height,width+1,height+.7);
       }
       c.restore();
     }
-    function architecture() {
-      for(const [x,ht,span] of def.blocks) {
-        const distant = ht < 150;
-        const {x:bx,k}=project(x,0,distant?def.grove:def.middle);
-        if (bx + span*k*1.5 < 0 || bx > W) continue;
-        monolith(c,bx,horizon+1,span*k,ht*k,distant);
+    function architecture(row) {
+      const {x:origin,y,k}=project(0,0,row.depth);
+      if(y>H+500*k)return;
+      // Turm, Fundament und Bewuchs verändern ihre Lage zueinander nie.
+      for(const [x,ht,span] of row.items) {
+        const bx=project(x,0,row.depth).x;
+        if(bx+span*k*1.5<0 || bx>W)continue;
+        monolith(c,bx,y,span*k,ht*k,row.depth>def.grove);
       }
-      const {x,k}=project(0,0,def.grove);
-      const w=def.woodWidth*k, h=w*0.044;
-      for(let i=Math.floor(-x/w);x+i*w<W;i++) {
-        c.drawImage(woods,x+w*i,horizon-h*0.78,w+1,h);
-      }
+      const w=def.woodWidth*k, h=def.woodHeight*k;
+      c.fillStyle='#352634';c.fillRect(0,y-h*.13,W,h*.14);
+      c.fillStyle='#3d30414a';c.fillRect(0,y,W,1.5*k);
+      for(let i=Math.floor(-origin/w);origin+i*w<W;i++)
+        c.drawImage(woods,origin+w*i,y-h,w+1,h+.7);
     }
     function lake() {
       if(def.kind==='coast')return coast();
-      if(def.kind) {
-        c.fillStyle=gradient(c,horizon,Math.max(1,ground-horizon),...(def.sand||['#c8af96','#ebd9b8']));
-        c.fillRect(0,horizon,W,H); return;
-      }
-      c.fillStyle = gradient(c,horizon,Math.max(1,ground-horizon), '#f2ce9f','#e8d7b4','#fff0c8');
-      c.fillRect(0,horizon,W,H);
-      // Ufer in der Ferne. Der eigentliche Fluss liegt in der Spielebene.
-      const offset=project(0,0,def.far).x;
-      c.beginPath(); c.moveTo(0,horizon);
+      const p=project(0,0,def.backshore);
+      const start=def.kind?horizon:p.y;
+      c.fillStyle=gradient(c,start,Math.max(1,ground-start),...(def.sand||['#d59d63','#ecd2a2','#fff0c8']));
+      c.fillRect(0,start-.8,W,H);
+      if(def.kind)return;
+      const line=project(0,0,def.shore);
+      const depth=Math.max(1,line.y-p.y);
+      c.fillStyle=gradient(c,p.y,depth,'#516490','#78b6b0','#ead4a6');
+      c.beginPath(); c.moveTo(0,p.y-1);
       for(let x=0;x<=W+16;x+=16) {
-        c.lineTo(x,horizon+H*(.011+.008*Math.cos((x-offset)/(def.lakePeriod*project(0,0,def.far).k)*7.7)+.002*Math.cos((x-offset)/(def.lakePeriod*project(0,0,def.far).k)*18)));
+        const v=(x-line.x)/(def.lakePeriod*line.k);
+        c.lineTo(x,line.y-depth*(.32+.22*Math.cos(v*7.7)+.08*Math.sin(v*18)));
       }
-      c.lineTo(W,horizon); c.closePath();
-      c.fillStyle=gradient(c,horizon,H*.021,'#6b86ac','#7fc4b9','#dad6a3'); c.fill();
-      const p=project(0,0,def.salt), y=horizon+(ground-horizon)*0.46;
-      // Eine einzelne Messstation mit einem Schatten, der viel größer ist als das Haus.
-      shed(c, p.x+76*p.k, y, clamp(23*p.k,16,96));
-      for(let i=-16;i<=17;i++) {
-        const x=p.x+(i*82+Math.sin(i*81)*29-34)*p.k;
-        if(x < -120 || x>W+120 || i===1 || i===2 || i%6===0) continue;
-        const s=(12+Math.sin(i*24)*6)*p.k;
-        const ty=y+(Math.sin(i*3.4)*0.24+0.12)*(ground-horizon);
-        tree(i, x,ty,s);
+      c.lineTo(W,p.y-1);c.closePath();c.fill();
+    }
+    function saltTrees([depth,spacing,size]) {
+      const p=project(0,0,depth), step=spacing*p.k;
+      for(let i=Math.floor(-p.x/step)-1;p.x+i*step<W+step;i++) {
+        const r=P.rng(Math.imul(i+1,0x9e3779b9)+Math.round(depth*65535));
+        if(r()<.34)continue;
+        const x=p.x+(i+r()*.74)*step;
+        tree(i,x,p.y,size*(.7+r()*.65)*p.k);
       }
     }
     function tree(i,x,y,s) {
       const img=trees[Math.abs(i)%trees.length];
-      c.imageSmoothingQuality="high";
-      c.save(); c.transform(1,0,2.7,0.105,x,y); c.globalAlpha=0.78;
-      c.drawImage(img,-s*0.43,-s,s*0.86,s); c.restore();
-      c.drawImage(img,x-s*0.43,y-s,s*0.86,s);
+      c.imageSmoothingQuality='high';
+      c.save(); c.transform(1,0,2.7,.105,x,y); c.globalAlpha=.78;
+      c.drawImage(img,-s*.43,-s,s*.86,s); c.restore();
+      c.drawImage(img,x-s*.43,y-s,s*.86,s);
       c.imageSmoothingQuality='low';
     }
-    function plain() {
-      const p=project(0,0,0);
-      const y=ground, k=p.k;
-      if(!def.kind)for(const [i,t] of [-950,-792,-617,-545,-464,-232,-154,116,261,405,435,642,706].entries()) {
-        const tx=p.x+t*k;
-        if (tx < -100 || tx > W+220) continue;
-        const h = (24+10*Math.sin(24*i))*k;
-        tree(i+3, tx, y-H*0.019, h);
-      }
-      const a=project(0,0,def.bank);
-      const top=y+H*0.044;
-      const bottom=y+H*0.155;
-      function bank(y, amp, period, color, pan) {
-        const f=x=>y+amp*(Math.sin((x-pan)/period)+0.4*Math.cos((x-pan)/period*2.7));
-        c.beginPath(); c.moveTo(-2,H+1);
-        for(let x=-2;x<W+10;x+=8) c.lineTo(x,f(x));
-        c.lineTo(W+1,H+1);c.closePath();c.fillStyle=color;c.fill();
-      }
-      bank(top,H*.012,def.ridgePeriod*a.k,gradient(c,top,H*.082,...(def.dunes||['#f8d471','#c09048','#67532d'])),a.x);
-      bank(top+H*.049,H*.026,def.ridgePeriod*a.k*.8,gradient(c,top,H*.12,'#7c7339','#3a431f','#1a2923'),a.x);
-      const front=project(0,0,def.near);
-      const w=def.grassPeriod*front.k, h=H*def.reedHeight;
-      for(let i=Math.floor(-front.x/w);front.x+i*w<W;i++) c.drawImage(brush,front.x+i*w,bottom-h*.86,w+1,h);
-      bank(bottom,H*.008,def.ridgePeriod*front.k*.46,gradient(c,bottom,H*.142,'#172024','#07101c'),front.x);
+    function bank(depth,amp,period,palette) {
+      const p=project(0,0,depth);
+      const f=x=>p.y+amp*p.k*(Math.sin((x-p.x)/(period*p.k))+.4*Math.cos((x-p.x)/(period*p.k)*2.7));
+      c.beginPath();c.moveTo(-2,H+1);
+      for(let x=-2;x<W+10;x+=8)c.lineTo(x,f(x));
+      c.lineTo(W+1,H+1);c.closePath();
+      c.fillStyle=gradient(c,p.y-amp*p.k,amp*p.k*6,...palette);c.fill();
     }
-    const layers=[[.98,backdrop],[def.salt,lake],[0,plain]];
-    if(!def.kind)layers.push([def.grove,architecture]);
+    function foreground() {
+      const front=project(0,0,def.near), w=def.grassPeriod*front.k, h=def.reedHeight*front.k;
+      if(front.y-h>H)return;
+      for(let i=Math.floor(-front.x/w);front.x+i*w<W;i++)c.drawImage(brush,front.x+i*w,front.y-h*.86,w+1,h);
+      bank(def.near,1.7,def.ridgePeriod*.46,['#172024','#07101c']);
+    }
+    const layers=[
+      [1,backdrop],[def.backshore,lake],
+      [def.bank,()=>bank(def.bank,3,def.ridgePeriod,def.dunes||['#f8d471','#c09048','#67532d'])],
+      [def.bank*2,()=>bank(def.bank*2,6,def.ridgePeriod*.8,['#7c7339','#3a431f','#1a2923'])],
+      [def.near,foreground],
+    ];
+    if(!def.kind) {
+      for(const row of def.blocks)layers.push([row.depth,()=>architecture(row)]);
+      for(const row of def.trees)layers.push([row[0],()=>saltTrees(row)]);
+    }
     for(const row of def.cones||[])layers.push([row[0],()=>spires(row)]);
-    for (const layer of def.layers) layers.push([layer.depth,()=>strip(layer)]);
+    for(const layer of def.layers)layers.push([layer.depth,()=>strip(layer)]);
     layers.sort((a,b)=>b[0]-a[0]);
-    if (core) for (const [depth,paint] of layers) core.addPainter(depth,api=>{project=api.toScreen;paint();});
+    if(core)for(const [depth,paint] of layers)core.addPainter(depth,paint);
     return {
-      get horizon() { return horizon; },
-      setCamera(x,h,k) { X=x; alt=h; Z=k; core?.setCamera(x,h,k); },
-      update(dt) { core?.update(dt); },
-      draw(w, h) {
-        W=w; H=h; ground=H/2+alt*Z;
-        horizon=H*def.horizon+(ground-H*0.717)*def.rise;
-        horizon=Math.min(ground-H*0.06,horizon);
+      get horizon() {return def.kind?horizon:project(0,0,def.blocks.at(-1).depth).y;},
+      setCamera(x,h,k) {X=x;alt=h;Z=k;core?.setCamera(x,h,k);},
+      update(dt) {core?.update(dt);},
+      draw(w,h) {
+        W=w;H=h;horizon=H*def.horizon;
+        core?.setPixelRatio(canvas.width/W);
+        const camera=HB.abq.projection.create(W,H,Z,horizon,core?.toScreen||localProject);
+        project=camera.project;normal=camera.normal;ground=project(0,0,0).y;
         c.save();
-        if(core){core.setPixelRatio(canvas.width/W);core.draw();}
-        else {project=localProject; for(const [,paint] of layers)paint();}
+        if(core)core.draw();
+        else for(const [,paint] of layers){c.save();paint();c.restore();}
         c.restore();
       },
       drawFront() {

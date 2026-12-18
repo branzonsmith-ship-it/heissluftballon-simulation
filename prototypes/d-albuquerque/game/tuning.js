@@ -10,12 +10,12 @@
         coast:{name:'Kalifornische Küste',hour:14,scene:{
           kind:'coast',horizon:.565,blocks:[],layers:[],sky:['#263e80','#5788b8','#c1ccdf'],
           water:['#56729a','#438da7','#7ab7b2','#ebddb4'],sand:['#ecdfba','#fff1cb','#fff9da'],
-          headland:.81, surf:.43, boat:.74, sail:15, shorePeriod:234, dunes:['#ead8ad','#d5a77e','#524231'],
+          headland:.81, surf:.43, boat:.86, sail:61, shorePeriod:332, dunes:['#ead8ad','#d5a77e','#524231'],
         }},
         cappadocia:{name:'Kappadokien',hour:6,scene:{
           kind:'valley',horizon:.617,blocks:[],sky:['#222648','#ac7080','#ffd695'],
-          layers:[{art:'mass', depth:.85,width:1120,height:163,x:109,base:0,opacity:.66,foot:'#4c2b43'}],
-          breaks:.31, cones:[[.66,67,118,'#bb6f64','#7d4752'],[.46,49,82,'#ffb566','#713841']],
+          layers:[{art:'mass', depth:.83,width:4410,height:642,x:428,opacity:.66,foot:'#4c2b43'}],
+          breaks:.31, cones:[[.66,138,238,'#bb6f64','#7d4752'],[.46,75,126,'#ffb566','#713841']],
           sand:['#daa063','#fdd79c','#ffebb9'],dunes:['#e4ad55','#aa4530','#48202a'],
         }},
       },
@@ -47,7 +47,7 @@
     camera: {
       pixelRatio: 2, shortHeight: 430, ground: 0.243, floor: 92, shortFloor: 75,
       width: 666, height: 399, aspect: 0.72, mapLaunch: 0.658,
-      look: 13, lookMax: 64, lookFraction: 0.12, follow: 4.3, takeoff: 5.4, headroom: 44,
+      verticalFollow:.155, look: 13, lookMax: 64, lookFraction: 0.12, follow: 4.3, takeoff: 5.4, headroom: 44,
       reveal: 0.72, pullback: 3.1, mapPad: 0.145, reportHeight: 0.45, reportLift: 0.246,
       maxEndScale: 0.78, shake: 2.45, decay: 2.5,
     },
@@ -73,7 +73,7 @@
       plume: 22, ventFlow: 3.2, bagSize: 8, trimBrightness: 0.52,
     },
     replay: {
-      hz: 30, rate: 4, limit: 9000, note: 6, gap: 0.32, hold: 0.44, hero: 45, path: 1.65,
+      hz: 30, rate: 4, limit: 9000, note: 6, gap: 0.32, hold: 0.44, path: 1.65,
       stroke: '#fffce7', shadow: '#151831', alpha: 0.58,
     },
     car: {
@@ -104,23 +104,26 @@
       },
     },
     // Tiefen im Parallaxemodul. 0 ist die Ebene der Gondel, negative Werte liegen davor.
-    plates: { fabric:'balloon', mesa:'S3-3', adobe:'S4-4', brush:'S5-1', mass:'S1-1' },
+    plates: { fabric:'balloon', mesa:'S3-3', brush:'S5-1', mass:'S1-1' },
     landscape: {
       layers: [
-        {art:'mesa', depth:.72, width:752, height:63, x:283, base:.018, opacity:.78, foot:'#352022'},
-        {art:'adobe', depth:.24, width:223, x:-105, base:-.055, gap:3.8, opacity:1},
-        {art:'brush', depth:-.41, width:452, height:47, x:67, base:2.52, opacity:.94, foot:'#141416'},
+        {art:'mesa', depth:.82, width:3390, height:257, x:1114, opacity:.87, foot:'#563337'},
+        {art:'brush', depth:-.73, width:306, height:32, x:14, opacity:1, foot:'#141416'},
       ],
-      plateHeight: 0.79, summit: 0.265, foot: 0.964, horizon: 0.621, rise: 0.17,
-      woodWidth: 680, lakePeriod: 980, ridgePeriod: 167, grassPeriod: 353,
-      far: 0.82, grove: 0.67, middle: 0.43, salt: 0.25, bank: -0.44, near: -0.88,
-      farScale: 0.57, grain: 0.085, reedHeight: 0.067, flat: '#f4e3bb',
-      blocks: [[416,92,16],[462,169,28],[526,211,38],[590,117,19],[643,276,43],[699,204,22]],
-      groveSeed: 4723, trunkSeed: 78,
+      plateHeight:.79, summit:.265, foot:.964, horizon:.573, far:.949,
+      woodWidth:1290, woodHeight:33, lakePeriod:920, ridgePeriod:139, grassPeriod:271,
+      bank:-.26, near:-.87, reedHeight:14, grain:.068,
+      backshore:.80, grove:.626, shore:.698,
+      trees:[[.46,154,22],[.26,231,20]],
+      blocks:[
+        {depth:.683,items:[[830,230,38],[1200,272,46],[1330,210,39]]},
+        {depth:.62,items:[[815,317,54],[998,432,66],[1114,298,55]]},
+      ],
+      groveSeed:4723, trunkSeed:78,
     },
     art: {
       size: 1.25, minHeight: 82, maxHeight: 146, compact: 620,
-      flightHeight: 0.175, flightWidth: 0.21, heroEnd: 35, flagRate: 6,
+      flightHeight: 0.175, flightWidth: 0.21, heroEnd: 25, flagRate: 6,
       rim: '#fff9e7', ink: '#131b28', red: '#da4524', sky: '#326594', gold: '#ffcb5b', green: '#246352',
     },
     cue: {

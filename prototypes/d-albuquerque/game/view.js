@@ -49,9 +49,7 @@
     return Math.max(H * K.ground, H <= K.shortHeight ? K.shortFloor : K.floor);
   }
   // Festes Objektiv vom Erkunden bis zur Landung. Nur der Schluss fährt zurück.
-  function lens(W,H) {
-    return Math.min(H / K.height, Math.max(W,H*K.aspect) / K.width);
-  }
+  const lens=HB.abq.projection.lens;
   function overviewCam(W,H) {
     const ppm=lens(W,H);
     return { x:(.5-K.mapLaunch)*W/ppm, alt:(H*.5-floor(W,H))/ppm, ppm };
@@ -61,7 +59,7 @@
     const lead=Math.min(K.lookMax,W*K.lookFraction/ppm);
     const look=Math.max(-lead,Math.min(lead,b.vx*K.look));
     const top=V.playerScale(g,W,H,ppm)*24+K.headroom;
-    const alt=Math.max(b.altitude+(top-H*.5)/ppm,(H*.5-floor(W,H))/ppm);
+    const alt=Math.max(b.altitude+(top-H*.5)/ppm,(H*.5-floor(W,H))/ppm+b.altitude*K.verticalFollow);
     return { x:b.x+look,alt,ppm };
   }
   function lerpCam(a, b, t) {
@@ -363,10 +361,9 @@
 
   // Die Gondel bleibt auch am oberen Umkehrpunkt erkennbar.
   V.playerScale = function(g,W,H,ppm=cam?.ppm || 1) {
-    const flight = Math.min(A.maxHeight,W*A.flightWidth,Math.max(ppm*VIS*24,Math.min(H*A.flightHeight,A.minHeight*1.45)));
-    if(g.replay)return T.replay.hero/24;
-    if(g.phase==='done')return (flight+(A.heroEnd-flight)*ease((g.phaseT-K.reveal)/K.pullback))/24;
-    return flight/24;
+    const normal=lens(W,H);
+    const flight=Math.min(A.maxHeight,W*A.flightWidth,Math.max(normal*VIS*24,Math.min(H*A.flightHeight,A.minHeight*1.45)));
+    return Math.max(A.heroEnd,flight*ppm/normal)/24;
   };
   V.draw = function(c,g,W,H,dt,quiet=false){
     const base=cam;
