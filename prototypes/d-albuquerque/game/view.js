@@ -229,6 +229,72 @@
     ellipse(c,X(b.x-b.altitude*.94)-V.playerScale(g,W,H)*5,y+1,V.playerScale(g,W,H)*10,2+shadow,'#221d28');c.restore();
   }
 
+  // Der Wagen fährt los, sobald der Schlüssel am Korb hängt.
+  // Sein Weg folgt nur der aufgezeichneten Flugzeit und funktioniert auch rückwärts beim Sichten.
+  function wagon(c,g,W,H) {
+    const D=T.car;
+    const age=g.key?(g.simT-g.keyAt)/g.L.timeScale+(g.phase==='done'?g.phaseT:0):-1;
+    const t=Math.max(0,Math.min(1,(age-D.wait)/D.drive));
+    const at=g.L.pole.x+D.park;
+    const travel=ease(t)*(D.home-at);
+    const x=sx(at+travel,1,W),y=sy(0,1,H)+D.drop;
+    const s=Math.max(D.min,Math.min(D.max,cam.ppm*D.size));
+    if(x < -100*s || x>W+120*s)return;
+    const blink=age>=0 && age<D.wait && age%D.beat<D.flash;
+    const speed=t*(1-t)*4;
+    c.save(); c.translate(x,y); c.scale(s,s);
+    function poly(color,...p) {
+      c.beginPath(); c.moveTo(p[0],p[1]);
+      for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);
+      c.closePath(); c.fillStyle=color; c.fill();
+    }
+    poly('#292330ce',-72,-3,-50,-5,-11,-4,18,0,-18,0);
+    if(speed>0 && !reduced) {
+      for(let i=0;i<D.dust;i++) {
+        const f=(t*D.billows+i/D.dust)%1;
+        c.globalAlpha=.6*speed*(1-f);
+        ellipse(c,14+f*62,-2-f*(4+Math.sin(i*17)*3),4+f*9,2+f*3,'#c7a773');
+      }
+      c.globalAlpha=1;
+    }
+    c.save();
+    c.translate(0,-Math.abs(Math.sin(t*D.bounce))*speed*D.spring);
+    // Elfenbeinfarbener Kombi mit Gepäckträger und einer Leiter auf dem Dach.
+    poly('#302526',-23,-6,-22,-9,-11,-10,-4,-16,17,-16,21,-10,21,-3,-22,-3);
+    poly('#ffedae',-22,-7,-22,-9,-11,-10,-4,-16,17,-16,20,-10,20,-5,-22,-5);
+    poly('#193143',-10,-10,-3,-15,16,-15,18,-10);
+    stroke(c,'#d7c38c',1,3,-15,3,-10); stroke(c,'#d7c38c',1,10,-15,10,-10);
+    stroke(c,'#87361f',2,-22,-7,19,-7); stroke(c,'#f3d9a1',1,-23,-4,21,-4);
+    stroke(c,ink,1,-1,-16,-1,-18,14,-18,14,-16); stroke(c,'#683b28',1.4,-5,-19,18,-19);
+    stroke(c,blink?'#ff8b16':'#ca2215',2,20,-9,20,-5);
+    stroke(c,'#fff9e6',2,-22,-9,-22,-6);
+    c.restore();
+    for(const ax of [-14,13]) {
+      ellipse(c,ax,-3.6,3.8,3.8,'#141623');
+      ellipse(c,ax,-3.6,1.85,1.85,'#d2c19a');
+      const a=travel/3.8;
+      stroke(c,ink,.65,ax,-3.6,ax+1.8*Math.sin(a),-3.6+1.8*Math.cos(a));
+    }
+    if(blink) {
+      poly('#fffccbca',-22,-9,-64,-11,-64,-3,-22,-6);
+      ellipse(c,-22,-7,3.5,3.5,'white');
+    }
+    c.restore();
+    // Nach der Landung lässt der Wagen selbst eine Sonde steigen.
+    if(g.phase==='done' && t===1 && g.phaseT>D.probeWait) {
+      const elapsed=g.phaseT-D.probeWait;
+      const h=T.start.probeSpeed*elapsed*D.probeRate;
+      if(h>T.world.pilotTop)return;
+      let p=D.home;
+      const n=Math.ceil(h/D.step), dt=elapsed*D.probeRate/n;
+      for(let i=0;i<n;i++)p+=g.wind.wind(p,h*(i+.5)/n,g.simT+i*dt).u*dt;
+      const px=sx(p,1,W);
+      const py=y-s*19-h*cam.ppm;
+      stroke(c,ink,.8,px,py,px+1,py+10);
+      ellipse(c,px,py,4.2,5.1,'#fffef1');
+    }
+  }
+
   function objects(c,g,W,H){
     const bd=g.birds;
     for(let i=0;i<bd.n;i++){
@@ -271,8 +337,8 @@
     ctx.stroke(); ctx.restore();
   }
   V.burst = function (x, alt, kind, n) {
-    const COL = { spark: ['#fff27a', '#ffb000', '#ffffff'], splash: ['#8fc4e8', '#ffffff', '#4f8fb8'], sand: ['#c9b48a', '#a68b5b'], confetti: ['#e94f37', '#f6c445', '#2e86ab', '#1b998b', '#6a4c93'], feather: ['#2b2b2b', '#777'] }[kind];
-    if (kind === 'confetti' || kind === 'splash' || kind === 'spark') rings.push({x, alt, age: 0});
+    const COL = { spark: ['#fff27a', '#ffb000', '#ffffff'], splash: ['#8fc4e8', '#ffffff', '#4f8fb8'], sand: ['#c9b48a', '#a68b5b'], feather: ['#2b2b2b', '#777'] }[kind];
+    if (kind === 'splash' || kind === 'spark') rings.push({x, alt, age: 0});
     if (reduced) n = Math.ceil(n / Q.reducedDivisor);
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2, v = Q.kick + Math.random() * Q.speed;
@@ -283,8 +349,8 @@
     for (const ring of rings) ring.age += dt;
     rings = rings.filter(r => r.age < Q.ring);
     for (const f of fx) {
-      f.life -= dt / (f.kind === 'confetti' ? Q.confetti : Q.lifetime);
-      f.vy -= (f.kind === 'confetti' || f.kind === 'feather' ? Q.air : Q.gravity) * dt;
+      f.life -= dt / Q.lifetime;
+      f.vy -= (f.kind === 'feather' ? Q.air : Q.gravity) * dt;
       f.vx *= 1 - dt * Q.drag; f.x += f.vx * dt; f.alt += f.vy * dt;
     }
     fx = fx.filter((f) => f.life > 0);
@@ -300,7 +366,7 @@
       ctx.globalAlpha = Math.max(0, Math.min(1, f.life * 1.5)); ctx.fillStyle = f.color;
       const x = sx(f.x, 1, W), y = sy(f.alt, 1, H);
       ctx.save(); ctx.translate(x, y); ctx.rotate(f.life * f.spin);
-      const w = f.kind === 'confetti' ? Q.paper : Q.chip;
+      const w = Q.chip;
       ctx.fillRect(-w / 2, -Q.chip / 2, w, Q.chip); ctx.restore();
     }
     ctx.restore();
@@ -322,6 +388,7 @@
     scene.setCamera(cam.x,cam.alt,cam.ppm);
     scene.update(dt); scene.draw(W,H);
     field(c,g,W,H);
+    wagon(c,g,W,H);
     if(g.phase==='done')drawLine(c,g.track,W,H,{color:A.rim,width:1.5,dash:[4,3]});
     ghost(c,g,W,H); objects(c,g,W,H);
     const b=g.st.balloon;

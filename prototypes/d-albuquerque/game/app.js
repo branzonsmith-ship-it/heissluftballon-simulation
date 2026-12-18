@@ -11,6 +11,13 @@
     details = !details; $('info').setAttribute('aria-pressed', details);
   }
   $('info').onclick = toggleInfo;
+  function toggleSound() {
+    AU.start();
+    const muted = AU.mute();
+    $('sound').setAttribute('aria-pressed', muted);
+    $('sound').setAttribute('aria-label', muted ? 'Ton einschalten' : 'Stummschalten');
+  }
+  $('sound').onclick = toggleSound;
   document.documentElement.style.setProperty('--fade', E.fade + 's');
   let W = 0, H = 0, g, keys = {}, pad = { burn: false, vent: false }, ap = null;
 
@@ -65,6 +72,7 @@
   function down(k) {
     AU.start();
     if (k === 'r') return newGame(false);
+    if (k === 'q') return toggleSound();
     if (k === 'i') return toggleInfo();
     if (k === 'a') return newGame(true);
     if (g.phase === 'scout') {
@@ -89,8 +97,8 @@
     keys[k] = true;
   });
   window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
-  window.addEventListener('focus', () => { focused = true; });
-  window.addEventListener('blur', () => { focused = false; keys = {}; pad.burn = pad.vent = false; pulse = 0; AU.loops(false, false, 0); });
+  window.addEventListener('focus', () => { focused = true; AU.focus(true); });
+  window.addEventListener('blur', () => { focused = false; AU.focus(false); keys = {}; pad.burn = pad.vent = false; pulse = 0; AU.loops(false, false, 0); });
 
   const hold = (id, field) => {
     const el = $(id);
@@ -157,9 +165,9 @@
   function tip(r) {
     if (r.reason === 'strom') return 'Über die Leitung kommst du nur, wenn du schon vorher heizt.';
     if (r.reason === 'river' || r.reason === 'weg') return 'Nach dem Abwurf heizen. Erst weiter oben trägt dich der Wind zurück.';
-    if (r.reason === 'flugzeug' || r.reason === 'berge') return 'Am Mast das Ventil öffnen. In der unteren Schicht drehst du wieder um.';
+    if (r.reason === 'flugzeug' || r.reason === 'berge') return 'Am Mast das Ventil öffnen. Unten trägt dich der Wind zurück.';
     if (!r.markerHit) return r.marker == null ? 'Sobald der Ring im Kreuz liegt, den Marker werfen.' :
-      g.marker.x < g.L.target.x ? 'Der Wind trägt den Marker mit. Beim nächsten Mal früher werfen.' : 'Warte mit dem Wurf, bis der Ring näher an der Mitte liegt.';
+      g.marker.x < g.L.target.x ? 'Der Wind trägt den Marker mit. Beim nächsten Mal früher werfen.' : 'Den Marker etwas später werfen, wenn der Ring im Kreuz liegt.';
     if (!r.key) return 'In der Höhe am Mast vorbeifahren, dann zum Schlüssel hinunter.';
     if (!r.home) return r.x < 0 ? 'Der Korb sinkt mit Verzögerung. Früher das Ventil öffnen.' : 'Erst näher an der Fahne zur Landung ansetzen.';
     if (!r.soft) return r.sandbagsLeft ?
@@ -172,7 +180,17 @@
     const r = g.result, el = $('result');
     const marker = r.marker == null ? 'kein Abwurf' : metres(r.marker) + ' vom Kreuz';
     const landing = r.reason === 'landed' ? metres(r.x) + ' vom Start' : 'außerhalb des Felds';
-    const status = r.stars === 3 ? 'Wieder am Start.' : r.stars + ' von 3 Zielen';
+    const ending = {
+      river: 'Tiefgang statt Auftrieb.',
+      strom: 'Der Strom ist weg.',
+      flugzeug: 'Die Flugsicherung hätte eine Frage.',
+      weg: 'Es geht noch eine ganze Weile so weiter.',
+      berge: 'Hinter dem Berg kommt noch einer.',
+    };
+    const carHome = g.key && (g.simT - g.keyAt) / g.L.timeScale > T.car.wait + T.car.drive;
+    const status = ending[r.reason] || (r.stars === 3 ? (carHome ? 'Der Wagen war schneller.' : 'Wieder am Start.') :
+      carHome && !r.home ? 'Zumindest der Wagen ist zu Hause.' :
+      !r.soft ? 'Die Bodenprobe ist abgeschlossen.' : r.stars + ' von 3 Zielen');
     el.innerHTML = `<div class="report">
         <p class="lead">${status}</p>
         <p class="facts">${marker}　·　${r.key ? 'Schlüssel an Bord' : 'Schlüssel am Mast'}　·　${landing}</p>
@@ -255,6 +273,7 @@
     const flying = g.phase === 'fly';
     const fire = flying && g.ctl.burner && !g.trimming;
     const vent = flying && g.ctl.vent && !g.trimming;
+    AU.sky(g);
     AU.loops(focused && fire, focused && vent, focused && flying ? planeNear : 0);
 
     $('b-burn').setAttribute('aria-pressed', fire);

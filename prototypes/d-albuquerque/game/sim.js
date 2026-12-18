@@ -179,7 +179,7 @@
     if (b.x < L.world.x0) return finish(g, 'weg');
 
     if (!g.key && Math.abs(b.x - L.pole.x) <= L.keyReach && b.altitude >= L.pole.h - L.keyDown && b.altitude <= L.pole.h + L.keyUp) {
-      g.key = true; g.events.push({ type: 'key' });
+      g.key = true; g.keyAt = g.simT; g.events.push({ type: 'key' });
     }
     const bd = g.birds;
     const near = Math.abs(bd.x - b.x) < D.scatterX && Math.abs(bd.alt - (b.altitude + 12)) < D.scatterY;

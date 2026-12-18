@@ -74,3 +74,11 @@ Der erste Blick hatte fünf Rivalen für den eigenen Ballon. Jetzt gibt es nur d
 Der Eingabeflug trifft alle drei Ziele in 73,6 s. Auch die einzelne HTML-Datei hebt ohne Netzabrufe mit den echten Modulen ab.
 
 [Vorher](08-vorher.webp) · [Nachher](08-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50357194020)
+
+## 09 · Eine Höhe, ein Ziel
+
+Kein Titel im Bild, keine Knopfleiste mit Kacheln, keine Zeitwertung. Der Maßstab zeigt die Sondenmessungen und die momentane Höhe. Über der Hülle steht die Steigrate als Pfeil. Am Korb liest man den örtlichen Wind ab. I ergänzt Temperatur, Wind und Steigrate in SI-Einheiten bzw. °C. Jeweils nur ein Ziel trägt eine Beschriftung. Die Auswertung nennt Abstände, der ganze Flug bleibt im Bild.
+
+Im Handflug wird ein Tastendruck zwischen zwei Bildern als kurzer Impuls ans reale Ventil oder an den Brenner weitergegeben. Der Wärmetransport bleibt unangetastet. In der ersten Aufnahme hatte die Ergebnisregion keine eigene Ausdehnung. Der zweite Browserlauf prüft den Neustart per Berührung und die Einzeldatei erfolgreich.
+
+[Vorher](09-vorher.webp) · [Nachher](09-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50358234270)

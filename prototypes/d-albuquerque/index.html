@@ -29,10 +29,13 @@
     #assist[aria-pressed=true]::after, #info[aria-pressed=true]::after {content:""; display:inline-block;
       width:5px; height:5px; margin:0 0 .2em .5em; border-radius:50%; background:#ffd27c}
     #reset {font-size:1.28em}
+    #sound svg {width:17px; height:17px; stroke:currentColor; stroke-width:1.6; fill:none; vertical-align:middle}
+    #sound[aria-pressed=false] .mute,#sound[aria-pressed=true] .wave {display:none}
     #caption,.report {position:fixed; left:var(--edge); top:calc(var(--top) + 13px); max-width:55vw;
       text-shadow:0 1px 6px #05111db0; pointer-events:none}
     #caption {letter-spacing:.01em}
-    #result {position:fixed; inset:0}
+    #result {position:fixed; inset:0; pointer-events:none}
+    #result button {pointer-events:auto}
     .report {max-width:90vw}
     .report p {margin:0 0 .5em}
     .report .facts {font-size:.92em; color:#dde5f1}
@@ -64,6 +67,10 @@
     <button id="b-marker" aria-label="Marker abwerfen, M"><kbd>M</kbd>Abwurf</button>
   </div>
   <div class="corner">
+    <button id="sound" aria-label="Stummschalten" aria-pressed="false" title="Ton (Q)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/>
+      <path class="wave" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="mute" d="m15 9 6 6m-6 0 6-6"/></svg>
+    </button>
     <button id="info" aria-pressed="false" title="Temperatur, Wind und Steigrate anzeigen"><kbd>I</kbd>Messwerte</button>
     <button id="assist" title="Die Höhenhilfe hält die gewählte Höhe mit Brenner und Ventil. T für Handsteuerung."><kbd>T</kbd><span id="mode">Höhenhilfe</span></button>
     <button id="reset" title="Neu starten (R)" aria-label="Neu starten, R" hidden><kbd>R</kbd>↺</button>
