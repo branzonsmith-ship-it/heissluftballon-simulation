@@ -3,6 +3,8 @@
   'use strict';
   const P = HB.abq.paper;
   const V = {};
+  let fire = 0, recoil = 0;
+  V.kick = () => { recoil = T.flame.recoil; };
   const ENV_R = 8.7;          // Hüllenradius in m (aus 2800 m³)
   const VIS = HB.abq.tuning.camera.playerScale;           // Ballon etwas größer zeichnen als echt (Lesbarkeit); Kollision bleibt echt
 
@@ -83,6 +85,12 @@
     const [c1, c2] = o.colors;
     ctx.save();
     if (o.tilt) { ctx.translate(x, y); ctx.rotate(o.tilt); ctx.translate(-x, -y); }
+    if (o.player) {
+      const stretch = 1 + T.flame.breathe * fire * (1 + 0.3*Math.sin(o.time*T.flame.pulse));
+      ctx.translate(x,y);
+      ctx.scale(stretch, 1 + (stretch-1)*0.6);
+      ctx.translate(-x,-y);
+    }
     const lift = o.vent ? 0.9 : 0;
     // Silhouette mit Schnittrand und Schatten
     P.cut(ctx, (c) => { envelopePath(c, x, y, s, lift); c.rect(x - 0.85 * s, y - 1.4 * s, 1.7 * s, 1.4 * s); }, c1, { border: Math.max(1.2, s * 0.35), tone: false });
@@ -110,7 +118,34 @@
       gr.addColorStop(0, 'rgba(255,170,60,' + (0.55 * o.heat) + ')'); gr.addColorStop(1, 'rgba(255,120,40,0)');
       ctx.fillStyle = gr; ctx.fillRect(x - 10 * s, y - 25 * s, 20 * s, 22 * s);
     }
+    if (o.player) {
+      // Das bedruckte Papier wird von innen durchleuchtet. Befestigung am Korb bleibt fest.
+      const power = fire * T.flame.glow;
+      if (power > 0.01) {
+        const glow=ctx.createRadialGradient(x,y-6*s,0,x,y-9*s,s*15);
+        glow.addColorStop(0,'rgba(255,255,194,'+power+')');
+        glow.addColorStop(0.52,'rgba(255,151,23,'+power*0.85+')');
+        glow.addColorStop(1,'rgba(255,80,2,0)');
+        ctx.fillStyle=glow; ctx.fillRect(x-11*s,y-27*s,22*s,27*s);
+      }
+      // Eine Reihe aufgenähter Dreiecke und die dunkle Schattenbahn.
+      ctx.fillStyle='#fff0c1';
+      for(let j=-5;j<=4;j++) {
+        ctx.beginPath();ctx.moveTo(x+j*1.8*s,y-16*s);
+        ctx.lineTo(x+(j+1)*1.8*s,y-16*s);ctx.lineTo(x+(j+0.5)*1.8*s,y-13.8*s);ctx.fill();
+      }
+      ctx.fillStyle='rgba(72,10,35,.30)';
+      ctx.beginPath();ctx.moveTo(x+2*s,y-25*s);ctx.quadraticCurveTo(x+11*s,y-17*s,x-0.8*s,y-3*s);
+      ctx.lineTo(x+11*s,y-3*s);ctx.lineTo(x+11*s,y-25*s);ctx.fill();
+    }
     ctx.restore();
+    if (o.player && o.vent) {
+      for (let i=0;i<4;i++) {
+        const q=(o.time*2+i*0.27)%1, px=x+(i-1.5)*s*1.8, y0=y-(24+q*T.flame.ventHeight)*s;
+        ctx.save();ctx.globalAlpha=(1-q)*0.92;ctx.strokeStyle='#fffae4';ctx.lineWidth=0.65*s;
+        ctx.beginPath();ctx.moveTo(px,y0);ctx.quadraticCurveTo(px-2*s,y0-2*s,px+s,y0-4*s);ctx.stroke();ctx.restore();
+      }
+    }
     if (o.vent) { // Ventilspalt oben
       ctx.strokeStyle = '#3a2a20'; ctx.lineWidth = Math.max(1, s * 0.3);
       ctx.beginPath(); ctx.moveTo(x - hw(22) * s, y - 22 * s); ctx.lineTo(x + hw(22) * s, y - 22 * s); ctx.stroke();
@@ -124,9 +159,17 @@
     ctx.stroke();
     // Flamme
     if (o.burn) {
-      const f = 0.8 + Math.random() * 0.5;
-      P.cut(ctx, (c) => { c.moveTo(x - 0.7 * s, y - 1.8 * s); c.quadraticCurveTo(x, y - (1.8 + 4 * f) * s, x + 0.7 * s, y - 1.8 * s); c.closePath(); }, '#ff8a2a', { border: 0, tone: false });
-      P.cut(ctx, (c) => { c.moveTo(x - 0.35 * s, y - 1.8 * s); c.quadraticCurveTo(x, y - (1.8 + 2.6 * f) * s, x + 0.35 * s, y - 1.8 * s); c.closePath(); }, '#ffe27a', { border: 0, tone: false });
+      const jitter = Math.sin((o.time||0)*T.flame.flicker);
+      const size = o.player ? 0.82 + 0.18*jitter : 0.35;
+      ctx.save(); ctx.translate(x,y-1.6*s); ctx.scale(s,s);
+      ctx.shadowColor='#ffbf2c'; ctx.shadowBlur=o.player?3*s:0;
+      for(const [w,ht,col] of [[1.12,1,'#ff7821'],[0.69,0.84,'#fff291'],[0.28,0.46,'#fffef2']]) {
+        ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(-w*0.52,0);
+        const h=T.flame.plume*size*ht;
+        ctx.bezierCurveTo(-w*1.6,-h*0.42,-w*0.6,-h*0.61,0,-h);
+        ctx.bezierCurveTo(w*0.4,-h*0.47,w*1.6,-h*0.32,w*0.52,0);ctx.fill();
+      }
+      ctx.restore();
     }
     // Korb, Leute, Sandsäcke
     P.cut(ctx, (c) => c.rect(x - 0.85 * s, y - 1.4 * s, 1.7 * s, 1.4 * s), '#a0683a', { border: 0 });
@@ -309,9 +352,10 @@
   }
   function drawDrops(ctx, g, W, H) {
     for (const d of g.drops) {
-      const x = sx(d.x, 1, W), y = sy(d.alt, 1, H), s = Math.max(3, cam.ppm * 0.6);
+      const x = sx(d.x, 1, W), y = sy(d.alt, 1, H), s = Math.max(6, cam.ppm * 0.92);
       ctx.save(); ctx.translate(x, y); ctx.rotate(d.landed ? 0.3 : d.spin);
       P.cut(ctx, (c) => c.ellipse(0, 0, s * 0.8, s, 0, 0, Math.PI * 2), '#c9b48a', { border: 1 });
+      ctx.fillStyle='#774626';ctx.fillRect(-s*0.74,-s*0.48,1.48*s,2);
       ctx.restore();
     }
     const m = g.marker;
@@ -345,6 +389,22 @@
     ctx.globalAlpha = 1;
   }
 
+  // Prognose ab Korbboden, ohne Höhen- oder Geschwindigkeitskorrektur.
+  function drawPreview(c,g,W,H) {
+    if(g.phase!=='fly')return;
+    const cfg=T.preview, pts=HB.abq.sim.forecast(g).map(q=>V.toScreen(q.x,q.alt,W,H));
+    const [x,y]=pts.at(-1), [u,v]=pts.at(-2);
+    if(Math.hypot(x-pts[0][0],y-pts[0][1])<cfg.minLength)return;
+    c.save(); c.globalAlpha=cfg.alpha; c.lineCap=c.lineJoin='round';
+    c.beginPath(); for(const [a,b] of pts)c.lineTo(a,b);
+    c.setLineDash([2,8]); c.strokeStyle='#192538a8'; c.lineWidth=cfg.width+2; c.stroke();
+    c.strokeStyle='#fffae3'; c.lineWidth=cfg.width; c.stroke();
+    c.setLineDash([]); c.translate(x,y); c.rotate(Math.atan2(y-v,x-u));
+    const r=cfg.arrow;
+    P.cut(c,k=>{ k.moveTo(r,0); k.lineTo(-r,-r*0.74); k.lineTo(-r*0.48,0); k.lineTo(-r,r*0.74); k.closePath(); },'#fff8d6',{edge:'#192538',tone:false,border:1.55,shadow:false});
+    c.restore();
+  }
+
   // ---------- Hauptzeichnung ----------
   V.draw = function (ctx, g, W, H, dtReal) {
     const L = g.L;
@@ -362,17 +422,22 @@
     drawSpecks(ctx, g, W, H);
     drawBirds(ctx, g, W, H);
     drawDrops(ctx, g, W, H);
+    drawPreview(ctx,g,W,H);
     // Spielerballon
     const b = g.st.balloon, d = g.st.derived;
     const hero = Math.min(C.heroMax,Math.max(C.heroMin,H*C.heroHeight));
     const opening = g.phase === 'scout' ? 1 : g.phase === 'fly' ? 1-ease(g.phaseT/C.zoomTime) : 0;
     const s = Math.max(cam.ppm*VIS,(C.flightMin+(hero-C.flightMin)*opening)/24);
     const heat = Math.max(0, Math.min(1, (b.innerTemp - d.outsideTemp - 42) / 40));
-    let tilt = 0;
+    const lit = g.phase==='fly' && g.st.controls.burner;
+    fire += ((lit?1:0)-fire)*(1-Math.exp(-(lit?T.flame.attack:T.flame.release)*dtReal));
+    recoil *= Math.exp(-T.flame.settle*dtReal);
+    let tilt = recoil;
     if (g.phase === 'done' && g.result && (g.result.reason === 'strom' || g.result.reason === 'flugzeug')) tilt = Math.sin(g.phaseT * 30) * 0.05 * Math.max(0, 1 - g.phaseT);
     if (g.phase === 'done' && g.result && !g.result.soft && g.result.reason === 'landed') tilt = 0.35 * Math.min(1, g.phaseT * 3);
     const by = sy(b.altitude, 1, H) + (g.result && g.result.reason === 'river' ? 1.0 * s : 0);
     drawBalloon(ctx, sx(b.x, 1, W), by, s, {
+      player: true, time: g.phaseT,
       colors: g.result && g.result.reason === 'strom' ? ['#3b3b3b', '#555'] : ['#ffb32f', '#c62922'], pattern: 2,
       burn: g.st.controls.burner && g.phase === 'fly', heat, vent: g.ctl.vent && g.phase === 'fly', bags: g.sandbags, key: g.key, people: true, tilt,
     });
@@ -386,6 +451,6 @@
     ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   };
 
-  V.reset = function () { fx = []; specks = []; cam = null; shake = 0; };
+  V.reset = function () { fire=0; recoil=0; fx = []; specks = []; cam = null; shake = 0; };
   HB.abq.view = V;
 })(globalThis.HB = globalThis.HB || {});

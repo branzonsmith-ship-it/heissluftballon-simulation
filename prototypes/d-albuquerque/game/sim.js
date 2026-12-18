@@ -77,6 +77,7 @@
     if (g.phase !== 'fly' || g.sandbags <= 0) return false;
     g.sandbags--;
     g.st.params.emptyMass -= g.L.sandbagKg;
+    PH.balloon.computeDerived(g.st,0);
     g.drops.push({ x: b.x, alt: b.altitude, vx: b.vx, vy: b.vy, spin: 0 });
     g.events.push({ type: 'sandbag' });
     return true;
@@ -87,6 +88,28 @@
     g.marker = { x: b.x, alt: b.altitude, vx: b.vx, vy: b.vy, landed: false, dist: null };
     g.events.push({ type: 'marker' });
     return true;
+  }
+
+  // Die gestrichelte Spur bedeutet „jetzt loslassen“. Auch der Rest des
+  // Startstoßes läuft durch denselben Integrator wie der wirkliche Korb.
+  function forecast(g) {
+    const st = {
+      ...g.st, params: {...g.st.params, windLayers:[{...g.st.params.windLayers[0]}]},
+      controls: {...g.st.controls, vent:false}, balloon:{...g.st.balloon}, events:[],
+    };
+    const b = st.balloon, points = [{ x:b.x, alt:b.altitude }];
+    const steps = Math.round(g.L.timeScale*T.preview.seconds/DT);
+    const stride = Math.max(1, Math.floor(steps/T.preview.samples));
+    for (let i=0; i<steps; i++) {
+      st.params.windLayers[0].speed = g.wind.wind(b.x,b.altitude,g.simT+(i+1)*DT).u;
+      st.controls.burner = i*DT < g.pulse;
+      PH.balloon.step(st,DT,0);
+      if ((i+1)%stride === 0 || i === steps-1 || st.events.some(e=>e.type==='touchdown')) {
+        points.push({x:b.x,alt:b.altitude});
+        if (b.onGround && g.tookOff) break;
+      }
+    }
+    return points;
   }
 
   // ---------- Welt (läuft in allen Phasen) ----------
@@ -227,5 +250,5 @@
     }
   }
 
-  HB.abq.sim = { create, frame, releasePibal, setPlan, launch, dropSandbag, dropMarker, windAt, DT, ENVELOPE_TOP, BAND, BANDS };
+  HB.abq.sim = { create, frame, forecast, releasePibal, setPlan, launch, dropSandbag, dropMarker, windAt, DT, ENVELOPE_TOP, BAND, BANDS };
 })(globalThis.HB = globalThis.HB || {});

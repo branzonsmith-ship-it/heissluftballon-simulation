@@ -52,7 +52,9 @@
     keys[k] = true;
   });
   window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
-  window.addEventListener('blur', () => { keys = {}; pad.burn = pad.vent = false; });
+  window.addEventListener('blur', () => {
+    keys = {}; pad.burn = pad.vent = false; AU.loops(false,false,0);
+  });
 
   const hold = (id, field) => {
     const el = $(id);
@@ -75,7 +77,7 @@
       case 'launch':
         AU.blip('launch'); $('scout').hidden = true; $('pad').hidden = false; break;
       case 'liftoff': break;
-      case 'sandbag': AU.blip('sandbag'); V.burst(b.x, b.altitude, 'sand', 10); caption('Sandsack weg: sofort leichter. Das ist deine einzige schnelle Korrektur.', 4); break;
+      case 'sandbag': AU.blip('sandbag'); V.kick(); V.burst(b.x,b.altitude,'sand',10); break;
       case 'thud': AU.blip('thud'); V.burst(e.x, 0.5, 'sand', 14); break;
       case 'marker': AU.blip('marker'); break;
       case 'markerLanded':
@@ -145,7 +147,7 @@
     $('b-burn').classList.toggle('on',g.phase==='fly' && g.st.controls.burner);
     $('b-vent').classList.toggle('on',g.phase==='fly' && g.st.controls.vent);
     g.cheer = cheer = Math.max(0, cheer - dt);
-    const planeNear = g.plane.wait > 0 ? 0 : Math.max(0, 1 - Math.abs(g.plane.x - b.x) / 500);
+    const planeNear = g.plane.wait > 0 ? 0 : Math.max(0, 1 - Math.abs(g.plane.x - b.x) / T.sound.planeRange);
     AU.loops(g.phase==='fly' && g.st.controls.burner, g.phase==='fly' && g.st.controls.vent, planeNear);
 
     $('bags').textContent = 'Sack ×' + g.sandbags; $('b-bag').disabled = g.sandbags === 0;

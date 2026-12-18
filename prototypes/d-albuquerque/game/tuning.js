@@ -12,6 +12,16 @@
       lead: 9, leadMax: 60, lift: 12, endWait: 1.8, endEase: 1.6,
       playerScale: 1.55, heroHeight: 0.235, heroMin: 84, heroMax: 208, flightMin: 75,
     },
+    preview: { seconds: 3.25, samples: 18, width: 3, minLength: 13, arrow: 9, alpha: 0.88 },
+    flame: {
+      attack: 23, release: 4.8, breathe: 0.038, pulse: 5.2, flicker: 31,
+      glow: 0.86, plume: 9.5, ventHeight: 8, recoil: 0.09, settle: 5.6,
+    },
+    sound: {
+      volume: 0.55, roar: 0.7, low: 0.34, hiss: 0.11, air: 0.08,
+      ignition: 0.25, attack: 0.018, release: 0.12, ignitionTime: 0.22,
+      burnerHz: 580, ventHz: 2200, lowHz: 120, planeRange: 440,
+    },
     print: { grain: 0.18, vignette: 0.14, foil: 0.075, traffic: 7, trafficFade: 0.42 },
   };
 })(globalThis.HB = globalThis.HB || {});

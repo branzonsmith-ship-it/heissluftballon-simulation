@@ -1,7 +1,8 @@
 // Klang mit WebAudio, ohne Dateien. Brenner = gefiltertes Rauschen.
 (function (HB) {
   'use strict';
-  let ac = null, master, noise, burnGain, ventGain, planeOsc, planeGain;
+  const T = HB.abq.tuning.sound;
+  let rumble, burning = false, ac = null, master, noise, burnGain, ventGain, planeOsc, planeGain;
   function noiseBuffer() {
     const b = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), d = b.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -18,10 +19,11 @@
     start() {
       if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
       const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
-      ac = new C(); master = ac.createGain(); master.gain.value = 0.6; master.connect(ac.destination);
+      ac = new C(); master = ac.createGain(); master.gain.value = T.volume; master.connect(ac.destination);
       noise = noiseBuffer();
-      burnGain = loopNoise('lowpass', 520, 1.2);
-      ventGain = loopNoise('highpass', 2200, 0.5);
+      burnGain = loopNoise('lowpass', T.burnerHz, 1.2);
+      rumble = loopNoise('bandpass', T.lowHz, 0.8);
+      ventGain = loopNoise('highpass', T.ventHz, 0.5);
       planeOsc = ac.createOscillator(); planeOsc.type = 'sawtooth'; planeOsc.frequency.value = 85;
       const pf = ac.createBiquadFilter(); pf.type = 'lowpass'; pf.frequency.value = 400;
       planeGain = ac.createGain(); planeGain.gain.value = 0;
@@ -30,9 +32,13 @@
     loops(burn, vent, plane) {
       if (!ac) return;
       const t = ac.currentTime;
-      burnGain.gain.setTargetAtTime(burn ? 0.55 + Math.random() * 0.1 : 0, t, burn ? 0.03 : 0.12);
-      ventGain.gain.setTargetAtTime(vent ? 0.12 : 0, t, 0.08);
-      planeGain.gain.setTargetAtTime(plane * 0.08, t, 0.2);
+      if (burn && !burning) A.blip('fire');
+      burning = burn;
+      const ramp = burn ? T.attack : T.release;
+      burnGain.gain.setTargetAtTime(burn ? T.roar*(0.95+0.05*Math.sin(t*21)) : 0, t, ramp);
+      rumble.gain.setTargetAtTime(burn ? T.low : 0, t, ramp);
+      ventGain.gain.setTargetAtTime(vent ? T.hiss : 0, t, ramp);
+      planeGain.gain.setTargetAtTime(plane*T.air, t, 0.2);
       planeOsc.frequency.setTargetAtTime(80 + plane * 20, t, 0.2);
     },
     blip(kind) {
@@ -50,8 +56,12 @@
         const g = ac.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
         s.connect(f).connect(g).connect(master); s.start(t); s.stop(t + dur + 0.05);
       };
+      if (kind === 'fire') {
+        burst(1200,T.ignitionTime,T.ignition);
+        tone(155,54,T.ignitionTime,'sine',T.ignition);
+      }
       if (kind === 'pibal') tone(300, 900, 0.25, 'sine', 0.15);
-      if (kind === 'sandbag') { tone(900, 200, 0.5, 'sine', 0.08); }
+      if (kind === 'sandbag') { burst(1100,0.12,0.36); tone(670,108,0.42,'triangle',0.15); }
       if (kind === 'thud') burst(200, 0.25, 0.5);
       if (kind === 'marker') tone(1400, 600, 0.6, 'triangle', 0.08);
       if (kind === 'hit') { tone(523, 523, 0.15, 'square', 0.08); tone(659, 659, 0.15, 'square', 0.08, 0.12); tone(784, 784, 0.4, 'square', 0.08, 0.24); }
