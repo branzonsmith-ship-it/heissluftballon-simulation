@@ -4,6 +4,7 @@
   const K=HB.abq.tune.daylight;
   const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
   function at(def,t,base) {
+    t+=def.offset||0;
     const dawn=!def.kind && !def.photo;
     const rise=dawn?smooth(t/K.climb):1;
     const edge=dawn?K.edgeHeight*(1-t/K.sunrise):-K.penumbra;

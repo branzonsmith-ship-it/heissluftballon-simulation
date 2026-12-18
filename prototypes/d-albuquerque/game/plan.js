@@ -51,7 +51,7 @@
     return {start,pins:[],target:trim.target,seconds:K.initial,age:0};
   }
   function refresh(p,g) {
-    const stamp=[p.pins.length,p.target,p.seconds,g.observations.length].join('/');
+    const stamp=[p.pins.length,p.target,p.seconds,g.measurements].join('/');
     if(p.stamp===stamp)return;
     const start=p.pins.at(-1)?.state??p.start;
     p.preview=project(start,g.known,g.L.timeScale,p.target,p.seconds);

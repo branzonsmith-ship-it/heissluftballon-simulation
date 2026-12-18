@@ -29,7 +29,7 @@
       L, st, r, wind: HB.abq.createWindField(L.windProfile), phase: 'scout', phaseT: 0, simT: 0,
       ctl: { burner: false, vent: false },
       preparedTemp: st.balloon.innerTemp, capacity: L.sandbags, sandbags: L.sandbags, marker: null, returning: false, tookOff: false, groundT: 0,
-      pibals: [], known: {}, observations: [], track: [], drops: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
+      pibals: [], known: {}, measurements:0, observations: [], track: [], drops: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
       plane: { x: L.world.x1 + 600, alt: L.plane.alt, dir: -1, wait: D.aircraftWait },
       swing: {angle:0,velocity:0},
       result: null, tension: 0, trackT: 0,
@@ -77,7 +77,7 @@
   function dropMarker(g) {
     const b = g.st.balloon;
     if (!g.L.target || g.L.free || g.L.lesson || g.phase !== 'fly' || g.marker || b.onGround) return false;
-    g.marker = { x: b.x, alt: b.altitude, vx: b.vx, vy: b.vy, landed: false, dist: null };
+    g.marker = { releaseX:b.x, x: b.x, alt: b.altitude, vx: b.vx, vy: b.vy, landed: false, dist: null };
     g.events.push({ type: 'marker' });
     return true;
   }
@@ -105,7 +105,7 @@
         if(p.band<BANDS) {
           const dx=p.x-p.x0, elapsed=p.age-p.t0;
           const obs={from:p.z0,to:top,dx,dt:elapsed,u:dx/elapsed,probe:p.id};
-          g.known[p.band]=obs.u;
+          g.known[p.band]=obs.u;g.measurements++;
           g.observations[p.band]=g.latest=obs;
           g.events.push({type:'learned',band:p.band});
         }
@@ -212,6 +212,7 @@
     // Physik bleibt unverändert: sie bekommt den Wind am Ballonort als eine einzige Schicht
     st.params.windLayers[0].speed = windAt(g, b.x, b.altitude);
     PH.balloon.step(st, dt, 0);
+    if(b.altitude>=b.maxAltitude)g.lastDescent=b.x;
     // Gedämpftes Pendel der Aufhängung im beschleunigten Bezugssystem.
     // Es liest die Kräfte nur. Flugbahn und Fangpunkt bleiben die des gemeinsamen Moduls.
     const C=PH.constants, d=st.derived, pend=g.swing, rig=T.envelope3d;
@@ -246,7 +247,8 @@
     if (b.x < L.world.x0) return finish(g, 'weg');
 
     // Erst wenn sich der Korb selbst auf den Rückweg macht, die Umkehr protokollieren.
-    if (!g.returning && b.x<0 && b.vx>L.returnSpeed && b.altitude>T.trim.windChange) {
+    if (!g.returning && b.x<0 && b.vx>L.returnSpeed) {
+      g.turnX=b.x;
       g.returning=true; g.returnAt=g.simT; g.events.push({type:'turn'});
     }
   }

@@ -135,7 +135,7 @@ fs.mkdirSync(out, { recursive: true });
     await k.press('Space');await advance(12500);await snap('plan-live');
     await advance(2900);
     if(!await page.evaluate(()=>flight.phase==='fly' && flight.plan?.length===3 &&
-        flight.plan[1].target===196 && flight.plan[2].target===80 && flight.requested===55))
+        flight.plan[1].target===196 && flight.plan[2].target===85 && flight.requested===55))
       throw Error('Entwurf hat automatisch gesteuert oder falsche Höhe');
     const beforeMap=await page.evaluate(()=>JSON.stringify(flight.st));
     await k.press('k');await advance(900);await snap('plan-air');
@@ -415,6 +415,19 @@ fs.mkdirSync(out, { recursive: true });
       }
       console.log('Einzeldatei mit echtem Wind, ohne weitere Netzabrufe abgehoben');
       await packed.close();
+    }
+    // Identische Höhenwahl, unterschiedliche Prognose. R behält das Wetter,
+    // ein neuer Morgen übernimmt keine Bewertung eines anderen Profils.
+    await k.press('4');await advance(160);
+    for(const day of [1,2]) {
+      await k.press('n');await advance(7200);await snap('weather'+day);
+      if(!await page.evaluate(day=>flight.L.morning===day && !flight.previous,day))throw Error('Falscher Morgen');
+      await k.press('k');await advance(240);await k.press('Enter');
+      await k.press('ArrowUp');await k.press('ArrowUp');
+      await advance(240);await snap('weather'+day+'-old');
+      await k.press(day===1?'ArrowUp':'ArrowDown');await advance(250);await snap('weather'+day+'-new');
+      await k.press('Space');await advance(2900);await k.press('r');await advance(180);
+      if(!await page.evaluate(day=>flight.L.morning===day && !flight.plan,day))throw Error('Wetter nach Neustart');
     }
     // Einen kurzen Ausschnitt über denselben Audiographen in einen Puffer rechnen.
     await page.reload();

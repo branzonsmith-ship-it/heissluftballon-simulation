@@ -35,7 +35,14 @@
   const routes=[...Lessons.order,...journeys.slice(1)];
   const nextLeg=()=>!ap && g.result?.success && journeys.includes(route) && HB.abq.profiles
     ? journeys[journeys.indexOf(route)+1] : null;
-  let freeLevel=null,sceneDef=null;
+  let freeLevel=null,sceneDef=null,day=0;
+  const recordKey=()=>route==='box'?route+'-'+day:route;
+  function changeWind() {
+    if(menu)showMenu(false);
+    day=(day+1)%T.mornings.length;
+    route='box';cv.focus();newGame(false);
+  }
+  $('go-wind-day').onclick=changeWind;
   HB.abq.regions.bind(level=>{ freeLevel=level; select('free'); });
   let exercise=null, route=Lessons.entry(), menu=false;
   function showMenu(open) {
@@ -61,6 +68,7 @@
     if(menu)showMenu(false);
     $('cv').focus();
     route=id;
+    if(id==='box')day=0;
     newGame(false);
   }
   function tryAction() {
@@ -101,18 +109,18 @@
   window.addEventListener('resize', resize); resize();
 
   function newGame(auto) {
-    if(auto)route='box';
+    if(auto){route='box';day=0;}
     AU.reset();
     archive = Replay.create(); player = null; $('playback').hidden = true; setQuiet(false);
     AU.loops(false, false, 0);
     ignition = pulse = messageTime = 0; keys = {}; pad.burn = pad.vent = false;
     $('info').hidden = false;
-    const level=route==='free'?freeLevel:T.itinerary[route]?HB.abq.regions.leg(route):HB.abq.level;
+    const level=route==='free'?freeLevel:T.itinerary[route]?HB.abq.regions.leg(route):route==='box'?HB.abq.regions.morning(day):HB.abq.level;
     exercise=level.free || level.leg || route==='box'?null:Lessons.create(route,level);
     g=exercise?.g || S.create(level, (Math.random() * 1e9) | 0);
     if(!exercise && !auto) {
       S.setLoad(g,load);
-      if(!g.L.free)g.previous=previousFlights.get(route);
+      if(!g.L.free)g.previous=previousFlights.get(recordKey());
     }
     $('load').textContent='Ballast · '+g.sandbags*g.L.sandbagKg+' kg';
     $('b-pibal').innerHTML='<kbd>P</kbd>Windsonde';
@@ -264,6 +272,7 @@
     if(k==='k')return showChart();
     if(k==='f' || (menu && k==='escape'))return showMenu(!menu);
     if(/^[1-6]$/.test(k))return select(routes[Number(k)-1]);
+    if(k==='n' && (menu || (route==='box' && !player && g.phase!=='fly')))return changeWind();
     if(menu)return;
     if (k === 'r') return newGame(false);
     if (k === 'q') return toggleSound();
@@ -367,7 +376,7 @@
   function finish(reason) {
     const b = g.st.balloon;
     if(!g.L.free && !ap) {
-      previousFlights.set(route,survey.remember(g));
+      previousFlights.set(recordKey(),survey.remember(g));
       if(g.result.success)completed.add(route);
     }
     $('pad').hidden = true; $('info').hidden = true; setQuiet(false);
@@ -382,22 +391,16 @@
     } else AU.blip(g.result.home ? 'win' : reason === 'landed' ? 'tumble' : 'miss');
   }
 
-  function tip(r) {
-    if(g.L.leg) {
-      if(g.L.target && !r.markerHit)return 'Wirf, sobald der Ring im X liegt. Der Seewind trägt den Marker mit.';
-      if(!r.home)return g.L.id==='coast'?'Schon vor dem Wagen sinken. Der Seewind trägt dich weiter.':'Fliege über das Feld hinaus und lass dich tief zurücktragen.';
-      if(journeys.every(id=>completed.has(id)))return 'Alle drei Etappen geschafft.';
-      return r.soft?'':'Ein Sandsack bremst den Fall.';
-    }
-    if (r.reason === 'strom') return 'Über die Leitung kommst du nur, wenn du schon vorher heizt.';
-    if (r.reason === 'river' || r.reason === 'weg') return 'Nach dem Abwurf heizen. Erst weiter oben trägt dich der Wind zurück.';
-    if (r.reason === 'flugzeug' || r.reason === 'berge') return 'Nach dem Überflug das Ventil öffnen. Unten trägt dich der Wind zurück.';
-    if (!r.markerHit) return r.marker == null ? 'Sobald der Ring im Kreuz liegt, den Marker werfen.' :
-      g.marker.x < g.L.target.x ? 'Der Wind trägt den Marker mit. Beim nächsten Mal früher werfen.' : 'Den Marker etwas später werfen, wenn der Ring im Kreuz liegt.';
-    if (!r.home) return r.x < 0 ? 'Der Korb sinkt mit Verzögerung. Früher das Ventil öffnen.' : 'Erst näher an der Fahne zur Landung ansetzen.';
-    if (!r.soft) return r.sandbagsLeft ?
-      'Beim nächsten Anflug einen Sandsack abwerfen, sobald der Korb sinkt.' :
-      'Heb dir einen Sandsack auf. Er bremst den Fall beim Landeanflug.';
+  function observation(r) {
+    if(g.L.leg && r.success && journeys.every(id=>completed.has(id)))return 'Alle drei Etappen geschafft.';
+    const dir=dx=>metres(dx)+(dx<0?' nach links':' nach rechts');
+    if(g.marker?.landed && (!r.markerHit || g.L.leg))return 'Im Fall trieb der Marker '+dir(g.marker.x-g.marker.releaseX)+'.';
+    if(g.marker && g.turnX!=null && g.marker.releaseX>g.turnX)
+      return 'Vom Abwurf bis zur Wende fuhr der Korb noch '+dir(g.turnX-g.marker.releaseX)+'.';
+    const turn=S.reversal(g);
+    if(turn && !g.returning && !g.L.leg)
+      return 'Windwechsel in der Messung bei '+turn.above.from+' m. Gipfelhöhe '+metres(g.st.balloon.maxAltitude)+'.';
+    if(g.lastDescent!=null && r.reason==='landed')return 'Vom höchsten Punkt bis zur Landung ging es '+dir(r.x-g.lastDescent)+'.';
     return '';
   }
 
@@ -425,21 +428,23 @@
     const freeReport='<p class="lead">'+(r.reason==='landed'?'Landung':'Ende der Strecke')+'</p>'+
       '<p class="facts">'+metres(r.x)+' vom Start　·　'+metres(g.st.balloon.maxAltitude)+' Gipfelhöhe'+touchdown+'</p>';
     const onward=nextLeg();
+    const variation=route==='box'?'<button id="b-wind-day"><kbd>N</kbd>Neuer Wind</button>':'';
     const last=onward
       ? '<button id="b-forward"><kbd>↵</kbd>'+T.itinerary[onward].label+' →</button>'
-      : '<button id="b-demo"><kbd>A</kbd>Vorführung</button>';
+      : variation?'':'<button id="b-demo"><kbd>A</kbd>Vorführung</button>';
     el.innerHTML = `<div class="report">${g.L.free ? freeReport : `
         <p class="lead">${status}</p>
         <p class="facts">${g.L.target?marker+'　·　':''}${landing}${touchdown}</p>
         <p class="facts">${reserve}${comparison}</p>
-        <p>${tip(r)}</p>`}
+        <p>${observation(r)}</p>`}
       </div>
-      <div class="tools"><button id="b-again"><kbd>R</kbd>Nochmal</button><button id="b-replay"><kbd>L</kbd>Wiederholung</button>${last}</div>`;
+      <div class="tools"><button id="b-again"><kbd>R</kbd>Nochmal</button><button id="b-replay"><kbd>L</kbd>Wiederholung</button>${variation}${last}</div>`;
     el.hidden = false; $('reset').hidden = true;
     $('b-again').onclick = () => newGame(false);
     $('b-replay').onclick = startReplay;
+    if(variation)$('b-wind-day').onclick=changeWind;
     if(onward)$('b-forward').onclick=()=>select(onward);
-    else $('b-demo').onclick = () => newGame(true);
+    else if(!variation)$('b-demo').onclick = () => newGame(true);
   }
 
   // Auftrag und Beobachtungen. Keine Auswertung künftiger Treffer.
@@ -455,7 +460,7 @@
       if(ap)note='Vorführung';
       else if(L.free)note=L.label;
       else if(messageTime>0)note=message;
-      else if(g.phase==='scout')note=L.leg?L.label+'    ·    '+L.task:'Marker aufs X. Zurück zum Wagen.';
+      else if(g.phase==='scout')note=L.leg?L.label+'    ·    '+L.task:(day?T.mornings[day].label+'   ·   ':'')+'Marker aufs X. Zurück zum Wagen.';
       else if(g.marker && !g.marker.landed)note='Marker unterwegs';
       else if(g.marker || !L.target)note='Landung beim Wagen';
       else note='Marker aufs X';

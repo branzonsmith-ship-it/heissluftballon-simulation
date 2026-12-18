@@ -39,6 +39,19 @@
     const label=(photo?'Panorama':place.name)+'    ·    '+(weather?'Importierter Wind':'Modellwind');
     return {...level, free:true, id, label, scene, windProfile, lines:[], world:{x0:-K.range,x1:K.range}};
   }
+  // Zwei weitere, bewusst modellierte Verläufe. Der Pilot erfährt die
+  // Strömungen ausschließlich über den Aufstieg der Sonde und den Flug.
+  function morning(index) {
+    const m=T.mornings[index],level=HB.abq.level;
+    if(!m?.bands)return level;
+    const layers=m.bands.map(([to,speed,gust],i)=>({
+      id:'band-'+i,from:i?m.bands[i-1][0]:-100,to,speed,gust,
+    }));
+    return {...level,morning:index,
+      windProfile:{layers,seed:m.seed,blend:m.blend,t0:T.wind.hour},
+      scene:{...T.landscape,dawn:m.dawn,offset:m.offset},
+    };
+  }
   function leg(id) {
     const level=make(id,HB.abq.level,null,null);
     return {...level,...T.itinerary[id],free:false,leg:true,river:null};
@@ -79,5 +92,5 @@
       catch(e) {status.textContent=e.message;}
     };
   }
-  HB.abq.regions={bind,make,leg,imported};
+  HB.abq.regions={bind,make,leg,imported,morning};
 })(globalThis.HB);

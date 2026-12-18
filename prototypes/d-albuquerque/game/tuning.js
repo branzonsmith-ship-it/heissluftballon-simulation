@@ -31,6 +31,15 @@
         }},
       },
     },
+    mornings: [
+      {label:'Morgen I'},
+      {label:'Morgen II',seed:655,blend:24,offset:12,
+        dawn:['#233765','#456998','#90aaad','#fce0a6','#f5a871'],
+        bands:[[123,-4.3,.24],[216,-1.0,.22],[null,6.45,.32]]},
+      {label:'Morgen III',seed:124,blend:19,offset:24,
+        dawn:['#2b2863','#695d9f','#ba7596','#ffb77c','#ffe6a9'],
+        bands:[[97,-4.75,.31],[161,3.8,.22],[null,-3.3,.26]]},
+    ],
     itinerary: {
       coast:{
         label:'Kalifornien', task:'Marker aufs X. Dann zum Wagen.',
@@ -73,7 +82,7 @@
       wind:'#fffce8', outline:'#162342', blur:2, trace:'#ffd47e', traceOpacity:.91,
       routeWidth:1.6, dash:[5,4], fix:4.5, minGap:.8,
     },
-    wind: { bands: 14, band: 25, calm: 0.8, hour: 7.2, liveCalm: 0.18, fullArrow: 5 },
+    wind: { bands: 15, band: 25, calm: 0.8, hour: 7.2, liveCalm: 0.18, fullArrow: 5 },
     camera: {
       pixelRatio: 2, shortHeight: 430, ground: 0.243, floor: 92, shortFloor: 75,
       width: 666, height: 399, aspect: 0.72, mapLaunch: 0.658,

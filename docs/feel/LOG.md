@@ -290,3 +290,9 @@ Aus 16 neuen V9-Entwürfen wurden vier Ansichten ausgewählt. [Sandia](https://w
 Der Ton für den richtigen Abwurf und die Empfehlung für den nächsten Tastendruck sind entfernt. Der Ring ist eine Flugbahnprognose ohne Trefferfarbe. Die Höhe lässt sich am Himmel ziehen oder stufenweise wählen. Körner wandern mit den gemessenen Strömungen. Im Vergleich sieht man dieselben Eingaben im lokalen Canvas. Der zweite Aufwärtsimpuls reicht jetzt bis 125 m. Für den Klangtest musste der Pilot daher eine weitere Schicht durchqueren.
 
 [Vorher](32-vorher.webp) · [Nachher](32-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50388706676)
+
+## 33 · Am Boden entwerfen, in der Luft prüfen
+
+K zeigt einen Querschnitt. Höhe im Bild, Zeit auf der unteren Linie. Jeder Punkt setzt die Rechnung mit der erreichten Temperatur, Geschwindigkeit und Masse fort. Gerechnet wird mit einer Kopie der Ballonphysik und den Messungen der Sonde. Im ungemessenen Bereich endet die Linie. Im Flug steuert nur die erste Höhenwahl, die weiteren Punkte bleiben Tinte. Bei erneutem Öffnen wartet der Korb in der Luft. Der Test nach 14 s ergibt 19,65 m Abstand zwischen Schätzung und Flug. Der erste Browser-Versuch überprüft auch die Eingabe per Touch.
+
+[Vorher](33-vorher.webp) · [Nachher](33-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50389154866)

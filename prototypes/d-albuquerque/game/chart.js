@@ -11,6 +11,7 @@
     let hi=L.free?b.x+K.freeWidth:L.leg?Math.max(L.field.x1+2*K.margin,K.width):K.right;
     const include=x=>{lo=Math.min(lo,x-K.margin);hi=Math.max(hi,x+K.margin);};
     include(b.x);
+    if(g.plan)for(const s of g.plan)for(const q of s.points)include(q.x);
     for(const segment of [...p.pins,p.preview])for(const q of segment.points)include(q.x);
     const small=W<600,short=H<440;
     const left=small?38:Math.max(58,W*.064),right=W-left*.66;
@@ -41,10 +42,15 @@
     c.shadowColor=K.ink;c.shadowBlur=3;
     c.lineWidth=K.line*.79;c.strokeStyle=K.gold;c.fillStyle=K.gold;
     c.globalAlpha=K.alpha;
-    for(const seg of g.plan) {
+    for(const [i,seg] of g.plan.entries()) {
       c.setLineDash(K.dash);path(c,seg.points,screen);c.setLineDash([]);
       const [x,y]=screen(seg.end.x,seg.end.alt);
       dot(c,x,y,K.point);
+      const next=g.plan[i+1];
+      if(next && !g.replay && g.phase==='fly' && y>65 && y<H-80 && x>66 && x<W-65){
+        c.font='500 12px Helvetica,Arial,sans-serif';c.textAlign='center';
+        c.fillText(next.target<=0?'0 m':next.target+' m',x,y+20);
+      }
     }
     c.restore();
   }
@@ -96,7 +102,10 @@
     }
     c.strokeStyle=gold;c.globalAlpha=.52;c.setLineDash(K.dash);
     line(c,left,y(Math.max(p.target,0)),right,y(Math.max(p.target,0)));
-    if(g.previous?.track.length) {
+    if(g.plan) {
+      c.strokeStyle=gold;c.globalAlpha=K.alpha;
+      for(const seg of g.plan)path(c,seg.points,project);
+    } else if(g.previous?.track.length) {
       c.strokeStyle=chalk;c.globalAlpha=.38;path(c,g.previous.track,project);
     }
     c.setLineDash([]);c.globalAlpha=1;
@@ -139,8 +148,8 @@
     c.strokeStyle=gold;c.fillStyle=gold;c.globalAlpha=1;
     line(c,left,axis,handle,axis);dot(c,handle,axis,5,true);
     if(!short) {
-      label('↕   Höhe im Bild',left,axis+22,chalk,small?12:13);
-      label('←   Dauer   →',right,axis+22,chalk,small?12:13,'right');
+      label('↕   Höhe wählen',left,axis+22,chalk,small?12:13);
+      label('←   Spielzeit   →',right,axis+22,chalk,small?12:13,'right');
     }
     c.restore();
   }
