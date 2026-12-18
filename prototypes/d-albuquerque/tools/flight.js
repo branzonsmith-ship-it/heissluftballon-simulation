@@ -1,43 +1,103 @@
-// Eingaben in Chromium gegen die gebündelte, offline lauffähige Fassung.
+// Vorher/nachher im echten Browser. TAKE=1..5, BEFORE=Git-Revision (Standard HEAD^).
+// Die Uhr steuert nur die Bildfolge. Alle Aktionen gehen durch die normalen Tasten.
 const { chromium } = require('playwright');
-const fs = require('node:fs');
-const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const fs = require('node:fs'), path = require('node:path');
 const assert = require('node:assert/strict');
 const out = path.join(__dirname, '../dist');
-(async () => {
-  const b = await chromium.launch({ executablePath: process.env.CHROME || undefined });
-  try {
-    const p = await b.newPage({ viewport: { width: 960, height: 540 } });
-    const errors = [];
-    p.on('pageerror', e => errors.push(e.message));
-    await p.clock.install({ time: new Date('2026-03-20T07:00:00Z') });
-    await p.clock.pauseAt(new Date('2026-03-20T07:00:01Z'));
-    await p.setContent(fs.readFileSync(path.join(out, 'd-albuquerque.html'), 'utf8'));
-    const snap = async name => {
-      const buf = await p.screenshot({path: path.join(out, name + '.jpg'), quality: 72});
-      console.log(name, await p.locator('body').innerText());
-      if (name === 'start' || name === 'flug') {
-        // Sichtprotokoll für die Auswertung ohne Artefakt-Download.
-        for (const line of buf.toString('base64').match(/.{1,4096}/g)) console.log('frame-' + name + ' ' + line);
+const take = Number(process.env.TAKE);
+const after = fs.readFileSync(path.join(out, 'd-albuquerque.html'), 'utf8');
+const read = file => execFileSync('git', ['show', (process.env.BEFORE || 'HEAD^') + ':' + path.posix.normalize('prototypes/d-albuquerque/' + file)], { encoding: 'utf8', maxBuffer: 8e6 });
+function previous() {
+  return read('index.html').replace(/<script src="([^"]+)"><\/script>/g, (_, file) =>
+    '<script>' + read(file).replace(/<\/script>/g, '<\\/script>') + '</script>');
+}
+
+const scenes = {
+  1: { start: 0, seconds: 4, keys: [[400,'p'],[2000,'+Space'],[3000,'-Space']] },
+  2: { start: 1200, seconds: 4, keys: [[0,'+Space'],[1000,'-Space'],[1600,'+Space'],[2240,'-Space'],[2940,'s'],[3700,'+ArrowDown'],[4120,'-ArrowDown']] },
+  3: { start: 4400, seconds: 4, keys: [[0,'p'],[2000,'+Space'],[4500,'-Space']] },
+  4: { start: 0, seconds: 4, keys: [[0,'a']], event: 'marker' },
+  5: { start: 0, seconds: 4, keys: [[0,'a']], event: 'key' },
+};
+const files = [];
+const emit = (label, buf) => {
+  if (process.env.GITHUB_ACTIONS) for (const line of buf.toString('base64').match(/.{1,4096}/g)) console.log(label + ' ' + line);
+};
+async function run(browser, html, label, test) {
+  const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  // Identische Kulisse. Nur der Zufallsgenerator und die Bildschirmuhr sind festgesetzt.
+  await page.clock.install({ time: new Date('2026-03-20T07:00:00Z') });
+  await page.clock.pauseAt(new Date('2026-03-20T07:00:01Z'));
+  await page.setContent('<script>let seed=71; Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);</script>' + html);
+  await page.clock.fastForward(20);
+  const snap = async name => {
+    const buf = await page.screenshot({path: path.join(out, name + '.jpg'), quality: 79});
+    emit('shot-' + name, buf);
+  };
+  if (label === 'nachher') await snap('start');
+  let {start, seconds, keys, event} = test;
+  if (event) {
+    // Den Schnittpunkt in einem zweiten Lauf mit denselben Eingaben bestimmen.
+    start = await page.evaluate(type => {
+      const ab = HB.abq, S = ab.sim, g = S.create(ab.level, 7), ap = ab.autopilot.create();
+      for (let i=0; i<7000; i++) {
+        ab.autopilot.control(ap,g);
+        S.frame(g,0.02);
+        if (g.events.some(e=>e.type === type)) return Math.max(0,i*20-1600);
+        g.events.length=0;
       }
-    };
-    await p.clock.runFor(64);
-    await snap('start');
-    await p.keyboard.press('p');
-    await p.clock.runFor(3200);
-    await snap('pilot');
-    await p.keyboard.down('Space');
-    await p.clock.runFor(1840);
+      throw Error('Ereignis fehlt: ' + type);
+    },event);
+    await page.evaluate(stop => {
+      const V=HB.abq.view, H=HB.abq.hud;
+      const draw=V.draw, hud=H.draw, t=performance.now();
+      V.draw=(...args)=>{if(performance.now()-t>stop) draw(...args);};
+      H.draw=(...args)=>{if(performance.now()-t>stop) hud(...args);};
+    },start-600);
+  }
+  console.log('Schnitt', label, start);
+  if (take) await page.evaluate(txt => {
+    const tag = document.createElement('span');
+    tag.style.cssText = 'position:fixed;right:9px;bottom:5px;font:bold 12px monospace;letter-spacing:1px;color:white;background:#1a2030;padding:3px 8px;pointer-events:none;z-index:99';
+    tag.textContent = txt.toUpperCase();
+    document.body.appendChild(tag);
+  },label);
+  for (let t=0; t<start + seconds*1000; t+=20) {
+    for (const [ms,key] of keys) if (ms === t) {
+      if (key.startsWith('+')) await page.keyboard.down(key.slice(1));
+      else if (key.startsWith('-')) await page.keyboard.up(key.slice(1));
+      else await page.keyboard.press(key);
+    }
+    await page.clock.fastForward(20);
+    if (t>=start && (t-start)%100===0 && take) {
+      const buf = await page.screenshot({type:'jpeg', quality:87});
+      if (label==='nachher' && t===start+1900) emit('shot-action',buf);
+      files.push(buf);
+    }
+  }
+  if (label === 'nachher') {
     await snap('flug');
-    await p.keyboard.up('Space');
-    await p.clock.runFor(2300);
-    await p.keyboard.press('s');
-    await p.clock.runFor(100);
-    await snap('sack');
-    await p.keyboard.press('r');
-    await p.setViewportSize({ width: 390, height: 844 });
-    await p.clock.runFor(100);
+    await page.keyboard.press('r');
+    await page.setViewportSize({width:390,height:844});
+    await page.clock.fastForward(50);
     await snap('mobil');
-    assert.deepEqual(errors, []);
-  } finally { await b.close(); }
-})().catch(e => { console.error(e); process.exitCode = 1; });
+  }
+  assert.deepEqual(errors,[]);
+  await page.close();
+}
+
+(async () => {
+  const browser = await chromium.launch({executablePath:process.env.CHROME || undefined});
+  try {
+    if (take) await run(browser,previous(),'vorher',scenes[take]);
+    await run(browser,after,'nachher',scenes[take] || scenes[1]);
+    if (take) {
+      const file = path.join(out, '0'+take+'.mp4');
+      execFileSync(process.env.FFMPEG || 'ffmpeg', ['-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate','10','-vcodec','mjpeg','-i','-','-vf','scale=768:432','-an','-vcodec','libx264','-preset','medium','-crf','25','-pix_fmt','yuv420p','-movflags','+faststart',file], {input:Buffer.concat(files)});
+      emit('movie-take',fs.readFileSync(file));
+    }
+  } finally { await browser.close(); }
+})().catch(e=>{console.error(e);process.exitCode=1;});

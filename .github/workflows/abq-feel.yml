@@ -13,12 +13,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: npm install --prefix "$RUNNER_TEMP/flight" --ignore-scripts --no-audit --no-fund playwright@1.56.1
+          fetch-depth: 2
+      - run: npm install --prefix "$RUNNER_TEMP/flight" --ignore-scripts --no-audit --no-fund playwright@1.56.1 @ffmpeg-installer/linux-x64@4.1.0
       - run: |
           node prototypes/d-albuquerque/tools/bundle.js
+          export FFMPEG="$RUNNER_TEMP/flight/node_modules/@ffmpeg-installer/linux-x64/ffmpeg"
+          export TAKE=$(git log -1 --format=%s | sed -n 's/^Feel \([1-5]\).*/\1/p')
           NODE_PATH="$RUNNER_TEMP/flight/node_modules" CHROME="$(which google-chrome)" node prototypes/d-albuquerque/tools/flight.js
       - uses: actions/upload-artifact@v4
         with:
           name: flight
-          path: prototypes/d-albuquerque/dist/*.jpg
+          path: |
+            prototypes/d-albuquerque/dist/*.jpg
+            prototypes/d-albuquerque/dist/*.mp4
           retention-days: 7
