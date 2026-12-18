@@ -200,3 +200,9 @@ Zwei neue Midjourney-V9-Serien mit den vorhandenen Stilreferenzen. Die dritte Au
 Eine räumliche Hülle mit Tiefenpuffer ersetzt die flache Textur. Ihr Grundvolumen von 2.800 m³ wird aus den Querschnitten berechnet, die Nähte, die Erwärmung und der Lichteinfall werden an der Oberfläche sichtbar. Die Aufhängung reagiert als gedämpftes Pendel auf die horizontale Beschleunigung. Die Bewegung ist auch in der Wiederholung zu sehen. Sie greift nicht in die gemeinsame Flugphysik ein. Test für drei Volumina und fünf Blickwinkel.
 
 [Vorher](22-vorher.webp) · [Nachher](22-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50372387182)
+
+## 23 · Einen Wind messen, der schon da war
+
+Die Sonde trägt eine Schicht erst beim Austritt in die Leiter ein. Sie misst die horizontale Verschiebung geteilt durch die verstrichene Simulationszeit. Eine weitere Sonde kann den Messwert erneuern. I zeigt vor dem Start die jüngste Drift und das erste Band mit deutlicher Gegenströmung. Die Methode greift das [Prinzip der Windbestimmung aus Ballonpositionen](https://www.weather.gov/epz/upperair) auf. Eine Aufstiegsgeschwindigkeit von 7 m/s relativ zur Luft ist hier eine Modellannahme. Die Strömung über dem Tal ist ein handgebautes Beispiel der [morgendlichen Box](https://www.weather.gov/abq/clifeatures_balloonfiesta).
+
+[Vorher](23-vorher.webp) · [Nachher](23-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50372823116)

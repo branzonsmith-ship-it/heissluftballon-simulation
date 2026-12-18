@@ -69,8 +69,9 @@ function flight(fps, reaction, seed, brake = false, bags=L.sandbags) {
     }
     Object.assign(g.ctl, Tr.control(trim, b.altitude, b.vy, g.phaseT, L.timeScale));
     if (g.phaseT < T.start.impulse) { g.ctl.burner = true; g.ctl.vent = false; }
-    if (brake && actions.length === 4 && b.vy < -0.95 && !g.drops.length) S.dropSandbag(g);
+    if (brake && actions.length === 4 && b.vy <= -L.trialBrake && !g.drops.length) S.dropSandbag(g);
     S.frame(g, 1/fps);
+    assert(Number.isFinite(g.swing.angle) && Math.abs(g.swing.angle)<Math.PI/2);
     R.record(tape, g);
     g.events.length = 0;
   }
@@ -85,6 +86,7 @@ function flight(fps, reaction, seed, brake = false, bags=L.sandbags) {
   const player = R.play(tape), saved = JSON.stringify(g);
   player.at = marker.t;
   const drop = R.sample(player,g);
+  assert(Number.isFinite(drop.swing.angle));
   assert(!drop.key && drop.marker && !drop.marker.landed && drop.sandbags===bags);
   R.skip(player,1);
   assert(player.at>marker.t && R.sample(player,g).track.length>drop.track.length);

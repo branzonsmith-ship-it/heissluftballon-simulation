@@ -205,7 +205,7 @@
     }
     const tx=X(L.target.x), r=Math.max(15,k*L.target.r);
     const h=Math.min(r*.28,9);
-    for(const d of [-1,1])stroke(c,'#dd3015',Math.max(3,h*.61),tx+d*r,y-h,tx-d*r,y+h);
+    for(const d of [-1,1])stroke(c,T.cue.targetColor,Math.max(3,h*.61),tx+d*r,y-h,tx-d*r,y+h);
     const left=X(L.field.x0), right=X(L.field.x1);
     if(g.key || g.result){
       c.fillStyle='#bcad58';c.fillRect(left,y-2,right-left,5);

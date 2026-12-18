@@ -113,7 +113,11 @@
       const Y=Math.min(H*.68,py);
       if(x===px) arrow(c,px,Y,0,15,4);
       else arrow(c,px-dir*15,Y,dir*16,0,4);
-      c.fillText(label,clamp(px-dir*54,55,W-55),Y-1);
+      const middle=clamp(px-dir*54,55,W-55);
+      if(!g.marker && x!==px) {
+        c.lineWidth=C.targetStroke;c.strokeStyle=C.targetColor;
+        for(const sign of [-1,1])line(c,middle-C.targetWidth,Y-sign*C.targetHeight,middle+C.targetWidth,Y+sign*C.targetHeight);
+      } else c.fillText(label,middle,Y-1);
     } else {
       const top=py-8;
       if(Math.abs(x-bx)>54 || by<top-12)c.fillText(label,clamp(x,46,W-46),top);

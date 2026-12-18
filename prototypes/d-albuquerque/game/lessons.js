@@ -4,18 +4,10 @@
   const {sim:S,trim:R,tune:T}=HB.abq, K=T.lessons;
   const order=['heat','wind','weight','box'];
   const decimal=n=>n.toFixed(2).replace('.',',');
-  const key='hb.abq.lesson';
-  function remember(id) {
-    try { localStorage.setItem(key,id); } catch { /* Auch offline ohne Speicher spielbar. */ }
-  }
+  // Die Versuche lassen sich direkt verlinken. Der erste Heizstoß zählt sonst schon zum Flug.
   function entry() {
     const route=new URL(location.href).searchParams.get('flug');
-    if(order.includes(route))return route;
-    try {
-      const prior=localStorage.getItem(key);
-      if(order.includes(prior))return prior;
-    } catch { /* Erste Station */ }
-    return order[0];
+    return order.includes(route)?route:'box';
   }
   function advance(run,dt) {
     const {g,trim}=run, b=g.st.balloon;
@@ -69,7 +61,6 @@
       p.success=p.acted && g.lastTouch<reference.g.lastTouch;
     p.finished=p.success || !!g.result || (id==='weight' && g.lastTouch!=null);
     if(p.finished) {
-      if(p.success)remember(next(p));
       g.ctl.burner=g.ctl.vent=false;
     }
   }
@@ -120,5 +111,5 @@
     }
     c.restore();
   }
-  HB.abq.lessons={entry,order,create,act,frame,next,prompt,button,draw,remember};
+  HB.abq.lessons={entry,order,create,act,frame,next,prompt,button,draw};
 })(globalThis.HB);

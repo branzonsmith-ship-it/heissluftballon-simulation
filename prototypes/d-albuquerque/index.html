@@ -66,6 +66,7 @@
     #flights .sheet {display:flex; flex-wrap:wrap; gap:5vw; margin:clamp(60px,14vh,200px) 7vw 70px}
     #flights section {flex:1; min-width:200px}
     #flights h2 {margin:0 0 1.1em; color:#e7d4be; font:500 13px/1.2 Helvetica,Arial,sans-serif; text-transform:uppercase; letter-spacing:.14em}
+    #chapters button + h2 {margin-top:1.75em}
     #chapters button {display:block; text-align:left; font-size:clamp(20px,2.2vw,38px); line-height:1.55; padding:0}
     #chapters kbd {font-size:12px; vertical-align:middle; margin-right:1.4em}
     #back {position:absolute; right:var(--edge); top:var(--top); font-size:25px}
@@ -97,8 +98,8 @@
   <canvas id="cv" tabindex="-1" aria-label="Marker aufs Kreuz werfen, den Schlüssel vom Mast holen und wieder am Start landen."></canvas>
   <div id="scout" class="tools">
     <button id="b-pibal"><kbd>P</kbd>Windsonde</button>
-    <button id="b-load" title="Weniger Gewicht verkürzt das Aufheizen. Jeder Sack ist eine Reserve für die Landung."><kbd>G</kbd><span id="load">Ballast</span></button>
     <button id="b-go"><kbd>↑</kbd>Abheben</button>
+    <button id="b-load" title="Weniger Gewicht verkürzt das Aufheizen. Jeder Sack ist eine Reserve für die Landung."><kbd>G</kbd><span id="load">Ballast</span></button>
   </div>
   <div id="pad" class="tools" hidden>
     <button id="b-burn" aria-label="Brenner, Pfeil nach oben oder Leertaste"><kbd>↑</kbd>Brenner</button>
@@ -120,11 +121,12 @@
     <button id="back" aria-label="Schließen">×</button>
     <div class="sheet">
       <section id="chapters">
-        <h2>Flüge</h2>
+        <h2>Rundflug</h2>
+        <button id="go-box"><kbd>4</kbd>Albuquerque</button>
+        <h2>Übungen</h2>
         <button id="go-heat"><kbd>1</kbd>Auftrieb</button>
         <button id="go-wind"><kbd>2</kbd>Windwechsel</button>
         <button id="go-weight"><kbd>3</kbd>Ballast</button>
-        <button id="go-box"><kbd>4</kbd>Rundflug</button>
       </section>
       <section id="explore">
         <h2>Freiflug</h2>
@@ -160,7 +162,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/>
       <path class="wave" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="mute" d="m15 9 6 6m-6 0 6-6"/></svg>
     </button>
-    <button id="info" aria-pressed="false" title="Temperatur, Wind und Steigrate anzeigen"><kbd>I</kbd>Messwerte</button>
+    <button id="info" aria-pressed="false" title="Sondendrift am Boden, Temperatur, Wind und Steigrate während der Fahrt"><kbd>I</kbd>Messwerte</button>
     <button id="assist" title="Die Höhenhilfe hält die gewählte Höhe mit Brenner und Ventil. T für Handsteuerung."><kbd>T</kbd><span id="mode">Höhenhilfe</span></button>
     <button id="reset" title="Neu starten (R)" aria-label="Neu starten, R" hidden><kbd>R</kbd>↺</button>
   </div>

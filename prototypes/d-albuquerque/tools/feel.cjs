@@ -50,6 +50,12 @@ fs.mkdirSync(out, { recursive: true });
     const k = page.keyboard;
     await page.waitForLoadState('networkidle');
     await advance(80);
+    if(!await page.evaluate(()=>!flight.L.lesson && document.getElementById('b-go').classList.contains('cue')))throw Error('Kein direkter Einstieg');
+    await snap('opening');
+    await advance(2300);
+    if(!await page.evaluate(()=>flight.pibals.length===1 && flight.latest))throw Error('Keine automatische Sonde');
+    await snap('scouting');
+    await k.press('1'); await advance(80);
     await snap('lift');
     await k.press('Space'); await advance(1870);
     await snap('liftWarm'); await advance(2700);
@@ -160,12 +166,9 @@ fs.mkdirSync(out, { recursive: true });
     if (await page.evaluate(z=>Math.abs(HB.abq.view.cam().ppm-z)>1e-6,lens)) throw Error('Zoom im Flug');
     await follow('vent', 'ArrowDown', 720, 'home');
     await snap('hatch');
-    // Die letzte Korrektur nutzt einen Sack, sobald der Korb deutlich sinkt.
-    await page.evaluate(() => {
-      for (let i = 0; i < 100 && flight.st.balloon.vy > -0.95; i++) advance(40, false);
-    });
-    await k.press('s');
-    await advance(120);
+    // Auch beim Bremsen nur auf den sichtbaren Hinweis reagieren.
+    await follow('bag','s',320,'flare');
+    if(await page.evaluate(()=>document.getElementById('b-bag').classList.contains('cue')))throw Error('Zweiter Sack angefordert');
     await snap('brake');
     await until('landing', 'landing');
     const score = await page.evaluate(() => window.flight.result);
@@ -295,7 +298,6 @@ fs.mkdirSync(out, { recursive: true });
         sim.frame = (g, dt) => { frame(g, dt); window.flight = g; };
       });
       await packed.waitForFunction(()=>['dish','cirrus'].every(k=>HB.abq.images[k]?.ready));
-      await packed.keyboard.press('4');
       await packed.waitForFunction(() => window.flight?.pibals.length && flight.wind.real);
       await packed.keyboard.press('Space');
       await packed.waitForFunction(() => flight.tookOff && flight.st.balloon.altitude > 4);

@@ -51,7 +51,6 @@
   function select(id) {
     if(menu)showMenu(false);
     route=id;
-    if(id!=='free')Lessons.remember(id);
     newGame(false);
   }
   function tryAction() {
@@ -339,6 +338,7 @@
   function cues(g, b, dt) {
     let next = '';
     aimTime -= dt;
+    if(g.phase==='scout' && !ap)next='go';
     if (g.phase === 'fly' && !g.L.free) {
       if (!g.marker && !b.onGround && Math.abs(b.x - g.L.target.x) < g.L.marker.sight) {
         if (aimTime <= 0 || !aim) { aim = S.impact(g); aimTime = g.L.marker.every; }
@@ -348,19 +348,23 @@
         if (!g.key && trim.target < T.trim.windChange && b.x < g.L.target.x + T.trim.climbCue) next = 'burn';
         if (!g.key && trim.target >= T.trim.windChange && b.x >= g.L.pole.x + T.trim.descendOffset) next = 'vent';
         if (g.key && trim.target > 0 && b.x <= T.trim.landAt) next = 'vent';
+        // Genau ein Hinweis im letzten Sinkflug, auch mit kleiner Startbeladung.
+        if (g.key && trim.target < 0 && !b.onGround && b.vy <= -g.L.trialBrake &&
+            g.sandbags && !g.drops.some(d=>d.time>=g.keyAt)) next='bag';
       }
     } else aim = null;
     messageTime = Math.max(0, messageTime - dt);
     let note = '';
     if (g.phase === 'fly') {
       const wind = S.windAt(g, b.x, b.altitude);
-      if (next === 'marker') note = 'M    Abwerfen';
+      if (next === 'marker') note = 'Jetzt abwerfen';
+      else if (next === 'bag') note = 'S    Einen Sack abwerfen und sanfter landen';
       else if (next === 'vent') note = g.key ? '↓    Zur Landung sinken' : '↓    Zum Schlüssel sinken';
       else if (next === 'burn') note = '↑    Zum Gegenwind aufsteigen';
       else if (messageTime > 0) note = message;
       else if (g.phaseT < T.cue.firstClimb) {
         if (b.onGround) note = 'Zuerst wird die Luft warm.';
-        else if (b.vy > T.cue.coast && archive.cut) note = 'Nach dem Heizstoß steigt der Ballon weiter.';
+        else if (b.vy > T.cue.coast && archive.cut) note = 'Flamme aus. Der Ballon steigt weiter.';
       }
       else if (aim && !g.marker) note = 'Der Ring zeigt den Aufschlag.';
       else if (!trim && g.marker?.landed && !g.key && wind < 0 && b.x < 0) note = 'Oben weht der Wind zurück.';
