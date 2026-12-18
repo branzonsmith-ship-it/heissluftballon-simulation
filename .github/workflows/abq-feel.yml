@@ -17,13 +17,34 @@ jobs:
       - run: |
           node prototypes/d-albuquerque/test/sim.test.js
           node prototypes/d-albuquerque/test/feel.test.js
+      - run: |
+          node tests/structure.test.js
+          node tests/physics.test.js
+          node tests/lessons.test.js
+          node --test wind/test/*.test.js parallax/test/*.test.js
       - run: npm install --prefix "$RUNNER_TEMP/flight" --ignore-scripts --no-audit --no-fund playwright@1.56.1 @ffmpeg-installer/linux-x64@4.1.0
       - run: |
           node prototypes/d-albuquerque/tools/bundle.js
           export FFMPEG="$RUNNER_TEMP/flight/node_modules/@ffmpeg-installer/linux-x64/ffmpeg"
           export TAKE=$(git log -1 --format=%s | sed -n 's/^Feel \([1-5]\).*/\1/p')
-          NODE_PATH="$RUNNER_TEMP/flight/node_modules" CHROME="$(which google-chrome)" node prototypes/d-albuquerque/tools/flight.js
+          export NODE_PATH="$RUNNER_TEMP/flight/node_modules" CHROME="$(which google-chrome)"
+          cd prototypes/d-albuquerque
+          if [ -n "$TAKE" ]; then node tools/flight.js; fi
+          cd dist
+          zip -q Albuquerque.zip d-albuquerque.html
+          unzip -t Albuquerque.zip
+          sha256sum Albuquerque.zip
+          base64 -w 4096 Albuquerque.zip | sed 's/^/movie-zip /'
+          cd ..
+          node test/browser.test.js
+      - if: always()
+        run: |
+          cd prototypes/d-albuquerque/dist
+          for shot in scout-keys flame-keys aim-keys landing-keys aim-touch landing-touch; do
+            if [ -f "$shot.jpg" ]; then base64 -w 4096 "$shot.jpg" | sed "s/^/shot-$shot /"; fi
+          done
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: flight
           path: |

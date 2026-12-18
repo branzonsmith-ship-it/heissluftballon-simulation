@@ -26,7 +26,8 @@ const advance = (g,n) => { for(let i=0;i<n;i++) S.frame(g,1/60); };
 }
 
 // Keine vorgegebenen Zustände. Nur antippen, wenn ein Hinweis aufleuchtet.
-for (const [fps,lag] of [[30,0.2],[50,0.54],[60,0.9],[120,0.45]]) {
+const sweep=Array.from({length:15},(_,i)=>[50,i/10]);
+for (const [fps,lag] of [[30,0.2],[50,0.54],[60,0.9],[120,0.45],...sweep]) {
   const g=game(), b=g.st.balloon;
   let previous=null, due=0, keys=[], east=false, west=false;
   S.launch(g);
@@ -44,9 +45,10 @@ for (const [fps,lag] of [[30,0.2],[50,0.54],[60,0.9],[120,0.45]]) {
   }
   assert.deepEqual(keys,['marker','burn','vent','burn']);
   assert.ok(east && west);
-  assert.equal(g.result?.stars,3,JSON.stringify({fps,lag,result:g.result}));
+  // Am Rand des Zeitfensters auch Fehlschläge protokollieren.
+  if(lag<=1.2)assert.equal(g.result?.stars,3,JSON.stringify({fps,lag,result:g.result}));
   assert.ok(g.simT/level.timeScale>=60 && g.simT/level.timeScale<=90);
-  console.log(fps+' Hz',lag+' s',g.result);
+  console.log('Timing',fps,lag,g.result?.stars,g.result?.reason,(g.simT/level.timeScale).toFixed(2));
 }
 {
   const g=game();
@@ -59,4 +61,23 @@ for (const [fps,lag] of [[30,0.2],[50,0.54],[60,0.9],[120,0.45]]) {
   const before=g.st.balloon.innerTemp;
   advance(g,10);
   assert.ok(g.st.balloon.innerTemp>before);
+}
+
+// Freie Fahrt nach Uhr. Keine Abfrage eines Hinweises, kein Autopilot.
+// Je Schritt 20 ms am Bildschirm. Start, Abwurf, Aufstieg, Ventil, Abfangen.
+{
+  const g=game();
+  g.aid.enabled=false;
+  S.launch(g);
+  for(let n=0;n<4500 && g.phase==='fly';n++) {
+    if(n===800)assert.ok(S.dropMarker(g));
+    g.ctl.burner=(n>=930 && n<1045)||(n>=2690 && n<2820);
+    g.ctl.vent=n>=1950 && n<1975;
+    S.frame(g,0.02);
+    assert.equal(g.dose,null);
+    g.events.length=0;
+  }
+  assert.equal(g.result?.stars,3,JSON.stringify(g.result));
+  assert.ok(g.result.soft && g.result.marker<level.target.center && g.closest<T.route.poleCenter);
+  console.log('Freie Fahrt',g.result);
 }

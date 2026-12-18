@@ -1,0 +1,80 @@
+// Browserprüfung mit echten Tasten bzw. Touch-Ereignissen. Kein Zugriff auf den Flugzustand.
+// Vorher tools/bundle.js ausführen. Playwright und Chromium werden nur im Test benötigt.
+const {chromium}=require('playwright');
+const {pathToFileURL}=require('node:url');
+const path=require('node:path');
+const assert=require('node:assert/strict');
+
+async function round(browser,touch) {
+  const size=touch?{width:390,height:844}:{width:1280,height:720};
+  const page=await browser.newPage({viewport:size,hasTouch:touch});
+  const errors=[];
+  page.on('pageerror',err=>errors.push(err.message));
+  page.on('request',req=>{if(/^https?:/.test(req.url()))errors.push(req.url());});
+  await page.clock.install({time:new Date('2026-03-20T07:00:00Z')});
+  await page.clock.pauseAt(new Date('2026-03-20T07:00:01Z'));
+  const entry=touch?'../dist/d-albuquerque.html':'../index.html';
+  await page.goto(pathToFileURL(path.resolve(__dirname,entry)).href);
+  const wait=async n=>{for(let i=0;i<n;i++)await page.clock.fastForward(40);};
+  const button=async (id,key)=>{
+    if(!touch)return page.keyboard.press(key);
+    const box=await page.locator('#b-'+id).boundingBox();
+    assert.ok(box && box.x>=0 && box.x+box.width<=size.width && box.y+box.height<=size.height,id);
+    await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);
+  };
+  const save=async name=>{
+    const label=name+(touch?'-touch':'-keys');
+    await page.screenshot({path:path.resolve(__dirname,'../dist/',label+'.jpg'),quality:83});
+  };
+  await wait(25);
+  await save('scout');
+  await button('go','Space');
+  await wait(5);
+  assert.ok(await page.locator('#b-burn.on').count(),'Zündung');
+  await save('flame');
+  // Nur sichtbare Knöpfe lesen. Eine gute halbe Sekunde nach dem Signal reagieren.
+  let elapsed=5, keys=[];
+  while(elapsed<2250) {
+    await wait(3); elapsed+=3;
+    const hint=await page.evaluate(()=>document.querySelector('#pad .cue')?.id || (!document.querySelector('#result').hidden?'end':null));
+    if(hint==='end')break;
+    if(!hint)continue;
+    const id=hint.slice(2);
+    await wait(12); elapsed+=12;
+    if(!keys.length)await save('aim');
+    await button(id,{marker:'m',burn:'Space',vent:'ArrowDown'}[id]);
+    keys.push(id);
+    if(id==='vent') {
+      await wait(2);elapsed+=2;
+      assert.ok(await page.locator('#b-vent.on').count(),'Dosiertes Ventil');
+    }
+  }
+  assert.deepEqual(errors,[]);
+  await save('landing');
+  const result=await page.locator('#result').innerText();
+  console.log(touch?'Touch':'Tastatur',elapsed/25,keys,JSON.stringify(result));
+  assert.deepEqual(keys,['marker','burn','vent','burn']);
+  assert.equal((result.match(/★/g)||[]).length,3);
+  assert.ok(elapsed>=1500 && elapsed<2250);
+  await button('again','r');
+  await wait(2);
+  assert.ok(await page.locator('#scout').isVisible());
+  assert.equal(await page.locator('#headline').textContent(),'');
+  assert.equal(await page.locator('.cue').count(),0);
+  await button('go','Space');
+  await wait(35);
+  await button('bag','s');
+  await wait(1);
+  assert.equal(await page.locator('#bags').textContent(),'Sack ×2');
+  await button('restart','r'); await wait(1);
+  assert.equal(await page.locator('#bags').textContent(),'Sack ×3');
+  assert.ok(await page.locator('#scout').isVisible());
+  assert.deepEqual(errors,[]);
+  await page.close();
+}
+
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROME||undefined});
+  try { await round(browser,false); await round(browser,true); }
+  finally {await browser.close();}
+})().catch(err=>{console.error(err);process.exitCode=1;});
