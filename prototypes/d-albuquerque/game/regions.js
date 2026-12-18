@@ -30,7 +30,7 @@
     if(!place || !HB.abq.profiles)throw Error('Bitte die vollständige HTML-Datei öffnen.');
     const windProfile=weather || {...HB.abq.profiles[id],t0:place.hour};
     const scene={...T.landscape,...place.scene};
-    if(photo)Object.assign(scene,{kind:'photo',photo,blocks:[],layers:[]});
+    if(photo)Object.assign(scene,{kind:'photo',photo,layers:[]});
     const label=(photo?'Panorama':place.name)+'    ·    '+(weather?'Importierter Wind':'Modellwind');
     return {...level, free:true, id, label, scene, windProfile, lines:[], world:{x0:-K.range,x1:K.range}};
   }

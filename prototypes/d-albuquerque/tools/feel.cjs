@@ -158,7 +158,7 @@ fs.mkdirSync(out, { recursive: true });
     await follow('marker', 'm', 880, 'aim');
     await until('mark', 'mark');
     await follow('burn', 'Space', 620);
-    await advance(7600);await snap('dish');
+    await advance(7600);await snap('ridge');
     await follow('vent', 'ArrowDown', 860, 'return');
     if (await page.evaluate(z=>Math.abs(HB.abq.view.cam().ppm-z)>1e-6,lens)) throw Error('Zoom am Wendepunkt');
     await until('pole', 'pole');
@@ -175,7 +175,7 @@ fs.mkdirSync(out, { recursive: true });
     const seconds = score.time / await page.evaluate(() => window.flight.L.timeScale);
     if (!score.soft || score.stars !== 3 || seconds < 60 || seconds > 90) throw Error(JSON.stringify(score));
     console.log('RESULT', JSON.stringify(score));
-    // Die Füße der Gebäude sollen auch in den Zwischenbildern auf dem Boden bleiben.
+    // Auch beim Rückzug bleiben Ufer und Vordergrund in ihrer Tiefenfolge.
     for(const [ms,name] of [[640,'rest'],[950,'zoom-a'],[950,'zoom-b'],[950,'zoom-c'],[910,'wide']]) {
       await advance(ms); await snap(name);
     }
@@ -297,7 +297,7 @@ fs.mkdirSync(out, { recursive: true });
         const sim = HB.abq.sim, frame = sim.frame;
         sim.frame = (g, dt) => { frame(g, dt); window.flight = g; };
       });
-      await packed.waitForFunction(()=>['dish','cirrus'].every(k=>HB.abq.images[k]?.ready));
+      await packed.waitForFunction(()=>['hill','cirrus'].every(k=>HB.abq.images[k]?.ready));
       await packed.waitForFunction(() => window.flight?.pibals.length && flight.wind.real);
       await packed.keyboard.press('Space');
       await packed.waitForFunction(() => flight.tookOff && flight.st.balloon.altitude > 4);

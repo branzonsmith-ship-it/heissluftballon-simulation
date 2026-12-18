@@ -62,34 +62,6 @@
       }
     });
   }
-  function monolith(c, x, y, w, h, distant) {
-    // Unterschiedlich breite Fassaden und Windschatten. Der Maßstab bleibt beim Aufstieg fest.
-    const d=w*.39, bevel=d*.18;
-    c.save(); c.translate(x,y-h);
-    const tint=distant?'#9b7270':'#67454d';
-    shape(c,gradient(c,0,h,tint,'#935f5c','#b48370'),0,0,w,-bevel,w,h,0,h);
-    shape(c,gradient(c,0,h,'#ffa866','#ed9160','#ecc29f'),w,-bevel,w+d,0,w+d,h,w,h);
-    const n=Math.max(8,Math.round(h/(w*.067)));
-    const rnd=P.rng(n+15);
-    for(let i=0;i<n;i++) {
-      const row=i*h/n,weight=h/n*.5*rnd();
-      c.fillStyle=rnd()>.41?'#2a19263a':'#ffc99f40';
-      c.beginPath(); c.moveTo(0,row); c.lineTo(w,row-bevel);
-      c.lineTo(w,row-bevel+weight); c.lineTo(0,row+weight); c.fill();
-      if(i%11===0) {
-        c.fillStyle='#ffdcac5c'; c.fillRect(w,row-bevel,d,.7);
-      }
-      if(rnd()>.84) {
-        c.fillStyle='#fff0bb8f'; c.fillRect(rnd()*.74*w,row,1+w*.11,.75);
-      }
-    }
-    c.fillStyle='#28172722';
-    for(let i=1;i<13;i++)c.fillRect(i*w/13,0,.7,h);
-    if(!distant) shape(c,'#190e2960',0,h*.74,w,h*.56,w,h,0,h);
-    c.fillStyle=distant?'#ffd9b149':'#ffd9b113';c.fillRect(0,0,w+d,h);
-    c.restore();
-  }
-
   function createScene(canvas, def) {
     const c = canvas.getContext('2d');
     const sun={...HB.abq.tune.light,...def.lighting};
@@ -202,40 +174,16 @@
       c.save(); c.globalAlpha=layer.opacity;
       // Eine durchgehende Schürze schließt auch bei nichtganzzahligem Zoom ab.
       if(layer.foot) {c.fillStyle=layer.foot;c.fillRect(0,y-1,W,H);}
-      for(let x=left+Math.floor(-left/width)*width;x<W;x+=width) {
-        c.drawImage(img,x,y-height,width+1,height+.7);
+      for(let i=Math.floor(-left/width);left+i*width<W;i++) {
+        const x=left+i*width;
+        c.save(); c.translate(x,y);
+        if(layer.mirror && i%2){c.translate(width,0);c.scale(-1,1);}
+        c.drawImage(img,-.6,-height,width+1.2,height+.7);
+        c.restore();
       }
       c.restore();
     }
-    // Die Aufnahmen liegen als Farbplatten vor. Kontur und Licht gehören zur Szene.
-    // Einmalig das Teleskop entlang der Schüssel und des Fundaments ausschneiden.
-    let cutout, veil;
-    function telescope() {
-      const cfg=def.antenna, img=HB.abq.images.dish;
-      const p=project(cfg.x,0,cfg.depth);
-      const w=cfg.width*p.k,h=w*464/616;
-      if(!img?.ready || p.x+w+h*sun.run<0 || p.x-w>W || p.y-h>H)return;
-      if(!cutout)cutout=plate(616,464,ctx=>{
-        ctx.beginPath();ctx.moveTo(2,464);ctx.lineTo(27,443);ctx.lineTo(112,436);
-        ctx.lineTo(116,423);ctx.lineTo(151,368);ctx.lineTo(117,345);
-        ctx.lineTo(98,311);
-        ctx.bezierCurveTo(-52,131,57,3,259,35);
-        ctx.bezierCurveTo(466,68,677,300,532,426);
-        ctx.lineTo(614,435);ctx.lineTo(616,464);ctx.closePath();
-        ctx.clip();ctx.drawImage(img,0,0);
-      });
-      const base=p.y, x=p.x-w*.5;
-      c.save();
-      const long=h*sun.run,dy=h*sun.skew;
-      c.fillStyle=sun.shadow;
-      c.globalAlpha=sun.cast;
-      c.beginPath();c.moveTo(x,base);c.lineTo(x+w*.78+long,base+dy);
-      c.quadraticCurveTo(x+w+long,base+dy,x+w*.58+long,base+dy*.57);
-      c.lineTo(x+w,base-1);c.closePath();c.fill();
-      c.globalAlpha=1;
-      c.drawImage(cutout,x,base-h,w,h+.6);
-      c.restore();
-    }
+    let veil;
     function cirrus() {
       if(def.photo)return;
       const img=HB.abq.images.cirrus;
@@ -256,20 +204,8 @@
       }
       c.restore();
     }
-    function architecture(row) {
-      const {x:origin,y,k}=project(0,0,row.depth);
-      if(y>H+500*k)return;
-      // Turm, Fundament und Bewuchs verändern ihre Lage zueinander nie.
-      for(const [x,ht,span] of row.items) {
-        const bx=project(x,0,row.depth).x;
-        if(bx+(span*1.5+ht*sun.run)*k<0 || bx>W)continue;
-        // Das Fundament bleibt samt seinem Schlagschatten in der Tiefe der Fassade.
-        const ex=bx+ht*k*sun.run,ey=y+ht*k*sun.skew;
-        shape(c,sun.shadow,bx,y,bx+span*k,y,ex+span*k,ey,ex,ey);
-        c.save(); c.translate(bx+span*k*1.39,0);c.scale(-1,1);
-        monolith(c,0,y,span*k,ht*k,row.depth>def.grove);
-        c.restore();
-      }
+    function riverbank() {
+      const {x:origin,y,k}=project(0,0,def.grove);
       const w=def.woodWidth*k, h=def.woodHeight*k;
       c.fillStyle='#352634';c.fillRect(0,y-h*.13,W,h*.14);
       c.fillStyle='#3d30414a';c.fillRect(0,y,W,1.5*k);
@@ -331,8 +267,7 @@
       [def.near,foreground],
     ];
     if(!def.kind) {
-      layers.push([def.antenna.depth,telescope]);
-      for(const row of def.blocks)layers.push([row.depth,()=>architecture(row)]);
+      layers.push([def.grove,riverbank]);
       for(const row of def.trees)layers.push([row[0],()=>saltTrees(row)]);
     }
     for(const row of def.cones||[])layers.push([row[0],()=>spires(row)]);
@@ -341,7 +276,7 @@
     if(core)for(const [depth,paint] of layers)core.addPainter(depth,paint);
     return {
       light:sun,
-      get horizon() {return def.kind?horizon:project(0,0,def.blocks.at(-1).depth).y;},
+      get horizon() {return def.kind?horizon:project(0,0,def.shore).y;},
       setCamera(x,h,k) {X=x;alt=h;Z=k;core?.setCamera(x,h,k);},
       update(dt) {core?.update(dt);},
       draw(w,h) {

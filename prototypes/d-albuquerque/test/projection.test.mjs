@@ -31,12 +31,15 @@ for(const [w,h] of [[960,540],[390,844],[2560,1080],[620,330]]) {
       close(moved.y-base.y,44*base.k);
       close(1/base.k-1/ppm,depth/((1-depth)*scale));
     }
-    for(const row of T.landscape.blocks)for(const [x,height] of row.items) {
-      const foot=p(x,0,row.depth), canopy=p(0,0,row.depth);
-      close(foot.y,canopy.y);
-      close(foot.x,canopy.x+x*canopy.k);
-      close(foot.y-p(x,height,row.depth).y,height*canopy.k);
+    for(const row of T.landscape.layers) {
+      const foot=p(row.x,0,row.depth), bank=p(0,0,row.depth);
+      close(foot.y,bank.y);
+      close(foot.x,bank.x+row.x*bank.k);
+      close(foot.y-p(row.x,row.height,row.depth).y,row.height*bank.k);
+      close(p(row.x+row.width,0,row.depth).x-foot.x,row.width*bank.k);
     }
+    const land=T.landscape;
+    assert(p(0,0,land.shore).y>p(0,0,land.backshore).y);
   }
 }
 console.log('Projektion und Fußpunkte',checks,'Prüfungen');
