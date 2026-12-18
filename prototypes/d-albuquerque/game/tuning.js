@@ -112,7 +112,13 @@
       sky:'#666bac', twilight:.34, rock:'#a897bb', floor:'#e0d9fa', linger:.69, feather:.26,
     },
     light: {side:1, run:2.24, skew:.093, cast:.72, shadow:'#24213a', fadeHeight:187, warmth:1},
-    localPlates: {truck:'game/art/truck.webp',freight:'game/art/freight.webp',wheel:'game/art/wheel.webp',front:'game/art/front.webp',hill:'game/art/hill.webp',cirrus:'game/art/cirrus.webp'},
+    cranes: {
+      depth:.63, altitude:264, origin:727, speed:53, length:41, start:21, end:62, fade:3,
+      formation:[[0,0,1,1],[55,17,.89,3],[87,-12,.93,6],[133,26,.8,2],[146,-27,.87,5],[191,-37,.82,8]],
+      hz:1.55, lag:.49, angle:.43, elevation:.22, sweep:1.02, bob:.026, opacity:.84, far:.76,
+      rootX:96, rootY:15, pivot:26, joint:39,
+    },
+    localPlates: {crane:'game/art/crane.webp',wing:'game/art/wing.webp',truck:'game/art/truck.webp',freight:'game/art/freight.webp',wheel:'game/art/wheel.webp',front:'game/art/front.webp',hill:'game/art/hill.webp',cirrus:'game/art/cirrus.webp'},
     landscape: {
       clouds:[[.972,.715,.416,.4,.06,.65],[.958,.897,.397,.194,.028,.37],[.982,.143,.465,.179,.023,.24]],
       layers: [

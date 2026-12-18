@@ -159,6 +159,10 @@ fs.mkdirSync(out, { recursive: true });
     await until('mark', 'mark');
     await follow('burn', 'Space', 620);
     await advance(7600);await snap('ridge');
+    // Der Zug quert den Himmel auf dem Heimweg, bevor die Landung ansteht.
+    await advance(5100); await snap('flight-east');
+    await advance(3800); await snap('flight-sun');
+    await advance(3600); await snap('flight-west');
     await follow('vent', 'ArrowDown', 860, 'return');
     if (await page.evaluate(z=>Math.abs(HB.abq.view.cam().ppm-z)>1e-6,lens)) throw Error('Zoom am Wendepunkt');
     await until('inbound', 'inbound');

@@ -271,6 +271,7 @@
     ];
     if(!def.kind) {
       layers.push([def.grove,riverbank]);
+      layers.push([HB.abq.tune.cranes.depth,()=>HB.abq.flock.draw(c,project,sun.t,W)]);
       for(const row of def.trees)layers.push([row[0],()=>saltTrees(row)]);
     }
     for(const row of def.cones||[])layers.push([row[0],()=>spires(row)]);

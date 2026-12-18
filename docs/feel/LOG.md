@@ -240,3 +240,9 @@ Alle Gebäude, die Türme, der Spiegel und die Leitung sind entfernt. Aus der [v
 Der Schlüssel, sein Mast und die daran gebundene Wertung entfallen. Der Windwechsel ist der Weg zurück. Der [Midjourney-Pickup](https://www.midjourney.com/jobs/1c6b9a41-b82f-4b44-a015-d64465441af9?index=0) der Bodenmannschaft steht am Rand des Startfeldes. Beim Aufsetzen rollt er zum tatsächlichen Landeort, die Naben drehen mit dem Weg, die Ladung wippt beim Bremsen nach. Im Chromium-Flug lag der Marker 10,4 m neben der Mitte, der Korb landete 6,5 m neben dem Startpunkt.
 
 [Vorher](26-vorher.webp) · [Nachher](26-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50379910194)
+
+## 27 · Das erste Licht fällt auf die Kappe
+
+Eine inszenierte Morgendämmerung über Albuquerque. Die Stoffbahnen erhalten entsprechend ihrer Normalen direktes Licht, Durchlicht und kühles Streulicht. Die Schattengrenze wandert von der Kappe zur Mündung und weiter zum Feld. Bäume, Fahrzeug und Korb werfen Schatten vom Licht weg. Wasser und Sonne teilen die horizontale Position. Die simulierte Flugzeit steuert auch im Rücklauf den Lichtstand. Keine astronomische Uhr.
+
+[Vorher](27-vorher.webp) · [Nachher](27-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50380367274)
