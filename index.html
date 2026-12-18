@@ -3,10 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Heißluftballon-Simulation</title>
+  <title>Wie fliegt ein Heißluftballon?</title>
+  <meta name="description" content="Ein Lehrspiel in sieben Tafeln: Warum steigt ein Heißluftballon?">
+  <link rel="stylesheet" href="styles/theme.css">
+  <link rel="stylesheet" href="styles/plate.css">
 </head>
 <body>
-  <canvas id="sim"></canvas>
-  <script type="module" src="src/main.js"></script>
+  <main class="sheet">
+    <div class="stage" id="stage">
+      <canvas id="scene" aria-label="Kupferstich eines Heißluftballons über einer Landschaft"></canvas>
+      <div id="plate" class="plate"></div>
+      <div id="controls" class="controls"></div>
+    </div>
+  </main>
+
+  <!--
+    Klassische Skripte statt ES-Module, damit index.html auch per Doppelklick (file://) läuft.
+    Reihenfolge ist wichtig: Kern → Physik → Darstellung → UI → Tafeln → main.
+  -->
+  <script src="src/state.js"></script>
+  <script src="src/physics/constants.js"></script>
+  <script src="src/physics/atmosphere.js"></script>
+  <script src="src/physics/balloon.js"></script>
+  <script src="src/render/theme.js"></script>
+  <script src="src/render/engraving.js"></script>
+  <script src="src/render/figures.js"></script>
+  <script src="src/render/scene.js"></script>
+  <script src="src/render/cockpit.js"></script>
+  <script src="src/render/juice.js"></script>
+  <script src="src/render/course.js"></script>
+  <script src="src/ui/dom.js"></script>
+  <script src="src/ui/narrator.js"></script>
+  <script src="src/ui/controls.js"></script>
+  <script src="src/ui/sound.js"></script>
+  <script src="src/ui/plate.js"></script>
+  <script src="src/courses/registry.js"></script>
+  <script src="src/courses/play.js"></script>
+  <script src="src/courses/lesson.js"></script>
+  <script src="src/courses/wiese.js"></script>
+  <script src="src/courses/dorf.js"></script>
+  <script src="src/courses/stadt.js"></script>
+  <script src="src/lessons/registry.js"></script>
+  <script src="src/lessons/01-warme-luft.js"></script>
+  <script src="src/lessons/02-schweben.js"></script>
+  <script src="src/lessons/03-landen.js"></script>
+  <script src="src/lessons/04-last.js"></script>
+  <script src="src/lessons/05-wetter.js"></script>
+  <script src="src/lessons/06-hoehe.js"></script>
+  <script src="src/lessons/07-freie-fahrt.js"></script>
+  <script src="src/lessons/08-wiese.js"></script>
+  <script src="src/lessons/09-dorf.js"></script>
+  <script src="src/lessons/10-stadt.js"></script>
+  <script src="src/main.js"></script>
 </body>
 </html>
