@@ -13,3 +13,4 @@ jobs:
           node-version: 20
       - run: node tests/structure.test.js
       - run: node tests/physics.test.js
+      - run: node tests/lessons.test.js

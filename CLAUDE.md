@@ -10,14 +10,28 @@ Eine interaktive Infografik / ein kleines Spiel zur **Wissenschaftskommunikation
 intuitiv verstehen, warum ein Heißluftballon fliegt. Kernidee: Warme Luft hat weniger Teilchen pro m³,
 ist also leichter; die Hülle verdrängt schwerere Außenluft → Auftrieb. Oben ist die Luft dünner.
 
-Zielgruppe: Laien. Texte auf Deutsch, kurz, ohne Formeln in der Oberfläche. Physik so plausibel wie
-sinnvoll (Modell und Zahlen: `docs/physik.md`).
+Zielgruppe: Laien ohne Physik- oder Chemiekenntnisse. Texte auf Deutsch, kurz, ohne Formeln in der
+Oberfläche. Physik so plausibel wie sinnvoll (Modell und Zahlen: `docs/physik.md`).
+
+## Gestaltungsprinzipien (vom Team festgelegt)
+
+1. **Schritt für Schritt.** Sieben Tafeln. Jede führt genau eine Idee und höchstens ein neues Werkzeug ein.
+   Die nächste Tafel öffnet sich erst, wenn die Aufgabe gemeistert ist. Nichts zeigen, was noch nicht dran ist.
+2. **Wenig Text, wenig Knöpfe.** Einführungssatz blendet langsam ein und wieder aus. Danach nur: Aufgabe oben,
+   ein Erzähler-Satz unten („Fig. 1. …“), der live sagt, was geschieht und warum (`src/ui/narrator.js`).
+3. **Kupferstich-Look.** Handkolorierter Stich des 18./19. Jh.: Papier, Druckerschwärze, Schraffur statt
+   Flächen, zwei Lavierungen (Rötel = warm, Preußischblau = kalt), Serifenschrift IM Fell, Buchstaben-Legende
+   (A, B), Nebenfiguren mit „Fig.“-Unterschrift. Alles selbst gezeichnet; Archivtafeln nur als Vorlage
+   (`docs/bildquellen.md`). Keine Emojis, keine modernen UI-Elemente.
 
 ## Starten
 
 - `index.html` doppelklicken – läuft direkt aus dem Dateisystem, **kein Build, keine Abhängigkeiten**.
+- `index.html#alle` schaltet alle Tafeln frei; `index.html#<tafel-id>` springt direkt hin.
+  Fortschritt liegt im `localStorage` (Schlüssel `hb-gemeistert`).
 - Online: GitHub Pages, wird bei jedem Merge in `main` automatisch veröffentlicht.
-- Tests: `node tests/physics.test.js` und `node tests/structure.test.js` (Node ≥ 18, kein npm).
+- Tests: `node tests/structure.test.js`, `node tests/physics.test.js`, `node tests/lessons.test.js`
+  (Node ≥ 18, kein npm).
 
 ## Architektur
 
@@ -31,20 +45,21 @@ src/physics/            reine Funktionen, kein DOM, läuft in Node
   constants.js          alle Modellparameter mit Einheiten
   atmosphere.js         Temperatur, Druck, Dichte, Wind über Höhe
   balloon.js            step(state, dt), computeDerived(state)
-src/render/             Canvas-Zeichnung der Hauptszene (liest nur)
-  theme.js              Farben aus CSS-Variablen, Farbskalen
-  scene.js              Himmel, Landschaft, Ballon, Teilchen, Kraftpfeile
-src/ui/                 Seitenleiste, je Panel eine Datei mit create…(root, app) → { update(state, dt) }
-  controls.js           Brenner, Ventil, Zeitraffer, Ansicht
-  parameters.js         Schieberegler (Außentemp., Personen, Volumen, Wind)
-  readouts.js           Messwerte + "Waage" Tragkraft vs. Gewicht
-  air-lens.js           Luft-Lupe: 1 m³ innen vs. außen
-  chart.js              Verlauf Höhe/Temperatur
-  scenario-panel.js     Szenario-Auswahl und Aufgabentext
-src/scenarios/          Lehrinhalte, eine Datei pro Szenario + registry.js
+src/render/             Canvas-Zeichnung (liest nur)
+  theme.js              Farben aus CSS-Variablen
+  engraving.js          Stich-Werkzeuge: Papier, hatch(), stipple(), label(), arrow()
+  scene.js              Himmel, Wolken, Landschaft, Ballon, Luftteilchen, Kraftpfeile A/B
+  figures.js            Nebenfiguren: Fig. 2 Luft-Waage, Fig. 3 Thermometer
+src/ui/                 DOM über dem Canvas
+  dom.js                kleine Helfer
+  narrator.js           narrate(state) → ein Satz in Alltagssprache (rein, in Node getestet)
+  plate.js              Tafelkopf, Tafel-Leiste I–VII, Einführung, Aufgabe, Siegel „Gemeistert“
+  controls.js           Flamme, Ventil, Zeit, Regler – nur was state.unlocked erlaubt
+src/lessons/            Lehrinhalte: registry.js (Liste + Fortschritt) und eine Datei pro Tafel
 src/main.js             verdrahtet alles, Spielschleife (feste Physik-Schrittweite 1/60 s)
-styles/theme.css        Design-Tokens (Farben, Radius, Schrift) – auch für den Canvas
-styles/layout.css       Layout der Seite
+styles/theme.css        Design-Tokens (Papier, Tinte, Lavierungen, Schrift) – auch für den Canvas
+styles/plate.css        Layout der Tafel
+assets/fonts/           IM Fell English (OFL), offline eingebunden
 ```
 
 ## Zustandsvertrag (`src/state.js`)
@@ -54,47 +69,58 @@ Ein einziges Objekt `state`. **Jedes Feld hat genau einen Besitzer, der es schre
 | Feld | Inhalt | schreibt |
 |---|---|---|
 | `time` | Simulationszeit (s) | physics |
-| `params` | groundTemp (K), windSpeed (m/s), volume (m³), emptyMass (kg), passengers | ui/parameters, Szenario beim Laden |
+| `params` | groundTemp (K), windSpeed (m/s), volume (m³), emptyMass (kg), passengers | ui/controls (Regler), Tafel beim Laden |
 | `balloon` | x, altitude (m), vx, vy (m/s), innerTemp (K), onGround, maxAltitude | physics |
-| `controls` | burner, vent, paused, timeScale | ui/controls |
-| `view` | showForces, showParticles, thermal | ui/controls |
+| `controls` | burner, vent, paused, timeScale | ui/controls (Tafel setzt Startwerte) |
+| `unlocked` | `controls: ['burner','vent','time']`, `params: ['passengers','groundTemp','volume','windSpeed']`, `figures: ['particles','lens','forces','band','scale','thermometer']` | main, aus `lesson.unlocks` |
 | `derived` | outsideTemp, pressure, rhoOut, rhoIn, mass, liftKg, netKg, equilibriumTemp, overheated, forces{buoyancy, innerAirWeight, weight, dragY, dragX, ground, netY} | physics |
 | `events` | `{type: 'liftoff'|'touchdown', time, …}` dieses Frames | physics schreibt, main leert |
-| `scenario`, `scenarioState` | aktives Szenario, dessen privater Speicher | main / das Szenario |
+| `lesson`, `lessonState` | aktive Tafel; deren Fortschritt `{task, progress 0–1, done, lesson, warn}` | main / die Tafel |
 
 Einheiten intern immer SI (K, m, s, kg, N). Umrechnung in °C nur in der Anzeige.
 Neues Feld? In `createState()` mit Einheit kommentieren **und** hier in die Tabelle.
 
 ## Typische Aufgaben
 
-**Szenario hinzufügen** – neue Datei `src/scenarios/<id>.js`, Script-Tag in `index.html` vor `main.js`:
+**Tafel hinzufügen oder ändern** – Datei `src/lessons/NN-<id>.js`, Script-Tag in `index.html` vor `main.js`
+(Reihenfolge der Tags = Reihenfolge der Tafeln):
 ```js
-HB.scenarios.register({
-  id: 'mein-szenario',                 // auch URL-Anker: index.html#mein-szenario
-  title: '6 · Titel',
-  intro: 'Ein, zwei Sätze Erklärung.',
-  initial: { params: {…}, balloon: {…}, controls: {…} },   // wird in createState gemischt
-  update(state, events, st, dt) {      // jeden Frame; st = state.scenarioState
-    st.message = 'Aktuelle Aufgabe';   // optional st.success = 'Glückwunsch-Text'
+HB.lessons.register({
+  id: 'meine-tafel',                  // auch URL-Anker
+  numeral: 'VIII', title: 'Titel',
+  intro: 'Ein Satz, der neugierig macht.',
+  unlocks: { controls: ['burner'], params: [], figures: ['particles'] },  // nur das Neue + Nötige
+  initial: { params: {…}, balloon: {…}, controls: {…} },                  // wird in createState gemischt
+  update(state, events, st, dt) {    // jeden Frame; st = state.lessonState
+    st.task = 'Aufgabe in einem Satz';  st.progress = 0.4;             // 0–1 oder null
+    if (geschafft) { st.done = true; st.lesson = 'Was man gelernt hat, in zwei Sätzen.'; }
   },
 });
 ```
+Dann in `tests/lessons.test.js` prüfen, dass die Tafel lösbar ist.
 
-**Panel hinzufügen** – `src/ui/<name>.js` mit `HB.ui.create<Name>(root, app)` → `{ update(state, dt) }`,
-`<section>` in `index.html`, in `src/main.js` in die `panels`-Liste.
+**Erzähler-Sätze ändern** – `src/ui/narrator.js`. Regeln: Alltagssprache, eine Ursache und eine Wirkung,
+Zahlen nur in °C und kg, keine Fachwörter ohne Erklärung.
 
-**Farben/Design ändern** – nur `styles/theme.css`. Canvas liest dieselben Variablen über
-`HB.render.theme.color('--name', fallback)`.
+**Nebenfigur hinzufügen** – Funktion in `src/render/figures.js` (mit `frame(…, 'Fig. N. …')`), Namen in
+`figures` einer Tafel aufnehmen, in `scene.js` bei `has('…')` zeichnen.
+
+**Regler hinzufügen** – Eintrag in `DIALS` in `src/ui/controls.js`, Feld in `state.params`, und in den
+`unlocks.params` der Tafel, ab der er erscheinen soll.
+
+**Farben/Design ändern** – Farben nur in `styles/theme.css`; der Canvas liest dieselben Variablen über
+`HB.render.theme.color('--name', fallback)`. Zeichenstil in `src/render/engraving.js` (Schraffur,
+Pfeile, Beschriftung) – Änderungen dort wirken überall.
 
 **Physik ändern** – Konstanten in `constants.js`, Formeln in `balloon.js`/`atmosphere.js`, danach
 `node tests/physics.test.js`, und `docs/physik.md` nachziehen.
 
 **Wind (geplant)** – `params.windSpeed` und das Windprofil `atmosphere.windAt()` existieren schon; Physik
-treibt den Ballon horizontal, Szene zeigt Drift. Offen: Windrichtung je Höhe, Szenario "Zielfahrt".
+treibt den Ballon horizontal, Szene zeigt Drift, Regler ab Tafel VII. Offen: Windrichtung je Höhe, Tafel „Zielfahrt“.
 
 ## Konventionen
 
-- Oberfläche und Kommentare Deutsch, Bezeichner Englisch.
+- Oberfläche und Kommentare Deutsch, Bezeichner Englisch. Dezimalkomma in der Anzeige.
 - Keine externen Bibliotheken, kein CDN, kein Build-Schritt. Läuft offline.
 - Render- und UI-Code schreibt nie in `state` außer in die Felder, die ihm laut Tabelle gehören.
 - Physik importiert nichts aus `render/` oder `ui/` und fasst kein DOM an.
@@ -102,5 +128,5 @@ treibt den Ballon horizontal, Szene zeigt Drift. Offen: Windrichtung je Höhe, S
 
 ## Konfliktträchtige Dateien
 
-`index.html` (Script-Liste) und `src/state.js` ändern oft beide Personen. Dort nur Zeilen ergänzen,
+`index.html` (Script-Liste), `src/state.js` und `src/render/scene.js` ändern oft beide Personen. Dort nur Zeilen ergänzen,
 nichts umsortieren; bei Konflikten beide Zeilen behalten.

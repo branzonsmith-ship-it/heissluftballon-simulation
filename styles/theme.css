@@ -1,41 +1,22 @@
-/* Design-Tokens. Farben hier ändern – Canvas-Zeichnungen lesen sie ebenfalls (src/render/theme.js). */
+/* Design-Tokens. Farben hier ändern – der Canvas liest sie ebenfalls (src/render/theme.js).
+   Palette nach handkolorierten Kupferstichen des 18./19. Jh.: Papier, Druckerschwärze,
+   zwei Lavierungen (Rötel für Wärme, Preußischblau für Kälte). */
+@font-face { font-family: "IM Fell English"; src: url("../assets/fonts/im-fell-english.woff2") format("woff2"); font-style: normal; font-display: swap; }
+@font-face { font-family: "IM Fell English"; src: url("../assets/fonts/im-fell-english-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+@font-face { font-family: "IM Fell English SC"; src: url("../assets/fonts/im-fell-english-sc.woff2") format("woff2"); font-display: swap; }
+
 :root {
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --bg: #f6f4ef;
-  --panel: #ffffff;
-  --text: #1d2433;
-  --muted: #5d6475;
-  --accent: #e8743b;
-  --accent-2: #1f6feb;
-  --radius: 12px;
+  --font: "IM Fell English", Georgia, "Times New Roman", serif;
+  --font-sc: "IM Fell English SC", "IM Fell English", Georgia, serif;
 
-  /* Szene */
-  --sky-top: #4a7fd0;
-  --sky-bottom: #cfe6ff;
-  --sky-space: #1b2a5c;
-  --cloud: #ffffff;
-  --hill-far: #8fb3a0;
-  --hill-near: #6f9b6a;
-  --ground: #5f8f45;
-  --ground-dark: #4d7a37;
-  --tree: #3f6e2f;
-  --trunk: #6b4a2b;
-  --scale: rgba(20, 30, 60, 0.65);
-  --envelope-a: #d9483b;
-  --envelope-b: #f2c14e;
-  --particle-inner: rgba(255, 255, 255, 0.9);
-  --particle-outer: rgba(255, 255, 255, 0.55);
+  --paper: #efe5cf;
+  --paper-dark: #e2d4b4;
+  --ink: #2b2118;
+  --ink-soft: #5a4a38;
 
-  /* Kräfte */
-  --force-buoyancy: #1f6feb;
-  --force-innerair: #e07b00;
-  --force-weight: #333333;
-  --force-net-up: #1a9e5a;
-  --force-net-down: #c62828;
-
-  /* Diagramme */
-  --lens-outer: #4a7fd0;
-  --lens-inner: #e8743b;
-  --chart-alt: #1f6feb;
-  --chart-temp: #e8743b;
+  --warm: #b4482c;       /* Rötel: warme Luft, Flamme, Ziele */
+  --warm-wash: #d9774f;
+  --cold: #2f4f73;       /* Preußischblau: kalte Luft */
+  --cold-wash: #8aa0b8;
+  --flame: #e0a13a;
 }

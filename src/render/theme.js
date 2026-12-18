@@ -27,13 +27,5 @@
     return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
   }
 
-  // Wärmebild-Farbskala: kalt (blau) → heiß (gelb/weiß)
-  function thermal(t) {
-    const stops = ['#2c3e91', '#7b2ff7', '#e83f6f', '#ff9f1c', '#fff3b0'];
-    const x = Math.min(0.999, Math.max(0, t)) * (stops.length - 1);
-    const i = Math.floor(x);
-    return mix(stops[i], stops[i + 1], x - i);
-  }
-
-  HB.render.theme = { color, mix, thermal };
+  HB.render.theme = { color, mix };
 })(globalThis.HB = globalThis.HB || {});

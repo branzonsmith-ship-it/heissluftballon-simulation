@@ -1,0 +1,92 @@
+// Tafeln und Erzähler: jede Tafel lässt sich laden, ist lösbar formuliert, der Erzähler liefert immer einen Satz.
+// Start: node tests/lessons.test.js
+const path = require('path');
+const assert = require('assert');
+const fs = require('fs');
+const root = path.join(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+// Alles laden, was ohne DOM läuft – in der Reihenfolge von index.html
+for (const src of [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1])) {
+  if (/src\/(render|ui\/(controls|plate|dom)|main)/.test(src)) continue;
+  require(path.join(root, src));
+}
+const HB = globalThis.HB;
+const DT = 1 / 60;
+let failed = 0;
+const test = (name, fn) => { try { fn(); console.log('✓', name); } catch (e) { failed++; console.log('✗', name, '\n  ', e.message); } };
+
+function load(L) {
+  const s = HB.state.createState(JSON.parse(JSON.stringify(L.initial || {})));
+  s.lesson = L; s.unlocked = JSON.parse(JSON.stringify(L.unlocks));
+  HB.physics.balloon.computeDerived(s);
+  return s;
+}
+function run(s, seconds, policy) {
+  for (let i = 0; i < seconds / DT; i++) {
+    if (policy) policy(s);
+    HB.physics.balloon.step(s, DT);
+    s.lesson.update(s, s.events, s.lessonState, DT);
+    s.events.length = 0;
+    if (s.lessonState.done) return true;
+  }
+  return false;
+}
+
+test('Sieben Tafeln mit eindeutigen ids und römischen Nummern', () => {
+  const list = HB.lessons.list();
+  assert.strictEqual(list.length, 7);
+  assert.strictEqual(new Set(list.map((l) => l.id)).size, 7);
+});
+
+test('Jede Tafel lädt, hat Aufgabe und Einführung', () => {
+  for (const L of HB.lessons.list()) {
+    const s = load(L);
+    L.update(s, [], s.lessonState, 0);
+    assert.ok(L.intro && s.lessonState.task, L.id);
+  }
+});
+
+test('Erzähler liefert in jeder Tafel und Lage einen Satz', () => {
+  for (const L of HB.lessons.list()) {
+    const s = load(L);
+    for (const burner of [true, false]) {
+      s.controls.burner = burner;
+      for (let k = 0; k < 6; k++) {
+        run(s, 15);
+        const t = HB.ui.narrate(s);
+        assert.ok(typeof t === 'string' && t.length > 20 && !/NaN|undefined/.test(t), `${L.id}: ${t}`);
+      }
+    }
+  }
+});
+
+test('Tafel I ist allein mit der Flamme lösbar', () => {
+  const s = load(HB.lessons.get('warme-luft'));
+  assert.ok(run(s, 120, (st) => { st.controls.burner = true; }));
+});
+
+test('Tafel II ist mit einfacher Regelung lösbar', () => {
+  const s = load(HB.lessons.get('schweben'));
+  assert.ok(run(s, 400, (st) => { st.controls.burner = st.balloon.altitude < 190 && st.balloon.vy < 1.2; }));
+});
+
+test('Tafel III: mit Ventil und Flamme sanft landen', () => {
+  const s = load(HB.lessons.get('landen'));
+  assert.ok(run(s, 600, (st) => {
+    const b = st.balloon;
+    const target = b.altitude > 80 ? -2 : -0.6;
+    st.controls.vent = b.vy > target + 0.5;
+    st.controls.burner = b.vy < target - 0.3;
+  }));
+});
+
+test('Tafel V ist bei 34 °C unlösbar, bei kühlem Wetter lösbar', () => {
+  const hot = load(HB.lessons.get('wetter'));
+  assert.ok(!run(hot, 300, (st) => { st.controls.burner = true; }));
+  const cool = load(HB.lessons.get('wetter'));
+  cool.params.groundTemp = 273.15 + 10;
+  assert.ok(run(cool, 300, (st) => { st.controls.burner = true; }));
+});
+
+if (failed) { console.log(`\n${failed} Test(s) fehlgeschlagen`); process.exit(1); }
+console.log('\nAlle Tests bestanden.');

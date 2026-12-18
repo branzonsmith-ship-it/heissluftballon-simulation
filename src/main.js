@@ -1,38 +1,36 @@
-// Einstiegspunkt: verdrahtet Zustand, Physik, Szenen, UI und Szenarien.
+// Einstiegspunkt: verdrahtet Zustand, Physik, Szene, Bedienung und Tafeln.
 // Hier keine Fach- oder Darstellungslogik – die gehört in das jeweilige Modul.
 (function (HB) {
   'use strict';
   const PHYSICS_DT = 1 / 60;   // s, feste Schrittweite
   const MAX_FRAME = 0.1;       // s, gegen Sprünge nach Tab-Wechsel
 
+  // index.html#alle schaltet alle Tafeln frei (zum Entwickeln und Vorführen)
+  if (location.hash === '#alle') HB.lessons.unlockAll();
+
   let state;
   const app = {
     getState: () => state,
-    loadScenario(id) {
-      const sc = HB.scenarios.get(id);
-      const prevView = state && state.view;
-      const prevSpeed = state && state.controls.timeScale;
-      state = HB.state.createState(JSON.parse(JSON.stringify(sc.initial || {})));
-      if (prevView) state.view = { ...prevView };
-      if (prevSpeed && !(sc.initial && sc.initial.controls && sc.initial.controls.timeScale)) state.controls.timeScale = prevSpeed;
-      state.scenario = sc;
+    loadLesson(id) {
+      let L = HB.lessons.get(id);
+      if (!L || !HB.lessons.isOpen(L.id)) L = HB.lessons.current();
+      state = HB.state.createState(JSON.parse(JSON.stringify(L.initial || {})));
+      state.lesson = L;
+      state.unlocked = JSON.parse(JSON.stringify(L.unlocks));
       HB.physics.balloon.computeDerived(state);
-      if (sc.update) sc.update(state, [], state.scenarioState, 0);
-      try { if (location.hash.slice(1) !== sc.id) history.replaceState(null, '', '#' + sc.id); } catch (e) { /* z. B. in eingebetteten Frames */ }
+      L.update(state, [], state.lessonState, 0);
+      try { if (location.hash.slice(1) !== L.id) history.replaceState(null, '', '#' + L.id); } catch (e) { /* eingebettete Frames */ }
     },
-    reset() { app.loadScenario(state.scenario.id); },
+    reset() { app.loadLesson(state.lesson.id); },
   };
 
-  app.loadScenario(location.hash.slice(1) || HB.scenarios.list()[0].id);
+  app.loadLesson(location.hash.slice(1));
 
+  const stage = document.getElementById('stage');
   const scene = HB.render.createScene(document.getElementById('scene'));
   const panels = [
-    HB.ui.createScenarioPanel(document.getElementById('scenario'), app),
-    HB.ui.createControls(document.getElementById('controls'), app),
-    HB.ui.createReadouts(document.getElementById('readouts')),
-    HB.ui.createAirLens(document.getElementById('air-lens')),
-    HB.ui.createChart(document.getElementById('chart')),
-    HB.ui.createParameters(document.getElementById('parameters'), app),
+    HB.ui.createPlate(document.getElementById('plate'), app),
+    HB.ui.createControls(document.getElementById('controls'), stage, app),
   ];
 
   let last = performance.now();
@@ -49,15 +47,22 @@
         acc -= PHYSICS_DT;
       }
     }
-    if (state.scenario.update) state.scenario.update(state, state.events, state.scenarioState, simDt);
+    const st = state.lessonState;
+    const wasDone = st.done;
+    state.lesson.update(state, state.events, st, simDt);
+    if (st.done && !wasDone) HB.lessons.markMastered(state.lesson.id);
     state.events.length = 0;
 
     scene.draw(state, frameDt);
     for (const p of panels) p.update(state, frameDt);
     requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
 
-  // Für Experimente in der Browser-Konsole: HB.app.getState()
-  HB.app = app;
+  // Erst zeichnen, wenn die Schrift geladen ist, sonst springen die Beschriftungen
+  const fontsReady = document.fonts && document.fonts.load
+    ? Promise.all(['16px "IM Fell English"', 'italic 16px "IM Fell English"', '16px "IM Fell English SC"'].map((f) => document.fonts.load(f))).catch(() => {})
+    : Promise.resolve();
+  Promise.race([fontsReady, new Promise((r) => setTimeout(r, 1500))]).then(() => requestAnimationFrame(frame));
+
+  HB.app = app; // Für Experimente in der Browser-Konsole
 })(globalThis.HB = globalThis.HB || {});

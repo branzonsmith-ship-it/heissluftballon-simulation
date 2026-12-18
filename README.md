@@ -1,14 +1,17 @@
 # Wie fliegt ein Heißluftballon?
 
-Interaktive Simulation zur Wissenschaftskommunikation: Heize, lass Luft ab, ändere Wetter und Last – und
-sieh live, warum der Ballon steigt oder sinkt (Kraftpfeile, Luftteilchen, "Luft-Lupe", Verlauf).
+Ein Lehrspiel in sieben Tafeln, gestaltet wie ein handkolorierter Kupferstich. Jede Tafel stellt eine
+Idee und ein neues Werkzeug vor – erst wenn man sie gemeistert hat, öffnet sich die nächste:
+Flamme → Gleichgewicht → Ventil → Last → Wetter → Höhe → freie Fahrt mit Wind.
+Ein Satz am unteren Rand erklärt in Alltagssprache, was gerade geschieht und warum.
 
 **Online:** https://branzonsmith-ship-it.github.io/heissluftballon-simulation/
-**Offline:** `index.html` doppelklicken. Kein Build, keine Installation.
+**Offline:** `index.html` doppelklicken. Kein Build, keine Installation, keine Internetverbindung nötig.
 
-Steuerung: Leertaste = Brenner (halten), V = Ventil, P = Pause, R = Neustart.
-Szenarien lassen sich direkt verlinken, z. B. `index.html#morgens`.
+Bedienung: gedrückt halten (Maus, Finger oder Leertaste) = Flamme · V = Ventil · R = Tafel neu · P = Pause.
+`index.html#alle` schaltet alle Tafeln frei.
 
 - Architektur & Konventionen: [CLAUDE.md](CLAUDE.md)
 - Mitmachen: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Physikalisches Modell: [docs/physik.md](docs/physik.md)
+- Bildvorlagen und Lizenzen: [docs/bildquellen.md](docs/bildquellen.md)

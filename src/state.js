@@ -34,8 +34,9 @@
       // Eingaben                                             – Besitzer: ui/controls
       controls: { burner: false, vent: false, paused: false, timeScale: 1 },
 
-      // Darstellungsoptionen                                 – Besitzer: ui/controls
-      view: { showForces: true, showParticles: true, thermal: false },
+      // Was die aktuelle Tafel zeigt und freischaltet          – Besitzer: main (aus der Tafel)
+      // controls: ['burner','vent'], params: ['passengers',…], figures: ['particles','lens','forces',…]
+      unlocked: { controls: ['burner'], params: [], figures: [] },
 
       // Abgeleitete Größen, jeden Schritt neu berechnet       – Besitzer: physics
       derived: {},
@@ -43,8 +44,8 @@
       // Ereignisse dieses Frames ({type, time, ...})         – physics schreibt, main leert
       events: [],
 
-      scenario: null,      // aktives Szenario-Objekt          – Besitzer: main
-      scenarioState: {},   // privater Speicher des Szenarios  – Besitzer: das Szenario
+      lesson: null,        // aktive Tafel (src/lessons/)       – Besitzer: main
+      lessonState: {},     // Fortschritt in dieser Tafel: task, progress (0–1), done, … – Besitzer: die Tafel
     };
     deepMerge(s, overrides || {});
     if (s.balloon.innerTemp == null) s.balloon.innerTemp = s.params.groundTemp;

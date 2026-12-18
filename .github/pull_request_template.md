@@ -7,11 +7,11 @@
 ## Betroffene Bereiche
 - [ ] Physik (`src/physics/`)
 - [ ] Szene / Zeichnung (`src/render/`)
-- [ ] Bedienung & Panels (`src/ui/`)
-- [ ] Szenarien / Texte (`src/scenarios/`)
+- [ ] Bedienung, Tafelrahmen, Erzähler (`src/ui/`)
+- [ ] Tafeln / Lehrtexte (`src/lessons/`)
 - [ ] Design-Tokens / Layout (`styles/`)
 - [ ] Zustandsvertrag (`src/state.js`) – **dann auch CLAUDE.md aktualisieren**
 
 ## Geprüft
-- [ ] `index.html` lokal geöffnet, Szenarien durchgeklickt
-- [ ] `node tests/physics.test.js` und `node tests/structure.test.js` laufen grün
+- [ ] `index.html` lokal geöffnet, betroffene Tafeln durchgespielt (`index.html#alle` schaltet alle frei)
+- [ ] `node tests/structure.test.js`, `node tests/physics.test.js`, `node tests/lessons.test.js` grün

@@ -1,71 +1,95 @@
-// Steuerung: Brenner, Ventil, Zeit, Ansichtsoptionen. Schreibt NUR state.controls und state.view.
+// Bedienung. Zeigt nur, was die aktuelle Tafel freigeschaltet hat (state.unlocked).
+// Schreibt NUR state.controls und state.params.
 (function (HB) {
   'use strict';
   const { ref, html } = HB.ui.dom;
 
-  function createControls(root, app) {
+  // Einstellbare Größen. Neue Zeile ergänzen, Schlüssel muss in state.params existieren.
+  const DIALS = {
+    passengers: { label: 'Menschen an Bord', min: 1, max: 6, step: 1, fmt: (v) => `${v}` },
+    groundTemp: { label: 'Wetter', min: -10, max: 38, step: 1, toUi: (k) => k - 273.15, fromUi: (c) => c + 273.15, fmt: (v) => `${Math.round(v)}°` },
+    volume: { label: 'Hüllengröße', min: 1200, max: 5000, step: 100, fmt: (v) => `${v} m³` },
+    windSpeed: { label: 'Wind', min: 0, max: 12, step: 0.5, fmt: (v) => `${String(v).replace('.', ',')} m/s` },
+  };
+
+  function createControls(root, stage, app) {
     html(root, `
-      <div class="control-row">
-        <button class="big burner" data-ref="burner" type="button" aria-pressed="false">
-          🔥 Brenner <small>gedrückt halten · Leertaste</small>
+      <div class="dials" data-ref="dials"></div>
+      <div class="levers">
+        <button class="lever burner" data-ref="burner" type="button" aria-pressed="false" data-control="burner">
+          <span>Flamme</span><kbd>Leertaste</kbd>
         </button>
-        <button class="big vent" data-ref="vent" type="button" aria-pressed="false">
-          ⇧ Ventil <small>umschalten · V</small>
+        <button class="lever vent" data-ref="vent" type="button" aria-pressed="false" data-control="vent">
+          <span>Ventil</span><kbd>V</kbd>
         </button>
-      </div>
-      <div class="control-row small">
-        <button data-ref="pause" type="button">⏸ Pause <small>P</small></button>
-        <button data-ref="reset" type="button">↺ Neustart <small>R</small></button>
-        <label>Zeitraffer
-          <select data-ref="speed">
-            <option value="1">1×</option><option value="2">2×</option>
-            <option value="5">5×</option><option value="10">10×</option>
-          </select>
+        <label class="time" data-control="time">Zeit
+          <select data-ref="speed"><option value="1">1×</option><option value="5">5×</option><option value="10">10×</option></select>
         </label>
-      </div>
-      <div class="control-row toggles">
-        <label><input type="checkbox" data-ref="forces" checked> Kräfte</label>
-        <label><input type="checkbox" data-ref="particles" checked> Luftteilchen</label>
-        <label><input type="checkbox" data-ref="thermal"> Wärmebild</label>
       </div>
     `);
     const S = () => app.getState();
+    const can = (c) => S().unlocked.controls.includes(c);
     const burner = ref(root, 'burner'), vent = ref(root, 'vent');
 
-    const setBurner = (on) => { S().controls.burner = on; };
-    burner.addEventListener('pointerdown', (e) => { e.preventDefault(); burner.setPointerCapture(e.pointerId); setBurner(true); });
-    burner.addEventListener('pointerup', () => setBurner(false));
-    burner.addEventListener('pointercancel', () => setBurner(false));
-    burner.addEventListener('contextmenu', (e) => e.preventDefault());
+    const setBurner = (on) => { if (!on || can('burner')) S().controls.burner = on; };
+    const hold = (el, isStage) => {
+      el.addEventListener('pointerdown', (e) => {
+        if (isStage && e.target.closest('input, select, button, label, .plate-ui')) return;
+        e.preventDefault(); el.setPointerCapture && el.setPointerCapture(e.pointerId); setBurner(true);
+      });
+      el.addEventListener('pointerup', () => setBurner(false));
+      el.addEventListener('pointercancel', () => setBurner(false));
+      el.addEventListener('contextmenu', (e) => e.preventDefault());
+    };
+    hold(burner);
+    hold(stage, true); // Gedrückt halten irgendwo auf dem Bild heizt ebenfalls
 
-    vent.addEventListener('click', () => { S().controls.vent = !S().controls.vent; });
-    ref(root, 'pause').addEventListener('click', () => { S().controls.paused = !S().controls.paused; });
-    ref(root, 'reset').addEventListener('click', () => app.reset());
+    vent.addEventListener('click', () => { if (can('vent')) S().controls.vent = !S().controls.vent; });
     ref(root, 'speed').addEventListener('change', (e) => { S().controls.timeScale = Number(e.target.value); });
-    ref(root, 'forces').addEventListener('change', (e) => { S().view.showForces = e.target.checked; });
-    ref(root, 'particles').addEventListener('change', (e) => { S().view.showParticles = e.target.checked; });
-    ref(root, 'thermal').addEventListener('change', (e) => { S().view.thermal = e.target.checked; });
 
     window.addEventListener('keydown', (e) => {
       if (e.target.closest && e.target.closest('input, select, textarea')) return;
       if (e.code === 'Space') { e.preventDefault(); setBurner(true); }
-      else if (e.code === 'KeyV' && !e.repeat) S().controls.vent = !S().controls.vent;
+      else if (e.code === 'KeyV' && !e.repeat && can('vent')) S().controls.vent = !S().controls.vent;
       else if (e.code === 'KeyP' && !e.repeat) S().controls.paused = !S().controls.paused;
       else if (e.code === 'KeyR' && !e.repeat) app.reset();
     });
     window.addEventListener('keyup', (e) => { if (e.code === 'Space') setBurner(false); });
     window.addEventListener('blur', () => setBurner(false));
 
+    let shownParams = '';
+    function buildDials(state) {
+      const keys = state.unlocked.params;
+      ref(root, 'dials').innerHTML = keys.map((k) => {
+        const d = DIALS[k];
+        return `<label class="dial" data-key="${k}"><span>${d.label} <output></output></span>
+          <input type="range" min="${d.min}" max="${d.max}" step="${d.step}"></label>`;
+      }).join('');
+      ref(root, 'dials').querySelectorAll('.dial').forEach((el) => {
+        const k = el.dataset.key, d = DIALS[k];
+        el.querySelector('input').addEventListener('input', (e) => {
+          const v = Number(e.target.value);
+          S().params[k] = d.fromUi ? d.fromUi(v) : v;
+        });
+      });
+    }
+
     function update(state) {
+      const sig = state.lesson.id + state.unlocked.params.join();
+      if (sig !== shownParams) { shownParams = sig; buildDials(state); }
+      root.querySelectorAll('[data-control]').forEach((el) => { el.hidden = !state.unlocked.controls.includes(el.dataset.control); });
       burner.classList.toggle('active', state.controls.burner);
       burner.setAttribute('aria-pressed', state.controls.burner);
       vent.classList.toggle('active', state.controls.vent);
       vent.setAttribute('aria-pressed', state.controls.vent);
-      ref(root, 'pause').classList.toggle('active', state.controls.paused);
       ref(root, 'speed').value = String(state.controls.timeScale);
-      ref(root, 'forces').checked = state.view.showForces;
-      ref(root, 'particles').checked = state.view.showParticles;
-      ref(root, 'thermal').checked = state.view.thermal;
+      ref(root, 'dials').querySelectorAll('.dial').forEach((el) => {
+        const d = DIALS[el.dataset.key];
+        const v = d.toUi ? d.toUi(state.params[el.dataset.key]) : state.params[el.dataset.key];
+        const input = el.querySelector('input');
+        if (document.activeElement !== input) input.value = String(v);
+        el.querySelector('output').textContent = d.fmt(Math.round(v / d.step) * d.step);
+      });
     }
     return { update };
   }
