@@ -1,0 +1,13 @@
+# Albuquerque · Flugbuch
+
+Ausgangspunkt [6d9ff8e](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/commit/6d9ff8eb9a6ec5c603b62c5df44de2a3bbfed15f). [Playwright in Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50343881506), 960 × 540, echtes Windfeld und Parallaxe. P, 3,2 s warten, 1,84 s heizen, 2,3 s ausrollen, S, Ventil. Zweiter Versuch mit kurzem Startimpuls im lokalen Canvas. Screenshots zeigen einzelne Momente der Eingabefolge.
+
+## Die fünf größten Hindernisse, nach Dringlichkeit
+
+1. **Start verdeckt.** Der [Erkundungszettel](00-pilot.jpg) liegt auf Korb, Pilot und Ziel. „Abheben“ wechselt nur die Phase. Nach einem kurzen Druck bleibt der Ballon stehen.
+2. **Kein gemeinsamer Blickpunkt.** Wind links, Steigen ganz rechts, Landehinweis mitten auf der [Hülle](00-heat.jpg). Ohne Pilot bleiben Fragezeichen. Beim Steigen verschwindet das Ziel nach unten, der Randpfeil kennt nur links und rechts.
+3. **Ursache und Wirkung fallen auseinander.** Feuer und Ventil sind kaum sichtbar. Nach dem Loslassen steigt der Ballon weiter. Beim [Abwurf](00-bag.jpg) geht der kleine Sack vor der Kulisse unter.
+4. **Drei Präzisionsprüfungen hintereinander.** Ein blinder Markerwurf, ein nur vier Meter hohes Schlüsselfenster und die Rückkehr. Selbst die Vorführung braucht mit dem Ersatzwind 98,5 s. Bei meinem zweiten Versuch drehte der Wind lange vor dem Kreuz.
+5. **Kaum Rückmeldung im entscheidenden Moment.** Die Vögel melden sich dagegen beim selben Vorbeiflug achtmal. Nach der Landung folgen Wartezeit und ein Zettel über der Flugspur. Es fehlt ein direkter Vergleich der Versuche.
+
+Die Messungen unten sind technische Spieltests. Verständlichkeit, Lernerfolg und Lust auf einen zweiten Flug müssen mit Erstspielerinnen und Erstspielern geprüft werden.
