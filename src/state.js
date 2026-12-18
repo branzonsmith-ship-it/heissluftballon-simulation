@@ -14,7 +14,8 @@
       // Einstellbare Rahmenbedingungen                       – Besitzer: ui/parameters, Szenarien (beim Laden)
       params: {
         groundTemp: 288.15, // K, Außentemperatur am Boden
-        windSpeed: 0,       // m/s in 10 m Höhe (Haken für später, Physik nutzt ihn schon)
+        windSpeed: 0,       // m/s in 10 m Höhe (Potenzgesetz)
+        windLayers: null,   // Parcours: [{from, to, speed}] in m bzw. m/s, ersetzt windSpeed
         volume: 2800,       // m³, Hüllenvolumen
         emptyMass: 350,     // kg, Hülle + Korb + Brenner + Gas
         passengers: 3,      // Anzahl Personen à HB.physics.constants.PERSON_MASS
@@ -43,6 +44,9 @@
 
       // Ereignisse dieses Frames ({type, time, ...})         – physics schreibt, main leert
       events: [],
+
+      // Parcours (nur in Tafeln mit mode: 'course')            – Besitzer: src/courses/play.js
+      course: null,        // { def, crashed, crashReason, won, bestX }
 
       lesson: null,        // aktive Tafel (src/lessons/)       – Besitzer: main
       lessonState: {},     // Fortschritt in dieser Tafel: task, progress (0–1), done, … – Besitzer: die Tafel

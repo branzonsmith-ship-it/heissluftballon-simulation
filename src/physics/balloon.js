@@ -9,8 +9,12 @@
     return params.emptyMass + params.passengers * C.PERSON_MASS;
   }
 
-  /** Berechnet alle Kräfte und Hilfsgrößen für den aktuellen Zustand (schreibt state.derived). */
-  function computeDerived(state) {
+  /**
+   * Berechnet alle Kräfte und Hilfsgrößen für den aktuellen Zustand (schreibt state.derived).
+   * groundHeight: Höhe des Bodens unter dem Ballon in m (Parcours mit Hügeln), sonst 0.
+   */
+  function computeDerived(state, groundHeight) {
+    const g0 = groundHeight || 0;
     const b = state.balloon, P = state.params;
     const V = P.volume;
     const tOut = A.outsideTemp(P.groundTemp, b.altitude);
@@ -21,7 +25,7 @@
 
     const radius = Math.cbrt((3 * V) / (4 * Math.PI));
     const area = Math.PI * radius * radius;
-    const wind = A.windAt(P.windSpeed, b.altitude);
+    const wind = A.windAt(P.windSpeed, b.altitude, P.windLayers);
 
     // Kräfte in N (+ = nach oben bzw. in Windrichtung)
     const buoyancy = rhoOut * V * C.G;          // Gewicht der verdrängten Außenluft
@@ -33,7 +37,7 @@
 
     let sumY = buoyancy + innerAirWeight + weight + dragY;
     let ground = 0;
-    if (b.altitude <= 0 && sumY < 0) { ground = -sumY; sumY = 0; }
+    if (b.altitude <= g0 && sumY < 0) { ground = -sumY; sumY = 0; }
 
     // Temperatur, bei der der Ballon auf dieser Höhe genau schwebt
     const rhoInNeeded = rhoOut - mass / V;
@@ -52,10 +56,11 @@
     return state.derived;
   }
 
-  /** Ein Zeitschritt dt (s), semi-implizites Euler-Verfahren. */
-  function step(state, dt) {
+  /** Ein Zeitschritt dt (s), semi-implizites Euler-Verfahren. groundHeight wie bei computeDerived. */
+  function step(state, dt, groundHeight) {
+    const g0 = groundHeight || 0;
     const b = state.balloon, P = state.params, ctl = state.controls;
-    const d = computeDerived(state);
+    const d = computeDerived(state, g0);
 
     // Wärmehaushalt
     const heating = ctl.burner ? C.BURNER_POWER / (d.innerAirMass * C.CP_AIR) : 0; // K/s
@@ -77,19 +82,19 @@
     b.altitude += b.vy * dt;
     b.x += b.vx * dt;
 
-    if (b.altitude <= 0) {
+    if (b.altitude <= g0) {
       if (!wasOnGround) state.events.push({ type: 'touchdown', time: state.time, speed: -b.vy, x: b.x });
-      b.altitude = 0;
+      b.altitude = g0;
       b.vy = 0;
       b.onGround = true;
-    } else if (wasOnGround && b.altitude > 0.05) {
+    } else if (wasOnGround && b.altitude > g0 + 0.05) {
       b.onGround = false;
       state.events.push({ type: 'liftoff', time: state.time, innerTemp: b.innerTemp });
     }
     if (b.altitude > b.maxAltitude) b.maxAltitude = b.altitude;
 
     state.time += dt;
-    computeDerived(state);
+    computeDerived(state, g0);
   }
 
   HB.physics.balloon = { step, computeDerived, totalMass };
