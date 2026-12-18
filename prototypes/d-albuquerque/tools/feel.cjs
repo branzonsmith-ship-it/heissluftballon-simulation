@@ -167,7 +167,10 @@ fs.mkdirSync(out, { recursive: true });
     const seconds = score.time / await page.evaluate(() => window.flight.L.timeScale);
     if (!score.soft || score.stars !== 3 || seconds < 60 || seconds > 90) throw Error(JSON.stringify(score));
     console.log('RESULT', JSON.stringify(score));
-    await advance(4400);
+    // Die Füße der Gebäude sollen auch in den Zwischenbildern auf dem Boden bleiben.
+    for(const [ms,name] of [[640,'rest'],[950,'zoom-a'],[950,'zoom-b'],[950,'zoom-c'],[910,'wide']]) {
+      await advance(ms); await snap(name);
+    }
     if (!await page.locator('#result').isVisible()) throw Error('Flugbuch fehlt');
     await snap('ticket');
     await advance(1500);

@@ -172,3 +172,13 @@ Beide Tonproben enthalten dieselbe Folge aus Brenner, freier Fahrt, Sandsack, Sc
 Im letzten Browserlauf gelangen alle drei Stationen und der Rundflug. Der programmierte Pilot drückte nach jedem sichtbaren Signal mit Verzögerung die entsprechende Taste. Der Marker lag 10,4 m vom Kreuz entfernt, der Korb landete nach 73,6 s mit 2,43 m/s und zwei verbliebenen Säcken 7,2 m von der Startmitte. Der Browser prüfte auch den Wechsel aus dem Freiflug in den Rundflug, eigene Tondateien und die gepackte HTML-Datei bei gesperrten Folgeabrufen.
 
 Alle 16 simulierten Rundflüge mit verschiedenen Reaktionszeiten, Windmodellen und Beladungen trafen die drei Ziele in 66,2 bis 77,6 s. Das sind keine Erfolgsquoten von Neulingen. Im nächsten Spieltest nach zehn Sekunden das erste Ziel zeigen lassen. Danach beobachten, ob der zweite Flug eine bewusste Windumkehr enthält und ob beim fünften Flug noch ein Sack für die Landung übrig ist.
+
+## Dritte Sichtung · Vom selben Boden aus
+
+Im [Vergleichsflug](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50368143060) fallen fünf Dinge in dieser Reihenfolge auf.
+
+1. Beim Rückzoom löst sich die Siedlung vom Ufer. Die X-Koordinate folgt der Tiefe, die Fundamenthöhe einer separaten Bildschirmformel. Türme und Wald teilen keinen verlässlichen Fußpunkt.
+2. Licht und Größenverhältnisse widersprechen einander. Das Tal ist mit kleinen Häusern gefüllt. Es fehlt ein fester Orientierungspunkt am Wendepunkt.
+3. Der Ballon ist ein flaches Foto. Die Hülle skaliert beim Heizen und die Flamme wird auf die Außenhaut gemalt.
+4. Eine neue Windsonde kann eine alte Messung nicht mehr verändern. Die Leiter liest einen Momentanwert im Voraus aus der Mitte der Schicht.
+5. Die erste Fahrt ist von drei Übungen unterbrochen. Die Folgen des ersten Heizstoßes sollten im selben Flug zu sehen sein.
