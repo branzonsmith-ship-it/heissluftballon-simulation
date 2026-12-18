@@ -3,13 +3,21 @@
 // Der Szenenaufbau (Reihen, Nebel, Tageszeit) ist aus sandbox/main.js übernommen: setLocation() und applyTime().
 const HB = globalThis.HB;
 const ROOT = new URL(globalThis.HB_ROOT || '../../', location.href).href; // relativ zur Seite, nicht zu dieser Datei
+// Die Einzeldatei liefert dieselben Module und Daten ohne Netzverbindung.
+const pack = globalThis.HB_PACKAGE;
+const source = path => pack ? pack[path] : ROOT + path;
 const {art, wind} = HB.abq.tune;
 const HOUR = wind.hour; // Fiesta-Morgen
 
-async function json(path) { const r = await fetch(ROOT + path); if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); }
+async function json(path) {
+  if (pack) return pack[path];
+  const r = await fetch(source(path));
+  if (!r.ok) throw new Error(path + ' ' + r.status);
+  return r.json();
+}
 
 try {
-  const [W, P] = await Promise.all([import(ROOT + 'wind/index.js'), import(ROOT + 'parallax/index.js')]);
+  const [W, P] = await Promise.all([import(source('wind/index.js')), import(source('parallax/index.js'))]);
   const G = P.geometry;
   const [profile, sceneDef, plates] = await Promise.all([
     json('wind/profiles/albuquerque.json'), json('sandbox/scenes/albuquerque.json'), json('sandbox/assets/plates/index.json').catch(() => ({})),
@@ -47,7 +55,14 @@ try {
       ...(def.mist || []).map((f, i) => ({ kind: 'mist', depth: f.depth, top: toM(f.top, f.depth), base: 0, density: f.density * art.mist, full: f.density * art.mist, lump: f.lump ?? 0.55, blur: 0.4, gaps: f.gaps ?? 0.4, period: 1500 + i * 370, seed: i + 1, windHeight: f.windHeight ?? 40, veil: 0, offset: i * 400 })),
     ];
     if (def.sky) def.bodies = [{ kind: 'sun', x: 0.7, y: 0.4, r: def.sky.sun?.r ?? 26 }];
-    const sc = P.createScene(canvas, def, { baseUrl: new URL(ROOT + 'sandbox/', location.href).href });
+    const baseUrl = new URL(ROOT + 'sandbox/', location.href).href;
+    const loadImage = pack && (async url => {
+      const img = new Image();
+      img.src = pack[url.slice(baseUrl.length)];
+      await img.decode();
+      return img;
+    });
+    const sc = P.createScene(canvas, def, { baseUrl, loadImage });
 
     // Tageszeit einmal anwenden (vereinfacht aus sandbox/main.js applyTime)
     const ks = [...(def.times || [])].sort((p, q) => p.t - q.t);

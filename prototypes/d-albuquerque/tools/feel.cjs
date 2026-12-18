@@ -171,6 +171,33 @@ fs.mkdirSync(out, { recursive: true });
     await tap('reset');
     await advance(120);
     if (await page.evaluate(() => flight.phase !== 'scout' || flight.sandbags !== flight.L.sandbags)) throw Error('Neustart per Touch');
-    if (errors.length) throw Error(errors.join('\n'));
+    // Beim lokalen Standardlauf außerdem die einzelne HTML-Datei ohne externe Abrufe spielen.
+    if (!process.env.URL) {
+      require('node:child_process').execFileSync(process.execPath, [__dirname + '/bundle.js']);
+      const packed = await b.newPage({ viewport: { width: 1280, height: 720 } });
+      const url = new URL('dist/d-albuquerque.html', page.url()).href;
+      packed.on('pageerror', e => errors.push(e.message));
+      await packed.route('**/*', req => {
+        if (req.request().url() === url) return req.continue();
+        errors.push('Externer Abruf ' + req.request().url().slice(0, 100));
+        return req.abort();
+      });
+      await packed.goto(url);
+      await packed.waitForFunction(() => window.HB?.abq?.createWindField(HB.abq.level.windProfile).real);
+      await packed.evaluate(() => {
+        const sim = HB.abq.sim, frame = sim.frame;
+        sim.frame = (g, dt) => { frame(g, dt); window.flight = g; };
+      });
+      await packed.waitForFunction(() => window.flight?.pibals.length && flight.wind.real);
+      await packed.keyboard.press('Space');
+      await packed.waitForFunction(() => flight.tookOff && flight.st.balloon.altitude > 4);
+      const screen = await packed.screenshot({path: out + '/standalone.jpg', quality: 84});
+      if (process.env.PRINT_FRAMES) {
+        for (const data of screen.toString('base64').match(/.{1,4096}/g)) console.log('frame-standalone ' + data);
+      }
+      console.log('Einzeldatei mit echtem Wind, ohne weitere Netzabrufe abgehoben');
+      await packed.close();
+    }
+    if (errors.length) throw Error(errors.join('\\n'));
   } finally { await b.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

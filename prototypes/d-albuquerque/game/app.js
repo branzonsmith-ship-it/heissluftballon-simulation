@@ -270,5 +270,6 @@
   // Start: sofort über file:// (dort laden keine ES-Module), sonst sobald game/modules.mjs die echten Module eingesetzt hat
   let started = false;
   HB.abq.start = function () { if (started) return; started = true; newGame(false); requestAnimationFrame(loop); };
-  if (location.protocol === 'file:') HB.abq.start(); else setTimeout(HB.abq.start, T.clock.loadTimeout * 1000);
+  if (location.protocol === 'file:' && !globalThis.HB_PACKAGE) HB.abq.start();
+  else setTimeout(HB.abq.start, T.clock.loadTimeout * 1000);
 })(globalThis.HB = globalThis.HB || {});
