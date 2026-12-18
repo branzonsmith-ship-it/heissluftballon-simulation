@@ -96,7 +96,7 @@ async function run(browser, html, label, test) {
     await run(browser,after,'nachher',scenes[take] || scenes[1]);
     if (take) {
       const file = path.join(out, '0'+take+'.mp4');
-      execFileSync(process.env.FFMPEG || 'ffmpeg', ['-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate','10','-vcodec','mjpeg','-i','-','-vf','scale=768:432','-an','-vcodec','libx264','-preset','medium','-crf','25','-pix_fmt','yuv420p','-movflags','+faststart',file], {input:Buffer.concat(files)});
+      execFileSync(process.env.FFMPEG || 'ffmpeg', ['-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate','10','-vcodec','mjpeg','-i','-','-vf','scale=768:432','-an','-vcodec','libx264','-preset','medium','-crf','28','-pix_fmt','yuv420p','-movflags','+faststart',file], {input:Buffer.concat(files)});
       emit('movie-take',fs.readFileSync(file));
     }
   } finally { await browser.close(); }

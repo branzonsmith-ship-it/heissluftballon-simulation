@@ -18,9 +18,14 @@
       glow: 0.86, plume: 9.5, ventHeight: 8, recoil: 0.09, settle: 5.6,
     },
     sound: {
-      volume: 0.55, roar: 0.7, low: 0.34, hiss: 0.11, air: 0.08,
+      volume: 0.55, roar: 0.7, low: 0.34, hiss: 0.11, air: 0.08, shift: 0.095,
       ignition: 0.25, attack: 0.018, release: 0.12, ignitionTime: 0.22,
       burnerHz: 580, ventHz: 2200, lowHz: 120, planeRange: 440,
+    },
+    cues: {
+      base: 0.653, rung: 18, rungRatio: 0.03, calm: 0.7,
+      deadzone: 0.09, riseScale: 13, minArrow: 12, maxArrow: 32, windLength: 27,
+      bob: 3, bobHz: 4, wisps: 21, wispAlpha: 0.62, wispLength: 4.8,
     },
     print: { grain: 0.18, vignette: 0.14, foil: 0.075, traffic: 7, trafficFade: 0.42 },
   };

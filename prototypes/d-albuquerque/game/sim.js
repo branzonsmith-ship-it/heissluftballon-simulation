@@ -198,6 +198,12 @@
     g.pulse = Math.max(0, g.pulse - dt);
     // Physik bleibt unverändert: sie bekommt den Wind am Ballonort als eine einzige Schicht
     st.params.windLayers[0].speed = windAt(g, b.x, b.altitude);
+    const wind = st.params.windLayers[0].speed;
+    if (Math.abs(wind) > T.cues.calm) {
+      const direction = Math.sign(wind);
+      if (g.lastWind && direction !== g.lastWind) g.events.push({ type:'shift', direction });
+      g.lastWind = direction;
+    }
     PH.balloon.step(st, dt, 0);
     for (const e of st.events) {
       if (e.type === 'liftoff') { g.tookOff = true; g.events.push({ type: 'liftoff' }); }

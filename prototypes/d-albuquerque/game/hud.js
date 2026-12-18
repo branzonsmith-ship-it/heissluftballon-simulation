@@ -2,6 +2,7 @@
 (function (HB) {
   'use strict';
   const P=HB.abq.paper, S=HB.abq.sim, ink='#192538', paper='#fff3d4', red='#d33229', gold='#ffbe37';
+  const F=HB.abq.tuning.cues;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   function line(c,col,w,...pts) {
     c.beginPath(); for(const [x,y] of pts)c.lineTo(x,y);
@@ -50,20 +51,27 @@
       if(i) line(c,'#b39871',2,[x-37,24],[x-24,24],[x-28,20]);
       if(hit || active)disk(c,x,24,19,hit?'#1e775b':i===1?gold:red);
       icon(c,i,x,24,12,hit||active&&i!==1?paper:ink);
+      if(i===0&&g.marker?.landed&&!hit)line(c,red,3,[x-16,38],[x+16,10]);
       if(hit)line(c,paper,3,[x+10,34],[x+14,38],[x+22,28]);
     }
     c.restore();
   }
   function beacon(c,g,W,H,V,o) {
     if (g.phase==='done')return;
-    const [px,py]=V.toScreen(o.x,o.h,W,H), edge=px<39||px>W-39||py>H*0.8;
-    const x=clamp(px,39,W-39), sz=H<440?14:19;
-    const y=edge?H*0.38:py-38-Math.sin(g.phaseT*4)*3;
+    const [px,py]=V.toScreen(o.x,o.h,W,H);
+    const inset=W<560?72:102, sz=H<440?14:19;
+    const edge=px<inset||px>W-45||py>H*0.8;
+    const [basket]=V.toScreen(g.st.balloon.x,0,W,H);
+    const near=!edge && g.phase==='fly' && Math.abs(px-basket)<V.playerSize()*10+sz && g.st.balloon.altitude<o.h+42;
+    const x=clamp(px+(near?(o.i===1?-1:1)*(sz+V.playerSize()*11):0),inset,W-45);
+    const bottom=H*0.71;
+    const y=edge?(px<inset||px>W-45?H*0.42:bottom):py-40-Math.sin(g.phaseT*F.bobHz)*F.bob;
     const col=[red,gold,'#1b7355'][o.i];
-    if(!edge)line(c,paper,3,[x,y],[x,py-4]);
+    if(!edge)line(c,paper,3,[x,y],[px,py-4]);
     else {
-      const d=px<39?-1:px>W-39?1:0;
-      line(c,paper,4,[x+d*(sz+12)-5,y+(d? -6:sz+5)],[x+d*(sz+17),y+(d?0:sz+11)],[x+d*(sz+12)+(d? -5:5),y+(d?6:sz+5)]);
+      const theta=px<inset?Math.PI:px>W-45?0:Math.PI/2;
+      const ax=x+(sz+13)*Math.cos(theta),ay=y+(sz+13)*Math.sin(theta);
+      arrow(c,ax,ay,theta,16,ink,6); arrow(c,ax,ay,theta,16,paper,3);
     }
     disk(c,x,y,sz,col,2.4); icon(c,o.i,x,y,sz*0.63,o.i===1?ink:paper);
     if(g.phase==='scout') {
@@ -75,23 +83,56 @@
       disk(c,0,0,4.5,red,1.6); c.restore();
     }
   }
+  // Farbe bezeichnet nur die Windschicht. Die Pfeilspitze trägt die Richtung.
+  function arrow(c,x,y,theta,len,color,weight=3) {
+    c.save(); c.translate(x,y); c.rotate(theta);
+    const h=Math.min(len*0.4,6);
+    line(c,color,weight,[-len/2,0],[len/2,0]);
+    line(c,color,weight,[len/2-h,-h*0.8],[len/2,0],[len/2-h,h*0.8]);
+    c.restore();
+  }
   function winds(c,g,W,H,V) {
-    const y=H*0.64, n=HB.abq.sim.BANDS, step=Math.min(15,H*0.029);
-    for (let i=0;i<n;i++) {
-      const v=g.known[i], cy=y-i*step;
-      if(v==null)disk(c,26,cy,1.8,paper);
-      else {
-        const d=Math.sign(v);
-        line(c,paper,2.5,[16,cy],[36,cy]);
-        if(Math.abs(v)>1)line(c,paper,2.5,[26+d*6,cy-4],[26+d*11,cy],[26+d*6,cy+4]);
-      }
+    const b=g.st.balloon, n=S.BANDS, tiny=W<560, width=tiny?28:40, x=tiny?23:39;
+    const step=Math.min(F.rung,H*F.rungRatio), y=H*F.base, top=y-n*step;
+    const dir=v=>Math.abs(v)<F.calm?0:Math.sign(v);
+    const color=d=>d>0?'#225481':d<0?'#a13229':'#58526b';
+    c.save();
+    c.fillStyle='#192538a8'; c.fillRect(x-width/2,top-5,width,y-top+10);
+    for(let i=0;i<n;i++) {
+      const wind=g.known[i], cy=y-(i+0.5)*step;
+      if(wind==null) { disk(c,x,cy,1.35,'#fff3d4a0'); continue; }
+      const d=dir(wind);
+      c.fillStyle=color(d);
+      c.fillRect(x-width/2,cy-step*0.5,width,step+0.5);
+      if(!d)line(c,paper,1.5,[x-4,cy],[x+4,cy]);
+      else if(step>11 || i%2===0)arrow(c,x,cy,d>0?0:Math.PI,tiny?12:16,paper,1.85);
     }
-    const b=g.st.balloon;
-    disk(c,46,y-step*clamp(b.altitude/S.BAND,0,n-1),4,red,1);
-    if(g.phase==='fly'){
-      const [x0,y0]=V.toScreen(b.x,b.altitude,W,H);
-      const x=x0+52,dy=clamp(-b.vy*10,-40,40);
-      line(c,ink,4,[x,y0-30],[x,y0-30+dy]);
+    const now=S.windAt(g,b.x,b.altitude), d=dir(now);
+    const yy=y-step*clamp(b.altitude/S.BAND,0,n);
+    c.fillStyle=paper; c.fillRect(x-width*0.64,yy-11,width*1.28,22);
+    if(d)arrow(c,x,yy,d>0?0:Math.PI,width*0.74,color(d),3.7);
+    else line(c,ink,3,[x-6,yy],[x+6,yy]);
+    c.restore();
+    if(g.phase!=='fly')return;
+    // In Korbnähe: ein waagrechter Windpfeil und ein unabhängiges Lot für die Steigrate.
+    const [bx,by]=V.toScreen(b.x,b.altitude,W,H);
+    const s=V.playerSize(), u=bx+(9*s+23);
+    const v=by-Math.max(s*13,57);
+    const current=Math.abs(b.vy)>F.deadzone;
+    const len=clamp(Math.abs(b.vy)*F.riseScale,F.minArrow,F.maxArrow);
+    const dot=current?v-Math.sign(b.vy)*(len/2+6):v;
+    if(current) {
+      arrow(c,u,dot,-Math.sign(b.vy)*Math.PI/2,len,ink,6);
+      arrow(c,u,dot,-Math.sign(b.vy)*Math.PI/2,len,paper,3);
+    }
+    disk(c,u,v,3,ink,1.3);
+    // Waagrechter Pfeil unterhalb der senkrechten Anzeige, auch bei Drift gegen den Wind.
+    const wy=v+F.maxArrow+17;
+    if(d) {
+      arrow(c,u,wy,d>0?0:Math.PI,F.windLength,ink,6.2);
+      arrow(c,u,wy,d>0?0:Math.PI,F.windLength,'#ffdc7f',3.3);
+    } else {
+      line(c,ink,6,[u-6,wy],[u+6,wy]); line(c,paper,3,[u-6,wy],[u+6,wy]);
     }
   }
   function draw(c,g,W,H,V) {

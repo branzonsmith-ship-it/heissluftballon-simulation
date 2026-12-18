@@ -74,6 +74,7 @@
     switch (e.type) {
       case 'pibal': AU.blip('pibal'); break;
       case 'learned': break;
+      case 'shift': AU.blip(e.direction>0?'north':'south'); break;
       case 'launch':
         AU.blip('launch'); $('scout').hidden = true; $('pad').hidden = false; break;
       case 'liftoff': break;

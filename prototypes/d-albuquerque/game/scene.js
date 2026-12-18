@@ -45,11 +45,11 @@
     function draw() {
       W=canvas.clientWidth; H=canvas.clientHeight;
       ground = H/2 + h*z;
-      const base = H*0.74+(ground-H*0.74)*0.22, size = Math.min(H,W*0.95);
+      const base = Math.min(H*1.17,H*0.74+(ground-H*0.74)*0.22), size = Math.min(H,W*1.14);
       const sky = c.createLinearGradient(0,0,0,base);
       D.sky.forEach((v,i)=>sky.addColorStop([0,0.37,0.87][i],v));
       c.fillStyle=sky; c.fillRect(-18,-18,W+36,H+36);
-      const sunX=W*0.36-x*z*0.024, sunY=base-size*0.43, R=size*0.131;
+      const sunX=W*0.36-x*z*0.024, sunY=base-size*0.47, R=size*0.131;
       c.save(); c.translate(sunX,sunY);
       c.globalAlpha=HB.abq.tuning.print.foil;
       for (let i=0;i<24;i++) { c.rotate(Math.PI/12); poly([[0,0],[W*2,0],[W*2,W*0.14]],D.paper); }
@@ -62,7 +62,7 @@
       for (let i=0;i<11;i++) {
         const u=((r()*W*1.5-x*z*0.046-t*3)%(W*1.5)+W*1.5)%(W*1.5)-W*0.24;
         const v=base-size*(0.39+r()*0.33), w=size*(0.09+r()*0.25);
-        if (v<0) continue;
+        if (v<0 || (v<88 && u<265)) continue;
         c.save(); c.translate(u,v); c.scale(w,w); c.globalAlpha=0.78;
         poly([[0,0],[0.2,-0.01],[0.32,-0.065],[0.52,-0.069],[0.59,-0.12],[0.68,-0.118],[0.83,-0.026],[1,0],[0.68,0.016]],D.paper);
         c.restore();

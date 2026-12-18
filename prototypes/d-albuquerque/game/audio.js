@@ -56,6 +56,10 @@
         const g = ac.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
         s.connect(f).connect(g).connect(master); s.start(t); s.stop(t + dur + 0.05);
       };
+      if (kind === 'north' || kind === 'south') {
+        const notes = kind === 'north' ? [392,587] : [587,392];
+        notes.forEach((f,i)=>tone(f,f,0.5,'sine',T.shift,i*0.17));
+      }
       if (kind === 'fire') {
         burst(1200,T.ignitionTime,T.ignition);
         tone(155,54,T.ignitionTime,'sine',T.ignition);

@@ -276,7 +276,7 @@
 
   // ---------- Luftbewegung sichtbar machen ----------
   function updateSpecks(g, W, H, simDt) {
-    const want = 34;
+    const want = T.cues.wisps;
     const tl = V.toWorld(0, 0, W, H), br = V.toWorld(W, H, W, H);
     while (specks.length < want) specks.push({ x: tl.x + Math.random() * (br.x - tl.x), alt: br.alt + Math.random() * (tl.alt - br.alt), a: Math.random() * 6, c: Math.random() });
     for (const s of specks) {
@@ -291,10 +291,12 @@
     ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineCap = 'round'; ctx.lineWidth = 2;
     for (const s of specks) {
       const u = HB.abq.sim.windAt(g, s.x, s.alt);
-      if (Math.abs(u) < 0.8) continue;
-      const x = sx(s.x, 1, W), y = sy(s.alt, 1, H), len = Math.min(40, Math.abs(u) * 6) * Math.sign(u);
-      ctx.globalAlpha = 0.35 + 0.4 * Math.abs(Math.sin(s.a * 0.5));
-      ctx.beginPath(); ctx.moveTo(x - len, y); ctx.lineTo(x, y); ctx.stroke();
+      if (Math.abs(u) < T.cues.calm) continue;
+      const x = sx(s.x, 1, W), y = sy(s.alt, 1, H), len = Math.min(40, Math.abs(u) * T.cues.wispLength) * Math.sign(u);
+      ctx.globalAlpha = T.cues.wispAlpha*(0.6+0.4*Math.abs(Math.sin(s.a*0.5)));
+      ctx.beginPath(); ctx.moveTo(x - len, y); ctx.lineTo(x,y);
+      const tail=x-Math.sign(u)*Math.min(5,Math.abs(len)*0.45);
+      ctx.moveTo(tail,y-3);ctx.lineTo(x,y);ctx.lineTo(tail,y+3);ctx.stroke();
     }
     ctx.restore();
   }
@@ -309,12 +311,13 @@
   }
   function drawPibals(ctx, g, W, H) {
     for (const p of g.pibals) {
-      ctx.fillStyle = '#d7263d';
-      for (const q of p.trail) { ctx.beginPath(); ctx.arc(sx(q.x, 1, W), sy(q.alt, 1, H), 2.6, 0, Math.PI * 2); ctx.fill(); }
+      if(p.alt>HB.abq.sim.BAND*HB.abq.sim.BANDS + 25) continue;
+      ctx.fillStyle = '#ffede3';
+      for (const q of p.trail.slice(-9)) { ctx.beginPath(); ctx.arc(sx(q.x, 1, W), sy(q.alt, 1, H), 1.65, 0, Math.PI * 2); ctx.fill(); }
       if (p.alt < 900) {
         const x = sx(p.x, 1, W), y = sy(p.alt, 1, H);
         ctx.strokeStyle = '#333'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y + 5); ctx.lineTo(x, y + 12); ctx.stroke();
-        P.cut(ctx, (c) => c.ellipse(x, y, 5, 6, 0, 0, Math.PI * 2), '#ff3b3b', { border: 1.5, tone: false });
+        P.cut(ctx, (c) => c.ellipse(x, y, 7, 9, 0, 0, Math.PI * 2), '#ff3b3b', { border: 1.5, tone: false });
       }
     }
   }
@@ -405,6 +408,9 @@
     c.restore();
   }
 
+  let lastSize = 1;
+  V.playerSize = () => lastSize;
+
   // ---------- Hauptzeichnung ----------
   V.draw = function (ctx, g, W, H, dtReal) {
     const L = g.L;
@@ -417,7 +423,7 @@
     drawTraffic(ctx, g, W, H, false);
     drawGround(ctx, g, W, H);
     drawSmoke(ctx, g, W, H);
-    if (g.phase === 'scout') drawPibals(ctx, g, W, H);
+    if (g.phase !== 'done') drawPibals(ctx, g, W, H);
     if (g.phase === 'done') drawLine(ctx, g.track.concat([{ x: g.st.balloon.x, alt: g.st.balloon.altitude }]), W, H, { color: '#e94f37', width: 3 });
     drawSpecks(ctx, g, W, H);
     drawBirds(ctx, g, W, H);
@@ -429,6 +435,7 @@
     const opening = g.phase === 'scout' ? 1 : g.phase === 'fly' ? 1-ease(g.phaseT/C.zoomTime) : 0;
     const s = Math.max(cam.ppm*VIS,(C.flightMin+(hero-C.flightMin)*opening)/24);
     const heat = Math.max(0, Math.min(1, (b.innerTemp - d.outsideTemp - 42) / 40));
+    lastSize = s;
     const lit = g.phase==='fly' && g.st.controls.burner;
     fire += ((lit?1:0)-fire)*(1-Math.exp(-(lit?T.flame.attack:T.flame.release)*dtReal));
     recoil *= Math.exp(-T.flame.settle*dtReal);
