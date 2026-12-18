@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prototyp B · Diagramm-Cockpit</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #f4f1ea; font-family: system-ui, -apple-system, Segoe UI, sans-serif; color: #22262e; }
+    canvas { display: block; touch-action: none; user-select: none; }
+    .card { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #fffdf8; border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25); padding: 22px 26px; max-width: min(760px, 92vw); max-height: 92vh; overflow: auto; }
+    #hangar h1 { margin: 0 0 12px; font-size: 22px; letter-spacing: .02em; }
+    .levels { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .lv { flex: 1 1 120px; text-align: left; }
+    .lv small, .seg small { display: block; font-size: 11px; color: #8a8f99; margin-top: 2px; }
+    .lv.sel { outline: 2px solid #e4572e; }
+    .brief h2 { margin: 4px 0; font-size: 18px; } .brief p { margin: 4px 0; } .meta { color: #8a8f99; font-size: 13px; }
+    .choices { display: grid; grid-template-columns: 90px 1fr; gap: 8px 12px; align-items: center; margin: 14px 0; }
+    .choices label { font-weight: 600; font-size: 14px; }
+    .choices .note { grid-column: 2; margin: -4px 0 0; font-size: 12px; color: #8a8f99; }
+    .seg { display: flex; gap: 4px; flex-wrap: wrap; }
+    .seg button { flex: 1 1 0; }
+    .seg button.on { background: #22262e; color: #fff; } .seg button.on small { color: #cfd3da; }
+    button { font: inherit; font-size: 14px; border: 1px solid #d6cfbf; background: #fff; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+    button:hover:not(:disabled) { border-color: #22262e; }
+    button:disabled { opacity: .4; cursor: default; }
+    button.primary { background: #e4572e; border-color: #e4572e; color: #fff; font-weight: 600; }
+    button.big { width: 100%; font-size: 18px; padding: 12px; margin-top: 6px; }
+    .verdict { background: #f4f1ea; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+    .verdict span { color: #8a8f99; font-size: 13px; }
+    .ok { color: #2a9d5c; } .mid { color: #c07a12; } .bad { color: #c0262d; }
+    .keys { font-size: 12px; color: #8a8f99; margin: 10px 0 0; }
+    #result { text-align: center; min-width: 340px; top: auto; bottom: 4vh; transform: translateX(-50%); background: rgba(255,253,248,.94); }
+    #result h2 { margin: 6px 0 8px; font-size: 26px; }
+    #result .row { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
+    #result .tip { color: #6a6f79; font-size: 14px; }
+    #result.crash h2 { color: #c0262d; }
+    .stars { font-size: 40px; color: #f2a541; letter-spacing: 4px; } .stars span { color: #e2ddd0; }
+    .pts { font-size: 20px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <canvas id="game" aria-label="Cockpit mit Diagrammen und Fenster"></canvas>
+  <div id="hangar" class="card" hidden></div>
+  <div id="result" class="card" hidden></div>
+  <!-- Gemeinsame Physik und Parcours-Helfer aus dem Hauptspiel, unverändert -->
+  <script src="../../src/state.js"></script>
+  <script src="../../src/physics/constants.js"></script>
+  <script src="../../src/physics/atmosphere.js"></script>
+  <script src="../../src/physics/balloon.js"></script>
+  <script src="../../src/courses/registry.js"></script>
+  <script src="../../src/courses/play.js"></script>
+  <!-- Prototyp B -->
+  <script src="levels.js"></script>
+  <script src="sim.js"></script>
+  <script src="wreck.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
