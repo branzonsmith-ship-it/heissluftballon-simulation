@@ -1,0 +1,24 @@
+name: Albuquerque playground
+on:
+  push:
+    branches: [codex/albuquerque-flight-feel]
+    paths: ['prototypes/d-albuquerque/**', '.github/workflows/abq-feel.yml']
+permissions:
+  contents: read
+jobs:
+  flight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --prefix "$RUNNER_TEMP/flight" --ignore-scripts --no-audit --no-fund playwright@1.56.1
+      - run: |
+          node prototypes/d-albuquerque/tools/bundle.js
+          NODE_PATH="$RUNNER_TEMP/flight/node_modules" CHROME="$(which google-chrome)" node prototypes/d-albuquerque/tools/flight.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flight
+          path: prototypes/d-albuquerque/dist/*.jpg
+          retention-days: 7
