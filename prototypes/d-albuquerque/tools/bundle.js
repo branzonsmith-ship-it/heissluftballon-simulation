@@ -10,6 +10,9 @@ const pack = {
   'wind/index.js': moduleURL(read('wind/index.js')),
   'parallax/index.js': moduleURL(read('parallax/index.js').replaceAll("'./geometry.js'", JSON.stringify(geometry))),
 };
+for(const file of require('./plates.cjs')) {
+  pack[file]='data:image/png;base64,'+fs.readFileSync(path.join(root,file),'base64');
+}
 const profile = 'wind/profiles/albuquerque.json';
 pack[profile] = JSON.parse(read(profile));
 pack.ridge = 'data:image/webp;base64,' + fs.readFileSync(path.join(dir, 'game/ridge.webp'), 'base64');

@@ -30,7 +30,6 @@
       ctl: { burner: false, vent: false },
       sandbags: L.sandbags, marker: null, key: false, tookOff: false, groundT: 0,
       pibals: [], known: {}, track: [], drops: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
-      birds: { x: D.birdX, alt: D.birdAlt, vx: D.birdSpeed, n: D.flock, scatter: 0, near: false },
       plane: { x: L.world.x1 + 600, alt: L.plane.alt, dir: -1, wait: D.aircraftWait },
       result: null, tension: 0, trackT: 0,
     };
@@ -82,9 +81,6 @@
   // Dekoration einmal pro Bild bewegen. Ballon und Abwürfe behalten ihre kleinen Zeitschritte.
   function scenery(g, dt) {
     const L = g.L;
-    const bd = g.birds;
-    bd.x += bd.vx * dt; bd.scatter = Math.max(0, bd.scatter - dt * D.scatterEnd);
-    if (bd.x < L.world.x0 - 100) { bd.x = L.world.x1 + 100; bd.alt = 40 + g.r() * 120; }
     const pl = g.plane;
     if (pl.wait > 0) { pl.wait -= dt; if (pl.wait <= 0) { pl.dir = -pl.dir; pl.x = pl.dir > 0 ? L.world.x0 - 300 : L.world.x1 + 300; pl.alt = L.plane.alt + (g.r() - 0.5) * D.aircraftSpread; } }
     else {
@@ -181,10 +177,6 @@
     if (!g.key && Math.abs(b.x - L.pole.x) <= L.keyReach && b.altitude >= L.pole.h - L.keyDown && b.altitude <= L.pole.h + L.keyUp) {
       g.key = true; g.keyAt = g.simT; g.events.push({ type: 'key' });
     }
-    const bd = g.birds;
-    const near = Math.abs(bd.x - b.x) < D.scatterX && Math.abs(bd.alt - (b.altitude + 12)) < D.scatterY;
-    if (near && !bd.near) { bd.scatter = 1; g.events.push({ type: 'birds' }); }
-    bd.near = near;
   }
 
   function warning(g) {

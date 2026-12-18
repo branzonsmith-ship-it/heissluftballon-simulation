@@ -150,7 +150,6 @@
       case 'key':
         AU.blip('key'); notice('Schlüssel an Bord.');
         break;
-      case 'birds': AU.blip('birds'); V.burst(b.x, b.altitude + T.world.envelope / 2, 'feather', E.feathers); break;
       case 'touchdown':
         if (e.speed > E.bump) {
           AU.blip('bump'); V.bump(Math.min(1, e.speed / E.fullBump));

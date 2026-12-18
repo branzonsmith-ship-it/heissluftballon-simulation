@@ -63,24 +63,33 @@
     });
   }
   function monolith(c, x, y, w, h, distant) {
-    // Ein Strich pro Etage, alle Fenster bleiben dunkel.
-    const d = w * 0.37, top = y - h;
-    c.save(); c.translate(x, top);
-    c.globalAlpha = distant ? 0.54 : 0.91;
-    const sun = gradient(c, 0, h, '#e8996c','#ffbe82','#e3b296');
-    const shade = gradient(c, 0, h, '#6d4242','#97635c','#c29580');
-    shape(c, shade, 0,0,w,-d*0.18,w,h,0,h);
-    shape(c, sun, w,-d*0.18,w+d,0,w+d,h,w,h);
-    c.fillStyle = 'rgba(36,25,38,.22)';
-    const stories = Math.max(8, Math.floor(h / (w * 0.08)));
-    for (let i = 1; i < stories; i++) {
-      const row = i * h / stories;
-      shape(c, 'rgba(43,21,30,.19)', 0,row,w,row-d*0.18,w,row-d*0.18+0.7,0,row+0.7);
-      if (i % 7 === 0) c.fillRect(w, row-d*0.18, d, 0.55);
+    // Unterschiedlich breite Fassaden und Windschatten. Der Maßstab bleibt beim Aufstieg fest.
+    const d=w*.39, bevel=d*.18;
+    c.save(); c.translate(x,y-h);
+    const tint=distant?'#9b7270':'#67454d';
+    shape(c,gradient(c,0,h,tint,'#935f5c','#b48370'),0,0,w,-bevel,w,h,0,h);
+    shape(c,gradient(c,0,h,'#ffa866','#ed9160','#ecc29f'),w,-bevel,w+d,0,w+d,h,w,h);
+    const n=Math.max(8,Math.round(h/(w*.067)));
+    const rnd=P.rng(n+15);
+    for(let i=0;i<n;i++) {
+      const row=i*h/n,weight=h/n*.5*rnd();
+      c.fillStyle=rnd()>.41?'#2a19263a':'#ffc99f40';
+      c.beginPath(); c.moveTo(0,row); c.lineTo(w,row-bevel);
+      c.lineTo(w,row-bevel+weight); c.lineTo(0,row+weight); c.fill();
+      if(i%11===0) {
+        c.fillStyle='#ffdcac5c'; c.fillRect(w,row-bevel,d,.7);
+      }
+      if(rnd()>.84) {
+        c.fillStyle='#fff0bb8f'; c.fillRect(rnd()*.74*w,row,1+w*.11,.75);
+      }
     }
-    for (let i = 1; i < 9; i++) c.fillRect(w * i / 9, 0, 0.52, h);
+    c.fillStyle='#28172722';
+    for(let i=1;i<13;i++)c.fillRect(i*w/13,0,.7,h);
+    if(!distant) shape(c,'#190e2960',0,h*.74,w,h*.56,w,h,0,h);
+    c.fillStyle=distant?'#ffd9b149':'#ffd9b113';c.fillRect(0,0,w+d,h);
     c.restore();
   }
+
   function shed(c, x, y, w) {
     c.save(); c.translate(x,y); c.scale(w/42,w/42);
     shape(c, '#332a32', -60,-3, -9,-1, 0,-12, 12,-4, 0,0,-42,0);
@@ -138,6 +147,29 @@
         shape(c,'#d17438',0,horizon-H*0.16,W*0.25,horizon-H*0.33,W*0.67,horizon,0,horizon);
       }
     }
+    // Alle Anker und Breiten folgen derselben Projektion wie das Flugfeld.
+    // Eine Kachel hat eine feste Breite in Metern und kann den ganzen Horizont ausfüllen.
+    function strip(layer) {
+      const img=HB.abq.images[layer.art];
+      if(!img?.width)return;
+      const p=project(layer.x,0,layer.depth);
+      const width=p.k*layer.width;
+      const height=layer.height?p.k*layer.height:width*img.height/img.width;
+      const y=horizon+(ground-horizon)*layer.base;
+      const step=width*(layer.gap||1);
+      const start=p.x-width/2;
+      c.save();
+      c.globalAlpha=layer.opacity;
+      for(let x=start+Math.floor(-start/step)*step;x<W;x+=step) {
+        if(x+width<=0)continue;
+        c.drawImage(img,x,y-height,width+(layer.gap?0:1),height+.7);
+        if(layer.foot) {
+          c.fillStyle=layer.foot;
+          c.fillRect(x,y,width+1,H);
+        }
+      }
+      c.restore();
+    }
     function architecture() {
       for(const [x,ht,span] of def.blocks) {
         const distant = ht < 150;
@@ -146,7 +178,7 @@
         monolith(c,bx,horizon+1,span*k,ht*k,distant);
       }
       const {x,k}=project(0,0,def.grove);
-      const w=def.woodWidth*k, h=w*0.08;
+      const w=def.woodWidth*k, h=w*0.044;
       for(let i=Math.floor(-x/w);x+i*w<W;i++) {
         c.drawImage(woods,x+w*i,horizon-h*0.78,w+1,h);
       }
@@ -207,6 +239,8 @@
       bank(bottom,H*.008,def.ridgePeriod*front.k*.46,gradient(c,bottom,H*.142,'#172024','#07101c'),front.x);
     }
     const layers=[[.98,far],[def.grove,architecture],[def.salt,lake],[0,plain]];
+    for (const layer of def.layers) layers.push([layer.depth,()=>strip(layer)]);
+    layers.sort((a,b)=>b[0]-a[0]);
     if (core) for (const [depth,paint] of layers) core.addPainter(depth,api=>{project=api.toScreen;paint();});
     return {
       get horizon() { return horizon; },

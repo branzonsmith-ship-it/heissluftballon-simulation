@@ -127,7 +127,7 @@
     c.restore();
   }
 
-  // Seidenbahnen über einem gemeinsamen Profil. Die Falten werden zum Äquator hin breiter.
+  let light;
   function balloon(c,x,y,s,g) {
     const age=g.phaseT, r=g.result;
     const bad=r && (['strom','river','flugzeug'].includes(r.reason) || (r.reason==='landed' && !r.soft && !r.home));
@@ -137,31 +137,34 @@
     c.save(); c.translate(x,y); c.scale(s,s);
     c.rotate(fall + bounce*E.squash*0.2);
     c.scale(1+breath+fall*0.22,1+breath*0.62-E.squash*bounce-fall);
-    const shape=new Path2D();
-    shape.moveTo(-1.72,-4.35); shape.bezierCurveTo(-3.3,-7.2,-8.4,-9.6,-8.4,-15.65);
-    shape.bezierCurveTo(-8.4,-20.4,-5.7,-24,0,-24);
-    shape.bezierCurveTo(5.7,-24,8.4,-20.4,8.4,-15.65);
-    shape.bezierCurveTo(8.4,-9.6,3.3,-7.2,1.72,-4.35); shape.closePath();
-    c.save(); c.clip(shape);
-    const silk=c.createLinearGradient(-8.6,-14,8.5,-18);
-    for(const [p,col] of [[0,'#2d1220'],[.16,'#67121d'],[.42,'#c71a0b'],[.66,'#ff4013'],[.84,'#ff7634'],[1,'#ffe19a']]) silk.addColorStop(p,col);
-    c.fillStyle=silk; c.fillRect(-10,-25,20,22);
-    for(let i=-6;i<=6;i++){
-      const u=Math.sin(i*Math.PI/12);
-      c.beginPath(); c.moveTo(u*0.3,-24); c.bezierCurveTo(u*6,-23.9,u*8.4,-20,u*8.4,-15.65);
-      c.bezierCurveTo(u*8.4,-10,u*3.3,-7,u*1.72,-4.35);
-      c.lineWidth=.21; c.strokeStyle='rgba(62,5,12,.23)'; c.stroke();
-      c.save(); c.translate(0.13,0); c.lineWidth=.105; c.strokeStyle='rgba(255,215,121,.32)'; c.stroke(); c.restore();
-    }
-    for (let j=0;j<9;j++) stroke(c,'rgba(49,16,10,.21)',.052,-10,-6-j*2,0,-5-j*2,10,-6-j*2);
-    const belly=c.createLinearGradient(0,-16,0,-4);
-    belly.addColorStop(0,'#4e010000'); belly.addColorStop(1,'#210716ca'); c.fillStyle=belly; c.fillRect(-10,-17,20,14);
+    // Der originale Midjourney-Freisteller ist an der Unterkante des Korbs registriert.
+    // Ein eigenes, maskiertes Bild für den Brenner hält das Licht innerhalb der Seide.
+    const fabric=HB.abq.images.fabric;
     const heat=Math.max(0,Math.min(1,(g.st.balloon.innerTemp-g.st.derived.outsideTemp-F.hot)/F.range));
-    const glow=c.createRadialGradient(0,-5,0,0,-6,15);
-    glow.addColorStop(0,'#ffffb3'); glow.addColorStop(.42,'#ff892c'); glow.addColorStop(1,'#ff310000');
-    c.globalCompositeOperation='screen'; c.globalAlpha=Math.min(1,heat*F.heatGlow+fire*F.bloom);
-    c.fillStyle=glow; c.fillRect(-10,-24,20,20);
-    c.restore();
+    const flare=Math.min(1,heat*F.heatGlow+fire*F.bloom);
+    if(fabric.width) {
+      if(!light) {
+        light=document.createElement('canvas');
+        light.width=fabric.width; light.height=fabric.height;
+        const lc=light.getContext('2d'), w=light.width, h=light.height;
+        lc.drawImage(fabric,0,0);
+        lc.globalCompositeOperation='source-in';
+        const grad=lc.createRadialGradient(w*.5,h*.89,0,w*.5,h*.78,w*.63);
+        grad.addColorStop(0,'#ffffbc'); grad.addColorStop(.38,'#ff9122');
+        grad.addColorStop(1,'#ff300000');
+        lc.fillStyle=grad; lc.fillRect(0,0,w,h);
+      }
+      const w=24*fabric.width/fabric.height;
+      c.save(); c.imageSmoothingQuality='high';
+      c.drawImage(fabric,-w/2,-24,w,24);
+      c.globalCompositeOperation='screen'; c.globalAlpha=flare;
+      c.drawImage(light,-w/2,-24,w,24);
+      c.restore();
+    } else {
+      ellipse(c,0,-13,9,11,'#cc3c1b');
+      stroke(c,ink,.3,0,-4,0,-1);
+      c.fillStyle=ink;c.fillRect(-1,-1.5,2,1.5);
+    }
     if(exhaust>.025){
       for(let i=-1;i<=1;i++) {
         const f=(age*F.ventFlow+(i+1)/3)%1;
@@ -170,17 +173,12 @@
       }
       c.globalAlpha=1;
     }
-    for(const i of [-1,1]) stroke(c,ink,.12, i*1.75,-4.5,i*0.95,-1);
-    stroke(c,'#30121b',.58,-1.7,-4.5,1.7,-4.5);
     if(fire>.02){
       const flame=fire*F.flame*(1+F.flutter*Math.cos(age*F.flicker));
       ellipse(c,0,-2.1-flame/2,.67,flame/2,'#ffaf29');
       ellipse(c,0,-2.1-flame/3,.35,flame/3,'#ffffda');
     }
-    c.fillStyle=ink; c.fillRect(-1.15,-1.46,2.3,1.46);
-    c.fillStyle='#aa6134'; c.fillRect(.38,-1.36,.74,1.17);
-    ellipse(c,-.38,-1.88,.37,.52,ink);
-    for(let i=0;i<g.sandbags;i++)ellipse(c,-1.1+i*.83,-.63,.24,.43,'#e1a15e');
+    for(let i=0;i<g.sandbags;i++)ellipse(c,-.85+i*.84,-.63,.24,.43,'#e1a15e');
     if(g.key)key(c,0,1.25,.25);
     c.restore();
   }
@@ -298,13 +296,6 @@
   }
 
   function objects(c,g,W,H){
-    const bd=g.birds;
-    for(let i=0;i<bd.n;i++){
-      const x=sx(bd.x+(i-bd.n/2)*5+Math.sin(i*7.3)*bd.scatter*40,1,W);
-      const y=sy(bd.alt-Math.abs(i-bd.n/2)*2.2+Math.cos(i*3.1)*bd.scatter*30,1,H);
-      const f=Math.sin(g.phaseT*A.wingRate+i)*1.7;
-      stroke(c,ink,.9,x-3,y-f,x,y,x+3,y-f);
-    }
     if(g.plane.wait<=0) {
       const p=g.plane;
       c.save();c.translate(sx(p.x,1,W),sy(p.alt,1,H));c.scale(p.dir*cam.ppm,cam.ppm);

@@ -10,13 +10,14 @@ html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, src) => {
   const code = fs.readFileSync(path.join(dir, src), 'utf8');
   return `<script>/* ${src} */\n${code.replace(/<\/script>/g, '<\\/script>')}\n</script>`;
 });
-html = html.replace('<script type="module" src="game/modules.mjs"></script>', '<script>globalThis.HB_ROOT = "./";</script>\n  <script type="module" src="game/modules.mjs"></script>');
+html = html.replace('</head>', '<script>globalThis.HB_ROOT = "./";</script></head>');
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'index.html'), html);
 fs.mkdirSync(path.join(out, 'game'), { recursive: true });
 fs.copyFileSync(path.join(dir, 'game', 'modules.mjs'), path.join(out, 'game', 'modules.mjs'));
 for (const f of ['wind/index.js', 'wind/profiles/albuquerque.json', 'parallax/index.js', 'parallax/geometry.js']) copy(f);
 fs.copyFileSync(path.join(dir, 'game/ridge.webp'), path.join(out, 'game/ridge.webp'));
+for (const file of require('./plates.cjs')) copy(file);
 const files = [];
 (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); e.isDirectory() ? walk(f) : files.push(path.relative(out, f)); } })(out);
 console.log(JSON.stringify(files));

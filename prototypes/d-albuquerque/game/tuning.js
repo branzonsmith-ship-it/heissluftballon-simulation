@@ -38,15 +38,14 @@
       score: { objective: 100, marker: 40, landing: 25, soft: 20, bag: 5 },
     },
     world: {
-      flock: 9, scatterEnd: 0.05, scatterX: 30, scatterY: 25,
       pilotTop: 900, pilotBase: 3, trackStep: 1, windBlend: 20, aircraftWait: 25, aircraftSpeed: 9,
-      birdX: 300, birdAlt: 70, birdSpeed: -3, aircraftSpread: 40, aircraftJitter: 0.3,
+      aircraftSpread: 40, aircraftJitter: 0.3,
       aircraftHit: 16, cableMargin: 6, envelope: 24, bagTerminal: 25, bagDrag: 0.2, bagSpin: 4,
     },
     forecast: { seconds: 2.8, points: 11, step: 0.125, refresh: 0.066, width: 1.35, minLength: 10, opacity: 0.78 },
     feel: {
       tap: 0.08, bloom: 0.85, expand: 0.018, contract: 0.016, attack: 23, decay: 5.6, pulse: 13,
-      breath: 0.15, heatGlow: 0.55, bagPulse: 0.58, flame: 7.7, flicker: 31, flutter: 0.16, hot: 42, range: 40,
+      breath: 0.15, heatGlow: 0.24, bagPulse: 0.58, flame: 7.7, flicker: 31, flutter: 0.16, hot: 42, range: 40,
       plume: 22, ventFlow: 3.2, bagSize: 8, trimBrightness: 0.52,
     },
     replay: {
@@ -83,7 +82,6 @@
         miss: [[203,144,.29,'sine',.06]],
         key: [0,.34].flatMap(d=>[[392,386,.18,'triangle',.13,d],[493,486,.18,'triangle',.082,d]]),
         zap: [[130,58,.41,'sawtooth',.09]], crash: [[140,80,.5,'triangle',.12]],
-        birds: [[2280,3200,.09,'sine',.052],[2700,2200,.1,'sine',.04,.11]],
         win: [[110,110,5.4,'sine',.11],[164.81,164.81,6.5,'sine',.078,.17],[246.94,246.94,5.6,'sine',.06,.74]],
       },
       noise: {
@@ -94,18 +92,23 @@
       },
     },
     // Tiefen im Parallaxemodul. 0 ist die Ebene der Gondel, negative Werte liegen davor.
+    plates: { fabric:'balloon', mesa:'S3-3', adobe:'S4-4', brush:'S5-1', mass:'S1-1' },
     landscape: {
+      layers: [
+        {art:'mesa', depth:.72, width:752, height:63, x:283, base:.018, opacity:.78, foot:'#352022'},
+        {art:'adobe', depth:.24, width:223, x:-105, base:-.055, gap:3.8, opacity:1},
+        {art:'brush', depth:-.41, width:452, height:47, x:67, base:2.52, opacity:.94, foot:'#141416'},
+      ],
       plateHeight: 0.79, summit: 0.265, foot: 0.964, horizon: 0.621, rise: 0.17,
       woodWidth: 680, lakePeriod: 980, ridgePeriod: 167, grassPeriod: 353,
       far: 0.82, grove: 0.67, middle: 0.43, salt: 0.25, bank: -0.44, near: -0.88,
       farScale: 0.57, grain: 0.085, reedHeight: 0.067, flat: '#f4e3bb',
-      blocks: [[-885,121,22],[-825,167,35],[-785,88,21],[-727,214,31],[-661,134,25],
-               [246,94,19],[285,161,29],[327,213,40],[392,139,28],[468,260,32],[532,148,19]],
+      blocks: [[416,92,16],[462,169,28],[526,211,38],[590,117,19],[643,276,43],[699,204,22]],
       groveSeed: 4723, trunkSeed: 78,
     },
     art: {
-      size: 1.25, minHeight: 72, maxHeight: 146, compact: 620,
-      flightHeight: 0.153, flightWidth: 0.195, heroEnd: 35, flagRate: 6, wingRate: 10,
+      size: 1.25, minHeight: 82, maxHeight: 146, compact: 620,
+      flightHeight: 0.175, flightWidth: 0.21, heroEnd: 35, flagRate: 6,
       rim: '#fff9e7', ink: '#131b28', red: '#da4524', sky: '#326594', gold: '#ffcb5b', green: '#246352',
     },
     cue: {

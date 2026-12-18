@@ -32,7 +32,7 @@
       st:{balloon:{...b},derived:{outsideTemp:g.st.derived.outsideTemp}},
       ctl:{...g.ctl},trimming:g.trimming,sandbags:g.sandbags,key:g.key,keyAt:g.keyAt,
       marker:g.marker && {...g.marker},drops:g.drops.map(d=>({...d})),
-      plane:{...g.plane},birds:{...g.birds},tension:g.tension,
+      plane:{...g.plane},tension:g.tension,
     });
   }
 

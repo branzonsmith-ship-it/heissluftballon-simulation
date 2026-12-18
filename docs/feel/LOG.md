@@ -108,3 +108,9 @@ Der vollständige Playwright-Flug mit echtem Wind dauert 73,6 s und endet 7,2 m 
 Der nächste Versuch gehört Menschen, die den Kurs noch nicht kennen. Den ersten Start ohne Erklärung beobachten. Nach zehn Sekunden nach dem Ziel fragen. Nach zwei Flügen die Treffer und die erste bewusste Windumkehr festhalten. Beim fünften Flug Abstände und Aufsetzgeschwindigkeit vergleichen.
 
 [Vorher](12-vorher.webp) · [Nachher](12-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50359705548)
+
+## 13 · Ein Blickwinkel bis zum Aufsetzen
+
+Die Kamera hatte drei verschiedene Maßstäbe für den Start, den Tiefflug und die hohe Schicht. Beim Steigen rückten dadurch auch unbewegliche Gegenstände zusammen. Jetzt fährt die Kamera seitlich mit, hält die Brennweite bis zur Landung fest und zieht erst zum Schluss zurück. Böschung und Wald haben feste Perioden in Weltmetern. Die Bergplatte benutzt dieselbe Tiefenprojektion wie die anderen Ebenen. Der Browser vergleicht den Abbildungsmaßstab nach dem Start, beim Windwechsel und am Mast.
+
+[Vorher](13-vorher.webp) · [Nachher](13-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50364371527)

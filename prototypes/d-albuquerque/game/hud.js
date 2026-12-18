@@ -93,6 +93,10 @@
     const label=!g.marker?'Abwurf':g.key?'Landung':'Schlüssel';
     c.save(); c.textAlign='center'; c.font='500 '+(small?12:14)+'px'+font;
     const light=(onScreen?py-8:Math.min(H*.68,py))<V.horizon();
+    if(onScreen && !light && py-8<V.horizon()+6) {
+      // Am Ufer liegt die Schrift auf dem hellen Sand.
+      c.translate(0,6);
+    }
     c.strokeStyle=c.fillStyle=light?white:ink; c.lineWidth=1.2;
     c.shadowColor=light?'#061531':'#ffedd2';c.shadowBlur=3;
     if(!onScreen) {
