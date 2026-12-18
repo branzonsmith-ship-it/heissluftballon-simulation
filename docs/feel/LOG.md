@@ -314,3 +314,13 @@ Zwei weitere Ausschnitte aus denselben V9-Serien. Die [einzelne Pappel](https://
 [Vier Abschnitte vom Entwurf bis zur Landung](35-flug.webp) mit vorher festgehaltenen Tastendrücken. Die Messwerte steuern keine dieser Eingaben. Nach 71,1 Spielsekunden lag der Marker 4,9 m vom Kreuz. Der Korb trieb nach dem Abwurf noch 254 m weiter, kehrte um und setzte 36,8 m von der Feldmitte mit 2,43 m/s auf. Der Entwurf hatte 52 m vorhergesagt.
 
 Der Test belegt die Spielbarkeit dieses Kurses. Ob Neulinge innerhalb von zehn Sekunden die Aufgabe erkennen und beim zweiten Versuch landen, ist offen. Als Nächstes sollen sie ohne Einweisung die beiden Spuren erklären und einen anderen Morgen versuchen.
+
+## Sechste Sichtung · Wo verliert das Bild seine Tiefe?
+
+Die [vorige Kontrollfahrt](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50390660600) bestand die Fußpunktmessung. Im direkten Vergleich von 960 × 540, 1590 × 630 und 390 × 844 bleiben fünf Probleme.
+
+1. Grundlinien stimmen, die Motive ändern trotzdem ihre Proportionen. Einige Größen hängen direkt von der Fensterbreite ab. Beim Wechsel ins Hochformat kann der alte Zoom die Vordergrundprojektion sogar umkehren.
+2. Dieselbe freigestellte Pappel wiederholt sich. Der Sand ist von Streifen eingefasst. In der Höhe werden manche Bildränder zu waagerechten Schnitten.
+3. Der Himmel wiederholt eine Wolke in drei Formaten. Eine davon liegt vor der Sonnenscheibe. Der Schwarm sitzt dicht an der Gondel und flackert hell.
+4. Eine Spur der Sonde bleibt selbst nach dem Ausblenden der Instrumente übrig. Auf dem Touchscreen fehlt ein Schalter für die freie Sicht.
+5. Die Beladung springt von Kilogramm auf Stück. Wie viel der Ballon mit Menschen und Sandsäcken tatsächlich tragen muss, bleibt unsichtbar.
