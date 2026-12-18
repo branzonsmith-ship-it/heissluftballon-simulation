@@ -218,3 +218,13 @@ Das Kreuz liegt von Anfang an im Tal. Auf schmalen Bildschirmen zeigt ein kleine
 Im Browser genügte ein Tastendruck je Hinweis. Die Verzögerung bis zum Druck war vorgegeben, auch beim Bremsen. Der Marker lag 10,4 m vom Kreuz entfernt. Nach 73,6 s mit Schlüssel und zwei übrigen Säcken setzte der Korb 6,5 m von der Startmitte mit 2,44 m/s auf. Der Browser prüfte die freiwilligen Übungen, die Wiederholung, die Touchsteuerung, den Freiflug mit Profilwechsel, eigene Geräusche und den Start der Einzeldatei ohne weitere Netzabrufe.
 
 Die 16 simulierten Rundflüge mit verschiedenen Reaktionszeiten, Zuladungen und Windmodellen trafen alle drei Ziele in 66,2 bis 77,6 s. Das sagt wenig darüber aus, ob jemand beim ersten Mal das Kreuz richtig deutet. Beim nächsten Test nach zehn Sekunden das erste Ziel zeigen lassen. Den zweiten Flug ohne Zuruf beobachten und beim fünften fragen, wann der Wind kippt und wann der Korb umkehrt.
+
+## Vierte Sichtung · Wo wartet die Mannschaft?
+
+Im [Ausgangsflug](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50373211472) stören in dieser Reihenfolge fünf Dinge.
+
+1. Turmblöcke und Radioteleskop stehen vor den stärksten Konturen der Landschaft. Der See ist kaum sichtbar.
+2. Das goldene Schlüsselsymbol verlangt eine zweite, unverständliche Aufgabe. Der gezeichnete Kombi trägt nicht zur Orientierung bei. Im Archiv liegt der eigentliche türkisfarbene Ballontransporter.
+3. Der Berg steht im Morgenlicht, die Hülle bleibt im selben Licht. Die Fahrt hat keine sichtbare Tageszeit.
+4. Über dem Fluss bewegt sich außer der Sonde kaum etwas. Die Fotomotive der Serie sind kaum als einzelne bewegliche Objekte erschlossen.
+5. Die beiden anderen Landschaften sind nur im Freiflug erreichbar. Ein gelungener Flug hat keine Fortsetzung.
