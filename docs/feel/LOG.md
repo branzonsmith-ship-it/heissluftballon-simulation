@@ -252,3 +252,11 @@ Eine inszenierte Morgendämmerung über Albuquerque. Die Stoffbahnen erhalten en
 Ein Vogel aus dem [Midjourney-Blatt](https://www.midjourney.com/jobs/f33684bf-bb67-41d2-a4b6-f87b8a17b4f8?index=3) lieferte Körper und Flügel. Der Rumpf liegt zwischen zwei Schwingen, die äußeren Federn laufen dem Schlag am Ansatz nach. Eine kleine Gruppe quert beim Aufstieg in die Rückströmung die Uferlinie. Kein Ziel und keine Kollision. Bei reduzierter Bewegung bleibt der Himmel frei.
 
 [Vorher](28-vorher.webp) · [Nachher](28-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50380836524)
+
+## 29 · Von der Box ans Meer und über die Talluft
+
+Nach dem Rundflug führt ↵ an die kalifornische Küste. Diesmal trägt der Seewind den Marker und anschließend den Ballon nach rechts. In Kappadokien ist nur die Landung gefragt. Die Strömung über der Talluft trägt den Korb über den Wagen hinaus, am Hang fließt die kalte Luft zurück. Das Flugbuch sammelt pro Ort die letzte eigene Fahrt. Die Bedingungen stammen aus den drei lokalen Modellprofilen. Der Ortswechsel ist ein Schnitt.
+
+Die Chromium-Prüfung folgte den sichtbaren Eingabehinweisen und erreichte alle drei Ziele der Reise. Flugdauer in der Reihenfolge der Etappen 73,7 / 62,2 / 83,5 Sekunden, alle drei Landungen unter 2,5 m/s. Die beiden neuen Etappen gelangen in 16 Simulationen mit verschiedener Zuladung, Reaktionszeit und Bildrate. 2.380 Projektionsprüfungen decken jetzt auch die Talhänge ab. Ein Versuch mit Erstspielern steht noch aus. Besonders wichtig bleibt, ob sie beim ersten Überfliegen des Wagens erkennen, warum sie erst dahinter sinken müssen.
+
+[Vorher](29-vorher.webp) · [Nachher](29-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50381665663)
