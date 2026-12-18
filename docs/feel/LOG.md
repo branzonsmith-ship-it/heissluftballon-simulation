@@ -53,3 +53,16 @@ Der erste Landeanflug setzte im Versuch mit 3,04 m/s auf. Selbst alle drei Säck
 Die Vorführung hat zum Landen nur ihre Zielhöhe gewechselt. Damit fehlte der Ventilstoß, den ein Tastendruck auslöst. Mit dem echten Windfeld kam der Korb bei 20 Hz um 1,25 m hinter der Wiese auf. Die Vorführung benutzt nun denselben Ventilstoß und wirft im Sinkflug einen Sack ab. Beim Wiederholungsflug landete der Korb 0,34 m vom Start entfernt. In allen 16 Kontrollläufen (zwei Windfelder, jeweils 20, 25, 30, 50, 60, 90, 120 und 144 Hz) gab es drei Treffer und eine sanfte Landung. Die beiden Bildfolgen stammen aus der lokalen Canvas-Wiedergabe mit identischem Startwert bei 20 Hz. Der verlinkte Browserlauf prüft die Vorführung zusätzlich bei 25 Hz.
 
 [Vorher](07-vorher.webp) · [Nachher](07-nachher.webp) · [Chromium-Lauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50350388459)
+
+## Endkontrolle
+
+[Letzter Browserlauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50350858980) · [Start, Steuerung und Prüfprogramme](../../prototypes/d-albuquerque/README.md) · [Stellschrauben](../../prototypes/d-albuquerque/game/tuning.js)
+
+Der Browserlauf spielt mit den echten Modulen per Tastatur, prüft die Vorführung sowie Touch-Eingaben und öffnet die eigenständige HTML-Datei bei gesperrten Folgeabrufen. Die animierten WebP-Dateien sind kurze Folgen einzelner Spielbilder ohne Ton. Die Zeitmessungen kommen aus der Spieluhr bei vorgegebenen Bildschritten, die Schnitte der Aufnahmen sind verkürzt.
+
+**Nächster Versuch mit fünf Erstspielern**
+
+- Ohne Einführung starten. Nach zehn Sekunden auf das erste Ziel zeigen lassen.
+- Zwei Versuche ohne Hilfestellung beobachten. Abwurf, Höhenwechsel, Schlüssel und Landung getrennt protokollieren.
+- Nach dem Ergebnis kurz warten. Wer drückt von sich aus auf „Nochmal“?
+- Beim fünften Flug Zielabstand, Aufsetzgeschwindigkeit und Zahl der Sandsäcke mit dem ersten erfolgreichen Flug vergleichen. Danach fragen, was beim Loslassen des Brenners passiert und womit sich der Fall sofort bremsen lässt.
