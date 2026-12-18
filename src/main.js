@@ -18,7 +18,7 @@
       state.scenario = sc;
       HB.physics.balloon.computeDerived(state);
       if (sc.update) sc.update(state, [], state.scenarioState, 0);
-      if (location.hash.slice(1) !== sc.id) history.replaceState(null, '', '#' + sc.id);
+      try { if (location.hash.slice(1) !== sc.id) history.replaceState(null, '', '#' + sc.id); } catch (e) { /* z. B. in eingebetteten Frames */ }
     },
     reset() { app.loadScenario(state.scenario.id); },
   };
