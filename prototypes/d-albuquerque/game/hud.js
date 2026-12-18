@@ -20,9 +20,9 @@
   function objectives(g) {
     const r = g.result;
     return [
-      { k: 'x', text: 'Marker aufs Kreuz', done: g.marker && g.marker.landed && g.marker.dist <= g.L.target.r, failed: g.marker && g.marker.landed && g.marker.dist > g.L.target.r, x: g.L.target.x },
-      { k: 'key', text: 'Autoschlüssel vom Pfahl', done: g.key, x: g.L.pole.x },
-      { k: 'home', text: 'Zurück auf die Wiese', done: !!(r && r.home), x: 0 },
+      { k: 'x', text: '1  Marker aufs Kreuz', done: g.marker && g.marker.landed && g.marker.dist <= g.L.target.r, failed: g.marker && g.marker.landed && g.marker.dist > g.L.target.r, x: g.L.target.x },
+      { k: 'key', text: '2  Schlüssel vom Pfahl', done: g.key, x: g.L.pole.x },
+      { k: 'home', text: '3  Zurück zum Start', done: !!(r && r.home), x: 0 },
     ];
   }
 
@@ -45,6 +45,31 @@
         ctx.font = '900 22px Georgia, serif'; ctx.fillStyle = o.done ? '#1b7f3b' : '#d7263d'; ctx.fillText(o.done ? '✓' : '✗', 236, y + 16);
       }
     });
+
+    // Windleiter: was die Pilotballone gezeigt haben, Höhe für Höhe. Im Flug die einzige Windanzeige.
+    {
+      const S = HB.abq.sim, top = 214, bot = Math.min(Hh - 100, top + 400), x0 = 14, w = 110;
+      const bandH = (bot - top) / S.BANDS;
+      slip(ctx, x0, top - 30, w, bot - top + 40, 0.006);
+      ctx.fillStyle = '#2a1f17'; ctx.font = '700 13px Georgia, serif'; ctx.textAlign = 'center';
+      ctx.fillText('Windleiter', x0 + w / 2, top - 15);
+      for (let i = 0; i < S.BANDS; i++) {
+        const y = bot - (i + 0.5) * bandH, u = g.known[i];
+        if (u == null) { ctx.fillStyle = '#b8a88f'; ctx.font = '12px Georgia, serif'; ctx.fillText('?', x0 + w / 2, y); continue; }
+        if (Math.abs(u) < 1) { ctx.fillStyle = '#6b5a4a'; ctx.font = 'italic 11px Georgia, serif'; ctx.fillText('still', x0 + w / 2, y); continue; }
+        const len = Math.min(40, 10 + Math.abs(u) * 5), d = Math.sign(u), cx = x0 + w / 2;
+        ctx.strokeStyle = ctx.fillStyle = d > 0 ? '#2e86ab' : '#d7263d'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(cx - d * len / 2, y); ctx.lineTo(cx + d * len / 2, y); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx + d * (len / 2 + 6), y); ctx.lineTo(cx + d * len / 2 - d * 2, y - 6); ctx.lineTo(cx + d * len / 2 - d * 2, y + 6); ctx.fill();
+      }
+      ctx.font = 'italic 11px Georgia, serif'; ctx.fillStyle = '#6b5a4a';
+      ctx.fillText('oben', x0 + w / 2, top - 3); ctx.fillText('Boden', x0 + w / 2, bot + 4);
+      // Du-Marke an deiner Höhe
+      const alt = g.st.balloon.altitude, yy = bot - Math.min(1, alt / (S.BAND * S.BANDS)) * (bot - top);
+      ctx.fillStyle = '#2a1f17'; ctx.beginPath(); ctx.moveTo(x0 + w + 2, yy); ctx.lineTo(x0 + w + 14, yy - 7); ctx.lineTo(x0 + w + 14, yy + 7); ctx.fill();
+      ctx.font = '700 12px Georgia, serif'; ctx.textAlign = 'left'; ctx.fillText('Du', x0 + w + 16, yy + 1);
+      ctx.textAlign = 'left';
+    }
 
     if (g.phase === 'scout') {
       // Uhr
@@ -75,13 +100,6 @@
       ctx.fillStyle = P.mix('#f6c445', '#d7263d', heat); ctx.fillRect(x - 18, y + len + 86 - 30 * heat, 36, 30 * heat);
       ctx.fillStyle = '#2a1f17'; ctx.fillText('Hitze', x, y + len + 96);
       ctx.textAlign = 'left';
-      // Vorrat
-      const bx = W - 330, byy = Hh - 120;
-      for (let i = 0; i < g.L.sandbags; i++) {
-        const on = i < g.sandbags;
-        P.cut(ctx, (c) => c.ellipse(bx + i * 26, byy, 9, 12, 0, 0, Math.PI * 2), on ? '#c9b48a' : 'rgba(0,0,0,0.08)', { border: on ? 1.5 : 0, tone: on });
-      }
-      if (!g.marker) P.cut(ctx, (c) => c.arc(bx + g.L.sandbags * 26 + 8, byy, 9, 0, Math.PI * 2), '#d7263d', { border: 1.5 });
       // Pfeil zum nächsten Ziel, wenn es außerhalb des Bildes liegt
       const next = obs.find((o) => !o.done && !o.failed);
       if (next) {

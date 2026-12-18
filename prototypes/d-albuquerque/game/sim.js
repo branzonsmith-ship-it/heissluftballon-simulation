@@ -4,7 +4,8 @@
   'use strict';
   const PH = HB.physics, A = PH.atmosphere;
   const DT = 1 / 60;             // Physik-Schritt in Spielzeit
-  const ENVELOPE_TOP = 24;       // m über Korbboden (echte Größe, für Kollisionen)
+  const ENVELOPE_TOP = 24;
+  const BAND = 25, BANDS = 14;  // Windleiter: 14 Bänder à 25 m (0–350 m)       // m über Korbboden (echte Größe, für Kollisionen)
 
   // Wind kommt aus dem Wind-Modul (game/wind.js, später das echte aus der Handoff-Datei)
   function windAt(g, x, h) { return g.wind.wind(x, h, g.simT).u; }
@@ -21,13 +22,13 @@
 
   function makeTraffic(L, r) {
     const list = [];
-    for (let i = 0; i < 16; i++) {
-      const front = i < 3;
+    for (let i = 0; i < 9; i++) {
+      const front = false; // nichts verdeckt den eigenen Ballon
       const high = r() < 0.5;
       const alt = high ? 175 + r() * 120 : 25 + r() * 75;
       list.push({
         x: L.world.x0 + r() * (L.world.x1 - L.world.x0), alt, targetAlt: alt, vy: 0,
-        z: front ? 1.25 + r() * 0.3 : 0.4 + r() * 0.45, colors: COLORS[(i * 3) % COLORS.length],
+        z: front ? 1.25 : 0.35 + r() * 0.25, colors: COLORS[(i * 3) % COLORS.length],
         pattern: i % 4, timer: 30 + r() * 90, burn: 0,
       });
     }
@@ -47,7 +48,7 @@
       L, st, r, wind: HB.abq.createWindField(L.windProfile), phase: 'scout', phaseT: 0, simT: 0, scoutLeft: L.scoutSeconds,
       ctl: { burner: false, vent: false },
       sandbags: L.sandbags, marker: null, key: false, tookOff: false, groundT: 0,
-      pibals: [], plan: [], track: [], drops: [], smoke: [], fx: [], events: [],
+      pibals: [], plan: [], known: {}, track: [], drops: [], smoke: [], fx: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
       traffic: makeTraffic(L, r),
       birds: { x: 300, alt: 70, vx: -3, n: 9, scatter: 0 },
       plane: { x: L.world.x1 + 600, alt: L.plane.alt, dir: -1, wait: 25 },
@@ -91,6 +92,8 @@
     for (const p of g.pibals) {
       if (p.alt > 900) continue;
       p.t += dt; p.alt += 4 * dt; p.x += windAt(g, p.x, p.alt) * dt;
+      const band = Math.floor(p.alt / BAND);
+      if (band < BANDS && g.known[band] == null) { g.known[band] = windAt(g, p.x, (band + 0.5) * BAND); g.events.push({ type: 'learned', band }); }
       if (p.t > 2.5) { p.t = 0; p.trail.push({ x: p.x, alt: p.alt }); }
     }
     for (const t of g.traffic) {
@@ -217,5 +220,5 @@
     }
   }
 
-  HB.abq.sim = { create, frame, releasePibal, setPlan, launch, dropSandbag, dropMarker, windAt, DT, ENVELOPE_TOP };
+  HB.abq.sim = { create, frame, releasePibal, setPlan, launch, dropSandbag, dropMarker, windAt, DT, ENVELOPE_TOP, BAND, BANDS };
 })(globalThis.HB = globalThis.HB || {});

@@ -153,7 +153,7 @@
       if ((t.z > 1) !== front) continue;
       const x = sx(t.x, t.z, W), y = sy(t.alt, t.z, H), s = cam.ppm * t.z * VIS;
       if (x < -30 * s || x > W + 30 * s) continue;
-      const fade = front ? 0 : (1 - t.z) * 0.55;
+      const fade = 0.55; // blass, damit der eigene Ballon heraussticht
       const cols = t.colors.map((c) => P.mix(c, '#f3d9bf', fade));
       drawBalloon(ctx, x, y, s, { colors: cols, pattern: t.pattern, burn: t.burn > 0.5 && Math.random() < 0.7, heat: t.burn * 0.5, flat: s < 0.9, people: true });
     }
@@ -225,7 +225,7 @@
 
   // ---------- Luftbewegung sichtbar machen ----------
   function updateSpecks(g, W, H, simDt) {
-    const want = 70;
+    const want = 34;
     const tl = V.toWorld(0, 0, W, H), br = V.toWorld(W, H, W, H);
     while (specks.length < want) specks.push({ x: tl.x + Math.random() * (br.x - tl.x), alt: br.alt + Math.random() * (tl.alt - br.alt), a: Math.random() * 6, c: Math.random() });
     for (const s of specks) {
@@ -235,13 +235,17 @@
       }
     }
   }
-  function drawSpecks(ctx, W, H) {
-    const COL = ['#ffffff', '#f6c445', '#e94f37'];
+  // Windstriche: kurze weiße Striche, die mit dem Wind ziehen. Länge und Richtung = Wind in dieser Höhe.
+  function drawSpecks(ctx, g, W, H) {
+    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineCap = 'round'; ctx.lineWidth = 2;
     for (const s of specks) {
-      const x = sx(s.x, 1, W), y = sy(s.alt, 1, H);
-      ctx.save(); ctx.translate(x, y); ctx.rotate(s.a); ctx.fillStyle = COL[Math.floor(s.c * 3)]; ctx.globalAlpha = 0.75;
-      ctx.fillRect(-2.5, -1, 5, 2); ctx.restore();
+      const u = HB.abq.sim.windAt(g, s.x, s.alt);
+      if (Math.abs(u) < 0.8) continue;
+      const x = sx(s.x, 1, W), y = sy(s.alt, 1, H), len = Math.min(40, Math.abs(u) * 6) * Math.sign(u);
+      ctx.globalAlpha = 0.35 + 0.4 * Math.abs(Math.sin(s.a * 0.5));
+      ctx.beginPath(); ctx.moveTo(x - len, y); ctx.lineTo(x, y); ctx.stroke();
     }
+    ctx.restore();
   }
 
   // ---------- Dinge in der Luft ----------
@@ -312,6 +316,36 @@
     }
   }
 
+  // ---------- Beschriftungen: jedes Ding sagt, was es ist ----------
+  function tag(ctx, x, y, text, o) {
+    o = o || {};
+    ctx.save(); ctx.font = (o.bold ? '700 ' : '') + (o.size || 13) + 'px Georgia, serif';
+    const w = ctx.measureText(text).width + 12, h = (o.size || 13) + 9, ty = y - (o.lift == null ? 18 : o.lift);
+    if (o.lift !== 0) { ctx.strokeStyle = 'rgba(42,31,23,0.6)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y - 2); ctx.lineTo(x, ty); ctx.stroke(); }
+    P.cut(ctx, (c) => c.rect(x - w / 2, ty - h, w, h), o.bg || '#fbf6ea', { border: 0, tone: false, sx: 2, sy: 2 });
+    ctx.fillStyle = o.color || '#2a1f17'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(text, x, ty - h / 2 + 0.5); ctx.restore();
+  }
+  function drawLabels(ctx, g, W, H) {
+    const L = g.L, y0 = sy(0, 1, H), on = (x) => x > -60 && x < W + 60;
+    const items = [
+      [L.target.x, '1  Kreuz: Marker hier abwerfen', !(g.marker && g.marker.landed)],
+      [L.pole.x, '2  Schlüssel: knapp drüberfahren', !g.key, L.pole.h],
+      [0, g.phase === 'scout' ? 'Start' : '3  Hier landen', true],
+      [(L.river.x0 + L.river.x1) / 2, 'Rio Grande', true],
+      [(L.lines[0].x0 + L.lines[0].x1) / 2, 'Stromleitung', true, L.lines[0].h],
+    ];
+    for (const [x, text, show, h] of items) {
+      if (!show) continue;
+      const px = sx(x, 1, W); if (!on(px)) continue;
+      tag(ctx, px, y0 - (h || 0) * cam.ppm - 4, text, { lift: 26, color: text === 'Stromleitung' ? '#d7263d' : '#2a1f17' });
+    }
+    if (g.phase === 'scout') {
+      const p = g.pibals[g.pibals.length - 1];
+      if (p && p.alt < 900) tag(ctx, sx(p.x, 1, W), sy(p.alt, 1, H) - 8, 'Pilotballon: zeigt den Wind', { lift: 14, color: '#d7263d' });
+    }
+  }
+
   // ---------- Effekte ----------
   V.burst = function (x, alt, kind, n) {
     const COL = { spark: ['#fff27a', '#ffb000', '#ffffff'], splash: ['#8fc4e8', '#ffffff', '#4f8fb8'], sand: ['#c9b48a', '#a68b5b'], confetti: ['#e94f37', '#f6c445', '#2e86ab', '#1b998b', '#6a4c93'], feather: ['#2b2b2b', '#777'] }[kind];
@@ -345,10 +379,9 @@
     drawTraffic(ctx, g, W, H, false);
     drawGround(ctx, g, W, H);
     drawSmoke(ctx, g, W, H);
-    drawLine(ctx, g.plan, W, H, { color: '#1d3557', width: 3, dash: [10, 8], alpha: g.phase === 'fly' ? 0.55 : 0.9 });
-    drawPibals(ctx, g, W, H);
-    if (g.phase !== 'scout') drawLine(ctx, g.track.concat([{ x: g.st.balloon.x, alt: g.st.balloon.altitude }]), W, H, { color: '#e94f37', width: 3, alpha: g.phase === 'done' ? 0.95 : 0.35 });
-    drawSpecks(ctx, W, H);
+    if (g.phase !== 'fly') drawPibals(ctx, g, W, H);
+    if (g.phase === 'done') drawLine(ctx, g.track.concat([{ x: g.st.balloon.x, alt: g.st.balloon.altitude }]), W, H, { color: '#e94f37', width: 3 });
+    drawSpecks(ctx, g, W, H);
     drawBirds(ctx, g, W, H);
     drawDrops(ctx, g, W, H);
     // Spielerballon
@@ -363,12 +396,13 @@
       colors: g.result && g.result.reason === 'strom' ? ['#3b3b3b', '#555'] : ['#f6c445', '#d7263d'], pattern: 2,
       burn: g.ctl.burner && g.phase === 'fly', heat, vent: g.ctl.vent && g.phase === 'fly', bags: g.sandbags, key: g.key, people: true, tilt,
     });
+    tag(ctx, sx(b.x, 1, W), by - 25 * s, 'Du', { bold: true, size: 15, lift: 12, bg: '#2a1f17', color: '#fbf6ea' });
+    drawLabels(ctx, g, W, H);
     drawPlane(ctx, g, W, H);
     drawFx(ctx, W, H);
-    drawTraffic(ctx, g, W, H, true);
-    scene.drawFront();
+        scene.drawFront();
     ctx.restore();
-    P.grain(ctx, W, H, 0.22);
+    P.grain(ctx, W, H, 0.14);
     const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
     vg.addColorStop(0, 'rgba(60,40,20,0)'); vg.addColorStop(1, 'rgba(60,40,20,0.28)');
     ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);

@@ -3,8 +3,8 @@
 Ein Level, Spielgefühl zuerst. Echte Vorlage: Morgens bei der Balloon Fiesta weht es am Boden nach Süden und
 darüber nach Norden. Wer das liest, fährt eine Schleife und landet, wo er gestartet ist.
 
-**Ablauf:** Erkunden (30 s: Pilotballon, Rauch, Fahnen, andere Ballone) → Route zeichnen → Fahren mit
-Brenner, Ventil und drei Sandsäcken → Ergebnis mit geplanter Route neben der echten Fahrt.
+**Ablauf:** Erkunden (30 s): Pilotballone steigen lassen; was sie zeigen, füllt die **Windleiter** (links), die im Flug
+die einzige Windanzeige ist → Fahren mit Brenner, Ventil und drei Sandsäcken → Ergebnis mit der gefahrenen Strecke.
 
 **Aufgaben:** Marker aufs Kreuz, Autoschlüssel vom Pfahl schnappen, zurück auf die Wiese.
 

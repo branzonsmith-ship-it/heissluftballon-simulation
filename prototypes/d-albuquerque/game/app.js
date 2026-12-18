@@ -4,7 +4,7 @@
   const S = HB.abq.sim, V = HB.abq.view, AU = HB.abq.audio, $ = (id) => document.getElementById(id);
   const cv = $('cv'), ctx = cv.getContext('2d');
   HB.abq.paper.init(ctx);
-  let W = 0, H = 0, g, keys = {}, pad = { burn: false, vent: false }, ap = null, told = {}, drawing = null, cheer = 0;
+  let W = 0, H = 0, g, keys = {}, pad = { burn: false, vent: false }, ap = null, told = {}, cheer = 0;
 
   function resize() {
     const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -61,28 +61,14 @@
   $('b-bag').addEventListener('click', () => S.dropSandbag(g));
   $('b-marker').addEventListener('click', () => S.dropMarker(g));
   $('b-pibal').addEventListener('click', () => { AU.start(); S.releasePibal(g); });
-  $('b-clear').addEventListener('click', () => S.setPlan(g, []));
   $('b-go').addEventListener('click', () => { AU.start(); S.launch(g); });
-
-  // Route zeichnen
-  cv.addEventListener('pointerdown', (e) => {
-    AU.start();
-    if (g.phase !== 'scout') return;
-    const w = V.toWorld(e.clientX, e.clientY, W, H);
-    drawing = [{ x: 0, alt: 0 }, w]; S.setPlan(g, drawing); cv.setPointerCapture(e.pointerId);
-  });
-  cv.addEventListener('pointermove', (e) => {
-    if (!drawing || g.phase !== 'scout') return;
-    const w = V.toWorld(e.clientX, e.clientY, W, H), last = drawing[drawing.length - 1];
-    if (Math.hypot(w.x - last.x, w.alt - last.alt) * V.cam().ppm > 6) { drawing.push(w); S.setPlan(g, drawing); }
-  });
-  cv.addEventListener('pointerup', () => { if (drawing && drawing.length > 2) once('plan', 'Deine Route ist gespeichert. Im Flug siehst du sie gestrichelt – und weniger vom Rest.', 5); drawing = null; });
 
   // ---------- Ereignisse ----------
   function handle(e) {
     const b = g.st.balloon, L = g.L;
     switch (e.type) {
-      case 'pibal': AU.blip('pibal'); once('pibal', 'Der Pilotballon steigt gleichmäßig. Wohin er treibt, zeigt dir den Wind in jeder Höhe.', 6); break;
+      case 'pibal': AU.blip('pibal'); once('pibal', 'Der Pilotballon steigt gleichmäßig und treibt mit dem Wind. Schau links: Die Windleiter füllt sich.', 6); break;
+      case 'learned': break;
       case 'launch':
         AU.blip('launch'); $('scout').hidden = true; $('pad').hidden = false; $('help').hidden = false; break;
       case 'liftoff': once('liftoff', 'Abgehoben. Spürst du den Wind? Nein – du treibst mit ihm. Die Flocken neben dir stehen still.', 6); break;
@@ -132,7 +118,7 @@
       ${row('Autoschlüssel', r.key, r.key ? 'geschnappt' : 'verpasst')}
       ${row('Zurück auf der Wiese', r.home, r.home ? (r.soft ? 'sanft' : 'holprig') : '')}
       <div class="lesson">${LESSONS[r.reason](r)}</div>
-      <div class="legend"><span style="color:#1d3557">- - - deine geplante Route</span> &nbsp; <span style="color:#e94f37">—— deine Fahrt</span></div>
+      <div class="legend"><span style="color:#e94f37">—— deine Fahrt</span></div>
       <button id="b-again" class="light">Nochmal <kbd>R</kbd></button> <button id="b-demo">Vorführung ansehen</button>`;
     el.hidden = false; $('pad').hidden = true; $('help').hidden = true;
     $('b-again').onclick = () => newGame(false); $('b-demo').onclick = () => newGame(true);
@@ -164,6 +150,8 @@
     const planeNear = g.plane.wait > 0 ? 0 : Math.max(0, 1 - Math.abs(g.plane.x - b.x) / 500);
     AU.loops(g.ctl.burner, g.ctl.vent, planeNear);
 
+    $('b-bag').textContent = 'Sandsack ×' + g.sandbags; $('b-bag').disabled = g.sandbags === 0;
+    $('b-marker').disabled = !!g.marker;
     capT -= dt; if (capT <= 0) $('caption').style.opacity = 0;
     headT -= dt; if (headT <= 0) $('headline').style.opacity = 0;
 

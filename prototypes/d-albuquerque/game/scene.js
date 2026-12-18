@@ -27,7 +27,7 @@
         .map(([x, y]) => [x, L.base + y + L.peak * Math.exp(-Math.pow((x - L.peakX) / L.peakW, 2))]);
       if (L.shape === 'mesas') { o.items = []; for (let x = -2000; x < 2000; x += 260 + r() * 300) o.items.push({ x, w: 120 + r() * 240, h: 30 + r() * 45 }); }
       if (L.shape === 'town') { o.items = []; for (let x = -1800; x < 1800; x += 18 + r() * 30) o.items.push({ x, w: 14 + r() * 22, h: 8 + r() * 22 }); }
-      if (L.shape === 'clouds') { o.items = []; for (let i = 0; i < 9; i++) o.items.push({ x: -2400 + r() * 4800, alt: 600 + r() * 900, w: 120 + r() * 220, seed: r() * 1e6 }); }
+      if (L.shape === 'clouds') { o.items = []; for (let i = 0; i < 4; i++) o.items.push({ x: -2400 + r() * 4800, alt: 900 + r() * 700, w: 120 + r() * 220, seed: r() * 1e6 }); }
       if (L.shape === 'trees') {
         o.items = [];
         for (let x = L.x0; x < L.x1; x += 22 + r() * 50) {
@@ -45,7 +45,7 @@
         const g = ctx.createLinearGradient(0, 0, 0, h);
         L.colors.forEach((c, i) => g.addColorStop(i / (L.colors.length - 1), c));
         ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = P.tone(); ctx.globalAlpha = 0.5; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1;
+        ctx.fillStyle = P.tone(); ctx.globalAlpha = 0.2; ctx.fillRect(0, 0, w, h); ctx.globalAlpha = 1;
       } else if (L.shape === 'sun') {
         P.cut(ctx, (c) => c.arc(sx(L.x, p), sy(L.h, p), L.r, 0, Math.PI * 2), L.color, { border: 3 });
       } else if (L.shape === 'clouds') {

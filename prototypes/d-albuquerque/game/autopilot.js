@@ -6,7 +6,11 @@
 
   function control(ap, g) {
     const L = g.L, b = g.st.balloon, S = HB.abq.sim;
-    if (g.phase === 'scout') { S.launch(g); return; }
+    if (g.phase === 'scout') { // erst erkunden: Pilotballon steigen lassen, bis die Windleiter voll ist
+      if (!g.pibals.length) S.releasePibal(g);
+      if (Object.keys(g.known).length >= S.BANDS) S.launch(g);
+      return;
+    }
     if (g.phase !== 'fly') return;
     if (ap.stage === 'marker') {
       ap.target = 55;
