@@ -1,46 +1,63 @@
-# Albuquerque · Die Box
+# Prototyp D · Albuquerque
 
-Wirf den Marker aufs rote Kreuz. Hol den Schlüssel vom Mast. Lande auf der grünen Startwiese. Der Ballon hat kein Seitenruder. Unten zieht er nach links, weiter oben nach rechts.
+Der Wind trägt den Korb am Boden nach links, in der Höhe nach rechts. Wirf den Marker aufs rote Kreuz, hol den Schlüssel vom Mast und lande wieder zwischen den Windsäcken am Start.
 
-![Wurf aufs Kreuz, Rückfahrt im oberen Wind und Landung in Albuquerque](../../docs/feel/04-nachher.webp)
+![Sonde und erster Heizstoß](../../docs/feel/12-nachher.webp)
 
-[Flugbuch mit Aufnahmen vor und nach jedem Umbau](../../docs/feel/LOG.md)
+[Versuche und Aufnahmen vor und nach jedem Umbau](../../docs/feel/LOG.md)
 
 ## Spielen
 
-Die vollständige Fassung lädt das Albuquerque-Windfeld und die Papierkulisse. Dafür im Hauptverzeichnis `python3 -m http.server 8765 --bind 127.0.0.1` starten und [den Prototyp öffnen](http://127.0.0.1:8765/prototypes/d-albuquerque/).
+Die Datei **d-albuquerque.html** im Browser öffnen und ↑ drücken. Wenn du sie aus dem Repository erzeugen möchtest, reicht im Hauptverzeichnis dieser Befehl.
 
-- Für eine eigenständige Fassung `node prototypes/d-albuquerque/tools/bundle.js` aufrufen. Die erzeugte `dist/d-albuquerque.html` enthält Wind, Parallaxe und Bildplatten. Sie lässt sich ohne Server weitergeben.
-- Ein Doppelklick auf die unverpackte `index.html` funktioniert mit vereinfachter Kulisse und Schichtwind. Die Ballonphysik bleibt dieselbe.
-- `node prototypes/d-albuquerque/tools/site.js` legt die vollständige Fassung als Website in `dist/site/` ab.
+```sh
+node prototypes/d-albuquerque/tools/bundle.js
+```
 
-| Eingabe | Wirkung |
+Die Datei liegt danach in `prototypes/d-albuquerque/dist/`. Sie enthält das Windfeld, die Parallaxe und den Berg. Für den Flug sind weder ein Server noch weitere Dateien nötig.
+
+Für die Entwicklung im Hauptverzeichnis `python3 -m http.server 8765 --bind 127.0.0.1` starten und [den Prototyp öffnen](http://127.0.0.1:8765/prototypes/d-albuquerque/). Ein Doppelklick auf die **unverpackte** `index.html` verwendet eine lokale Projektion und vereinfachten Schichtwind. Die Ballonphysik bleibt dieselbe. `node prototypes/d-albuquerque/tools/site.js` erzeugt die Website in `dist/site/`.
+
+## Eingaben
+
+| Taste | Wirkung |
 | --- | --- |
-| P | Weiteren Pilotballon starten. Der erste steigt nach einem kurzen Moment von selbst auf. |
-| Leertaste oder ↑ | Abheben, danach heizen. Halten verlängert den Stoß. |
+| P | Weitere Windsonde starten. Die erste steigt nach einem kurzen Moment von selbst auf. |
+| ↑ oder Leertaste | Abheben, danach heizen. Halten verlängert den Stoß. |
 | ↓ oder V | Oben heiße Luft ablassen. |
-| M | Einmalig den Marker werfen. Der kleine Ring zeigt dessen voraussichtlichen Aufschlag. |
-| S | Einen von drei Sandsäcken abwerfen. Die Masse sinkt sofort. |
-| T vor dem Start | Höhenhilfe ein- oder ausschalten. |
+| M | Einmalig den Marker werfen. Der Ring zeigt den berechneten Aufschlag. |
+| S | Einen von drei Sandsäcken abwerfen. Die Masse sinkt sofort um 15 kg. |
+| T vor dem Start | Zwischen Höhenhilfe und Handflug wechseln. |
+| I | Temperatur der Innenluft, Wind, Steigrate und ggf. Sollhöhe einblenden. |
+| H | Instrumente und Bedienung ausblenden oder wieder anzeigen. |
+| Q | Ton ein- oder ausschalten. |
 | R | Sofort von vorn. Nach der Landung geht auch die Leertaste. |
 | A | Vorführung starten. |
+| L nach der Landung | Eigene Fahrt wiederholen. Nochmals L oder Esc beendet die Wiedergabe. |
+| Leertaste während der Wiederholung | Anhalten oder fortsetzen. |
+| ← und → während der Wiederholung | Zum vorherigen oder nächsten Ereignis springen. |
 
-Die Schaltflächen reagieren auch auf Berührung. Die **Höhenhilfe** ist anfangs an. Der erste Heizstoß führt in die untere Windschicht. Ein weiterer Druck wählt die obere, einmal Ventil wählt den Anflug, ein zweites Mal die Landung. Ein goldener Keil links an der Windleiter zeigt die gewählte Höhe. Die Hilfe sieht weder Kreuz noch Mast noch Wiese. Sie regelt über Brenner und Ventil. Zeitpunkt, Marker und Ballast liegen beim Spieler. Im Handflug wirken die Tasten nach dem Start direkt, solange man sie hält.
+Die Schaltflächen reagieren auch auf Berührung. Die **Höhenhilfe** ist anfangs an. Der erste Heizstoß führt in die untere Windschicht. Ein weiterer Druck wählt die obere, einmal Ventil wählt den Anflug, ein zweites Mal die Landung. Der goldene Zeiger an der Skala zeigt die gewählte Höhe. Die Hilfe sieht weder Kreuz noch Mast noch Startfeld. Sie regelt mit Brenner und Ventil. Zeitpunkt, Marker und Ballast liegen beim Spieler.
 
-Der Pfeil neben dem Korb zeigt die Luftströmung. Die Nadel über der Hülle zeigt Steigen und Sinken. Die gepunktete Linie schätzt, wo der Korb in 2,8 Sekunden wäre, wenn beide Ventile geschlossen blieben. Die Höhenhilfe kann den weiteren Flug verändern. Die schwarzen und farbigen Pfeile können für kurze Zeit in andere Richtungen weisen als die Flugbahn.
+## Was man am Flug ablesen kann
 
-Im Flugbuch zählt jedes erfüllte Ziel 100 Punkte. Hinzu kommen maximal 40 für den präzisen Wurf, 25 für die Nähe zur Startmitte, 20 für sanftes Aufsetzen auf der Wiese und bei drei Treffern 5 pro übrigem Sandsack. Bestwerte werden je Steuerungsart lokal gespeichert. Die Vorführung zählt nicht.
+- Die Skala wächst mit den Messungen der Sonde. Der Pfeil am Korb zeigt den örtlichen Wind, die Nadel über der Hülle die Steigrate. Bei einer Umkehr kann der Korb noch in die alte Richtung fahren.
+- Die gepunktete Linie schätzt, wo der Korb in 2,8 Sekunden bei geschlossenem Brenner und Ventil wäre. Die Höhenhilfe kann den weiteren Flug verändern. Die Temperatur steigt zuerst, die Geschwindigkeit folgt.
+- Ein abgeworfener Sack verringert die Gewichtskraft unmittelbar. Die Geschwindigkeit bleibt im Moment des Abwurfs stetig. Den Unterschied sieht man am Verlauf der Vorschau und an der Aufsetzgeschwindigkeit.
+- Die Auswertung nennt Abstände und Aufsetzgeschwindigkeit. Es gibt keine Zeitwertung. Beim Rückzoom erscheint die gesamte Spur. Die Wiederholung zeigt die letzte Fahrt viermal schneller und bleibt bis zum Neustart im Arbeitsspeicher.
 
 ## Aufbau
 
 | Datei | Aufgabe |
 | --- | --- |
 | `game/tuning.js` | Zeitfaktor (8,5), Start, Kurs, Höhenhilfe, Kamera, Prognose, Ton, Effekte, Bewertung und Bildgestaltung |
-| `game/level.js` | Ballon, Atmosphäre, Ersatzwind und Ersatzkulisse |
-| `game/modules.mjs` | Bindet `wind/`, `parallax/` und Bildplatten aus `sandbox/` an. Die Schnittstellen bleiben `createWindField(profile).wind(x,h,t)` und `createScene(canvas,sceneJSON)`. |
+| `game/level.js` | Ballon, Atmosphäre und Ersatzwind |
+| `game/modules.mjs` | Bindet `wind/` und `parallax/` über `createWindField(profile).wind(x,h,t)` und `createScene(canvas,sceneJSON)` an. |
 | `game/sim.js` | Ziele, Ereignisse und Vorschau. Die Physik stammt aus `src/physics/`. Für die Vorhersage wird eine Kopie des Ballons weitergerechnet. |
 | `game/trim.js`, `game/autopilot.js` | Höhenhaltung und davon getrennte Vorführung |
-| `game/paper.js`, `game/view.js`, `game/hud.js` | Papierschnitt, Kamera, Flugspur, Windleiter und Stempel |
+| `game/scene.js`, `game/paper.js` | Projektion der Ebenen, Bäume, Architektur, Schatten und Texturen. Der ferne Bergrücken in `game/ridge.webp` ist ein generiertes Motiv nach den Bildreferenzen, keine topografische Aufnahme. |
+| `game/view.js`, `game/hud.js` | Kamera, Ballon, Kombi, Flugspur, Windleiter und Messwerte |
+| `game/replay.js` | Zeitlich abgetastete Flugzustände und Sprungmarken. Beim Sichten bleibt die Simulation stehen. |
 | `game/audio.js`, `game/app.js` | Web Audio, Eingaben, Hinweise und Spielschleife |
 
 ## Prüfen
@@ -53,6 +70,6 @@ node prototypes/d-albuquerque/test/realwind.test.mjs
 node prototypes/d-albuquerque/test/feel.test.mjs
 ```
 
-Der letzte Test prüft die Trägheit, die sofortige Massenänderung, die beiden Vorhersagen und zwölf komplette Flüge mit und ohne Sandsack im Anflug. Die Reaktionszeiten sind vorgegeben. Ein Test mit Erstspielern steht aus.
+Der letzte Test prüft die Trägheit, die sofortige Massenänderung, die beiden Vorhersagen, die Wiederholung und zwölf komplette Flüge mit und ohne Sandsack im Anflug. Die Reaktionszeiten sind vorgegeben. Ein Test mit Erstspielern steht aus.
 
-Für die Browserprüfung den lokalen Server starten und mit installiertem Playwright samt Chromium `node prototypes/d-albuquerque/tools/feel.cjs` aufrufen. Optional gibt `CHROME` den Pfad zum Browser an. Die Aufnahmen liegen in `dist/feel/`. Der Test treibt die Spieluhr schrittweise voran, tastet die hervorgehobenen Tasten ab und prüft zusätzlich Neustart, Touch-Eingaben und die Einzeldatei. Das Spiel selbst braucht kein npm-Paket.
+Für die Browserprüfung den lokalen Server starten und mit installiertem Playwright samt Chromium `node prototypes/d-albuquerque/tools/feel.cjs` aufrufen. Optional gibt `CHROME` den Pfad zum Browser an. Aufnahmen und Tonprobe liegen in `dist/feel/`. Der Test treibt die Spieluhr schrittweise voran, tastet die hervorgehobenen Tasten ab und prüft zusätzlich Neustart, Touch-Eingaben, Wiederholung und die Einzeldatei. Das Spiel selbst braucht kein npm-Paket.

@@ -98,3 +98,13 @@ Der Rückzoom endet auf der vollständigen Flugspur. L zeichnet sie im selben Bi
 Die zwölf Eingabeflüge testen zusätzlich, dass die Aufzeichnung Zeitpunkt und Zustand des Abwurfs festhält, dass ein Sprung vor und zurück denselben Messpunkt findet und dass das Ergebnis erhalten bleibt. Der Browser prüft Start per Berührung, Pause, Sprünge, Rückkehr und Abbruch.
 
 [Vorher](11-vorher.webp) · [Nachher](11-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50359117525)
+
+## 12 · Die Sonde bleibt im Bild
+
+Beim Abheben verschwand die Sonde, obwohl sie noch Messwerte lieferte. Nun wächst die Skala während des Aufstiegs, die Spur verblasst erst oberhalb der letzten Schicht. Über hellem Salz wechselt der Windpfeil die Farbe. Die Wiederholung zeigt die beiden Bewegungsrichtungen am Korb. Die Auswertung nennt jetzt auch die Aufsetzgeschwindigkeit.
+
+Der vollständige Playwright-Flug mit echtem Wind dauert 73,6 s und endet 7,2 m von der Startmitte mit 2,43 m/s. Alle zwölf programmierten Eingabeflüge treffen die drei Ziele in 66,2 bis 77,6 s. Im paarweisen Vergleich dämpft ein rechtzeitiger Sandsack das Aufsetzen jeweils um rund 0,1 m/s. Die achtsekündige Tonprobe aus dem Web-Audio-Graphen enthält Brenner, Schwebung, Abwurf, Autohupe und Ventil. Kein Übersteuern in dieser Probe.
+
+Der nächste Versuch gehört Menschen, die den Kurs noch nicht kennen. Den ersten Start ohne Erklärung beobachten. Nach zehn Sekunden nach dem Ziel fragen. Nach zwei Flügen die Treffer und die erste bewusste Windumkehr festhalten. Beim fünften Flug Abstände und Aufsetzgeschwindigkeit vergleichen.
+
+[Vorher](12-vorher.webp) · [Nachher](12-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50359705548)
