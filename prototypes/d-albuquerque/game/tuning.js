@@ -36,7 +36,7 @@
       sandbags: 3, sandbagKg: 15, trialTurn: 54, trialLand: 88, trialBrake: 0.95,
       marker: { terminal: 7, air: 0.8, drift: 1.5, predictionStep: 0.1, sight: 150, every: 0.055 },
     },
-    start: { probeDelay: 0.45, probes: 3, probeSpeed: 7, trailStep: 1.5, trailOpacity: 0.78, trailFade: 1.15, impulse: 1.23, preheatGap: 3 },
+    start: { probeDelay: 0.45, probes: 3, probeSpeed: 7, probeLife: 185, trailStep: 1.5, trailOpacity: 0.78, trailFade: 1.15, impulse: 1.23, preheatGap: 3 },
     survey: {
       hold:5.8, appear:.22, fade:1.2, spread:.92, step:136, minWidth:100, stagger:.618, stride:2, margin:74,
       stroke:1.1, baseLength:7, length:4.7, maxLength:49, head:3.3, point:1.5, opacity:.57,

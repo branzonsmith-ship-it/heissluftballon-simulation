@@ -57,6 +57,15 @@
         'Wind    '+(u<0?'← ':'→ ')+decimal(Math.abs(u))+' m/s',
         'Vertikal    '+(b.vy>0?'+':'')+decimal(b.vy)+' m/s'];
       if(trim && g.phase==='fly') rows.push('Soll    '+Math.max(0,trim.target)+' m');
+      if(g.phase==='scout' && g.latest) {
+        const {from,to,dx,dt,u}=g.latest;
+        rows.length=0;
+        rows.push('Sonde    '+from+'–'+to+' m',
+          'Drift    '+(dx>0?'+':'')+decimal(dx)+' m in '+decimal(dt)+' s',
+          'Mittelwind    '+(u<0?'← ':u>0?'→ ':'')+decimal(Math.abs(u))+' m/s');
+        const turn=S.reversal(g);
+        if(turn)rows.push('Gegenwind ab Schicht '+turn.above.from+'–'+turn.above.to+' m');
+      }
       const start = y - h - rows.length * 17;
       const atRight = start < 64;
       if (atRight) c.textAlign = 'right';

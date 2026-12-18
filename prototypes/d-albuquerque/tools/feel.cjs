@@ -70,6 +70,10 @@ fs.mkdirSync(out, { recursive: true });
     await snap('probe');
     await advance(1950);
     await snap('pilot');
+    await k.press('i'); await advance(40); await snap('drift');
+    if(!await page.evaluate(()=>flight.latest && flight.latest.to<=flight.pibals[0].alt &&
+        flight.observations.every(a=>a.u===a.dx/a.dt) && !!HB.abq.sim.reversal(flight)))throw Error('Driftmessung');
+    await k.press('i');
     await k.press('g'); await advance(120); await snap('load');
     if(!await page.evaluate(()=>flight.sandbags===1 && flight.st.params.emptyMass===flight.L.emptyMass+flight.L.sandbagKg && flight.pibals.length>0))throw Error('Zuladung');
     await k.press('g'); await k.press('g');

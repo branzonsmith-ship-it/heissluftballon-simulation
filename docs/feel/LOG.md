@@ -194,3 +194,9 @@ Die Reihenhaussiedlung und der frei schwebende Schuppen entfallen. Jedes Gebäud
 Zwei neue Midjourney-V9-Serien mit den vorhandenen Stilreferenzen. Die dritte Aufnahme von [bf8a6bed](https://www.midjourney.com/jobs/bf8a6bed-bde0-4f1b-93da-8eebed16c83d?index=2) liefert einen einzelnen Parabolspiegel als Wegmarke. Er ist eine freie Anspielung auf New Mexico. Die erste Aufnahme von [79e183ee](https://www.midjourney.com/jobs/79e183ee-bb43-4dcd-9e6e-ab24b8caa010?index=0) liefert die fernen Wolken. Der Lichteinfall kommt von links, die Schlagschatten von Korb, Bäumen, Türmen und Messwagen laufen nach rechts.
 
 [Vorher](21-vorher.webp) · [Nachher](21-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50371448760)
+
+## 22 · Zwanzig Stoffbahnen und ein Pendel
+
+Eine räumliche Hülle mit Tiefenpuffer ersetzt die flache Textur. Ihr Grundvolumen von 2.800 m³ wird aus den Querschnitten berechnet, die Nähte, die Erwärmung und der Lichteinfall werden an der Oberfläche sichtbar. Die Aufhängung reagiert als gedämpftes Pendel auf die horizontale Beschleunigung. Die Bewegung ist auch in der Wiederholung zu sehen. Sie greift nicht in die gemeinsame Flugphysik ein. Test für drei Volumina und fünf Blickwinkel.
+
+[Vorher](22-vorher.webp) · [Nachher](22-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50372387182)

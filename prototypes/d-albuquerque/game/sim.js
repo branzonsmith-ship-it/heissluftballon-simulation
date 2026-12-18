@@ -29,7 +29,7 @@
       L, st, r, wind: HB.abq.createWindField(L.windProfile), phase: 'scout', phaseT: 0, simT: 0,
       ctl: { burner: false, vent: false },
       preparedTemp: st.balloon.innerTemp, capacity: L.sandbags, sandbags: L.sandbags, marker: null, key: false, tookOff: false, groundT: 0,
-      pibals: [], known: {}, track: [], drops: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
+      pibals: [], known: {}, observations: [], track: [], drops: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
       plane: { x: L.world.x1 + 600, alt: L.plane.alt, dir: -1, wait: D.aircraftWait },
       swing: {angle:0,velocity:0},
       result: null, tension: 0, trackT: 0,
@@ -52,7 +52,8 @@
   }
   function releasePibal(g) {
     if (g.phase !== 'scout' || g.pibals.length >= T.start.probes) return false;
-    g.pibals.push({ x: 0, alt: D.pilotBase, trail: [{ x: 0, alt: D.pilotBase }], t: 0 });
+    g.pibals.push({id:g.pibals.length+1, band:Math.floor(D.pilotBase/BAND), age:0, t0:0, x0:0, z0:D.pilotBase,
+      x: 0, alt: D.pilotBase, trail: [{ x: 0, alt: D.pilotBase }], t: 0 });
     g.events.push({ type: 'pibal' });
     return true;
   }
@@ -82,14 +83,53 @@
   }
 
   // ---------- Welt (läuft in allen Phasen) ----------
-  function stepWorld(g, dt) {
-    for (const p of g.pibals) {
-      if (p.alt > D.pilotTop) continue;
-      p.t += dt; p.alt += T.start.probeSpeed * dt; p.x += windAt(g, p.x, p.alt) * dt;
-      const band = Math.floor(p.alt / BAND);
-      if (band < BANDS && g.known[band] == null) { g.known[band] = windAt(g, p.x, (band + 0.5) * BAND); g.events.push({ type: 'learned', band }); }
-      if (p.t > T.start.trailStep) { p.t = 0; p.trail.push({ x: p.x, alt: p.alt }); }
+  // Ein Pilotballon folgt der Luft. Der Aufstieg relativ zur Luft ist vorgegeben,
+  // dazu kommt die örtliche Vertikalströmung. Erst ein vollständig durchflogener
+  // Abschnitt liefert aus zwei Ortsbestimmungen einen Mittelwind (Δx/Δt).
+  function sound(g,p,dt) {
+    if(p.alt>=D.pilotTop || p.age>=T.start.probeLife || p.alt<=0)return;
+    let left=dt;
+    while(left>0) {
+      const flow=g.wind.wind(p.x,p.alt,g.simT);
+      const climb=T.start.probeSpeed+(flow.w||0);
+      const top=(p.band+1)*BAND;
+      const toTop=climb>0?(top-p.alt)/climb:Infinity;
+      const crossed=toTop<=left;
+      const h=crossed?toTop:left;
+      const u=g.wind.wind(p.x+flow.u*h/2,p.alt+climb*h/2,g.simT).u;
+      p.x+=u*h;
+      p.alt=crossed?top:p.alt+climb*h;
+      p.t+=h; p.age+=h;
+      left-=h;
+      if(crossed) {
+        if(p.band<BANDS) {
+          const dx=p.x-p.x0, elapsed=p.age-p.t0;
+          const obs={from:p.z0,to:top,dx,dt:elapsed,u:dx/elapsed,probe:p.id};
+          g.known[p.band]=obs.u;
+          g.observations[p.band]=g.latest=obs;
+          g.events.push({type:'learned',band:p.band});
+        }
+        p.band++; p.z0=top; p.x0=p.x; p.t0=p.age;
+      }
     }
+    if(p.t>=T.start.trailStep) {
+      p.t%=T.start.trailStep;
+      p.trail.push({x:p.x,alt:p.alt});
+    }
+  }
+  function stepWorld(g,dt) {
+    for(const p of g.pibals)sound(g,p,dt);
+  }
+  // Eingrenzung durch die erste und letzte belastbare Messschicht.
+  // Eine schwache Strömung allein sagt nichts über eine Umkehr aus.
+  function reversal(g) {
+    let last;
+    for(const sample of g.observations) {
+      if(!sample || Math.abs(sample.u)<T.wind.calm)continue;
+      if(last && last.u*sample.u<0)return {below:last,above:sample};
+      last=sample;
+    }
+    return null;
   }
 
   // Dekoration einmal pro Bild bewegen. Ballon und Abwürfe behalten ihre kleinen Zeitschritte.
@@ -264,5 +304,5 @@
     return points;
   }
 
-  HB.abq.sim = { impact, forecast, create, frame, setLoad, releasePibal, launch, dropSandbag, dropMarker, windAt, DT, ENVELOPE_TOP, BAND, BANDS };
+  HB.abq.sim = { impact, forecast, create, frame, setLoad, releasePibal, launch, dropSandbag, dropMarker, windAt, reversal, DT, ENVELOPE_TOP, BAND, BANDS };
 })(globalThis.HB = globalThis.HB || {});
