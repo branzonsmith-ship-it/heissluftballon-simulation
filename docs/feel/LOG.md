@@ -17,3 +17,9 @@ Die Messungen unten sind technische Spieltests. Verständlichkeit, Lernerfolg un
 Der erste Pilot startet nach 0,45 s. Weitere Ballone per P. Der blinkende Abwurf über dem Kreuz und die drei Stempel ersetzen Countdown und Aufgabenzettel. Der Startknopf heizt wirklich. Die Dauer lässt sich mit der Leertaste verlängern. Eigene Stoffbahnen und Rauten heben den Spieler aus den Bildplatten heraus. Die doppelte Papier- und Schattenebene im Spielbild ist entfernt. Gleiche Eingaben wie oben, auch bei 390 × 844 geprüft.
 
 [Vorher](01-vorher.webp) · [Nachher](01-nachher.webp) · [Chromium-Lauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50345446949)
+
+## 2 · Wind und Bewegung getrennt sehen
+
+Die Nadel über der Hülle folgt der echten Steigrate. Der waagerechte Pfeil folgt der Luft am Korb, auch ohne Erkundung. Die schwarze Sprosse trägt dasselbe Zeichen. Bei der Wende kann der Korb noch nach links laufen, obwohl dort schon Wind nach rechts weht. Die Kamera dämpft mit der verstrichenen Zeit, blickt voraus und zoomt beim Steigen heraus. Der Zielpfeil berücksichtigt jetzt auch die Höhe. Gezeigt sind Start, Ballast und Ventil.
+
+[Vorher](02-vorher.webp) · [Nachher](02-nachher.webp) · [Chromium-Lauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50346055613)
