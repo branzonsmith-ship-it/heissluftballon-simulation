@@ -260,3 +260,15 @@ Nach dem Rundflug führt ↵ an die kalifornische Küste. Diesmal trägt der See
 Die Chromium-Prüfung folgte den sichtbaren Eingabehinweisen und erreichte alle drei Ziele der Reise. Flugdauer in der Reihenfolge der Etappen 73,7 / 62,2 / 83,5 Sekunden, alle drei Landungen unter 2,5 m/s. Die beiden neuen Etappen gelangen in 16 Simulationen mit verschiedener Zuladung, Reaktionszeit und Bildrate. 2.380 Projektionsprüfungen decken jetzt auch die Talhänge ab. Ein Versuch mit Erstspielern steht noch aus. Besonders wichtig bleibt, ob sie beim ersten Überfliegen des Wagens erkennen, warum sie erst dahinter sinken müssen.
 
 [Vorher](29-vorher.webp) · [Nachher](29-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50381665663)
+
+## Fünfte Sichtung · Wer entscheidet?
+
+Im [Ausgangsflug](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50381665663) folgte der Test sämtlichen goldenen Tasten. Beim ersten eigenen Versuch ohne diese Hinweise fiel der Marker 174 m neben das X. Ich setzte 285 m vor dem Start auf.
+
+1. Das Spiel trifft die Entscheidungen. Selbst die Bestätigung vor dem Abwurf verrät schon das Ergebnis.
+2. Beim Übergang in die andere Schicht ist die seitliche Strecke bis zur Umkehr schwer einzuschätzen. Es fehlt eine Möglichkeit, selbst eine Fahrt zu entwerfen.
+3. Der erste gelungene Ablauf passt immer wieder. Der Wind ist jedes Mal derselbe.
+4. Die Karte bewegt sich am Start gegen die Fahrtrichtung. Ufer und Vordergrund sind separat berechnet, die Horizontlinie schneidet in Hänge. Die Auswertung lässt das Fahrzeug rutschen.
+5. Die Küste sieht aus wie ein Diagramm. Dieselben roten Hänge stehen in zwei Ländern. Der Himmel im Bergfoto bestimmt sogar die Silhouette des Sonnenaufgangs.
+
+Zuerst wird die Geometrie korrigiert, dann werden die Ebenen getrennt. Damit die Karte sich auf das Flugbild legen lässt, müssen beide denselben Boden zeigen. Danach folgen die Flugentscheidungen, der Entwurf und der Wettervergleich.
