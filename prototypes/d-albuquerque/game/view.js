@@ -8,14 +8,18 @@
 
   let crowd = null, specks = [], fx = [], cam = null, shake = 0;
 
-  const F = T.feel;
+  const F = T.feel, E = T.feedback, Q = E.particles;
+  const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  let bumpAge = Infinity, rings = [], tremor = 0, intensity = 0;
   let fire = 0, exhaust = 0, trajectory = [], refresh = 0, lastBags, lastBurn, lastVent;
   V.respond = (g, dt) => {
     const active = g.phase === 'fly' && !g.trimming, burn = active && g.ctl.burner, vent = active && g.ctl.vent;
     const easeTo = (v, on) => v + (Number(on) - v) * (1 - Math.exp(-dt * (on ? F.attack : F.decay)));
-    fire = easeTo(fire, burn); exhaust = easeTo(exhaust, vent);
+    bumpAge += dt; tremor += dt; stepFx(dt);
+    fire = easeTo(fire, burn || (g.trimming && g.ctl.burner ? F.trimBrightness : 0));
+    exhaust = easeTo(exhaust, vent || (g.trimming && g.ctl.vent ? F.trimBrightness : 0));
     refresh -= dt;
-    if (!active) { trajectory = []; refresh = 0; return; }
+    if (g.phase !== 'fly') { trajectory = []; refresh = 0; return; }
     if (refresh <= 0 || lastBags !== g.sandbags || lastBurn !== burn || lastVent !== vent) {
       trajectory = HB.abq.sim.forecast(g); refresh = T.forecast.refresh;
       lastBags = g.sandbags; lastBurn = burn; lastVent = vent;
@@ -70,6 +74,15 @@
 
   V.updateCamera = function (g, W, H, dt) {
     const ov = overviewCam(W, H, g.L);
+    if (g.phase === 'done') {
+      const room = W >= K.reportMin ? K.report : 0;
+      const left = Math.min(g.L.target.x, ...g.track.map(p => p.x));
+      const right = Math.max(g.L.pole.x, ...g.track.map(p => p.x));
+      const max = Math.max(1, g.st.balloon.maxAltitude);
+      const ppm = Math.min((W - room) * (1 - 2 * K.mapPad) / (right - left), H * (room ? 0.54 : 0.3) / max);
+      ov.x = (left + right) / 2 - room / (2 * ppm);
+      ov.alt = H * (room ? 0.26 : 0.33) / ppm; ov.ppm = ppm;
+    }
     let target;
     if (g.phase === 'scout') target = ov;
     else if (g.phase === 'fly') target = lerpCam(ov, flyCam(W, H, g), ease(g.phaseT / K.takeoff));
@@ -82,7 +95,8 @@
     shake = Math.max(0, shake - dt * K.decay);
     return cam;
   };
-  V.shake = (a) => { shake = Math.max(shake, a); };
+  V.shake = (a) => { if (!reduced) shake = Math.max(shake, a); };
+  V.bump = force => { bumpAge = 0; intensity = force; V.shake(force); };
   V.cam = () => cam;
 
   function sx(x, p, W) { return W / 2 + (x - cam.x) * cam.ppm * p; }
@@ -219,8 +233,8 @@
       ctx.fillStyle = light; ctx.fillRect(-12, -4, 24, 24);
       ctx.restore();
     }
-    if (o.burn) {
-      const f = (hero ? F.flame : 3) * (1 + 0.16 * Math.sin((o.time || 0) * F.flicker));
+    if (o.burn || (hero && fire > F.trimBrightness * 0.6)) {
+      const f = (hero ? F.flame * (o.burn ? 1 : fire) : 3) * (1 + 0.16 * Math.sin((o.time || 0) * F.flicker));
       ctx.save(); ctx.translate(x, y - 2 * s); ctx.scale(s, -s);
       for (const [w, k, col] of [[1.14, 1, '#ff6418'], [0.83, 0.82, '#ffcc27'], [0.45, 0.62, '#fffde6']]) {
         ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-w * 0.48, 0);
@@ -311,7 +325,7 @@
     P.cut(ctx, (c) => c.rect(px - 0.3 * cam.ppm, y0 - ph, 0.6 * cam.ppm, ph), '#8a5a35', { border: 1.2 });
     P.cut(ctx, (c) => c.rect(px - 2.6 * cam.ppm, y0 - 1.6 * cam.ppm, 5.2 * cam.ppm, 1.2 * cam.ppm), '#3a6ea5', { border: 1 }); // das Auto zum Gewinnen
     if (!g.key) {
-      const glint = 0.6 + 0.4 * Math.sin(g.phaseT * 6);
+      const glint = 0.6 + 0.4 * Math.sin(g.phaseT * E.keyPulse);
       ctx.save(); ctx.fillStyle = 'rgba(255,215,0,' + glint + ')';
       ctx.beginPath(); ctx.arc(px, y0 - ph, Math.max(4, cam.ppm * 4), 0, Math.PI * 2); ctx.fill(); ctx.restore();
       ctx.save(); ctx.translate(px, y0 - ph); ctx.scale(Math.min(1, cam.ppm / 2), Math.min(1, cam.ppm / 2));
@@ -339,7 +353,7 @@
     const HUE = ['#e94f37', '#2e86ab', '#f6c445', '#6a4c93', '#1b998b', '#ff8c42'];
     for (const p of crowd.people) {
       const x = sx(p.x, 1, W), s = cam.ppm; if (x < -10 || x > W + 10) continue;
-      const bob = Math.abs(Math.sin(g.phaseT * 5 + p.x)) * (g.cheer || 0) * 0.6 * s;
+      const bob = Math.abs(Math.sin(g.phaseT * 5 + p.x)) * (g.cheer || 0) * A.crowdBounce * s;
       ctx.fillStyle = HUE[p.c]; ctx.fillRect(x - 0.35 * s, y0 - p.h * s - bob, 0.7 * s, (p.h - 0.3) * s);
       ctx.fillStyle = '#e8b98a'; ctx.beginPath(); ctx.arc(x, y0 - (p.h + 0.15) * s - bob, 0.28 * s, 0, Math.PI * 2); ctx.fill();
     }
@@ -374,7 +388,7 @@
   function drawSmoke(ctx, g, W, H) {
     for (const s of g.smoke) {
       const x = sx(s.x, 1, W), y = sy(s.alt, 1, H); if (x < -30 || x > W + 30) continue;
-      const r = (1.2 + s.age * 0.12) * cam.ppm, a = Math.max(0, 0.55 - s.age / 45 * 0.55);
+      const r = (1.2 + s.age * 0.12) * cam.ppm, a = Math.max(0, 0.55 - s.age / T.world.plumeLife * 0.55);
       ctx.fillStyle = 'rgba(120,115,110,' + a + ')'; ctx.beginPath(); ctx.arc(x, y, Math.max(1.5, r), 0, Math.PI * 2); ctx.fill();
     }
   }
@@ -382,7 +396,7 @@
     for (const p of g.pibals) {
       ctx.fillStyle = '#d7263d';
       for (const q of p.trail) { ctx.beginPath(); ctx.arc(sx(q.x, 1, W), sy(q.alt, 1, H), 2.6, 0, Math.PI * 2); ctx.fill(); }
-      if (p.alt < 900) {
+      if (p.alt < T.world.pilotTop) {
         const x = sx(p.x, 1, W), y = sy(p.alt, 1, H);
         ctx.strokeStyle = '#333'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y + 8); ctx.lineTo(x, y + 19); ctx.stroke();
         P.cut(ctx, (c) => c.ellipse(x, y, 8, 10, 0, 0, Math.PI * 2), '#ff3b3b', { border: 1.5, tone: false });
@@ -443,22 +457,38 @@
   // ---------- Effekte ----------
   V.burst = function (x, alt, kind, n) {
     const COL = { spark: ['#fff27a', '#ffb000', '#ffffff'], splash: ['#8fc4e8', '#ffffff', '#4f8fb8'], sand: ['#c9b48a', '#a68b5b'], confetti: ['#e94f37', '#f6c445', '#2e86ab', '#1b998b', '#6a4c93'], feather: ['#2b2b2b', '#777'] }[kind];
+    if (kind === 'confetti' || kind === 'splash' || kind === 'spark') rings.push({x, alt, age: 0});
+    if (reduced) n = Math.ceil(n / 4);
     for (let i = 0; i < n; i++) {
-      const a = Math.random() * Math.PI * 2, v = 2 + Math.random() * (kind === 'spark' ? 14 : 8);
-      fx.push({ x, alt, vx: Math.cos(a) * v, vy: Math.abs(Math.sin(a)) * v + (kind === 'splash' ? 5 : 0), life: 1, color: COL[i % COL.length], kind });
+      const a = Math.random() * Math.PI * 2, v = Q.kick + Math.random() * Q.speed;
+      fx.push({ x, alt, vx: Math.cos(a) * v, vy: Math.abs(Math.sin(a)) * v + (kind === 'splash' ? Q.splash : 0), spin: Math.sin(i) * Q.spin, life: 1, color: COL[i % COL.length], kind });
     }
   };
   function stepFx(dt) {
-    for (const f of fx) { f.life -= dt * (f.kind === 'confetti' ? 0.35 : 0.9); f.vy -= (f.kind === 'confetti' || f.kind === 'feather' ? 2 : 9.8) * dt; f.vx *= 1 - dt; f.x += f.vx * dt; f.alt += f.vy * dt; }
+    for (const ring of rings) ring.age += dt;
+    rings = rings.filter(r => r.age < Q.ring);
+    for (const f of fx) {
+      f.life -= dt / (f.kind === 'confetti' ? Q.confetti : Q.lifetime);
+      f.vy -= (f.kind === 'confetti' || f.kind === 'feather' ? Q.air : Q.gravity) * dt;
+      f.vx *= 1 - dt * Q.drag; f.x += f.vx * dt; f.alt += f.vy * dt;
+    }
     fx = fx.filter((f) => f.life > 0);
   }
   function drawFx(ctx, W, H) {
+    ctx.save(); ctx.strokeStyle = A.rim; ctx.lineWidth = 3;
+    for (const r of rings) {
+      const t = r.age / Q.ring;
+      ctx.globalAlpha = 1 - t;
+      ctx.beginPath(); ctx.arc(sx(r.x, 1, W), sy(r.alt, 1, H), Q.reach * Math.sqrt(t), 0, Math.PI * 2); ctx.stroke();
+    }
     for (const f of fx) {
       ctx.globalAlpha = Math.max(0, Math.min(1, f.life * 1.5)); ctx.fillStyle = f.color;
       const x = sx(f.x, 1, W), y = sy(f.alt, 1, H);
-      if (f.kind === 'spark') ctx.fillRect(x - 1.5, y - 1.5, 3, 3); else ctx.fillRect(x - 3, y - 1.5, 6, 3);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(f.life * f.spin);
+      const w = f.kind === 'confetti' ? Q.paper : Q.chip;
+      ctx.fillRect(-w / 2, -Q.chip / 2, w, Q.chip); ctx.restore();
     }
-    ctx.globalAlpha = 1;
+    ctx.restore();
   }
 
   // Vordere Papierkante. Yuccas und Kies liegen unterhalb der Spielfläche.
@@ -495,21 +525,32 @@
     const L = g.L;
     if (!crowd) crowd = makeCrowd(L);
     const simDt = Math.min(dtReal, T.clock.maxFrame) * L.timeScale;
-    updateSpecks(g, W, H, simDt); stepFx(simDt * 0.5);
+    updateSpecks(g, W, H, simDt);
+    const base = cam;
+    if (shake > 0) {
+      const amplitude = K.shake * shake / cam.ppm;
+      cam = { ...base, x: base.x + Math.sin(tremor * E.spring * 2) * amplitude, alt: base.alt + Math.sin(tremor * E.spring * 3) * amplitude };
+    }
     ctx.save();
-    if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * 2 * K.shake, (Math.random() - 0.5) * shake * 2 * K.shake);
     scene.setCamera(cam.x, cam.alt, cam.ppm); scene.update(dtReal);
     const real = !!scene.real;
     const plates = real && scene.syncTraffic(g.traffic);
     const game = () => {
       ctx.save(); const dpr = ctx.canvas.width / W; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * 2 * K.shake, (Math.random() - 0.5) * shake * 2 * K.shake);
       drawPlay(ctx, g, W, H, real);
       ctx.restore();
     };
     if (real) { scene.setGamePainter(game); scene.draw(); ctx.setTransform(ctx.canvas.width / W, 0, 0, ctx.canvas.width / W, 0, 0); ctx.restore(); }
     else { scene.draw(); if (!plates) drawTraffic(ctx, g, W, H, false); drawPlay(ctx, g, W, H, false); scene.drawFront(); ctx.restore(); }
     foreground(ctx, W, H);
+    cam = base;
+    if (g.tension > 0 && g.phase === 'fly') {
+      const warn = ctx.createLinearGradient(0, H * E.skyTrail, 0, H);
+      const pulse = reduced ? 1 : 0.8 + 0.2 * Math.cos(g.phaseT * E.pulse);
+      warn.addColorStop(0, 'rgba(217,54,39,0)');
+      warn.addColorStop(1, 'rgba(217,54,39,' + g.tension * E.warning * pulse + ')');
+      ctx.fillStyle = warn; ctx.fillRect(0, 0, W, H);
+    }
     P.grain(ctx, W, H, A.grain);
     const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
     vg.addColorStop(0, 'rgba(60,40,20,0)'); vg.addColorStop(1, 'rgba(60,40,20,' + A.vignette + ')');
@@ -519,6 +560,10 @@
   V.playerScale = function (g, W, H) {
     const min = Math.min(H * A.scoutHeight, A.maxHeight, W * 0.46);
     const flight = Math.min(A.minHeight, H * 0.27, W * 0.32);
+    if (g.phase === 'done') {
+      const end = ease((g.phaseT - K.reveal) / K.pullback);
+      return (flight + (A.heroEnd - flight) * end) / 24;
+    }
     const zoom = g.phase === 'scout' ? 0 : ease(g.phaseT / K.takeoff);
     return Math.max(cam.ppm * VIS, (min + (flight - min) * zoom) / 24);
   };
@@ -526,7 +571,11 @@
   function drawPlay(ctx, g, W, H, real) {
     drawGround(ctx, g, W, H, real);
     drawSmoke(ctx, g, W, H);
-    if (g.phase === 'done') drawLine(ctx, g.track.concat([{ x: g.st.balloon.x, alt: g.st.balloon.altitude }]), W, H, { color: '#e94f37', width: 3 });
+    if (g.phase === 'done') {
+      const track = g.track.concat([{ x: g.st.balloon.x, alt: g.st.balloon.altitude }]);
+      drawLine(ctx, track, W, H, { color: A.rim, width: 5 });
+      drawLine(ctx, track, W, H, { color: A.red, width: 3, dash: [8, 4] });
+    }
     drawSpecks(ctx, g, W, H);
     drawBirds(ctx, g, W, H);
     ghost(ctx, g, W, H);
@@ -535,19 +584,29 @@
     const b = g.st.balloon, d = g.st.derived;
     const s = V.playerScale(g, W, H);
     const heat = Math.max(0, Math.min(1, (b.innerTemp - d.outsideTemp - F.hot) / F.range));
-    let tilt = 0;
-    if (g.phase === 'done' && g.result && (g.result.reason === 'strom' || g.result.reason === 'flugzeug')) tilt = Math.sin(g.phaseT * 30) * 0.05 * Math.max(0, 1 - g.phaseT);
-    if (g.phase === 'done' && g.result && !g.result.soft && g.result.reason === 'landed') tilt = 0.35 * Math.min(1, g.phaseT * 3);
-    const by = sy(b.altitude, 1, H) + (g.result && g.result.reason === 'river' ? 1.0 * s : 0);
-    drawBalloon(ctx, sx(b.x, 1, W), by, s, {
+    const age = g.phaseT, reason = g.result?.reason;
+    const fried = reason === 'strom' || reason === 'flugzeug';
+    const hard = reason === 'landed' && !g.result.soft;
+    const flop = fried || reason === 'river' || (hard && !g.result.home);
+    const wobble = reduced ? 0 : Math.exp(-bumpAge * E.settle) * intensity;
+    const squash = wobble * E.squash * (1 + Math.cos(Math.min(bumpAge, 1) * E.spring));
+    const tilt = flop ? E.flop * ease(age / Q.ring) : wobble * Math.sin(Math.min(bumpAge, 1) * E.spring) * E.squash;
+    const by = sy(b.altitude, 1, H) + (reason === 'river' ? s * ease(age / Q.ring) * 3 : 0);
+    const bx = sx(b.x, 1, W);
+    ctx.save(); ctx.translate(bx, by);
+    const collapse = flop ? E.flop * ease(age / Q.ring) : 0;
+    ctx.scale(1 + squash + collapse * 0.4, 1 - squash - collapse);
+    ctx.translate(-bx, -by);
+    drawBalloon(ctx, bx, by, s, {
       colors: g.result && g.result.reason === 'strom' ? ['#3b3b3b', '#555'] : [A.red, A.rim], pattern: 4, time: g.phaseT,
       burn: g.ctl.burner && g.phase === 'fly' && !g.trimming, heat, vent: g.ctl.vent && g.phase === 'fly' && !g.trimming, bags: g.sandbags, key: g.key, people: true, tilt,
     });
+    ctx.restore();
     if (g.phase === 'scout') drawPibals(ctx, g, W, H);
     drawPlane(ctx, g, W, H);
     drawFx(ctx, W, H);
   }
 
-  V.reset = function () { fire = exhaust = refresh = 0; trajectory = []; fx = []; specks = []; cam = null; shake = 0; };
+  V.reset = function () { bumpAge = Infinity; intensity = 0; rings = []; fire = exhaust = refresh = 0; trajectory = []; fx = []; specks = []; cam = null; shake = 0; };
   HB.abq.view = V;
 })(globalThis.HB = globalThis.HB || {});

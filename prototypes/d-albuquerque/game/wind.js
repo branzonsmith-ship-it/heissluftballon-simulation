@@ -5,7 +5,7 @@
   'use strict';
   function createWindField(profile) {
     const layers = profile.layers;
-    const BLEND = profile.blend || 20; // m, weicher Übergang an Schichtgrenzen
+    const BLEND = profile.blend || HB.abq.tune.world.windBlend; // m, weicher Übergang an Schichtgrenzen
     function u(h) {
       let sum = 0, wsum = 0;
       for (const L of layers) {

@@ -25,13 +25,29 @@
       pixelRatio: 2, ground: 0.265, floor: 108, shortFloor: 82, mapLeft: 0.225, mapLaunch: 0.63,
       width: 490, aspect: 0.98, look: 12, lookMax: 70, lookFraction: 0.16, high: 6,
       altitudeFit: 0.35, zoomLimit: 0.52, follow: 5.2, takeoff: 1.16, focus: 0.10, headroom: 71,
-      reveal: 1.8, pullback: 1.6, shake: 7, decay: 2.5,
+      reveal: 0.66, pullback: 1.05, mapPad: 0.09, report: 396, reportMin: 790, shake: 7, decay: 2.5,
+    },
+    // Rückmeldung in Echtzeit. Nur die Auslöser beziehen sich auf Meter und m/s.
+    feedback: {
+      stamp: 1.15, resultDelay: 1.05, cheer: 1.8, victory: 3.2,
+      bump: 1.18, fullBump: 4.2, squash: 0.21, spring: 22, settle: 5.2, flop: 0.55,
+      near: 62, danger: 29, descent: 1.65, wire: 12, air: 36, warning: 0.23, pulse: 8,
+      nearMiss: 18, bullseye: 6, keyPulse: 5, streak: 15, skyTrail: 0.7,
+      dust: 11, sand: 14, feathers: 8, goal: 47, finale: 82, splash: 47, sparks: 56,
+      particles: { speed: 43, kick: 12, splash: 20, drag: 0.85, gravity: 69, air: 29,
+        lifetime: 0.68, confetti: 1.45, spin: 11, paper: 7, chip: 4, ring: 0.52, reach: 61 },
+      score: { objective: 100, marker: 40, landing: 25, soft: 20, bag: 5 },
+    },
+    world: {
+      balloons: 9, plumeSpacing: 1.6, plumeLife: 45, flock: 9, scatterEnd: 0.05, scatterX: 30, scatterY: 25,
+      pilotTop: 900, pilotBase: 3, trackStep: 1, windBlend: 20, aircraftWait: 25, aircraftSpeed: 9,
+      aircraftHit: 16, cableMargin: 6, envelope: 24, bagTerminal: 25, bagDrag: 0.2, bagSpin: 4,
     },
     forecast: { seconds: 2.8, points: 11, step: 0.125, refresh: 0.066, width: 3, minLength: 10, opacity: 0.88 },
     feel: {
       bloom: 0.85, expand: 0.047, contract: 0.044, attack: 23, decay: 5.6, pulse: 13,
-      bagPulse: 0.58, toss: 0.35, flame: 7.7, flicker: 31, hot: 42, range: 40,
-      plume: 22, ventFlow: 3.2, bagSize: 8, snap: 0.32,
+      bagPulse: 0.58, flame: 7.7, flicker: 31, hot: 42, range: 40,
+      plume: 22, ventFlow: 3.2, bagSize: 8, trimBrightness: 0.52,
     },
     sound: {
       master: 0.54, floor: 0.001, tail: 0.05, buffer: 2,
@@ -40,6 +56,9 @@
       plane: { range: 430, minHz: 80, sweep: 24, cutoff: 360, gain: 0.045, slew: 0.2 },
       // Töne [Start, Ende, Dauer, Welle, Pegel, Verzögerung], Rauschen [Frequenz, Dauer, Pegel, Filter]
       tones: {
+        danger: [[117, 92, 0.2, 'sine', 0.25], [104, 85, 0.2, 'sine', 0.16, 0.21]],
+        tumble: [[215, 72, 0.32, 'triangle', 0.21], [125, 196, 0.15, 'sine', 0.16, 0.28], [116, 64, 0.41, 'triangle', 0.13, 0.43]],
+        lock: [[790, 1060, 0.15, 'sine', 0.09]],
         spark: [[142, 67, 0.24, 'triangle', 0.23]], release: [[810, 430, 0.14, 'sine', 0.055]],
         pibal: [[350, 890, 0.25, 'sine', 0.11]], marker: [[1220, 490, 0.5, 'triangle', 0.08]],
         sandbag: [[176, 75, 0.13, 'triangle', 0.25], [920, 208, 0.42, 'sine', 0.09, 0.06]],
@@ -61,8 +80,8 @@
       gradient: ['#165781', '#58a7bc', '#ffd69a', '#ff995d'], rim: '#fff3d4', ink: '#172c3e',
       red: '#d93627', sky: '#176383', gold: '#ffba28', green: '#16775e', ground: '#c06838',
       haze: 0.41, mist: 0.36, shade: 0.12, bloom: 0.4, grain: 0.095, vignette: 0.12,
-      sunX: 0.76, sunY: 0.255, sunRadius: 62, skyline: 1.22, paperShadow: 0.35,
+      sunX: 0.76, sunY: 0.255, sunRadius: 62, skyline: 1.22, paperShadow: 0.35, heroEnd: 44, crowdBounce: 0.6, breeze: 1.5, shadeSpeed: 9,
     },
-    cue: { dropCycle: 1.65, beat: 4, badge: 20, cursor: 9, verticalDeadband: 0.045, verticalMax: 3, liftScale: 14, flutter: 6 },
+    cue: { blink: 0.41, dropCycle: 1.65, beat: 4, badge: 20, cursor: 9, verticalDeadband: 0.045, verticalMax: 3, liftScale: 14, flutter: 6 },
   };
 })(globalThis.HB = globalThis.HB || {});

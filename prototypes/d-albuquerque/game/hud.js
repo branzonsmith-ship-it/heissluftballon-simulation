@@ -52,7 +52,7 @@
     c.beginPath(); c.moveTo(-3 * r, 0); c.lineTo(3 * r, 0); c.stroke(); c.setLineDash([]);
     obs.forEach((o, i) => stamp(c, i, (i - 1) * 3 * r, 0, i === next ? r : r * 0.76, i === next, o.ok, o.missed));
     c.restore();
-    if (scout && !small) title(c, W, H);
+    if (scout && !small && H > 430) title(c, W, H);
   }
 
   function goal(c, g, W, H, V, o, i) {
@@ -121,7 +121,7 @@
     c.restore();
   }
 
-  function ladder(c, g, W, H) {
+  function ladder(c, g, W, H, trim) {
     const height = Math.min(252, H * 0.43), dy = height / S.BANDS, w = Math.min(46, W * 0.095);
     const x = 14 + w / 2, bottom = H * 0.68;
     c.save(); c.translate(x, bottom);
@@ -139,6 +139,11 @@
         c.beginPath(); c.moveTo(5, -5); c.lineTo(14, 0); c.lineTo(5, 5); c.fill();
       }
       c.restore();
+    }
+    if (trim && g.phase === 'fly') {
+      // Zielhöhe der Hilfe links in Gold, gemessener Wind rechts am dunklen Zeiger.
+      const ty = -Math.min(height, Math.max(0, trim.target) * dy / S.BAND);
+      P.cut(c, p => {p.moveTo(-w/2 + 2, ty); p.lineTo(-w/2 - 11, ty - 6); p.lineTo(-w/2 - 11, ty + 6);}, A.gold, {border:1.5,edge:A.ink,tone:false});
     }
     const y = -Math.min(height, g.st.balloon.altitude * dy / S.BAND);
     const u = S.windAt(g, g.st.balloon.x, g.st.balloon.altitude);
@@ -175,7 +180,7 @@
     c.save(); c.textAlign = 'left'; c.textBaseline = 'alphabetic';
     const obs = objectives(g), next = obs.findIndex(o => !o.ok && !o.missed);
     route(c, W, H, obs, next, g.phase === 'scout');
-    ladder(c, g, W, H);
+    ladder(c, g, W, H, trim);
     if (g.phase === 'fly') motion(c, g, W, H, V);
     if (aim) sight(c, g, W, H, V, aim);
     if (next >= 0 && !aim?.hit) goal(c, g, W, H, V, obs[next], next);

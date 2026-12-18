@@ -32,23 +32,40 @@
     #scout .light { transform:rotate(.8deg); min-height:60px }
     #reset { right:16px; border-radius:50%; min-height:42px; width:42px; padding:0 }
     #reset svg { width:21px }
-    #headline, #result { position:fixed; left:50%; transform:translate(-50%,-50%) rotate(-1deg); background:var(--cream); padding:14px 22px; box-shadow:5px 6px 0 #172c3e80 }
-    #headline { top:19%; font:bold clamp(20px,4vw,36px) Georgia,serif; pointer-events:none; transition:opacity .15s }
-    #result { top:50%; width:min(92vw,410px); max-height:94%; overflow:auto }
-    #result h2 { margin:6px 0 12px }
-    .row { display:flex; justify-content:space-between; padding:5px 0; border-top:1px dashed #ba9966 }
-    .lesson { margin:12px 0; font-style:italic }
-    #result button { display:inline-flex; margin:4px }
+    #headline, #result { position:fixed; left:3vw; background:var(--cream); padding:14px 20px; box-shadow:5px 6px 0 #172c3e80 }
+    #headline { top:6%; font:bold clamp(20px,3vw,34px) Georgia,serif; pointer-events:none; transition:opacity .15s; transform:rotate(-3deg) }
+    #result { top:50%; transform:translateY(-50%) rotate(-1deg); left:24px; width:min(92vw,344px); max-height:94%; overflow:auto; padding:0 20px 20px; border:1px solid #55332255; border-radius:3px 4px 2px 6px }
+    .airmail { height:9px; margin:0 -20px 15px; background:repeating-linear-gradient(120deg,var(--red) 0 17px,transparent 17px 26px,#176383 26px 43px,transparent 43px 52px) }
+    .postmark { font:bold 12px Georgia,serif; letter-spacing:1px; color:#176383 }
+    #result h2 { margin:8px 0 2px; font-size:30px }
+    .score { font-weight:bold; margin-bottom:13px; color:#a83424 }
+    .row { display:flex; align-items:center; justify-content:space-between; padding:5px 0; border-top:1px dashed #ba9966; font-size:15px }
+    .row b { font-size:18px; color:#917d5b; margin-right:4px }
+    .row .won { color:#16775e }
+    #result p { margin:12px 0 15px; line-height:1.35; font-style:italic }
+    .actions { display:flex; gap:9px }
+    .actions button { flex:1; min-height:46px; padding:0 7px }
+    @media(max-width:789px) {
+      #result { top:3%; left:50%; transform:translateX(-50%) rotate(-1deg) }
+      #headline { top:10%; left:50%; transform:translateX(-50%) rotate(-3deg); white-space:nowrap; padding:8px 13px }
+    }
+    @media(max-height:500px) {
+      .airmail { margin-bottom:6px }
+      #result h2 { font-size:23px; margin:3px 0 }
+      #result p,.score { margin:5px 0 8px; font-size:14px }
+      .row { padding:2px 0 }
+      #result { padding-bottom:12px }
+    }
     .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
-    @media(max-width:820px),(pointer:coarse) { kbd { display:none } }
-    @media(max-width:690px) {
+    @media(max-width:874px),(pointer:coarse) { kbd { display:none } }
+    @media(max-width:710px) {
       .tools { width:calc(100% - 16px); justify-content:center }
       button { font-size:14px; padding:0 9px; gap:5px }
       #pad button { flex-direction:column; font-size:12px; min-height:62px; width:22%; gap:3px; padding:0 1px }
       #reset { top:max(10px,env(safe-area-inset-top)); right:10px; bottom:auto; width:38px; min-height:38px }
     }
     @media(max-height:430px) {
-      .tools, #reset { bottom:10px }
+      .tools { bottom:10px }
       #pad button,#scout button { flex-direction:row; min-height:43px; font-size:13px }
       #pad button span { display:none }
     }
@@ -85,7 +102,7 @@
   <button id="reset" title="Neu starten (R)" aria-label="Neu starten, R" hidden><svg viewBox="0 0 24 24"><path d="M4 5a10 10 0 1 1-2 11l3-1a7 7 0 1 0 2-8l3 3H1V1Z"/></svg></button>
   <div class="sr" id="caption" role="status"></div>
   <div id="headline" style="opacity:0" aria-live="polite"></div>
-  <div id="result" hidden></div>
+  <div id="result" role="region" aria-label="Flugbuch" aria-live="polite" hidden></div>
 
   <script src="../../src/state.js"></script>
   <script src="../../src/physics/constants.js"></script>

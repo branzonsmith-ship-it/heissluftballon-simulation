@@ -4,7 +4,8 @@
   'use strict';
   const PH = HB.physics, T = HB.abq.tune;
   const DT = T.clock.step;             // Physik-Schritt in Spielzeit
-  const ENVELOPE_TOP = 24;
+  const D = T.world, E = T.feedback;
+  const ENVELOPE_TOP = D.envelope;
   const BAND = T.wind.band, BANDS = T.wind.bands;
 
   // Wind kommt aus dem Wind-Modul (game/wind.js, später das echte aus der Handoff-Datei)
@@ -22,7 +23,7 @@
 
   function makeTraffic(L, r) {
     const list = [];
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < D.balloons; i++) {
       const front = false; // nichts verdeckt den eigenen Ballon
       const high = r() < 0.5;
       const alt = high ? 175 + r() * 120 : 25 + r() * 75;
@@ -50,16 +51,16 @@
       sandbags: L.sandbags, marker: null, key: false, tookOff: false, groundT: 0,
       pibals: [], known: {}, track: [], drops: [], smoke: [], fx: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
       traffic: makeTraffic(L, r),
-      birds: { x: 300, alt: 70, vx: -3, n: 9, scatter: 0 },
-      plane: { x: L.world.x1 + 600, alt: L.plane.alt, dir: -1, wait: 25 },
-      result: null, trackT: 0, smokeT: 0,
+      birds: { x: 300, alt: 70, vx: -3, n: D.flock, scatter: 0, near: false },
+      plane: { x: L.world.x1 + 600, alt: L.plane.alt, dir: -1, wait: D.aircraftWait },
+      result: null, tension: 0, trackT: 0, smokeT: 0,
     };
   }
 
   // ---------- Aktionen ----------
   function releasePibal(g) {
     if (g.phase !== 'scout' || g.pibals.length >= T.start.probes) return false;
-    g.pibals.push({ x: 0, alt: 3, trail: [{ x: 0, alt: 3 }], t: 0 });
+    g.pibals.push({ x: 0, alt: D.pilotBase, trail: [{ x: 0, alt: D.pilotBase }], t: 0 });
     g.events.push({ type: 'pibal' });
     return true;
   }
@@ -90,9 +91,8 @@
 
   // ---------- Welt (läuft in allen Phasen) ----------
   function stepWorld(g, dt) {
-    const L = g.L;
     for (const p of g.pibals) {
-      if (p.alt > 900) continue;
+      if (p.alt > D.pilotTop) continue;
       p.t += dt; p.alt += T.start.probeSpeed * dt; p.x += windAt(g, p.x, p.alt) * dt;
       const band = Math.floor(p.alt / BAND);
       if (band < BANDS && g.known[band] == null) { g.known[band] = windAt(g, p.x, (band + 0.5) * BAND); g.events.push({ type: 'learned', band }); }
@@ -118,21 +118,21 @@
       if (t.x > L.world.x1 + 200) t.x -= span;
     }
     const bd = g.birds;
-    bd.x += bd.vx * dt; bd.scatter = Math.max(0, bd.scatter - dt * 0.05);
+    bd.x += bd.vx * dt; bd.scatter = Math.max(0, bd.scatter - dt * D.scatterEnd);
     if (bd.x < L.world.x0 - 100) { bd.x = L.world.x1 + 100; bd.alt = 40 + g.r() * 120; }
     const pl = g.plane;
     if (pl.wait > 0) { pl.wait -= dt; if (pl.wait <= 0) { pl.dir = -pl.dir; pl.x = pl.dir > 0 ? L.world.x0 - 300 : L.world.x1 + 300; pl.alt = L.plane.alt + (g.r() - 0.5) * 40; } }
     else {
-      pl.x += pl.dir * 9 * dt;
+      pl.x += pl.dir * D.aircraftSpeed * dt;
       if (pl.x < L.world.x0 - 320 || pl.x > L.world.x1 + 320) pl.wait = L.plane.every * (0.7 + g.r() * 0.6);
     }
     g.smokeT += dt;
-    if (g.smokeT > 1.6) {
+    if (g.smokeT > D.plumeSpacing) {
       g.smokeT = 0;
       for (const cx of L.chimneys) g.smoke.push({ x: cx + 3, alt: 9, age: 0 });
     }
     for (const s of g.smoke) { s.age += dt; s.alt += 1.0 * dt; s.x += windAt(g, s.x, s.alt) * dt; }
-    g.smoke = g.smoke.filter(s => s.age < 45);
+    g.smoke = g.smoke.filter(s => s.age < D.plumeLife);
   }
 
   function advanceMarker(m, g, t, dt) {
@@ -152,8 +152,8 @@
     const L = g.L;
     for (const d of g.drops) {
       if (d.landed) continue;
-      d.vy = Math.max(-25, d.vy - 9.81 * dt); d.vx *= (1 - dt * 0.2);
-      d.alt += d.vy * dt; d.x += d.vx * dt; d.spin += dt * 4;
+      d.vy = Math.max(-D.bagTerminal, d.vy - PH.constants.G * dt); d.vx *= (1 - dt * D.bagDrag);
+      d.alt += d.vy * dt; d.x += d.vx * dt; d.spin += dt * D.bagSpin;
       if (d.alt <= 0) { d.alt = 0; d.landed = true; g.events.push({ type: 'thud', x: d.x }); }
     }
     const m = g.marker;
@@ -182,7 +182,14 @@
       sandbagsLeft: g.sandbags,
       x: b.x, time: g.simT,
     };
+    g.result.speed = g.lastTouch ?? null;
     g.result.stars = (g.result.markerHit ? 1 : 0) + (g.key ? 1 : 0) + (g.result.home ? 1 : 0);
+    const r = g.result, scores = E.score;
+    const aim = r.markerHit ? scores.marker * (1 - r.marker / L.target.r) : 0;
+    const center = r.home ? scores.landing * (1 - Math.abs(b.x) / Math.max(Math.abs(L.field.x0), L.field.x1)) : 0;
+    r.points = Math.round(r.stars * scores.objective + aim + center
+      + (r.home && r.soft ? scores.soft : 0) + (r.stars === 3 ? r.sandbagsLeft * scores.bag : 0));
+    g.ctl.burner = g.ctl.vent = false;
     g.events.push({ type: 'finish', reason });
   }
 
@@ -206,10 +213,10 @@
     else g.groundT = 0;
 
     for (const w of L.lines) {
-      if (b.x > w.x0 - 6 && b.x < w.x1 + 6 && w.h > b.altitude - 0.5 && w.h < b.altitude + ENVELOPE_TOP) return finish(g, 'strom');
+      if (b.x > w.x0 - D.cableMargin && b.x < w.x1 + D.cableMargin && w.h > b.altitude - 0.5 && w.h < b.altitude + ENVELOPE_TOP) return finish(g, 'strom');
     }
     const pl = g.plane;
-    if (pl.wait <= 0 && Math.abs(pl.x - b.x) < 16 && Math.abs(pl.alt - (b.altitude + 14)) < 16) return finish(g, 'flugzeug');
+    if (pl.wait <= 0 && Math.abs(pl.x - b.x) < D.aircraftHit && Math.abs(pl.alt - (b.altitude + 14)) < D.aircraftHit) return finish(g, 'flugzeug');
     if (b.x > L.world.x1) return finish(g, 'berge');
     if (b.x < L.world.x0) return finish(g, 'weg');
 
@@ -217,9 +224,21 @@
       g.key = true; g.events.push({ type: 'key' });
     }
     const bd = g.birds;
-    if (Math.abs(bd.x - b.x) < 30 && Math.abs(bd.alt - (b.altitude + 12)) < 25 && bd.scatter < 0.5) {
-      bd.scatter = 1; g.events.push({ type: 'birds' });
-    }
+    const near = Math.abs(bd.x - b.x) < D.scatterX && Math.abs(bd.alt - (b.altitude + 12)) < D.scatterY;
+    if (near && !bd.near) { bd.scatter = 1; g.events.push({ type: 'birds' }); }
+    bd.near = near;
+  }
+
+  function warning(g) {
+    const b = g.st.balloon, L = g.L, p = g.plane;
+    const ground = b.vy < -E.descent && (b.x > L.field.x1 || b.x < L.field.x0)
+      ? 1 - b.altitude / E.danger : 0;
+    const wire = L.lines.reduce((a, w) => Math.max(a, 1 - Math.max(
+      (w.x0 - b.x) / E.near, (b.x - w.x1) / E.near, Math.abs(w.h - b.altitude) / E.wire)), 0);
+    const air = p.wait > 0 ? 0 : 1 - Math.hypot((p.x - b.x) / E.near, (p.alt - b.altitude - 14) / E.air);
+    const value = Math.max(0, ground, wire, air);
+    if (value > 0 && !g.tension) g.events.push({ type: 'danger' });
+    g.tension = value;
   }
 
   /** Ein Bildschirm-Frame. dtReal in echten Sekunden. */
@@ -229,19 +248,21 @@
     const L = g.L;
     if (g.phase === 'scout' && !g.pibals.length && g.phaseT >= T.start.probeDelay) releasePibal(g);
     const simDt = dtReal * L.timeScale;
+    if (g.phase === 'done') return;
     scenery(g, simDt);
     const n = Math.max(1, Math.round(simDt / DT));
     const h = simDt / n;
-    for (let i = 0; i < n; i++) {
+    for (let i = 0; i < n && g.phase !== 'done'; i++) {
       stepWorld(g, h);
       falling(g, h);
       if (g.phase === 'fly') {
         g.simT += h;
         stepBalloon(g, h);
         g.trackT += h;
-        if (g.trackT > 1) { g.trackT = 0; g.track.push({ x: g.st.balloon.x, alt: g.st.balloon.altitude }); }
+        if (g.trackT > D.trackStep) { g.trackT = 0; g.track.push({ x: g.st.balloon.x, alt: g.st.balloon.altitude }); }
       }
     }
+    if (g.phase === 'fly') warning(g);
   }
 
   // Freie Flugbahn ab jetzt, wenn man beide Ventile schließt. Dieselbe Physik in einer

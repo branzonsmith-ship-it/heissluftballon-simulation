@@ -36,7 +36,7 @@
     ctx.beginPath(); build(ctx);
     if (border > 0) {
       if (o.shadow !== false) {
-        ctx.shadowColor = o.shadowColor || 'rgba(50,30,15,0.35)';
+        ctx.shadowColor = o.shadowColor || 'rgba(50,30,15,' + HB.abq.tune.art.paperShadow + ')';
         ctx.shadowOffsetX = o.sx == null ? 3 : o.sx; ctx.shadowOffsetY = o.sy == null ? 4 : o.sy;
       }
       ctx.lineJoin = 'round'; ctx.lineWidth = border * 2; ctx.strokeStyle = o.edge || '#fbf6ea'; ctx.stroke();

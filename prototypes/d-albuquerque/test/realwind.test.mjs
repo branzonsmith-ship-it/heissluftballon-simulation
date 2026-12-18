@@ -7,7 +7,7 @@ for (const f of ['src/state', 'src/physics/constants', 'src/physics/atmosphere',
   'prototypes/d-albuquerque/game/wind', 'prototypes/d-albuquerque/game/tuning', 'prototypes/d-albuquerque/game/level', 'prototypes/d-albuquerque/game/sim', 'prototypes/d-albuquerque/game/trim', 'prototypes/d-albuquerque/game/autopilot']) require('../../../' + f + '.js');
 const HB = globalThis.HB, S = HB.abq.sim;
 const profile = JSON.parse(readFileSync(new URL('../../../wind/profiles/albuquerque.json', import.meta.url)));
-HB.abq.createWindField = () => { const f = createWindField(profile); return { wind: (x, h, t) => f.wind(x, h, 7.2 * 3600 + t) }; };
+HB.abq.createWindField = () => { const f = createWindField(profile); return { wind: (x, h, t) => f.wind(x, h, HB.abq.tune.wind.hour * 3600 + t) }; };
 let ok = 0;
 for (const seed of [1, 2, 3, 4, 5]) {
   const g = S.create(HB.abq.level, seed), ap = HB.abq.autopilot.create();

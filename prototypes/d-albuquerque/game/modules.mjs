@@ -81,13 +81,13 @@ try {
       },
       syncTraffic(list) {
         list.forEach((t, i) => {
-          let l = traffic.get(t);
-          if (!l) { const lk = look(i); if (!lk) return; l = sc.addLayer({ id: 'other-' + i, depth: 1 - t.z, x: t.x, y: t.alt, sway: 0.6, ...lk }); traffic.set(t, l); }
+          let l = traffic.get(i);
+          if (!l) { const lk = look(i); if (!lk) return; l = sc.addLayer({ id: 'other-' + i, depth: 1 - t.z, x: t.x, y: t.alt, sway: 0.6, ...lk }); traffic.set(i, l); }
           l.x = t.x; l.y = t.alt;
         });
         return traffic.size > 0;
       },
-      update(dt) { for (const fb of sc.scene.fogs || []) fb.offset += 1.5 * dt; sc.update(dt); },
+      update(dt) { for (const fb of sc.scene.fogs || []) fb.offset += art.breeze * dt; sc.update(dt); },
       draw() { sc.draw(); },
       drawFront() {},
     };

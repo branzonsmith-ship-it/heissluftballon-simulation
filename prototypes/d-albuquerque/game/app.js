@@ -2,11 +2,13 @@
 (function (HB) {
   'use strict';
   const T = HB.abq.tune, S = HB.abq.sim, V = HB.abq.view, AU = HB.abq.audio, $ = (id) => document.getElementById(id);
+  const E = T.feedback, A = T.art;
   const cv = $('cv'), ctx = cv.getContext('2d');
   HB.abq.paper.init(ctx);
+  let scene, focused = true;
   let ignition = 0, assist = T.trim.enabled, trim, aim, aimTime, lastCue = '';
   document.documentElement.style.setProperty('--beat', T.cue.blink + 's');
-  let W = 0, H = 0, g, keys = {}, pad = { burn: false, vent: false }, ap = null, told = {}, cheer = 0;
+  let W = 0, H = 0, g, keys = {}, pad = { burn: false, vent: false }, ap = null, cheer = 0, headT = 0;
 
   function resize() {
     const dpr = Math.min(T.camera.pixelRatio, window.devicePixelRatio || 1);
@@ -17,25 +19,26 @@
 
   function newGame(auto) {
     AU.loops(false, false, 0);
-    ignition = 0; cheer = 0; keys = {}; pad.burn = pad.vent = false;
+    ignition = headT = cheer = 0; keys = {}; pad.burn = pad.vent = false;
     $('headline').style.opacity = 0;
     g = S.create(HB.abq.level, (Math.random() * 1e9) | 0);
     trim = assist && !auto ? HB.abq.trim.create() : null;
     aim = null; aimTime = 0;
     $('assist').hidden = !!auto;
     $('assist').setAttribute('aria-pressed', assist);
-    V.reset(); V.setScene(HB.abq.createScene(cv, HB.abq.level.scene));
-    told = {}; ap = auto ? HB.abq.autopilot.create() : null;
+    scene ??= HB.abq.createScene(cv, HB.abq.level.scene);
+    V.reset(); V.setScene(scene);
+    ap = auto ? HB.abq.autopilot.create() : null;
     $('result').hidden = true; $('scout').hidden = false; $('pad').hidden = true; $('reset').hidden = true;
-    caption('');
+    $('caption').textContent = '';
     $('b-pibal').disabled = false;
   }
 
-  // ---------- Text ----------
-  let capT = 0, headT = 0;
-  function caption(t, secs) { const c = $('caption'); if (!t) { c.style.opacity = 0; return; } c.textContent = t; c.style.opacity = 1; capT = secs || 5; }
-  function headline(t, color) { const h = $('headline'); h.textContent = t; h.style.color = color || '#2a1f17'; h.style.opacity = 1; h.style.transform = 'translate(-50%,-50%) rotate(-2deg) scale(1)'; headT = 1.6; }
-  function once(id, t, secs) { if (told[id]) return; told[id] = true; caption(t, secs); }
+  function headline(text, color = A.ink) {
+    const h = $('headline');
+    h.textContent = text; h.style.color = color; h.style.opacity = 1;
+    headT = E.stamp;
+  }
 
   // ---------- Eingabe ----------
   function ignite() {
@@ -68,16 +71,19 @@
       if (k === 's' || k === 'b') S.dropSandbag(g);
       if (k === 'm') S.dropMarker(g);
     }
-    if (g.phase === 'done' && (k === ' ' || k === 'enter') && g.phaseT > 1) newGame(false);
+    if (g.phase === 'done' && (k === ' ' || k === 'enter')) newGame(false);
   }
   window.addEventListener('keydown', (e) => {
     const k = e.key.toLowerCase();
     if ([' ', 'arrowup', 'arrowdown'].includes(k)) e.preventDefault();
+    if (!g) return;
+    if (k === 'enter' && e.target.tagName === 'BUTTON') return;
     if (!e.repeat && !keys[k]) down(k);
     keys[k] = true;
   });
   window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
-  window.addEventListener('blur', () => { keys = {}; pad.burn = pad.vent = false; AU.loops(false, false, 0); });
+  window.addEventListener('focus', () => { focused = true; });
+  window.addEventListener('blur', () => { focused = false; keys = {}; pad.burn = pad.vent = false; AU.loops(false, false, 0); });
 
   const hold = (id, field) => {
     const el = $(id);
@@ -97,60 +103,99 @@
     const b = g.st.balloon, L = g.L;
     switch (e.type) {
       case 'pibal': if (!ap) AU.blip('pibal'); $('b-pibal').disabled = g.pibals.length >= T.start.probes; break;
-      case 'learned': break;
       case 'launch':
-        $('scout').hidden = true; $('pad').hidden = false; $('reset').hidden = false; break;
-      case 'liftoff': once('liftoff', 'Abgehoben. Spürst du den Wind? Nein – du treibst mit ihm. Die Flocken neben dir stehen still.', 6); break;
-      case 'sandbag': AU.blip('sandbag'); V.burst(b.x, b.altitude, 'sand', 10); caption('Sandsack weg: sofort leichter. Das ist deine einzige schnelle Korrektur.', 4); break;
-      case 'thud': AU.blip('thud'); V.burst(e.x, 0.5, 'sand', 14); break;
+        $('scout').hidden = true; $('pad').hidden = false; $('reset').hidden = false;
+        $('caption').textContent = 'Zuerst den Marker aufs Kreuz werfen.';
+        break;
+      case 'danger': AU.blip('danger'); break;
+      case 'sandbag':
+        AU.blip('sandbag'); V.burst(b.x, b.altitude, 'sand', E.dust);
+        $('caption').textContent = 'Ballast abgeworfen. Sofort mehr Auftrieb.';
+        break;
+      case 'thud': AU.blip('thud'); V.burst(e.x, 0, 'sand', E.sand); break;
       case 'marker': AU.blip('marker'); break;
       case 'markerLanded':
-        if (e.hit) { AU.blip('hit'); headline('Volltreffer!', '#1b7f3b'); V.burst(L.target.x, 1, 'confetti', 40); cheer = 2; }
-        else { AU.blip('miss'); headline('Daneben!', '#d7263d'); caption(e.dist < 60 ? 'Knapp. Der Marker fällt schräg – er treibt im Wind mit.' : 'Weit daneben. Lass ihn früher fallen: Er fliegt mit deinem Schwung weiter.', 5); }
+        if (e.hit) {
+          AU.blip('hit'); headline(e.dist <= E.bullseye ? 'Ins Schwarze!' : 'Treffer!', A.green);
+          V.burst(g.marker.x, 1, 'confetti', E.goal); cheer = E.cheer;
+        } else {
+          AU.blip('miss'); headline(e.dist - L.target.r < E.nearMiss ? 'Haarscharf!' : 'Daneben!', A.red);
+        }
+        $('caption').textContent = 'Zum Schlüssel am Mast.';
         break;
-      case 'key': AU.blip('key'); headline('Schlüssel!', '#c08a00'); V.burst(L.pole.x, L.pole.h, 'confetti', 40); cheer = 2; break;
-      case 'birds': AU.blip('birds'); V.burst(b.x, b.altitude + 12, 'feather', 8); break;
-      case 'touchdown': if (e.speed > 1.2) { AU.blip('bump'); V.shake(Math.min(1, e.speed / 4)); } break;
+      case 'key':
+        AU.blip('key'); headline('Schlüssel!', A.green);
+        V.burst(L.pole.x, L.pole.h, 'confetti', E.goal); cheer = E.cheer;
+        $('caption').textContent = 'Auf der Startwiese landen.';
+        break;
+      case 'birds': AU.blip('birds'); V.burst(b.x, b.altitude + T.world.envelope / 2, 'feather', E.feathers); break;
+      case 'touchdown':
+        if (e.speed > E.bump) {
+          AU.blip('bump'); V.bump(Math.min(1, e.speed / E.fullBump));
+          V.burst(b.x, 0, 'sand', E.dust);
+        }
+        break;
       case 'finish': finish(e.reason); break;
     }
   }
 
   function finish(reason) {
     const b = g.st.balloon, r = g.result;
-    if (reason === 'strom') { AU.blip('zap'); V.burst(b.x, b.altitude + 12, 'spark', 60); V.shake(1); headline('Strom!', '#d7263d'); }
-    else if (reason === 'river') { AU.blip('splash'); V.burst(b.x, 0, 'splash', 50); headline('Platsch!', '#2e86ab'); }
-    else if (reason === 'flugzeug') { AU.blip('crash'); V.shake(1); V.burst(b.x, b.altitude + 14, 'feather', 30); headline('Huch!', '#d7263d'); }
-    else if (reason === 'landed') { if (r.home) { AU.blip('win'); headline('Zuhause!', '#1b7f3b'); cheer = 4; V.burst(b.x, 3, 'confetti', 60); } else { AU.blip('bump'); headline('Gelandet', '#2a1f17'); } }
-    else { AU.blip('miss'); headline('Zu weit!', '#d7263d'); }
-    setTimeout(showResult, 2600);
+    $('pad').hidden = true;
+    if (reason === 'strom') {
+      AU.blip('zap'); V.burst(b.x, b.altitude + T.world.envelope / 2, 'spark', E.sparks);
+      V.bump(1); headline('Kurzschluss!', A.red);
+    } else if (reason === 'river') {
+      AU.blip('splash'); V.burst(b.x, 0, 'splash', E.splash); headline('Platsch!', A.sky);
+    } else if (reason === 'flugzeug') {
+      AU.blip('crash'); V.bump(1); V.burst(b.x, b.altitude + T.world.envelope / 2, 'feather', E.sparks);
+      headline('Luftpost!', A.red);
+    } else if (r.home) {
+      AU.blip('win'); headline(r.soft ? 'Butterweich!' : 'Zuhause!', A.green);
+      cheer = E.victory; V.burst(b.x, 2, 'confetti', E.finale);
+    } else if (reason === 'landed') {
+      AU.blip('tumble'); headline(r.soft ? 'Falsche Wiese.' : 'Bodenprobe!', A.red);
+    } else { AU.blip('miss'); headline('Zu weit!', A.red); }
   }
 
-  const TITLES = {
-    landed: (r) => r.home ? 'Zurück auf der Wiese!' : 'Gelandet – nur nicht auf der Wiese',
-    river: () => 'Im Rio Grande gelandet', strom: () => 'In die Stromleitung gefahren',
-    flugzeug: () => 'Fast ins Flugzeug', berge: () => 'Ab in die Sandia-Berge', weg: () => 'Zu weit nach Süden',
-  };
-  const LESSONS = {
-    landed: (r) => r.home ? 'Genau so fahren Piloten in Albuquerque die „Box“: unten mit dem Wind nach Süden, oben zurück nach Norden. Lenken kann man nur über die Höhe.' : 'Ein Ballon landet, wo der Wind ihn hinträgt. Wer früh die richtige Höhe wählt, landet, wo er will.',
-    river: () => 'Unten weht es nach Süden, und zwar die ganze Zeit. Wer zu lange tief bleibt, landet im Fluss.',
-    strom: () => 'Stromleitungen sind bei echten Ballonfahrten die häufigste Unfallursache. Weil der Ballon so träge reagiert, muss man früh hochheizen.',
-    flugzeug: () => 'Ganz oben ist Luftraum für Flugzeuge. Die gute Windschicht liegt viel tiefer.',
-    berge: () => 'Oben weht es nach Norden. Wer nicht rechtzeitig sinkt, treibt immer weiter.',
-    weg: () => 'Unten weht es nach Süden. Um zurückzukommen, musst du in die obere Schicht steigen.',
-  };
+  function tip(r) {
+    if (r.reason === 'strom') return 'Über die Leitung kommst du nur, wenn du schon vorher heizt.';
+    if (r.reason === 'river' || r.reason === 'weg') return 'Nach dem Abwurf heizen. Erst weiter oben trägt dich der Wind zurück.';
+    if (r.reason === 'flugzeug' || r.reason === 'berge') return 'Am Mast das Ventil öffnen. In der unteren Schicht drehst du wieder um.';
+    if (!r.markerHit) return r.marker == null ? 'Sobald der Ring im Kreuz liegt, den Marker werfen.' :
+      g.marker.x < g.L.target.x ? 'Der Wind trägt den Marker mit. Beim nächsten Mal früher werfen.' : 'Warte mit dem Wurf, bis der Ring näher an der Mitte liegt.';
+    if (!r.key) return 'In der Höhe am Mast vorbeifahren, dann zum Schlüssel hinunter.';
+    if (!r.home) return r.x < 0 ? 'Der Korb sinkt mit Verzögerung. Früher das Ventil öffnen.' : 'Erst näher an der Fahne zur Landung ansetzen.';
+    if (!r.soft) return 'Für eine sanfte Landung den Fall mit einem Sandsack bremsen.';
+    return trim ? 'Alle drei! Schaffst du es auch ohne Höhenhilfe?' : 'Alle drei! Mit jedem Meter näher an der Mitte steigt die Punktzahl.';
+  }
+
   function showResult() {
-    if (g.phase !== 'done') return;
     const r = g.result, el = $('result');
-    const row = (label, ok, note) => `<div class="row"><span>${label}</span><span>${ok ? '<span class="star">★</span>' : '–'} ${note || ''}</span></div>`;
-    el.innerHTML = `<h2>${TITLES[r.reason](r)}</h2>
-      ${row('Marker aufs Kreuz', r.markerHit, r.marker == null ? 'nicht geworfen' : r.markerHit ? 'getroffen' : 'daneben')}
-      ${row('Autoschlüssel', r.key, r.key ? 'geschnappt' : 'verpasst')}
-      ${row('Zurück auf der Wiese', r.home, r.home ? (r.soft ? 'sanft' : 'holprig') : '')}
-      <div class="lesson">${LESSONS[r.reason](r)}</div>
-      <div class="legend"><span style="color:#e94f37">—— deine Fahrt</span></div>
-      <button id="b-again" class="light">Nochmal <kbd>R</kbd></button> <button id="b-demo">Vorführung ansehen</button>`;
-    el.hidden = false; $('pad').hidden = true; $('reset').hidden = true;
-    $('b-again').onclick = () => newGame(false); $('b-demo').onclick = () => newGame(true);
+    const storage = 'abq.best.' + (trim ? 'assist' : 'manual');
+    let best = 0;
+    if (!ap) {
+      try {
+        best = Number(localStorage.getItem(storage)) || 0;
+        if (r.points > best) localStorage.setItem(storage, String(r.points));
+      } catch { /* Auch ohne lokalen Speicher spielbar. */ }
+    }
+    const metres = n => Math.abs(n).toFixed(1).replace('.', ',') + ' m';
+    const row = (label, ok, note) => `<div class="row"><span><b class="${ok ? 'won' : ''}">${ok ? '★' : '☆'}</b> ${label}</span><span>${note}</span></div>`;
+    const mode = ap ? 'Vorführung' : trim ? 'Höhenhilfe' : 'Handflug';
+    const bestText = ap || best === 0 ? '' : r.points > best ? ' · Neuer Rekord' : ' · Rekord ' + best;
+    el.innerHTML = `<div class="airmail"></div>
+      <div class="postmark">ALBUQUERQUE · ${mode} · ${Math.round(r.time / g.L.timeScale)} s</div>
+      <h2>${r.stars === 3 ? 'Box geschafft!' : r.stars + ' von 3 Zielen'}</h2>
+      <div class="score">${r.points} Punkte${bestText}</div>
+      ${row('Abwurf', r.markerHit, r.marker == null ? '–' : metres(r.marker) + ' vom Kreuz')}
+      ${row('Schlüssel', r.key, r.key ? 'am Korb' : 'am Mast')}
+      ${row('Landung', r.home, r.reason !== 'landed' ? '–' : r.home ? (r.soft ? 'sanft' : 'holprig') : metres(r.x) + ' vom Start')}
+      <p>${tip(r)}</p>
+      <div class="actions"><button id="b-again" class="light">Nochmal <kbd>R</kbd></button><button id="b-demo">Vorführung</button></div>`;
+    el.hidden = false; $('reset').hidden = true; $('headline').style.opacity = 0;
+    $('b-again').onclick = () => newGame(false);
+    $('b-demo').onclick = () => newGame(true);
   }
 
   // Die Hinweise markieren nur ein Bedienfeld. Keine Aktion erfolgt ohne Eingabe.
@@ -171,6 +216,7 @@
     if (next !== lastCue) {
       if (lastCue) $('b-' + lastCue).classList.remove('cue');
       if (next) $('b-' + next).classList.add('cue');
+      if (next === 'marker' && !ap) AU.blip('lock');
       lastCue = next;
     }
   }
@@ -180,7 +226,7 @@
   function loop(now) {
     const dt = Math.min(T.clock.maxFrame, (now - last) / 1000); last = now;
     const b = g.st.balloon;
-    if (ap) HB.abq.autopilot.control(ap, g);
+    if (ap) { HB.abq.autopilot.control(ap, g); g.trimming = true; }
     else {
       const burn = !!(ignition > 0 || keys[' '] || keys['arrowup'] || keys['w'] || pad.burn);
       const vent = !!(keys['arrowdown'] || keys['v'] || pad.vent);
@@ -197,26 +243,19 @@
     g.events.length = 0;
 
     cues(g, b, dt);
-    // Lehrmomente aus dem Flug
-    if (g.phase === 'fly') {
-      if (g.ctl.burner) { g.burnHeld = (g.burnHeld || 0) + dt; if (g.burnHeld > 1.5 && b.vy < 0.3 && !b.onGround) once('delay', 'Geduld! Die Luft in der Hülle muss erst warm werden. Ein Ballon reagiert immer mit Verspätung.', 5); }
-      else g.burnHeld = 0;
-      if (g.ctl.vent) once('vent', 'Ventil auf: Oben entweicht heiße Luft, der Ballon wird schwerer und sinkt.', 4);
-      if (b.altitude > 175 && b.vx > 1) once('up', 'Hier oben dreht der Wind: Er trägt dich zurück nach Norden!', 5);
-      if (told.up && b.altitude < 100 && b.vx < -1) once('down', 'Unten weht es wieder nach Süden. Höhe ist deine einzige Lenkung.', 5);
-    }
+    if (g.phase === 'done' && g.phaseT >= E.resultDelay && $('result').hidden) showResult();
     g.cheer = cheer = Math.max(0, cheer - dt);
     const planeNear = g.plane.wait > 0 ? 0 : Math.max(0, 1 - Math.abs(g.plane.x - b.x) / T.sound.plane.range);
     const flying = g.phase === 'fly';
     const fire = flying && g.ctl.burner && !g.trimming;
     const vent = flying && g.ctl.vent && !g.trimming;
-    AU.loops(fire, vent, flying ? planeNear : 0);
+    AU.loops(focused && fire, focused && vent, focused && flying ? planeNear : 0);
 
     $('b-burn').setAttribute('aria-pressed', fire);
     $('b-vent').setAttribute('aria-pressed', vent);
-    $('bags').textContent = 'Ballast ' + '•'.repeat(g.sandbags); $('b-bag').disabled = g.sandbags === 0;
+    const bags = 'Ballast ' + '•'.repeat(g.sandbags);
+    if ($('bags').textContent !== bags) $('bags').textContent = bags; $('b-bag').disabled = g.sandbags === 0;
     $('b-marker').disabled = !!g.marker || b.onGround;
-    capT -= dt; if (capT <= 0) $('caption').style.opacity = 0;
     headT -= dt; if (headT <= 0) $('headline').style.opacity = 0;
 
     V.respond(g, dt);

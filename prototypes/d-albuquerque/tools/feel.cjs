@@ -8,7 +8,7 @@ fs.mkdirSync(out, { recursive: true });
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.CHROME || undefined });
   try {
-    const page = await b.newPage({ viewport: { width: 960, height: 540 } });
+    const page = await b.newPage({ viewport: { width: 960, height: 540 }, hasTouch: true });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('console', m => { if (m.type() === 'warning') console.log(m.text()); });
@@ -29,7 +29,7 @@ fs.mkdirSync(out, { recursive: true });
     await page.goto(process.env.URL || 'http://127.0.0.1:8765/prototypes/d-albuquerque/');
     await page.waitForFunction(() => window.HB?.abq?.createWindField(HB.abq.level.windProfile).real, null, { polling: 100 });
     // Bei langen Flügen nur die aufgenommenen Bilder rastern. Physik, Eingabe und Kamera
-    // laufen mit allen Zwischenschritten. Nur die letzten Partikel einer Serie sieht man.
+    // laufen mit allen Zwischenschritten.
     await page.evaluate(() => {
       const { view, hud, sim } = HB.abq;
       for (const layer of [view, hud]) {
@@ -125,8 +125,17 @@ fs.mkdirSync(out, { recursive: true });
     const seconds = score.time / await page.evaluate(() => window.flight.L.timeScale);
     if (score.stars !== 3 || seconds < 60 || seconds > 90) throw Error(JSON.stringify(score));
     console.log('RESULT', await page.evaluate(() => window.flight.result));
-    await k.press('r');
+    await advance(1900);
+    if (!await page.locator('#result').isVisible()) throw Error('Flugbuch fehlt');
+    await snap('ticket');
+    const tap = async id => {
+      const box = await page.locator('#' + id).boundingBox();
+      if (!box) throw Error('Taste fehlt: ' + id);
+      await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    };
+    await tap('b-again');
     await advance(120);
+    if (await page.evaluate(() => flight.phase !== 'scout')) throw Error('Neustart über Flugbuch');
     await k.press('t');
     await k.down('Space');
     await advance(1200);
@@ -135,14 +144,26 @@ fs.mkdirSync(out, { recursive: true });
     await k.down('ArrowDown');
     await advance(2200);
     await k.up('ArrowDown');
-    await advance(3000);
-    await snap('bump');
-    await k.press('r');
+    await until('landing', 'bump');
+    await advance(450);
+    await snap('oops');
+    await k.press('Space');
+    await advance(1400);
+    if (await page.evaluate(() => flight.phase !== 'scout' || !document.querySelector('#result').hidden)) throw Error('Altes Ergebnis');
     await k.press('t');
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForFunction(() => innerWidth === document.querySelector('canvas').width, null, { polling: 50 });
     await advance(2000);
     await snap('mobile');
+    await tap('b-go');
+    await advance(2900);
+    await tap('b-bag');
+    await advance(160);
+    await snap('touch');
+    if (await page.evaluate(() => !flight.tookOff || flight.sandbags !== flight.L.sandbags - 1)) throw Error('Touchsteuerung');
+    await tap('reset');
+    await advance(120);
+    if (await page.evaluate(() => flight.phase !== 'scout' || flight.sandbags !== flight.L.sandbags)) throw Error('Neustart per Touch');
     if (errors.length) throw Error(errors.join('\n'));
   } finally { await b.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });
