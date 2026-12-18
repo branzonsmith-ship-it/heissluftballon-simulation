@@ -1,0 +1,45 @@
+// Gleiche Steuerung und Wetterfelder wie im Browser. Ein Tastendruck pro Hinweis.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { createWindField } from '../../../wind/index.js';
+const require = createRequire(import.meta.url);
+for (const name of ['state','physics/constants','physics/atmosphere','physics/balloon']) require('../../../src/' + name);
+for (const name of ['wind','tuning','level','sim','trim','regions','guide']) require('../game/' + name);
+const {sim:S,trim:R,tune:T,regions,guide}=HB.abq;
+const ids=Object.keys(T.itinerary);
+HB.abq.profiles=Object.fromEntries(ids.map(id=>[id,JSON.parse(readFileSync(new URL('../../../wind/profiles/'+id+'.json',import.meta.url)))]));
+HB.abq.createWindField=p=>{
+  const field=createWindField(p);
+  return {real:true,wind:(x,h,t)=>field.wind(x,h,p.t0*3600+t)};
+};
+function flight(id,fps,load,reaction) {
+  const L=regions.leg(id), tr=R.create(L), g=S.create(L,17), b=g.st.balloon;
+  let delay=0, pending='', actions=[];
+  S.setLoad(g,load); S.launch(g);
+  for(let i=0;i<fps*105 && !g.result;i++) {
+    const aim=L.target && !g.marker && !b.onGround && Math.abs(b.x-L.target.x)<L.marker.sight ? S.impact(g) : null;
+    const [cue]=guide(g,tr,aim,false);
+    if(!pending && cue) {
+      pending=cue;
+      delay=cue==='bag' ? .32 : reaction;
+    }
+    if(pending && (delay-=1/fps)<=0) {
+      actions.push(pending);
+      if(pending==='marker')S.dropMarker(g);
+      else if(pending==='bag')S.dropSandbag(g);
+      else R.choose(tr,pending==='burn'?1:-1,g.phaseT);
+      pending='';
+    }
+    if(!L.target)assert.equal(S.dropMarker(g),false);
+    Object.assign(g.ctl,R.control(tr,b.altitude,b.vy,g.phaseT,L.timeScale));
+    if(g.phaseT<T.start.impulse)g.ctl.burner=true;
+    S.frame(g,1/fps);g.events.length=0;
+  }
+  const time=Math.round(g.simT/L.timeScale);
+  console.log(id,fps,load,reaction,actions.join(' '),time,Math.round(b.x),g.result?.speed?.toFixed(2),g.result?.success);
+  assert(g.result?.success);
+  assert.deepEqual(actions,[L.target?'marker':'burn','vent','vent','bag']);
+  assert(time>=60 && time<=90);
+}
+for(const id of ids)for(const fps of [20,60])for(const load of [1,3])for(const reaction of [.4,1.1])flight(id,fps,load,reaction);

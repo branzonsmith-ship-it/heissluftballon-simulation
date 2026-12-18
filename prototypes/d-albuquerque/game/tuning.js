@@ -10,14 +10,30 @@
         coast:{name:'Kalifornische Küste',hour:14,scene:{
           kind:'coast',lighting:{run:1.04,skew:.073,cast:.51,warmth:.58},horizon:.565,layers:[],sky:['#263e80','#5788b8','#c1ccdf'],
           water:['#56729a','#438da7','#7ab7b2','#ebddb4'],sand:['#ecdfba','#fff1cb','#fff9da'],
+          tide:{swell:2.9,width:4,tempo:.58,seed:405,glints:734,sparkle:1.9,glimmer:.6,x:.68,span:.36,ray:25},
+          mist:{height:285,fade:840},
           headland:.81, surf:.43, boat:.86, sail:61, shorePeriod:332, dunes:['#ead8ad','#d5a77e','#524231'],
         }},
         cappadocia:{name:'Kappadokien',hour:6,scene:{
-          kind:'valley',lighting:{run:2.65,skew:.125,cast:.8,warmth:1.17},horizon:.617,sky:['#222648','#ac7080','#ffd695'],
-          layers:[{art:'mass', depth:.83,width:4410,height:642,x:428,opacity:.66,foot:'#4c2b43'}],
-          breaks:.31, cones:[[.66,138,238,'#bb6f64','#7d4752'],[.46,75,126,'#ffb566','#713841']],
+          kind:'valley',backshore:.54,lighting:{side:-1,run:2.65,skew:.125,cast:.8,warmth:1.17},horizon:.617,sky:['#222648','#ac7080','#ffd695'],
+          layers:[
+            {art:'mass', depth:.86,width:5110,height:821,x:490,opacity:.61,foot:'#a1604d'},
+            {art:'limestone', depth:.727,width:3320,height:390,x:-5,opacity:.79,mirror:true,foot:'#ab6c5a'},
+            {art:'hill',depth:.56,width:2450,height:154,x:670,opacity:.96,mirror:true,foot:'#c7815d'},
+          ],
           sand:['#daa063','#fdd79c','#ffebb9'],dunes:['#e4ad55','#aa4530','#48202a'],
         }},
+      },
+    },
+    itinerary: {
+      coast:{
+        label:'Kalifornien', task:'Wirf den Marker aufs X. Lande weiter rechts beim Wagen.',
+        target:{x:470,r:42}, field:{x0:1172,x1:1272}, descentX:635, finalX:1194,
+        approachAt:38,
+      },
+      cappadocia:{
+        label:'Kappadokien', task:'Steig aus dem Tal. Lande drüben beim Wagen.',
+        target:null, field:{x0:435,x1:595}, climbAt:34, upper:335, descentX:674, finalX:573,
       },
     },
     lessons: { height:32, returnSpeed:.6, hz:60, windLead:4.2, dropLead:9, seed:26 },
@@ -104,7 +120,7 @@
       },
     },
     // Tiefen im Parallaxemodul. 0 ist die Ebene der Gondel, negative Werte liegen davor.
-    plates: { mesa:'S3-3', brush:'S5-1', mass:'S1-1' },
+    plates: { mesa:'S3-3', brush:'S5-1', mass:'S1-1', limestone:'S3-4' },
     daylight: {
       climb:44, sunrise:16, edgeHeight:81, penumbra:32, length:1.04, indirect:.21,
       start:-.012, incline:.226, radius:.018, east:.763, travel:.047, bloom:19, glare:.84, disc:'#fffbd8',

@@ -246,3 +246,9 @@ Der Schlüssel, sein Mast und die daran gebundene Wertung entfallen. Der Windwec
 Eine inszenierte Morgendämmerung über Albuquerque. Die Stoffbahnen erhalten entsprechend ihrer Normalen direktes Licht, Durchlicht und kühles Streulicht. Die Schattengrenze wandert von der Kappe zur Mündung und weiter zum Feld. Bäume, Fahrzeug und Korb werfen Schatten vom Licht weg. Wasser und Sonne teilen die horizontale Position. Die simulierte Flugzeit steuert auch im Rücklauf den Lichtstand. Keine astronomische Uhr.
 
 [Vorher](27-vorher.webp) · [Nachher](27-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50380367274)
+
+## 28 · Sechs Kraniche über dem Wasser
+
+Ein Vogel aus dem [Midjourney-Blatt](https://www.midjourney.com/jobs/f33684bf-bb67-41d2-a4b6-f87b8a17b4f8?index=3) lieferte Körper und Flügel. Der Rumpf liegt zwischen zwei Schwingen, die äußeren Federn laufen dem Schlag am Ansatz nach. Eine kleine Gruppe quert beim Aufstieg in die Rückströmung die Uferlinie. Kein Ziel und keine Kollision. Bei reduzierter Bewegung bleibt der Himmel frei.
+
+[Vorher](28-vorher.webp) · [Nachher](28-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50380836524)

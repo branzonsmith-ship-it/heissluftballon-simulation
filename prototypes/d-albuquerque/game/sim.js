@@ -76,7 +76,7 @@
   }
   function dropMarker(g) {
     const b = g.st.balloon;
-    if (g.L.free || g.L.lesson || g.phase !== 'fly' || g.marker || b.onGround) return false;
+    if (!g.L.target || g.L.free || g.L.lesson || g.phase !== 'fly' || g.marker || b.onGround) return false;
     g.marker = { x: b.x, alt: b.altitude, vx: b.vx, vy: b.vy, landed: false, dist: null };
     g.events.push({ type: 'marker' });
     return true;
@@ -135,7 +135,7 @@
   // Dekoration einmal pro Bild bewegen. Ballon und Abwürfe behalten ihre kleinen Zeitschritte.
   function scenery(g, dt) {
     const L = g.L;
-    if(L.free || L.lesson)return;
+    if(L.free || L.lesson || L.leg)return;
     const pl = g.plane;
     if (pl.wait > 0) { pl.wait -= dt; if (pl.wait <= 0) { pl.dir = -pl.dir; pl.x = pl.dir > 0 ? L.world.x0 - 300 : L.world.x1 + 300; pl.alt = L.plane.alt + (g.r() - 0.5) * D.aircraftSpread; } }
     else {
@@ -193,10 +193,11 @@
     g.result.speed = g.lastTouch ?? null;
     g.result.stars = (g.result.markerHit ? 1 : 0) + (g.result.home ? 1 : 0);
     const r = g.result, scores = E.score;
+    r.success=!L.free && !L.lesson && r.home && (!L.target || r.markerHit);
     const aim = r.markerHit ? scores.marker * (1 - r.marker / L.target.r) : 0;
-    const center = r.home ? scores.landing * (1 - Math.abs(b.x) / Math.max(Math.abs(L.field.x0), L.field.x1)) : 0;
+    const center = r.home ? scores.landing * (1 - Math.abs(2*b.x-L.field.x0-L.field.x1) / (L.field.x1-L.field.x0)) : 0;
     r.points = Math.round(r.stars * scores.objective + aim + center
-      + (r.home && r.soft ? scores.soft : 0) + (r.stars === 2 ? r.sandbagsLeft * scores.bag : 0));
+      + (r.home && r.soft ? scores.soft : 0) + (r.success ? r.sandbagsLeft * scores.bag : 0));
     g.ctl.burner = g.ctl.vent = false;
     g.events.push({ type: 'finish', reason });
   }
@@ -220,7 +221,7 @@
       if (e.type === 'touchdown' && g.tookOff) {
         g.lastTouch = e.speed;
         g.events.push({ type: 'touchdown', speed: e.speed });
-        if (!L.free && !L.lesson && b.x > L.river.x0 && b.x < L.river.x1) return finish(g, 'river');
+        if (L.river && !L.free && !L.lesson && b.x > L.river.x0 && b.x < L.river.x1) return finish(g, 'river');
       }
     }
     st.events.length = 0;
@@ -228,7 +229,7 @@
     if (g.tookOff && b.onGround && !g.ctl.burner) { g.groundT += dt; if (g.groundT > L.settle) return finish(g, 'landed'); }
     else g.groundT = 0;
 
-    if (L.free || L.lesson) {
+    if (L.free || L.lesson || L.leg) {
       if (b.x>L.world.x1 || b.x<L.world.x0)finish(g,'weg');
       return;
     }

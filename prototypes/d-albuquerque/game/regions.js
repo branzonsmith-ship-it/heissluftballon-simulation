@@ -30,9 +30,18 @@
     if(!place || !HB.abq.profiles)throw Error('Bitte die vollständige HTML-Datei öffnen.');
     const windProfile=weather || {...HB.abq.profiles[id],t0:place.hour};
     const scene={...T.landscape,...place.scene};
+    if(scene.mist && windProfile.fog) {
+      const fog=windProfile.fog;
+      const band=fog.keys?.find(k=>k.t===windProfile.t0);
+      if(Number.isFinite(band?.density) && Number.isFinite(fog.x1))scene.mist={...scene.mist,x1:fog.x1,density:band.density};
+    }
     if(photo)Object.assign(scene,{kind:'photo',photo,layers:[]});
     const label=(photo?'Panorama':place.name)+'    ·    '+(weather?'Importierter Wind':'Modellwind');
     return {...level, free:true, id, label, scene, windProfile, lines:[], world:{x0:-K.range,x1:K.range}};
+  }
+  function leg(id) {
+    const level=make(id,HB.abq.level,null,null);
+    return {...level,...T.itinerary[id],free:false,leg:true,river:null};
   }
   function bind(start) {
     const weather=$('weather'), panorama=$('panorama'), status=$('import-status');
@@ -70,5 +79,5 @@
       catch(e) {status.textContent=e.message;}
     };
   }
-  HB.abq.regions={bind,make,imported};
+  HB.abq.regions={bind,make,leg,imported};
 })(globalThis.HB);

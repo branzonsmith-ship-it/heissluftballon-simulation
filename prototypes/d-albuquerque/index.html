@@ -37,6 +37,7 @@
     body.quiet > :not(canvas,script) {visibility:hidden}
     #result {position:fixed; inset:0; pointer-events:none}
     #result button {pointer-events:auto}
+    #b-forward {color:#ffd27c}
     .report {max-width:90vw}
     .report p {margin:0 0 .5em}
     .report .facts {font-size:.92em; color:#dde5f1}
@@ -121,8 +122,10 @@
     <button id="back" aria-label="Schließen">×</button>
     <div class="sheet">
       <section id="chapters">
-        <h2>Rundflug</h2>
+        <h2>Etappen</h2>
         <button id="go-box"><kbd>4</kbd>Albuquerque</button>
+        <button id="go-coast"><kbd>5</kbd>Kalifornien</button>
+        <button id="go-cappadocia"><kbd>6</kbd>Kappadokien</button>
         <h2>Übungen</h2>
         <button id="go-heat"><kbd>1</kbd>Auftrieb</button>
         <button id="go-wind"><kbd>2</kbd>Windwechsel</button>
@@ -193,6 +196,7 @@
   <script src="game/survey.js"></script>
   <script src="game/regions.js"></script>
   <script src="game/lessons.js"></script>
+  <script src="game/guide.js"></script>
   <script src="game/app.js"></script>
   <script type="module" src="game/modules.mjs"></script>
 </body>

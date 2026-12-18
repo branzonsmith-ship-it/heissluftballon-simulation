@@ -91,15 +91,17 @@
   function destination(c,g,W,H,V,aim) {
     const L=g.L,b=g.st.balloon;
     if((g.marker && !g.marker.landed) || aim?.hit) return;
-    const target=!g.marker ? L.target : {x:(L.field.x0+L.field.x1)/2};
+    const drop=L.target && !g.marker && !(L.leg && b.x>L.target.x+L.target.r);
+    const target=drop ? L.target : {x:(L.field.x0+L.field.x1)/2};
     const [x,y]=V.toScreen(target.x,target.h||0,W,H);
     const [bx,by]=V.toScreen(b.x,b.altitude,W,H);
     const small=W<T.art.compact, reach=small?C.compactLeader:C.leader;
     const low=H-Math.max(76,H*.14);
     const px=clamp(x,C.cueMargin,W-C.cueMargin), py=Math.min(y-reach,low);
     const onScreen=x===px && y<=low+reach;
+    if(drop && !onScreen && y<=low+reach && x>=0 && x<=W)return;
     if(onScreen && Math.abs(px-bx)<V.playerScale(g,W,H)*9+14 && by>=py-7)return;
-    const label=!g.marker?'Abwurf':'Landung';
+    const label=drop?'Abwurf':'Landung';
     c.save(); c.textAlign='center'; c.font='500 '+(small?12:14)+'px'+font;
     const light=(onScreen?py-8:Math.min(H*.68,py))<V.horizon();
     if(onScreen && !light && py-8<V.horizon()+6) {
@@ -114,14 +116,14 @@
       if(x===px) arrow(c,px,Y,0,15,4);
       else arrow(c,px-dir*15,Y,dir*16,0,4);
       const middle=clamp(px-dir*54,55,W-55);
-      if(!g.marker && x!==px) {
+      if(drop && x!==px) {
         c.lineWidth=C.targetStroke;c.strokeStyle=C.targetColor;
         for(const sign of [-1,1])line(c,middle-C.targetWidth,Y-sign*C.targetHeight,middle+C.targetWidth,Y+sign*C.targetHeight);
       } else c.fillText(label,middle,Y-1);
     } else {
       const top=py-8;
       if(Math.abs(x-bx)>54 || by<top-12)c.fillText(label,clamp(x,46,W-46),top);
-      if(!g.marker) {
+      if(drop) {
         const t=(g.phaseT/C.dropCycle)%1;
         const yy=py+(reach-16)*t*t;
         c.globalAlpha=1-t**4;

@@ -100,7 +100,7 @@
         const x=clamp((W-w)*.5-X*Z*HB.abq.tune.regions.photoPan,W-w,0);
         c.drawImage(img,x,horizon-h,w,h+1);
       } else {
-        c.fillStyle=gradient(c,0,horizon,...def.sky); c.fillRect(0,0,W,horizon+1);
+        c.fillStyle=gradient(c,0,horizon,...def.sky); c.fillRect(0,0,W,H);
       }
     }
     function coast() {
@@ -122,32 +122,39 @@
         for(let x=-2;x<=W+10;x+=8)c.lineTo(x,edge(x)+offset);
         c.lineTo(W,H); c.closePath(); c.fillStyle=dye; c.fill();
       }
-      spit('#e7ffef81',-4); spit(gradient(c,horizon,depth,...def.sand),0);
+      // Der dünne Dunststreifen verliert sich am Rand der marinen Luftmasse.
+      const fog=def.mist;
+      if(fog?.density>0) {
+        const amount=clamp(.5+(fog.x1-X)/fog.fade,0,1)*fog.density;
+        const height=fog.height*d.k;
+        c.fillStyle=gradient(c,horizon-height,height*1.3,'#ecf0ff00','#dce9ff88','#fffbec','#def1ff00');
+        c.save();c.globalAlpha=amount;
+        c.fillRect(0,horizon-height,W,height*1.3);
+        c.restore();
+      }
+      // Der schmale Saum aus Gischt folgt der Sandbank.
+      const k=def.tide;
+      const surge=k.swell*p.k*Math.sin(sun.t*k.tempo);
+      spit('#d5fff532',-k.width*p.k*2+surge);
+      spit('#e7ffef81',-k.width*p.k+surge*.5);
+      spit(gradient(c,horizon,depth,...def.sand),0);
+      // Reflexe bleiben im Wasser. Der Ausläufer der Küste gibt die Brechung vor.
+      const rng=P.rng(k.seed);
+      c.save();
+      for(let i=0;i<k.glints;i++) {
+        const x=W*rng(),v=rng(),level=horizon+(edge(x)-horizon)*v;
+        const bright=Math.abs(Math.cos(i+sun.t*k.sparkle));
+        c.globalAlpha=k.glimmer*bright**4*Math.max(0,1-Math.abs(x/W-k.x)/k.span);
+        c.fillStyle='#fffae2';
+        c.fillRect(x,level,(.32+v)*rng()*k.ray*p.k,.38+.7*rng());
+      }
+      c.restore();
       const ship=project(156,0,def.boat), x=ship.x, y=ship.y;
+      if(y>=edge(x))return;
       const s=def.sail*ship.k;
       shape(c,'#fff9e0',x,y-s,x-s*.38,y,x,y);
       shape(c,'#eee8c2',x+2,y-s*.77,x+s*.4,y,x+2,y);
       shape(c,'#2c415f',x-s*.5,y,x+s*.52,y,x+s*.3,y+1.6,x-s*.33,y+1.6);
-    }
-    function spires([depth,spacing,maxH,sun,shade]) {
-      const p=project(0,0,depth), step=p.k*spacing;
-      const y=p.y;
-      for(let i=Math.floor(-p.x/step)-2;p.x+i*step<W+2*step;i++){
-        const rand=P.rng(def.trunkSeed+Math.imul(i,0x9e3779b9)+Math.round(depth*65535));
-        if(rand()<def.breaks)continue;
-        const x=p.x+(i+rand()*.87)*step;
-        const h=p.k*maxH*(.15+.85*rand()**1.8);
-        const w=step*(.51+.82*rand()), skew=(rand()-.5)*w*.32;
-        c.save(); c.translate(x,y);
-        shape(c,sun,-w,0,-w*.31,-h*.5,skew-w*.13,-h,skew+w*.1,-h,w*.39,-h*.38,w,0);
-        shape(c,shade,-w,0,-w*.31,-h*.5,skew-w*.13,-h,skew,-h,skew-w*.08,-h*.55,w*.32,0);
-        if(h>w*1.6)shape(c,shade,skew-w*.19,-h*.9,skew-w*.09,-h*1.12,skew+w*.18,-h*1.02,skew+w*.2,-h*.89);
-        if(h>w*1.9) {
-          c.fillStyle='#421925';
-          for(let j=0;j<3;j++)c.fillRect(skew+(j-1)*w*.12,-h*.38,1.5,2.4);
-        }
-        c.restore();
-      }
     }
     function far() {
       const p=project(0,0,def.far);
@@ -217,7 +224,7 @@
     function lake() {
       if(def.kind==='coast')return coast();
       const p=project(0,0,def.backshore);
-      const start=def.kind?horizon:p.y;
+      const start=def.kind==='photo'?horizon:p.y;
       c.fillStyle=gradient(c,start,Math.max(1,ground-start),...(def.sand||['#d59d63','#ecd2a2','#fff0c8']));
       c.fillRect(0,start-.8,W,H);
       if(def.kind)return;
@@ -274,14 +281,16 @@
       layers.push([HB.abq.tune.cranes.depth,()=>HB.abq.flock.draw(c,project,sun.t,W)]);
       for(const row of def.trees)layers.push([row[0],()=>saltTrees(row)]);
     }
-    for(const row of def.cones||[])layers.push([row[0],()=>spires(row)]);
     for(const layer of def.layers)layers.push([layer.depth,()=>strip(layer)]);
     layers.sort((a,b)=>b[0]-a[0]);
     if(core)for(const [depth,paint] of layers)core.addPainter(depth,paint);
     return {
       light:sun,
       setTime(t){ Object.assign(sun,light.at(def,t,base)); },
-      get horizon() {return def.kind?horizon:project(0,0,def.shore).y;},
+      get horizon() {
+        if(def.kind==='valley')return project(0,0,def.backshore).y;
+        return def.kind?horizon:project(0,0,def.shore).y;
+      },
       setCamera(x,h,k) {X=x;alt=h;Z=k;core?.setCamera(x,h,k);},
       update(dt) {core?.update(dt);},
       draw(w,h) {

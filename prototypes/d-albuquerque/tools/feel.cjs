@@ -217,7 +217,34 @@ fs.mkdirSync(out, { recursive: true });
     await advance(350);
     await k.press('Escape');
     await advance(120);
+    if(!await page.locator('#b-forward').isVisible())throw Error('Keine Weiterreise');
+    await tap('b-forward');await advance(1300);
+    for(const id of ['coast','cappadocia']) {
+      if(!await page.evaluate(id=>flight.L.id===id && flight.L.leg && !flight.previous,id))throw Error('Ortswechsel '+id);
+      await snap(id+'-start');
+      await k.press('ArrowUp');await advance(600);
+      if(id==='coast')await follow('marker','m',810,'coast-aim');
+      else {
+        if(await page.locator('#b-marker').isVisible())throw Error('Kein Abwurf im Tal');
+        await follow('burn','ArrowUp',570,'cappadocia-climb');
+        await advance(20400);await snap('cappadocia-high');
+      }
+      await follow('vent','ArrowDown',720,id+'-sink');
+      await follow('vent','ArrowDown',610,id+'-land');
+      await follow('bag','s',320);
+      await until('landing',id+'-field');
+      await advance(5200);await snap(id+'-result');
+      const report=await page.evaluate(()=>flight.result);
+      console.log('RESULT',id,JSON.stringify(report));
+      if(!report.success)throw Error('Landung '+id);
+      if(id==='coast') {
+        await k.press('Enter');await advance(1300);
+      } else if(!await page.locator('#result').innerText().then(x=>x.includes('Alle drei Etappen geschafft.')))throw Error('Reise fehlt');
+    }
     await tap('b-again');
+    await advance(120);
+    if(!await page.evaluate(()=>flight.phase==='scout' && flight.L.id==='cappadocia' && !!flight.previous))throw Error('Falscher Neustart');
+    await k.press('4');
     await advance(120);
     if (await page.evaluate(() => flight.phase !== 'scout')) throw Error('Neustart über Flugbuch');
     await advance(5100); await k.press('p'); await advance(1250);

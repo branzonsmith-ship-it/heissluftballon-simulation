@@ -72,8 +72,9 @@
 
   V.updateCamera = function (g, W, H, dt) {
     const ov = overviewCam(W, H);
+    if(g.L.leg)ov.x=-ov.x;
     if (g.phase === 'done') {
-      const left = Math.min(g.L.free?0:g.L.target.x, ...g.track.map(p => p.x));
+      const left = Math.min(g.L.free||g.L.leg?0:g.L.target.x, ...g.track.map(p => p.x));
       const right = Math.max(g.L.free?0:g.L.field.x1+T.car.park, ...g.track.map(p => p.x));
       const max = Math.max(1, g.st.balloon.maxAltitude);
       const ppm = Math.min(ov.ppm*K.maxEndScale, W * (1 - 2 * K.mapPad) / Math.max(1,right - left), H * K.reportHeight / max);
@@ -146,7 +147,7 @@
     stroke(c,'#281e27',.37,-.43,-2.24,.44,-2.24);
     c.save();c.rotate(-angle);
     c.fillStyle='#522b21';c.fillRect(-1.04,-1.12,2.08,1.12);
-    c.fillStyle=scene.light.day>.5?'#d38b3c':'#946257';c.fillRect(.33,-1.12,.71,1.12);
+    c.fillStyle=scene.light.day>.5?'#d38b3c':'#946257';c.fillRect(scene.light.side>0 ? .33 : -1.04,-1.12,.71,1.12);
     stroke(c,ink,.22,-1.16,-1.18,1.16,-1.18);
     for(let i=0;i<g.sandbags;i++)ellipse(c,-.7+i*.71,-.64,.225,.4,'#ffcc7b');
     c.restore();
@@ -174,17 +175,19 @@
     ellipse(c,0,0,1.3*size,1.2,sun.shadow);
     c.restore();
     if(L.lesson || L.free)return;
-    const river=X(L.river.x0);
-    const bank=X(L.river.x1), width=bank-river;
-    if (river<W+width && bank>-width) {
-      const current=c.createLinearGradient(0,y-18,0,y+H*.056);
-      current.addColorStop(0,'#8dc3c5'); current.addColorStop(.63,'#36558a'); current.addColorStop(1,'#21395c00');
-      c.beginPath(); c.moveTo(river+width*.93,y-23);
-      c.bezierCurveTo(river+width*.85,y-13,river,y-14,river,y);
-      c.quadraticCurveTo(river+5,y+15,river-width*.42,y+H*.06);
-      c.lineTo(bank-width*.21,y+H*.06);
-      c.bezierCurveTo(bank+width*.39,y-4,bank-width*.41,y-5,river+width*.93,y-23);
-      c.fillStyle=current; c.fill();
+    if(L.river) {
+      const river=X(L.river.x0);
+      const bank=X(L.river.x1), width=bank-river;
+      if (river<W+width && bank>-width) {
+        const current=c.createLinearGradient(0,y-18,0,y+H*.056);
+        current.addColorStop(0,'#8dc3c5'); current.addColorStop(.63,'#36558a'); current.addColorStop(1,'#21395c00');
+        c.beginPath(); c.moveTo(river+width*.93,y-23);
+        c.bezierCurveTo(river+width*.85,y-13,river,y-14,river,y);
+        c.quadraticCurveTo(river+5,y+15,river-width*.42,y+H*.06);
+        c.lineTo(bank-width*.21,y+H*.06);
+        c.bezierCurveTo(bank+width*.39,y-4,bank-width*.41,y-5,river+width*.93,y-23);
+        c.fillStyle=current; c.fill();
+      }
     }
     for(const wire of L.lines){
       for(const wx of [wire.x0,wire.x1]){
@@ -193,15 +196,17 @@
       }
       stroke(c,ink,1,X(wire.x0),y-wire.h*k,X(wire.x1),y-wire.h*k);
     }
-    const tx=X(L.target.x), r=Math.max(15,k*L.target.r);
-    const h=Math.min(r*.28,9);
-    for(const d of [-1,1])stroke(c,T.cue.targetColor,Math.max(3,h*.61),tx+d*r,y-h,tx-d*r,y+h);
+    if(L.target){
+      const tx=X(L.target.x), r=Math.max(15,k*L.target.r);
+      const h=Math.min(r*.28,9);
+      for(const d of [-1,1])stroke(c,T.cue.targetColor,Math.max(3,h*.61),tx+d*r,y-h,tx-d*r,y+h);
+    }
     const left=X(L.field.x0), right=X(L.field.x1);
-    if(g.marker?.landed || g.result){
+    if(!L.target || g.marker?.landed || g.result){
       c.fillStyle='#bcad58';c.fillRect(left,y-2,right-left,5);
       stroke(c,'#faf8dd',2,left,y,right,y);
     }
-    const dir=Math.sign(S.windAt(g,0,3)) || -1;
+    const dir=Math.sign(S.windAt(g,(L.field.x0+L.field.x1)/2,3)) || -1;
     for(const x of [left,right]){
       const height=Math.max(10,8*k);
       stroke(c,ink,1,x,y,x,y-height);

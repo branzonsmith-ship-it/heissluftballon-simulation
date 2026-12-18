@@ -29,7 +29,12 @@
 
   // Der Wechsel zwischen den Versuchen erfordert keine neue Seite.
   const Lessons=HB.abq.lessons, survey=HB.abq.survey;
-  let load=HB.abq.level.sandbags, prior=null;
+  let load=HB.abq.level.sandbags;
+  const previousFlights=new Map(), completed=new Set();
+  const journeys=['box',...Object.keys(T.itinerary)];
+  const routes=[...Lessons.order,...journeys.slice(1)];
+  const nextLeg=()=>!ap && g.result?.success && journeys.includes(route) && HB.abq.profiles
+    ? journeys[journeys.indexOf(route)+1] : null;
   let freeLevel=null,sceneDef=null;
   HB.abq.regions.bind(level=>{ freeLevel=level; select('free'); });
   let exercise=null, route=Lessons.entry(), menu=false;
@@ -47,9 +52,14 @@
   }
   $('menu').onclick=()=>showMenu(true);
   $('back').onclick=()=>showMenu(false);
-  for(const id of Lessons.order) $('go-'+id).onclick=()=>select(id);
+  for(const id of routes) {
+    $('go-'+id).onclick=()=>select(id);
+    if(T.itinerary[id] && !HB.abq.profiles && location.protocol==='file:' && !globalThis.HB_PACKAGE)$('go-'+id).hidden=true;
+  }
   function select(id) {
+    if(T.itinerary[id] && !HB.abq.profiles)return;
     if(menu)showMenu(false);
+    $('cv').focus();
     route=id;
     newGame(false);
   }
@@ -97,17 +107,17 @@
     AU.loops(false, false, 0);
     ignition = pulse = messageTime = 0; keys = {}; pad.burn = pad.vent = false;
     $('info').hidden = false;
-    const level=route==='free'?freeLevel:HB.abq.level;
-    exercise=level.free || route==='box'?null:Lessons.create(route,level);
+    const level=route==='free'?freeLevel:T.itinerary[route]?HB.abq.regions.leg(route):HB.abq.level;
+    exercise=level.free || level.leg || route==='box'?null:Lessons.create(route,level);
     g=exercise?.g || S.create(level, (Math.random() * 1e9) | 0);
     if(!exercise && !auto) {
       S.setLoad(g,load);
-      if(!g.L.free)g.previous=prior;
+      if(!g.L.free)g.previous=previousFlights.get(route);
     }
     $('load').textContent='Ballast · '+g.sandbags*g.L.sandbagKg+' kg';
     $('b-pibal').innerHTML='<kbd>P</kbd>Windsonde';
     $('b-load').hidden=!!auto;
-    trim = assist && !auto ? HB.abq.trim.create() : null;
+    trim = assist && !auto ? HB.abq.trim.create(g.L) : null;
     aim = null; aimTime = 0;
     $('assist').hidden = !!auto;
     $('assist').setAttribute('aria-pressed', assist);
@@ -157,7 +167,7 @@
 
   function toggleAssist() {
     if (g.phase !== 'scout' || ap) return;
-    assist = !assist; trim = assist ? HB.abq.trim.create() : null;
+    assist = !assist; trim = assist ? HB.abq.trim.create(g.L) : null;
     $('assist').setAttribute('aria-pressed', assist);
     $('mode').textContent = assist ? 'Höhenhilfe' : 'Handflug';
   }
@@ -170,7 +180,7 @@
   function down(k) {
     AU.start();
     if(k==='f' || (menu && k==='escape'))return showMenu(!menu);
-    if(['1','2','3','4'].includes(k))return select(Lessons.order[Number(k)-1]);
+    if(/^[1-6]$/.test(k))return select(routes[Number(k)-1]);
     if(menu)return;
     if (k === 'r') return newGame(false);
     if (k === 'q') return toggleSound();
@@ -202,6 +212,7 @@
       if (k === 's' || k === 'b') S.dropSandbag(g);
       if (k === 'm') S.dropMarker(g);
     }
+    if(g.phase==='done' && k==='enter' && nextLeg() && !$('result').hidden)return select(nextLeg());
     if (g.phase === 'done' && (k === ' ' || k === 'enter')) newGame(false);
   }
   window.addEventListener('keydown', (e) => {
@@ -270,7 +281,10 @@
   const metres = n => Math.abs(n).toFixed(1).replace('.', ',') + ' m';
   function finish(reason) {
     const b = g.st.balloon;
-    if(!g.L.free && !ap)prior=survey.remember(g);
+    if(!g.L.free && !ap) {
+      previousFlights.set(route,survey.remember(g));
+      if(g.result.success)completed.add(route);
+    }
     $('pad').hidden = true; $('info').hidden = true; setQuiet(false);
     if (reason === 'strom') {
       AU.blip('zap'); V.bump(1);
@@ -284,6 +298,12 @@
   }
 
   function tip(r) {
+    if(g.L.leg) {
+      if(g.L.target && !r.markerHit)return 'Wirf, sobald der Ring im X liegt. Der Seewind trägt den Marker mit.';
+      if(!r.home)return g.L.id==='coast'?'Schon vor dem Wagen sinken. Der Seewind trägt dich weiter.':'Fliege über das Feld hinaus und lass dich tief zurücktragen.';
+      if(journeys.every(id=>completed.has(id)))return 'Alle drei Etappen geschafft.';
+      return r.soft?'':'Ein Sandsack bremst den Fall.';
+    }
     if (r.reason === 'strom') return 'Über die Leitung kommst du nur, wenn du schon vorher heizt.';
     if (r.reason === 'river' || r.reason === 'weg') return 'Nach dem Abwurf heizen. Erst weiter oben trägt dich der Wind zurück.';
     if (r.reason === 'flugzeug' || r.reason === 'berge') return 'Nach dem Überflug das Ventil öffnen. Unten trägt dich der Wind zurück.';
@@ -299,7 +319,8 @@
   function showResult() {
     const r = g.result, el = $('result');
     const marker = r.marker == null ? 'kein Abwurf' : metres(r.marker) + ' vom Kreuz';
-    const landing = r.reason === 'landed' ? metres(r.x) + ' vom Start' : 'außerhalb des Felds';
+    const offset=r.x-(g.L.field.x0+g.L.field.x1)/2;
+    const landing = r.reason === 'landed' ? metres(offset) + (g.L.leg?' von der Feldmitte':' vom Start') : 'außerhalb des Felds';
     const touchdown = r.speed == null ? '' : '　·　' + (r.soft ? 'sanft' : 'hart') + ' mit ' + r.speed.toFixed(2).replace('.', ',') + ' m/s';
     const previous=g.previous?.result;
     const reserve=(r.sandbagsLeft*g.L.sandbagKg)+' kg Ballast übrig';
@@ -313,21 +334,27 @@
       weg: 'Es geht noch eine ganze Weile so weiter.',
       berge: 'Hinter dem Berg kommt noch einer.',
     };
-    const status = ending[r.reason] || (r.stars === 2 ? 'Treffer. Wieder am Start.' :
+    const legStatus=r.success?g.L.label+' erreicht.':r.home?'Gelandet. Das X bleibt frei.':'Landefeld verfehlt.';
+    const status = ending[r.reason] || (g.L.leg?legStatus:r.stars === 2 ? 'Treffer. Wieder am Start.' :
       !r.soft ? 'Die Bodenprobe ist abgeschlossen.' : r.home ? 'Wieder am Wagen. Das X bleibt frei.' : r.markerHit ? 'Treffer. Landefeld verfehlt.' : 'Außenlandung.');
     const freeReport='<p class="lead">'+(r.reason==='landed'?'Landung':'Ende der Strecke')+'</p>'+
       '<p class="facts">'+metres(r.x)+' vom Start　·　'+metres(g.st.balloon.maxAltitude)+' Gipfelhöhe'+touchdown+'</p>';
+    const onward=nextLeg();
+    const last=onward
+      ? '<button id="b-forward"><kbd>↵</kbd>'+T.itinerary[onward].label+' →</button>'
+      : '<button id="b-demo"><kbd>A</kbd>Vorführung</button>';
     el.innerHTML = `<div class="report">${g.L.free ? freeReport : `
         <p class="lead">${status}</p>
-        <p class="facts">${marker}　·　${landing}${touchdown}</p>
+        <p class="facts">${g.L.target?marker+'　·　':''}${landing}${touchdown}</p>
         <p class="facts">${reserve}${comparison}</p>
         <p>${tip(r)}</p>`}
       </div>
-      <div class="tools"><button id="b-again"><kbd>R</kbd>Nochmal</button><button id="b-replay"><kbd>L</kbd>Wiederholung</button><button id="b-demo"><kbd>A</kbd>Vorführung</button></div>`;
+      <div class="tools"><button id="b-again"><kbd>R</kbd>Nochmal</button><button id="b-replay"><kbd>L</kbd>Wiederholung</button>${last}</div>`;
     el.hidden = false; $('reset').hidden = true;
     $('b-again').onclick = () => newGame(false);
     $('b-replay').onclick = startReplay;
-    $('b-demo').onclick = () => newGame(true);
+    if(onward)$('b-forward').onclick=()=>select(onward);
+    else $('b-demo').onclick = () => newGame(true);
   }
 
   // Die Hinweise folgen dem Flug. Der Windwechsel ist die Lösung, kein zusätzliches Sammelziel.
@@ -338,36 +365,13 @@
     messageTime=Math.max(0,messageTime-dt);
     if(g.phase==='scout' && !ap) {
       next='go';
-      note='Wirf den Marker aufs X. Lande wieder beim Wagen.';
+      note=L.leg?L.label+'    ·    '+L.task:'Wirf den Marker aufs X. Lande wieder beim Wagen.';
     }
     if(g.phase==='fly' && !L.free) {
-      const wind=S.windAt(g,b.x,b.altitude);
-      if(!g.marker && !b.onGround && Math.abs(b.x-L.target.x)<L.marker.sight) {
+      if(L.target && !g.marker && !b.onGround && Math.abs(b.x-L.target.x)<L.marker.sight) {
         if(aimTime<=0 || !aim){aim=S.impact(g);aimTime=L.marker.every;}
-        if(aim.hit)next='marker';
       } else aim=null;
-      const back=g.marker?.landed || (!g.marker && b.x<L.target.x-L.target.r);
-      if(trim && back) {
-        if(!g.returning && trim.target<T.trim.windChange && b.x<L.target.x+T.trim.climbCue)next='burn';
-        if(trim.target>=T.trim.windChange && b.x>=L.descentX)next='vent';
-        if(g.returning && trim.target===T.trim.approach && b.x<=T.trim.landAt && b.vx<0)next='vent';
-        if(g.returning && trim.target<0 && !b.onGround && b.vy<=-L.trialBrake &&
-            g.sandbags && !g.drops.some(d=>d.time>=g.returnAt))next='bag';
-      }
-      if(next==='marker')note='M    Jetzt den Marker abwerfen';
-      else if(next==='burn')note='↑    Steig in den Wind nach rechts';
-      else if(next==='vent')note=trim.target===T.trim.approach?'↓    Jetzt beim Wagen landen':'↓    Zurück in den Bodenwind';
-      else if(next==='bag')note='S    Ein Sack bremst den Fall';
-      else if(g.phaseT<T.cue.firstClimb) {
-        if(b.onGround)note='Die Luft wird wärmer.';
-        else if(b.vy>T.cue.coast && archive.cut)note='Flamme aus. Der Ballon steigt weiter.';
-      }
-      else if(aim)note='Der Ring zeigt, wo der Marker landet.';
-      else if(!g.marker && !back)note='Wirf den Marker ins rote X.';
-      else if(!g.returning && back && wind>0 && b.vx<0)note='Der Wind dreht vor dem Ballon.';
-      else if(!trim && !g.returning && back)note='Oben weht der Wind zurück.';
-      else if(!trim && b.x>=L.descentX)note='Zum Landen in den Bodenwind sinken.';
-      else if(g.returning && !b.onGround)note='Lande zwischen den beiden Windsäcken.';
+      [next,note]=HB.abq.guide(g,trim,aim,archive.cut);
     }else aim=null;
     if(g.L.free && g.phase!=='done')note=g.L.label;
     if(messageTime>0 && !next && g.phase!=='done')note=message;
@@ -465,7 +469,7 @@
     if ($('bags').textContent !== bags) $('bags').textContent = bags;
     $('b-bag').disabled = g.sandbags === 0;
     $('b-marker').disabled = !!g.marker || b.onGround;
-    $('b-marker').hidden = !!g.marker || !!g.L.free;
+    $('b-marker').hidden = !g.L.target || !!g.marker || !!g.L.free;
 
     V.respond(g, dt);
     V.updateCamera(g, W, H, dt);

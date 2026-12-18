@@ -3,13 +3,13 @@
 (function (HB) {
   'use strict';
   const T = HB.abq.tune.trim;
-  function create() { return { target: T.lower, lastTime: null, pulseUntil: 0, sign: 0 }; }
+  function create({upper=T.upper,approachAt=T.windChange}={}) { return { upper, approachAt, target: T.lower, lastTime: null, pulseUntil: 0, sign: 0 }; }
 
   function choose(trim, direction, time) {
     if (direction > 0) {
-      trim.target = trim.target < 0 ? T.lower : trim.target < T.upper ? T.upper : Math.min(T.limit, trim.target + T.extra);
+      trim.target = trim.target < 0 ? T.lower : trim.target < trim.upper ? trim.upper : Math.min(T.limit, trim.target + T.extra);
     } else {
-      trim.target = trim.target > T.windChange ? T.approach : T.land;
+      trim.target = trim.target > trim.approachAt ? T.approach : T.land;
     }
     trim.sign = direction;
     trim.pulseUntil = time + T.pulse;
