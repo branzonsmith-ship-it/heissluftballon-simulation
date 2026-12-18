@@ -1,0 +1,24 @@
+name: Albuquerque Playwright
+on:
+  push:
+    branches: [codex/box-paper-flight]
+    paths: ['prototypes/d-albuquerque/**', '.github/workflows/box-captures.yml']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --prefix "$RUNNER_TEMP/test" --ignore-scripts --no-audit --no-fund playwright@1.56.1
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          NODE_PATH="$RUNNER_TEMP/test/node_modules" CHROME="$(which google-chrome)" PRINT_FRAMES=1 node prototypes/d-albuquerque/tools/feel.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: box
+          path: prototypes/d-albuquerque/dist/feel/
+          retention-days: 7
