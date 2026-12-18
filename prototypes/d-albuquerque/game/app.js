@@ -166,7 +166,9 @@
       g.marker.x < g.L.target.x ? 'Der Wind trägt den Marker mit. Beim nächsten Mal früher werfen.' : 'Warte mit dem Wurf, bis der Ring näher an der Mitte liegt.';
     if (!r.key) return 'In der Höhe am Mast vorbeifahren, dann zum Schlüssel hinunter.';
     if (!r.home) return r.x < 0 ? 'Der Korb sinkt mit Verzögerung. Früher das Ventil öffnen.' : 'Erst näher an der Fahne zur Landung ansetzen.';
-    if (!r.soft) return 'Für eine sanfte Landung den Fall mit einem Sandsack bremsen.';
+    if (!r.soft) return r.sandbagsLeft ?
+      'Beim nächsten Anflug einen Sandsack abwerfen, sobald der Korb sinkt.' :
+      'Heb dir einen Sandsack auf. Er bremst den Fall beim Landeanflug.';
     return trim ? 'Alle drei! Schaffst du es auch ohne Höhenhilfe?' : 'Alle drei! Mit jedem Meter näher an der Mitte steigt die Punktzahl.';
   }
 
@@ -190,7 +192,7 @@
       <div class="score">${r.points} Punkte${bestText}</div>
       ${row('Abwurf', r.markerHit, r.marker == null ? '–' : metres(r.marker) + ' vom Kreuz')}
       ${row('Schlüssel', r.key, r.key ? 'am Korb' : 'am Mast')}
-      ${row('Landung', r.home, r.reason !== 'landed' ? '–' : r.home ? (r.soft ? 'sanft' : 'holprig') : metres(r.x) + ' vom Start')}
+      ${row('Landung', r.home, r.reason !== 'landed' ? '–' : r.home ? (r.soft ? 'sanft' : 'holprig') + ' · ' + metres(r.x) : metres(r.x) + ' vom Start')}
       <p>${tip(r)}</p>
       <div class="actions"><button id="b-again" class="light">Nochmal <kbd>R</kbd></button><button id="b-demo">Vorführung</button></div>`;
     el.hidden = false; $('reset').hidden = true; $('headline').style.opacity = 0;
@@ -254,7 +256,8 @@
     $('b-burn').setAttribute('aria-pressed', fire);
     $('b-vent').setAttribute('aria-pressed', vent);
     const bags = 'Ballast ' + '•'.repeat(g.sandbags);
-    if ($('bags').textContent !== bags) $('bags').textContent = bags; $('b-bag').disabled = g.sandbags === 0;
+    if ($('bags').textContent !== bags) $('bags').textContent = bags;
+    $('b-bag').disabled = g.sandbags === 0;
     $('b-marker').disabled = !!g.marker || b.onGround;
     headT -= dt; if (headT <= 0) $('headline').style.opacity = 0;
 

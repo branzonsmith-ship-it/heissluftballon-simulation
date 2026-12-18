@@ -7,8 +7,8 @@
     // Höhenhilfe hält nur die vom Spieler gewählte Stufe. Die Geometrie kennt sie nicht.
     trim: {
       enabled: true, lower: 55, upper: 196, approach: 18, land: -4, extra: 32, limit: 340,
-      pulse: 0.13, maxSpeed: 2, slope: 0.05, ahead: 12, margin: 1.2, final: 24,
-      climbCue: 95, descendOffset: 4, landAt: 84, windChange: 130,
+      pulse: 0.13, maxSpeed: 2, slope: 0.05, ahead: 12, margin: 1.2, final: 15.7,
+      climbCue: 95, descendOffset: 4, landAt: 107, windChange: 130,
     },
     course: {
       field: { x0: -94, x1: 94 }, target: { x: -345, r: 39 }, pole: { x: 165, h: 17 },

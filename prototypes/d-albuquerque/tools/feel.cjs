@@ -120,11 +120,18 @@ fs.mkdirSync(out, { recursive: true });
     await until('pole', 'pole');
     await until('key', 'key');
     await follow('vent', 'ArrowDown', 720, 'home');
+    // Die letzte Korrektur nutzt einen Sack, sobald der Korb deutlich sinkt.
+    await page.evaluate(() => {
+      for (let i = 0; i < 100 && flight.st.balloon.vy > -0.95; i++) advance(40, false);
+    });
+    await k.press('s');
+    await advance(120);
+    await snap('brake');
     await until('landing', 'landing');
     const score = await page.evaluate(() => window.flight.result);
     const seconds = score.time / await page.evaluate(() => window.flight.L.timeScale);
-    if (score.stars !== 3 || seconds < 60 || seconds > 90) throw Error(JSON.stringify(score));
-    console.log('RESULT', await page.evaluate(() => window.flight.result));
+    if (!score.soft || score.stars !== 3 || seconds < 60 || seconds > 90) throw Error(JSON.stringify(score));
+    console.log('RESULT', JSON.stringify(score));
     await advance(1900);
     if (!await page.locator('#result').isVisible()) throw Error('Flugbuch fehlt');
     await snap('ticket');

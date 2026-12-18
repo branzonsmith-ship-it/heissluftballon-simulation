@@ -42,7 +42,7 @@ function physics() {
 }
 
 // Der Regler kennt keine Ziele. Der Test drückt nach jedem sichtbaren Signal genau einmal.
-function flight(fps, reaction, seed) {
+function flight(fps, reaction, seed, brake = false) {
   const g = S.create(L, seed), b = g.st.balloon, trim = Tr.create();
   const actions = [];
   let wait = null, turned = false;
@@ -65,16 +65,24 @@ function flight(fps, reaction, seed) {
     }
     Object.assign(g.ctl, Tr.control(trim, b.altitude, b.vy, g.phaseT, L.timeScale));
     if (g.phaseT < T.start.impulse) { g.ctl.burner = true; g.ctl.vent = false; }
+    if (brake && actions.length === 4 && b.vy < -0.95 && !g.drops.length) S.dropSandbag(g);
     tick(g, fps);
   }
   const elapsed = g.simT / L.timeScale;
-  console.log(fps, reaction, elapsed.toFixed(1), g.result?.stars, g.result?.reason);
+  console.log(fps, reaction, elapsed.toFixed(1), g.result?.stars, g.result?.reason, g.result?.speed?.toFixed(2), g.result?.points);
   assert(turned && actions.length === 4);
   assert.equal(g.result?.stars, 3);
   assert(elapsed >= 60 && elapsed <= 90);
+  return g.result;
 }
 for (const wind of [fallback, real]) {
   HB.abq.createWindField = wind;
   physics();
-  for (const [fps, reaction, seed] of [[25, 0.3, 5], [30, 0.8, 7], [60, 1.4, 9]]) flight(fps, reaction, seed);
+  for (const [fps, reaction, seed] of [[25, 0.3, 5], [30, 0.8, 7], [60, 1.4, 9]]) {
+    const unbraked = flight(fps, reaction, seed);
+    const braked = flight(fps, reaction, seed, true);
+    assert(braked.soft && braked.speed < unbraked.speed);
+    assert.equal(braked.sandbagsLeft, L.sandbags - 1);
+    assert(braked.points > unbraked.points, 'Eine sanfte Landung lohnt sich trotz verbrauchtem Sack');
+  }
 }
