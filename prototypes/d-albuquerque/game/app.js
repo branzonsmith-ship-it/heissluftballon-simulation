@@ -148,7 +148,7 @@
         notice((e.hit ? 'Treffer' : 'Daneben') + '    ·    ' + metres(e.dist) + ' vom Kreuz');
         break;
       case 'key':
-        AU.blip('key'); notice('Schlüssel an Bord.');
+        AU.blip('key'); notice('Messwagen aufgeschlossen.');
         break;
       case 'touchdown':
         if (e.speed > E.bump) {
@@ -201,13 +201,11 @@
       weg: 'Es geht noch eine ganze Weile so weiter.',
       berge: 'Hinter dem Berg kommt noch einer.',
     };
-    const carHome = g.key && (g.simT - g.keyAt) / g.L.timeScale > T.car.wait + T.car.drive;
-    const status = ending[r.reason] || (r.stars === 3 ? (carHome ? 'Der Wagen war schneller.' : 'Wieder am Start.') :
-      carHome && !r.home ? 'Zumindest der Wagen ist zu Hause.' :
+    const status = ending[r.reason] || (r.stars === 3 ? 'Wieder am Start.' :
       !r.soft ? 'Die Bodenprobe ist abgeschlossen.' : r.stars + ' von 3 Zielen');
     el.innerHTML = `<div class="report">
         <p class="lead">${status}</p>
-        <p class="facts">${marker}　·　${r.key ? 'Schlüssel an Bord' : 'Schlüssel am Mast'}　·　${landing}${touchdown}</p>
+        <p class="facts">${marker}　·　${r.key ? 'Schlüssel an Bord' : 'Schlüssel am Messwagen'}　·　${landing}${touchdown}</p>
         <p>${tip(r)}</p>
       </div>
       <div class="tools"><button id="b-again"><kbd>R</kbd>Nochmal</button><button id="b-replay"><kbd>L</kbd>Wiederholung</button><button id="b-demo"><kbd>A</kbd>Vorführung</button></div>`;

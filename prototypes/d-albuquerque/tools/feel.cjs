@@ -137,6 +137,7 @@ fs.mkdirSync(out, { recursive: true });
     await until('key', 'key');
     if (await page.evaluate(z=>Math.abs(HB.abq.view.cam().ppm-z)>1e-6,lens)) throw Error('Zoom im Flug');
     await follow('vent', 'ArrowDown', 720, 'home');
+    await snap('hatch');
     // Die letzte Korrektur nutzt einen Sack, sobald der Korb deutlich sinkt.
     await page.evaluate(() => {
       for (let i = 0; i < 100 && flight.st.balloon.vy > -0.95; i++) advance(40, false);

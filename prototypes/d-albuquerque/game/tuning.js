@@ -53,9 +53,8 @@
       stroke: '#fffce7', shadow: '#151831', alpha: 0.58,
     },
     car: {
-      park: 38, home: -53, wait: 0.68, drive: 3.25, beat: 0.34, flash: 0.16, drop: 6,
-      min: 0.61, max: 1.56, size: 0.65, dust: 11, billows: 8, bounce: 45, spring: 1.15,
-      probeWait: 3.75, probeRate: 4.5, step: 2,
+      wait:.72, beat:.36, flash:.17, drop:7, min:.51, max:1.75, size:.72,
+      retract:.36, hatch:.62, probeWait:1.08, probeRate:5.2, step:2, probeRadius:5.7,
     },
     sound: {
       master: 0.54, floor: 0.001, tail: 0.05, buffer: 2,

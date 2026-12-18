@@ -219,29 +219,28 @@
       const flap=Math.sin(g.phaseT*A.flagRate)*1.3;
       for(let i=0;i<4;i++)stroke(c,i%2 ? A.rim : A.red,3.6-i*.35,x+dir*i*3,y-height+flap*i/4,x+dir*(i+1)*3,y-height+flap*(i+1)/4);
     }
-    const px=X(L.pole.x), py=y-L.pole.h*k;
-    stroke(c,'#302324',1.6,px,y,px,py,px+5,py);
-    stroke(c,'#33222290',1,px,y,px-L.pole.h*k*1.8,y+1);
-    if(!g.key)key(c,px,py,Math.min(1.3,Math.max(.7,k*.55)));
     const b=g.st.balloon;
     const shadow=Math.min(1,Math.max(0,1-b.altitude/115));
     c.save();c.globalAlpha=.52*shadow;
     ellipse(c,X(b.x-b.altitude*.94)-V.playerScale(g,W,H)*5,y+1,V.playerScale(g,W,H)*10,2+shadow,'#221d28');c.restore();
   }
 
-  // Der Wagen fährt los, sobald der Schlüssel am Korb hängt.
-  // Sein Weg folgt nur der aufgezeichneten Flugzeit und funktioniert auch rückwärts beim Sichten.
+  // Der Schlüssel hängt am Teleskopmast des Messwagens. Die Heckklappe gibt eine Sonde frei.
   function wagon(c,g,W,H) {
     const D=T.car;
     const age=g.key?(g.simT-g.keyAt)/g.L.timeScale+(g.phase==='done'?g.phaseT:0):-1;
-    const t=Math.max(0,Math.min(1,(age-D.wait)/D.drive));
-    const at=g.L.pole.x+D.park;
-    const travel=ease(t)*(D.home-at);
-    const x=sx(at+travel,1,W),y=sy(0,1,H)+D.drop;
+    const x=sx(g.L.pole.x,1,W),y=sy(0,1,H)+D.drop;
+    const open=ease((age-D.retract)/D.hatch);
     const s=Math.max(D.min,Math.min(D.max,cam.ppm*D.size));
     if(x < -100*s || x>W+120*s)return;
     const blink=age>=0 && age<D.wait && age%D.beat<D.flash;
-    const speed=t*(1-t)*4;
+    const top=sy(g.L.pole.h,1,H);
+    const roof=y-19*s;
+    if (age<D.retract) {
+      const mast=top+(roof-top)*ease(age/D.retract);
+      stroke(c,ink,1.3,x,roof,x,mast,x+5,mast);
+      if(!g.key)key(c,x,top,Math.min(1.6,Math.max(.83,cam.ppm*.79)));
+    }
     c.save(); c.translate(x,y); c.scale(s,s);
     function poly(color,...p) {
       c.beginPath(); c.moveTo(p[0],p[1]);
@@ -249,16 +248,7 @@
       c.closePath(); c.fillStyle=color; c.fill();
     }
     poly('#292330ce',-72,-3,-50,-5,-11,-4,18,0,-18,0);
-    if(speed>0 && !reduced) {
-      for(let i=0;i<D.dust;i++) {
-        const f=(t*D.billows+i/D.dust)%1;
-        c.globalAlpha=.6*speed*(1-f);
-        ellipse(c,14+f*62,-2-f*(4+Math.sin(i*17)*3),4+f*9,2+f*3,'#c7a773');
-      }
-      c.globalAlpha=1;
-    }
     c.save();
-    c.translate(0,-Math.abs(Math.sin(t*D.bounce))*speed*D.spring);
     // Elfenbeinfarbener Kombi mit Gepäckträger und einer Leiter auf dem Dach.
     poly('#302526',-23,-6,-22,-9,-11,-10,-4,-16,17,-16,21,-10,21,-3,-22,-3);
     poly('#ffedae',-22,-7,-22,-9,-11,-10,-4,-16,17,-16,20,-10,20,-5,-22,-5);
@@ -272,26 +262,26 @@
     for(const ax of [-14,13]) {
       ellipse(c,ax,-3.6,3.8,3.8,'#141623');
       ellipse(c,ax,-3.6,1.85,1.85,'#d2c19a');
-      const a=travel/3.8;
-      stroke(c,ink,.65,ax,-3.6,ax+1.8*Math.sin(a),-3.6+1.8*Math.cos(a));
     }
+    c.save(); c.translate(18,-15); c.rotate(-open*1.94);
+    stroke(c,ink,2.4,0,0,3,11);
+    stroke(c,'#f8dd88',1,0,0,3,11); c.restore();
     if(blink) {
       poly('#fffccbca',-22,-9,-64,-11,-64,-3,-22,-6);
       ellipse(c,-22,-7,3.5,3.5,'white');
     }
     c.restore();
-    // Nach der Landung lässt der Wagen selbst eine Sonde steigen.
-    if(g.phase==='done' && t===1 && g.phaseT>D.probeWait) {
-      const elapsed=g.phaseT-D.probeWait;
+    if(g.key && age>D.probeWait) {
+      const elapsed=age-D.probeWait;
       const h=T.start.probeSpeed*elapsed*D.probeRate;
       if(h>T.world.pilotTop)return;
-      let p=D.home;
+      let p=g.L.pole.x+26*s/cam.ppm;
       const n=Math.ceil(h/D.step), dt=elapsed*D.probeRate/n;
-      for(let i=0;i<n;i++)p+=g.wind.wind(p,h*(i+.5)/n,g.simT+i*dt).u*dt;
+      for(let i=0;i<n;i++)p+=g.wind.wind(p,h*(i+.5)/n,g.keyAt+D.probeWait*g.L.timeScale+i*dt).u*dt;
       const px=sx(p,1,W);
-      const py=y-s*19-h*cam.ppm;
+      const py=y-s*12-h*cam.ppm;
       stroke(c,ink,.8,px,py,px+1,py+10);
-      ellipse(c,px,py,4.2,5.1,'#fffef1');
+      ellipse(c,px,py,D.probeRadius,D.probeRadius*1.2,'#fffef1');
     }
   }
 
