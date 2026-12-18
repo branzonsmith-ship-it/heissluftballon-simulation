@@ -1,26 +1,36 @@
 # Prototyp D · Albuquerque
 
-Der Wind trägt den Korb am Boden nach links, in der Höhe nach rechts. Wirf den Marker aufs rote Kreuz. Lande wieder zwischen den Windsäcken beim türkisfarbenen Wagen.
+Wirf den Marker aufs rote Kreuz. Lande wieder zwischen den Windsäcken beim türkisfarbenen Wagen. In der Höhe kann der Wind die Richtung wechseln.
 
-![Aufstieg, Sonnenaufgang und Rückkehr](../../docs/feel/28-nachher.webp)
+![Kurs zeichnen, steigen und wenden](../../docs/feel/33-nachher.webp)
 
 [Versuche und Aufnahmen vor und nach jedem Umbau](../../docs/feel/LOG.md)
 
 ## Spielen
 
-Die Einzeldatei **d-albuquerque.html** im Browser öffnen und ↑ antippen. Der erste Heizstoß startet den Rundflug. Warte vor dem Start ein paar Sekunden, wenn du erst den Wind beobachten willst. Eine Sonde steigt von selbst auf. Das goldene Bedienelement gibt jeweils einen Hinweis. Die letzte Empfehlung zum Abwurf eines Sandsacks erscheint beim Sinken über dem Feld.
+Die Einzeldatei **d-albuquerque.html** im Browser öffnen. Auf den ersten Metern zieht die Sonde einen Faden durch den Himmel. Nach knapp sieben Sekunden kennt sie die Luft bis 375 m. Du kannst direkt mit ↑ starten oder mit K erst einen Kurs entwerfen.
+
+### Windkarte
+
+- Im Bild eine Höhe antippen oder ziehen. ↑ und ↓ blättern durch die Stufen. Die goldene Kurve schätzt, was bis dahin mit dem Korb passiert. Bei fehlenden Messungen endet sie. Die punktierte Bahn am Kurvenende gehört dem Marker.
+- Die untere Linie oder ← und → ändern die Dauer des Abschnitts in Spielsekunden. ↵ setzt einen Punkt. Der nächste Abschnitt beginnt mit der Temperatur und der Bewegung, die der Korb dort voraussichtlich hat. Mit der Rücktaste den letzten Punkt lösen.
+- Leertaste übernimmt den Entwurf und startet oder setzt den Flug fort. Die Höhenhilfe nimmt nur den ersten Höhenwunsch an. Alle weiteren Wenden fliegst du selbst. Die Ringe im Bild markieren die eigenen Punkte. K öffnet die Karte auch in der Luft und hält den Flug an. Esc oder K schließt sie ohne Änderung.
+- Eine Fahrt im Modell dauert typischerweise eine gute Minute. Die Profilzeit läuft um den Faktor 8,5 schneller. Die Schätzung verwendet die gemessenen Schichtmittel an Stelle des zukünftigen Windfelds. Böen, räumliche Änderungen und Eingriffe wie ein Ballastabwurf verschieben die wirkliche Spur.
+- Nach dem Aufsetzen liegen Entwurf und geflogene Bahn übereinander. Die Messung im Rückblick zeigt zum Beispiel, wie weit der Korb nach dem Abwurf vor der Wende noch gefahren ist.
+
+### Noch einmal
 
 **F** öffnet die Flugwahl. **1–3** sind freiwillige Übungen zu Auftrieb, Windwechsel und Ballast. Mit ↵ geht es jeweils weiter. Beim dritten Versuch landet zum Vergleich eine zweite Simulation aus demselben Anfangszustand mit einem zusätzlichen Sack an Bord. **4** startet den Rundflug neu. Mit **5** und **6** lassen sich die beiden weiteren Etappen sofort ausprobieren. Für den direkten Einstieg in einen Versuch gibt es die URL-Parameter `?flug=heat`, `?flug=wind` und `?flug=weight`.
 
-Die Sonde zeigt, auf welcher Höhe der Wind dreht. Entscheide vor dem Start, wie viele Säcke du mitnehmen willst. Im Flug genügt jeweils eine Entscheidung im Voraus. Öffne das Ventil schon vor der Stelle, an der der Korb tief sein soll. Nach der Landung kommt dir die Mannschaft mit dem Wagen entgegen, wenn du das Feld getroffen hast.
+**R** wiederholt denselben Morgen. **N** wechselt den Modellwind in Albuquerque vor dem Start oder nach der Landung. Beim zweiten Morgen reicht die Kaltluft höher. Beim dritten liegt ein schmales Band zwischen zwei gleichgerichteten Strömungen. Die Vergleichsspur bleibt an das jeweilige Wetter gebunden. **G** ändert die Zuladung.
 
 ## Drei Etappen
 
-Nach einem gelungenen Flug öffnet ↵ den nächsten Ort. R wiederholt die Etappe, L spielt sie ab. Das Flugbuch merkt sich für jeden Ort die letzte eigene Spur, solange die Seite offen bleibt. Die Vorführung zeigt nur Albuquerque.
+Nach einem gelungenen Flug öffnet ↵ den nächsten Ort. R wiederholt die Etappe, L spielt sie ab. Das Flugbuch merkt sich für jeden Ort und Morgen die letzte eigene Spur, solange die Seite offen bleibt. Die Vorführung zeigt nur Albuquerque.
 
 | Ort | Was der Wind macht | Aufgabe |
 | --- | --- | --- |
-| Albuquerque | Unten nach links, oben nach rechts | Über dem X abwerfen. Hoch zurückfahren, am Wagen vorbeifahren und mit dem Bodenwind landen. |
+| Albuquerque | Drei Morgen, verschiedene Schichthöhen | X treffen und zum Ausgangsfeld zurückkehren. |
 | Kalifornische Küste | Der Seewind weht landeinwärts. Nahe der Front wird er schwächer. | Im Seewind nach rechts fahren. Den Marker vor dem X loslassen. Weiter rechts beim Wagen landen. |
 | Kappadokien | Über der kalten Talluft trägt der Wind nach rechts. Tief am Hang strömt die Luft ins Tal zurück. | In den Höhenwind steigen. Über den Wagen hinausfahren, sinken und mit dem Talwind ins Landefeld fahren. Es gibt keinen Abwurf. |
 
@@ -46,10 +56,12 @@ Für die Entwicklung im Hauptverzeichnis `python3 -m http.server 8765 --bind 127
 | 1, 2, 3 | Auftrieb, Windwechsel oder Ballast ausprobieren. |
 | 4, 5, 6 | Albuquerque, Kalifornien oder Kappadokien wählen. |
 | ↵ | Nach einer gelungenen Etappe zum nächsten Startplatz. |
+| K | Windkarte in der Höhenhilfe öffnen oder verwerfen. |
+| N | In Albuquerque am Boden den nächsten Morgen laden. Auch in der Flugwahl. |
 | P | Windmessungen auf die Landschaft legen und die vorige Route in Gold einblenden. Am Boden auch eine weitere Sonde starten. Die erste steigt automatisch auf. |
 | G vor dem Start | Zwischen 15, 30 und 45 kg Ballast wählen. Der Temperaturabstand zum Schweben erscheint kurz im Bild. |
-| ↑ oder Leertaste | Abheben, danach heizen. Halten verlängert den Stoß. |
-| ↓ oder V | Oben heiße Luft ablassen. |
+| ↑ oder Leertaste | Abheben, danach eine höhere Stufe wählen. Halten heizt weiter. |
+| ↓ oder V | Eine tiefere Stufe wählen. Halten lässt heiße Luft ab. |
 | M | Einmalig den Marker werfen. Der Ring zeigt den berechneten Aufschlag. |
 | S | Einen der mitgeführten Sandsäcke abwerfen. Die Masse sinkt sofort um 15 kg. |
 | T vor dem Start | Zwischen Höhenhilfe und Handflug wechseln. |
@@ -62,12 +74,12 @@ Für die Entwicklung im Hauptverzeichnis `python3 -m http.server 8765 --bind 127
 | Leertaste während der Wiederholung | Anhalten oder fortsetzen. |
 | ← und → während der Wiederholung | Zum vorherigen oder nächsten Ereignis springen. |
 
-Die Schaltflächen reagieren auch auf Berührung. Die **Höhenhilfe** ist anfangs an. Der erste Heizstoß führt in die untere Windschicht. Ein weiterer Druck wählt die obere, einmal Ventil wählt den Anflug, ein zweites Mal die Landung. Der goldene Zeiger an der Skala zeigt die gewählte Höhe. Die Hilfe kennt nur die Höhenstufen, Höhe und Steigrate. An der Küste kann man direkt aus der unteren Schicht in den Anflug wechseln. Sie regelt mit Brenner und Ventil. Zeitpunkt, Marker und Ballast liegen beim Spieler.
+Die **Höhenhilfe** ist anfangs an. Der goldene Zeiger an der Skala zeigt den Wunsch des Piloten. Wähle eine Höhe direkt im Flugbild oder verwende die Stufen Landung, 18, 55, 125, 196, 265 und 335 m. Die Hilfe bedient ausschließlich Brenner und Ventil. Im Handflug steuerst du diese direkt. Die Sonde und die Messwerte sind auch im Handflug verfügbar.
 
 ## Was man am Flug ablesen kann
 
 - Die Skala wächst mit den Messungen der Sonde. Der Pfeil am Korb zeigt den örtlichen Wind, die Nadel über der Hülle die Steigrate. Bei einer Umkehr kann der Korb noch in die alte Richtung fahren.
-- Die gepunktete Linie schätzt, wo der Korb in 2,8 Sekunden bei geschlossenem Brenner und Ventil wäre. Die Höhenhilfe kann den weiteren Flug verändern. Die Temperatur steigt zuerst, die Geschwindigkeit folgt.
+- Nach einem Höhenwechsel oder Ballastabwurf schätzt die längere Vorschau die Bahn unter der Höhenhilfe aus der Sondenmessung. Sonst zeigt die kurze Pfeilspur den Weiterflug mit geschlossenen Ventilen für 2,8 Spielsekunden. Die Temperatur steigt zuerst, die Geschwindigkeit folgt.
 - Ein abgeworfener Sack verringert die Gewichtskraft unmittelbar. Die Geschwindigkeit bleibt im Moment des Abwurfs stetig. Den Unterschied sieht man am Verlauf der Vorschau und an der Aufsetzgeschwindigkeit.
 - Die Auswertung nennt Abstände und Aufsetzgeschwindigkeit. Es gibt keine Zeitwertung. Beim Rückzoom erscheint die gesamte Spur. Die Wiederholung zeigt die letzte Fahrt viermal schneller und bleibt bis zum Neustart im Arbeitsspeicher.
 
@@ -77,11 +89,11 @@ Der [National Weather Service in Albuquerque](https://www.weather.gov/abq/clifea
 
 Wie bei der [Windbestimmung aus Ballonpositionen](https://www.weather.gov/epz/upperair) wird die Drift gemessen. Erst bei Austritt aus einer Schicht kennt die Sonde Δx und Δt. Der Pfeil an der Skala zeigt den Mittelwert Δx/Δt entlang der Bildachse. Der aktuelle Wind am Korb kann davon abweichen. Ein Punkt kennzeichnet einen schwachen Mittelwind. Gegenwind meldet die Anzeige erst nach einer deutlichen Messung in der anderen Richtung.
 
-Im Modell beginnt die Messung 3 m über dem Boden, reicht zunächst bis 25 m und danach je 25 m weiter bis 350 m. Die Sonde steigt mit angenommenen 7 m/s relativ zur Luft auf. Dazu kommt die vertikale Windkomponente. Vor dem Start bleibt das Wetterprofil auf der Ausgangszeit stehen, erst der Abflug setzt dessen Uhr in Gang. Eine spätere Messung ersetzt die frühere. Eine Radiosonde könnte auch Feuchte, Druck und Temperatur messen. Diese Sensoren sind hier nicht nachgebildet.
+Im Modell beginnt die Messung 3 m über dem Boden, reicht zunächst bis 25 m und danach je 25 m weiter bis 375 m. Die Sonde steigt mit angenommenen 7 m/s relativ zur Luft auf. Dazu kommt die vertikale Windkomponente. Vor dem Start bleibt das Wetterprofil auf der Ausgangszeit stehen, erst der Abflug setzt dessen Uhr in Gang. Eine spätere Messung ersetzt die frühere. Eine Radiosonde könnte auch Feuchte, Druck und Temperatur messen. Diese Sensoren sind hier nicht nachgebildet.
 
 ## Raum und Licht
 
-Bei fester Brennweite folgen Start, Steigflug und Umkehr einer einzigen Projektion. Erst nach dem Aufsetzen fährt die Kamera zurück. Der offene Hang, das Ufer und die Vegetation stehen in jeweils eigener Tiefe. Die Motive aus Midjourney und ihre Herkunft sind im [Versuchsprotokoll](../../docs/feel/LOG.md) aufgeführt. Die Ladung des Wagens federt beim Bremsen nach. Der Kranichzug über dem Fluss hat keinen Einfluss auf die Flugbahn.
+Bei fester Brennweite folgen Start, Steigflug und Umkehr einer einzigen Projektion. Erst nach dem Aufsetzen fährt die Kamera zurück. Der Kamm, die Pappeln, die Tuffnadeln und vier getrennte Landzungen der Küste haben jeweils eigene Anker. Die Uferkurven werden auf der Bodenebene abgetastet. Der Vordergrund kommt nach der Gondel. Die Motive aus Midjourney und ihre Herkunft sind im [Versuchsprotokoll](../../docs/feel/LOG.md) aufgeführt. Die Ladung des Wagens federt beim Bremsen nach. Der Kranichzug über dem Fluss hat keinen Einfluss auf die Flugbahn.
 
 In Albuquerque steigt die Sonne in geraffter Zeit. Die Kappe erreicht das Licht vor dem Korb. Azimut, Schattenrichtung, Reflexion und Durchlicht hängen zusammen. Die Tageszeit ist eine Inszenierung. Der Sonnenstand stammt aus der Spieluhr, das Wetter aus dem Windprofil. An der Küste liegt über dem Meer eine Dunstschicht mit der Dichte der Startstunde im Profil.
 
@@ -103,7 +115,8 @@ Mit F eine der drei Kulissen wählen. Albuquerque, die kalifornische Küste und 
 | `game/tuning.js` | Zeitfaktor (8,5), Start, Kurs, Höhenhilfe, Kamera, Prognose, Ton, Effekte, Bewertung und Bildgestaltung |
 | `game/level.js` | Ballon, Atmosphäre und Ersatzwind |
 | `game/lessons.js` | Drei Versuche mit jeweils einer Handlung, Vorlauf und Vergleichsflug |
-| `game/regions.js`, `game/guide.js` | Landschaft, Etappen, lokale Winddaten, Panoramen und Hinweise |
+| `game/regions.js` | Landschaft, Etappen, Modellwinde und lokale Importe |
+| `game/plan.js`, `game/chart.js` | Messwerte, Kursentwurf, Querschnitt und Projektion ins Flugbild |
 | `game/survey.js` | Sichtbare Sondenmessungen und Spur des vorigen Rundflugs |
 | `game/plates.js` | Bildplatten aus `sandbox/assets/plates/` und `game/art/` |
 | `game/modules.mjs` | Bindet `wind/` und `parallax/` über `createWindField(profile).wind(x,h,t)` und `createScene(canvas,sceneJSON)` an. |
@@ -112,7 +125,7 @@ Mit F eine der drei Kulissen wählen. Albuquerque, die kalifornische Küste und 
 | `game/daylight.js`, `game/flock.js` | Lichtverlauf und Kranichzug anhand der Flugzeit |
 | `game/envelope.js` | Geometrie, Tiefenpuffer, Beleuchtung der Hülle |
 | `game/projection.js` | Gemeinsame Fluchtlinie und Abstand der Weltebenen |
-| `game/scene.js`, `game/paper.js` | Projektion der Ebenen, Bäume, Ufer, Schatten und Texturen. Der ferne Bergrücken in `game/ridge.webp` ist ein generiertes Motiv nach den Bildreferenzen, keine topografische Aufnahme. |
+| `game/scene.js`, `game/paper.js` | Projektion der Ebenen, Bäume, Ufer, Schatten und Texturen. Das frühere Motiv in `game/ridge.webp` dient noch dem Importtest. |
 | `game/view.js`, `game/hud.js` | Kamera, Ballon, Pickup, Flugspur, Windleiter und Messwerte |
 | `game/replay.js` | Zeitlich abgetastete Flugzustände und Sprungmarken. Beim Sichten bleibt die Simulation stehen. |
 | `game/audio.js`, `game/app.js` | Web Audio, Eingaben, Hinweise und Spielschleife |
@@ -128,9 +141,11 @@ node prototypes/d-albuquerque/test/projection.test.mjs
 node prototypes/d-albuquerque/test/envelope.test.mjs
 node prototypes/d-albuquerque/test/sounding.test.mjs
 node prototypes/d-albuquerque/test/journey.test.mjs
+node prototypes/d-albuquerque/test/plan.test.mjs
+node prototypes/d-albuquerque/test/mornings.test.mjs
 node prototypes/d-albuquerque/test/feel.test.mjs
 ```
 
 Der letzte Test prüft die Trägheit, die sofortige Massenänderung, die beiden Vorhersagen, die Wiederholung und 16 komplette Flüge mit verschiedenen Beladungen, mit und ohne Sandsack im Anflug. Der Etappentest umfasst 16 weitere Flüge über der Küste und dem Tal. Die Reaktionszeiten sind vorgegeben. Ein Test mit Erstspielern steht aus.
 
-Für die Browserprüfung den lokalen Server starten und mit installiertem Playwright samt Chromium `node prototypes/d-albuquerque/tools/feel.cjs` aufrufen. Optional gibt `CHROME` den Pfad zum Browser an. Aufnahmen und Tonprobe liegen in `dist/feel/`. Der Test treibt die Spieluhr schrittweise voran, tastet die hervorgehobenen Tasten ab und prüft zusätzlich den Wechsel zwischen den drei Etappen, Neustart, Touch-Eingaben, Wiederholung, Windprofile, Panorama, Tonimport und die Einzeldatei ohne weitere Netzabrufe. Das Spiel selbst braucht kein npm-Paket.
+Für die Browserprüfung den lokalen Server starten und mit installiertem Playwright samt Chromium `node prototypes/d-albuquerque/tools/feel.cjs` aufrufen. Optional gibt `CHROME` den Pfad zum Browser an. Aufnahmen und Tonprobe liegen in `dist/feel/`. Der Test treibt die Spieluhr schrittweise voran, fliegt einen Entwurf nach festen Eingabezeiten, misst die gezeichneten Fußpunkte und prüft zusätzlich den Wechsel zwischen den drei Etappen, Neustart, Touch-Eingaben, Wiederholung, Windprofile, Panorama, Tonimport und die Einzeldatei ohne weitere Netzabrufe. Das Spiel selbst braucht kein npm-Paket.

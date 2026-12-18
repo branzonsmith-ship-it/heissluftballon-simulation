@@ -302,3 +302,15 @@ K zeigt einen Querschnitt. Höhe im Bild, Zeit auf der unteren Linie. Jeder Punk
 N wechselt den Modellwind am Boden, R behält denselben Morgen. Ein zweites Profil vertieft den Talwind. Beim dritten liegt ein schmales Band zwischen zwei gleichgerichteten Strömungen. Die neue Messhöhe von 375 m erfasst auch das Nachsteigen in Kappadokien. In der Karte ist die Spielzeit ablesbar und der letzte Entwurf bleibt in der Luft sichtbar. Der Rückblick misst die Drift vom Abwurf bis zur Wende. Bei 25 und 60 Hz erreichten die drei Testflüge nach 62,5 bis 76,5 Sekunden beide Ziele. Der unveränderte erste Kurs scheiterte bei beiden anderen Winden.
 
 [Vorher](34-vorher.webp) · [Nachher](34-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50389740239)
+
+## 35 · Tiefenstaffelung im Steigflug
+
+Zwei weitere Ausschnitte aus denselben V9-Serien. Die [einzelne Pappel](https://www.midjourney.com/jobs/7b7c0a5a-c3c3-4289-a15c-c8c652e03cbc?index=0) wirft ihren Schatten vom Stammfuß aus. Der nahe [Tuffgrat](https://www.midjourney.com/jobs/36363fa2-833b-4293-84c6-b309dbe856e9?index=3) wandert vor den fernen Spitzen und verdeckt den Schnitt am Fuß. Aufnahmen aus dem lokalen Canvas mit identischen Eingaben. Chromium prüft die gezeichneten Fußpunkte jetzt für beide Täler. Die Startvorschau behandelt die ersten Augenblicke des Heizens als Teil des Starts.
+
+[Vorher](35-vorher.webp) · [Nachher](35-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50390660600)
+
+### Kontrollfahrt mit eigenem Entwurf
+
+[Vier Abschnitte vom Entwurf bis zur Landung](35-flug.webp) mit vorher festgehaltenen Tastendrücken. Die Messwerte steuern keine dieser Eingaben. Nach 71,1 Spielsekunden lag der Marker 4,9 m vom Kreuz. Der Korb trieb nach dem Abwurf noch 254 m weiter, kehrte um und setzte 36,8 m von der Feldmitte mit 2,43 m/s auf. Der Entwurf hatte 52 m vorhergesagt.
+
+Der Test belegt die Spielbarkeit dieses Kurses. Ob Neulinge innerhalb von zehn Sekunden die Aufgabe erkennen und beim zweiten Versuch landen, ist offen. Als Nächstes sollen sie ohne Einweisung die beiden Spuren erklären und einen anderen Morgen versuchen.
