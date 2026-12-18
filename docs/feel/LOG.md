@@ -47,3 +47,9 @@ Bei einem knappen Anflug warnen ein tiefer Doppelton und eine rote Kante. Treffe
 Der erste Landeanflug setzte im Versuch mit 3,04 m/s auf. Selbst alle drei Säcke zusammen reichten bei weit offenem Ventil nicht für die Wertung „sanft“. Jetzt fordert die Höhenhilfe die Landung etwas früher an und öffnet das Ventil erst weiter unten dauerhaft. In sechs Paaren mit sonst identischen Eingaben verringerte ein einzelner Sack im Sinkflug die Aufsetzgeschwindigkeit von 2,54–2,58 auf 2,44–2,48 m/s. Alle zwölf Flüge trafen Kreuz, Schlüssel und Wiese in 66,2–77,6 s. Das Nachher zeigt einen Tastaturflug mit zusätzlichem S beim Sinken, 382 Punkte in 74 s.
 
 [Vorher](06-vorher.webp) · [Nachher](06-nachher.webp) · [Chromium-Lauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50349557463)
+
+## 7 · Vorführung bei 20 Bildern pro Sekunde
+
+Die Vorführung hat zum Landen nur ihre Zielhöhe gewechselt. Damit fehlte der Ventilstoß, den ein Tastendruck auslöst. Mit dem echten Windfeld kam der Korb bei 20 Hz um 1,25 m hinter der Wiese auf. Die Vorführung benutzt nun denselben Ventilstoß und wirft im Sinkflug einen Sack ab. Beim Wiederholungsflug landete der Korb 0,34 m vom Start entfernt. In allen 16 Kontrollläufen (zwei Windfelder, jeweils 20, 25, 30, 50, 60, 90, 120 und 144 Hz) gab es drei Treffer und eine sanfte Landung. Die beiden Bildfolgen stammen aus der lokalen Canvas-Wiedergabe mit identischem Startwert bei 20 Hz. Der verlinkte Browserlauf prüft die Vorführung zusätzlich bei 25 Hz.
+
+[Vorher](07-vorher.webp) · [Nachher](07-nachher.webp) · [Chromium-Lauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50350081819)
