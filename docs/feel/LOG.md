@@ -109,6 +109,16 @@ Der nächste Versuch gehört Menschen, die den Kurs noch nicht kennen. Den erste
 
 [Vorher](12-vorher.webp) · [Nachher](12-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50359705548)
 
+## Zweite Sichtung des Rundflugs
+
+Fünf Probleme nach Dringlichkeit vor den Schritten 13 bis 19.
+
+1. Beim Steigen ändert sich der Bildmaßstab. Vordergrund und Korb driften auseinander. Die Richtung lässt sich schwer vom Kamerazug trennen.
+2. Ballon und Vogel ziehen durch ihren Zeichenstil mehr Aufmerksamkeit auf sich als Abwurfort und Wind. Die vorderen Ebenen könnten aus einer anderen Landschaft stammen.
+3. Der fahrerlose Wagen fährt nach dem Griff zum Schlüssel davon. Das erklärt weder den Fundort noch den nächsten Schritt.
+4. Der gesamte Parcours verlangt beim ersten Start zugleich Wissen über Auftrieb, Windwechsel und Bremsen. Für den zweiten Anlauf fehlt eine räumliche Erinnerung an den ersten.
+5. Die wiederkehrenden Melodien machen die lange Rückfahrt akustisch gleichförmig. Eigene Musik und Geräusche lassen sich nicht einsetzen.
+
 ## 13 · Ein Blickwinkel bis zum Aufsetzen
 
 Die Kamera hatte drei verschiedene Maßstäbe für den Start, den Tiefflug und die hohe Schicht. Beim Steigen rückten dadurch auch unbewegliche Gegenstände zusammen. Jetzt fährt die Kamera seitlich mit, hält die Brennweite bis zur Landung fest und zieht erst zum Schluss zurück. Böschung und Wald haben feste Perioden in Weltmetern. Die Bergplatte benutzt dieselbe Tiefenprojektion wie die anderen Ebenen. Der Browser vergleicht den Abbildungsmaßstab nach dem Start, beim Windwechsel und am Mast.
@@ -139,10 +149,26 @@ Die einzige Planung vor dem Start besteht darin, die Kurve der Sonde zu lesen. D
 
 Im Freiflug lassen sich Albuquerque, die kalifornische Küste und Kappadokien wählen. Die Kulisse kann ein eigenes Panorama sein. Ein lokales Schichtprofil oder ein stündlicher Open-Meteo-Export in m/s speist das gemeinsame Windmodul. Die Flugphysik nutzt dessen horizontale Komponente. Der Rundflug behält seinen Morgenwind, damit der Rückweg offen bleibt.
 
-[Vorher](17-vorher.webp) · [Nachher](17-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50367340959)
+[Vorher](17-vorher.webp) · [Nachher](17-nachher.webp) · [Aufnahme](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50367340959) · [Windprüfung bei 50 m](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50367754396)
+
+Im ersten Test blieb der Handflug nach einem Neustart hängen. In den folgenden drei Läufen gelang die Landung. Beim Import erwartete der Test anfangs 3,25 m/s direkt am Boden. Das Windmodul reduziert dort die Geschwindigkeit auf 55 %. Der korrigierte Test prüft die volle Geschwindigkeit in 50 m Höhe und die Abnahme am Boden.
 
 ## 18 · Vor dem Start wiegen, nach der Landung vergleichen
 
 G wechselt zwischen einem, zwei und drei Säcken. Das gemeinsame Physikmodul berechnet die nötige Temperatur und die verbleibende Kraft. Wer leichter startet, hat beim Abfangen weniger Reserve. P zeigt die gemessenen Strömungen und beim nächsten Versuch die letzte eigene Fahrt in Gold. Das Flugbuch vergleicht die Aufsetzgeschwindigkeit. Bei 30 Bildern pro Sekunde und 0,8 Sekunden Reaktion gelang der Rundflug mit allen drei Beladungen.
 
 [Vorher](18-vorher.webp) · [Nachher](18-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50367754396)
+
+## 19 · Musik erst im Gegenwind
+
+Die wiederkehrenden Akkorde und Signaltöne sind weg. Windrichtung und -stärke färben das Luftgeräusch. Der Brenner öffnet mit einem kurzen Druckstoß. Beim Schlüssel hört man den Riegel. F lädt eigene Aufnahmen für Musik, Brenner, Ventil, Abwurf und Aufsetzen. Im Browser liefen das Vorhören, der erste Heizstoß und der Einsatz der Musik im oberen Wind jeweils über die eigenen Testdateien. Die Messspur klingt nach dem Start rasch ab. Für Kappadokien ist die Verteilung der Felstürme korrigiert.
+
+Beide Tonproben enthalten dieselbe Folge aus Brenner, freier Fahrt, Sandsack, Schlüssel und Ventil ohne eigene Aufnahmen. [Ton vorher](19-vorher.wav) · [Ton nachher](19-nachher.wav)
+
+[Vorher](19-vorher.webp) · [Nachher](19-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50368143060)
+
+## Aktueller Stand
+
+Im letzten Browserlauf gelangen alle drei Stationen und der Rundflug. Der programmierte Pilot drückte nach jedem sichtbaren Signal mit Verzögerung die entsprechende Taste. Der Marker lag 10,4 m vom Kreuz entfernt, der Korb landete nach 73,6 s mit 2,43 m/s und zwei verbliebenen Säcken 7,2 m von der Startmitte. Der Browser prüfte auch den Wechsel aus dem Freiflug in den Rundflug, eigene Tondateien und die gepackte HTML-Datei bei gesperrten Folgeabrufen.
+
+Alle 16 simulierten Rundflüge mit verschiedenen Reaktionszeiten, Windmodellen und Beladungen trafen die drei Ziele in 66,2 bis 77,6 s. Das sind keine Erfolgsquoten von Neulingen. Im nächsten Spieltest nach zehn Sekunden das erste Ziel zeigen lassen. Danach beobachten, ob der zweite Flug eine bewusste Windumkehr enthält und ob beim fünften Flug noch ein Sack für die Landung übrig ist.
