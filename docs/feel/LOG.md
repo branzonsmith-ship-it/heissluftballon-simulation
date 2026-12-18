@@ -11,3 +11,13 @@ Ausgangspunkt ist [0b1af4d](https://github.com/branzonsmith-ship-it/heissluftbal
 5. **Treffer, Bruchlandung und Neustart hängen zeitlich auseinander.** Ein winziger Lichtpunkt steht für den Schlüssel. Die Effekte laufen im Zeitraffer, die Ergebniskarte wartet 2,6 s und alte Schlagzeilen überleben R. Beim Anflug fehlt die Vorwarnung.
 
 Die Messungen sind technische Spieltests. Wie schnell jemand ohne Vorwissen die Route versteht, muss am Menschen geprüft werden.
+
+## 1 · Ein Druck hebt ab
+
+[Vorher und nachher](01.mp4) · [Änderung](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/commit/41c061c295ebd28de18cfee48de0afd49ed7a876) · [Playwright](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50335809106)
+
+Vier Sekunden vor und vier nach dem Umbau. P nach 0,4 s, die Leertaste von 2 bis 3 s. Die Titelseite ist jetzt schon das Spielfeld. Der Marker fällt als kleine Schleife zum Kreuz. Die drei Symbole ersetzen die doppelte Aufgabenliste. Die Bergketten haben eigene Schnittränder, Schatten und Tiefen. Auch bei 390 × 844 bleiben Korb, Ziel und Knöpfe getrennt.
+
+Die erste Sonde steigt nach 0,55 s von selbst, P schickt weitere. Kein Zwangsstart. Der Startknopf heizt für 8,6 simulierte Sekunden, ein geöffnetes Ventil bricht den Stoß ab. Der Korb bekommt keinen künstlichen Schubs.
+
+Alle Filme in diesem Log sind stumme Playwright-Aufnahmen mit identischen Eingaben pro Vergleich, 960 × 540 auf 768 × 432 verkleinert. Die letzte Tafel jedes Paars zeigt den neuen Stand. Die Zeitlupe der Physik wird für die Aufnahmen nicht verändert.
