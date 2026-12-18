@@ -177,7 +177,7 @@
         }
         const vn = b.vx * nx + b.vy * ny; // < 0 = auf das Hindernis zu
         const impact = Math.max(0, -vn);
-        if (isBasket && (impact > 2.6 || (Math.abs(nx) > 0.7 && impact > 1.6))) {
+        if (isBasket && (impact > 3.0 || (Math.abs(nx) > 0.8 && impact > 2.4))) {
           return crashNow(run, `Korb gegen ${R.name} (${fmt(impact)} m/s).`, R.name, { nx, ny, speed: impact });
         }
         if (!isBasket && impact > 5.5) {

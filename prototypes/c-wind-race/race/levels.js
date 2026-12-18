@@ -84,19 +84,19 @@
 
   L.push({
     id: 'fluss', title: 'Über den Fluss',
-    intro: 'Den Schäfer vom Hügel holen und über den Fluss bringen.',
+    intro: 'Den Schäfer vom Hügel holen, über den Fluss bringen, zurück zum Anleger.',
     groundTemp: 273.15 + 18, timeScale: 5,
     wind: [
       { from: 0, to: 40, speed: -2 },
-      { from: 40, to: 110, speed: 4 },
-      { from: 110, to: 170, speed: 8 },
-      { from: 170, to: null, speed: -5 },
+      { from: 40, to: 75, speed: 1.5 },
+      { from: 75, to: 140, speed: 6 },
+      { from: 140, to: null, speed: -5 },
     ],
     terrain: [[-300, 0], [150, 0], [220, 30], [260, 46], [330, 48], [380, 30], [440, 4], [480, 0],
       [500, -4], [640, -4], [660, 0], [900, 0], [1000, 20], [1100, 40], [1400, 40]],
     water: [{ from: 500, to: 640, level: -2 }],
     obstacles: [
-      { type: 'tree', x: 200, h: 12, onTerrain: true }, { type: 'tree', x: 360, h: 14, onTerrain: true },
+      { type: 'tree', x: 200, h: 12, onTerrain: true }, { type: 'tree', x: 395, h: 12, onTerrain: true },
       { type: 'powerline', x1: 470, x2: 690, h: 44, sag: 14 },
       { type: 'house', x: 760, w: 14, h: 9 },
       { type: 'tree', x: 950, h: 14, onTerrain: true },
@@ -104,7 +104,7 @@
     stops: [
       { type: 'pickup', kind: 'passenger', who: 'Schäfer', x: 295, w: 40, label: 'Schäfer' },
       { type: 'deliver', x: 830, w: 40, label: 'Markt' },
-      { type: 'finish', x: 1180, w: 80, label: 'Alm' },
+      { type: 'finish', x: 110, w: 60, label: 'Anleger' },
     ],
     start: { x: 0 }, bounds: [-200, 1350], medals: [0, 0, 0], viewTop: 230,
   });
@@ -115,9 +115,10 @@
     groundTemp: 273.15 + 10, timeScale: 5,
     wind: [
       { from: 0, to: 30, speed: 2 },
-      { from: 30, to: 90, speed: -4 },
-      { from: 90, to: 170, speed: 6 },
-      { from: 170, to: null, speed: 11 },
+      { from: 30, to: 60, speed: 0.8 },
+      { from: 60, to: 110, speed: -4 },
+      { from: 110, to: 180, speed: 6 },
+      { from: 180, to: null, speed: 11 },
     ],
     terrain: [[-300, 0], [1600, 0]],
     obstacles: [
@@ -127,7 +128,7 @@
       { type: 'chimney', x: 520, w: 6, h: 70, name: 'den Fabrikschlot' },
       { type: 'tree', x: 640, h: 14 }, { type: 'tree', x: 700, h: 16 },
       { type: 'tower', x: 800, w: 16, h: 34 },
-      { type: 'tower', x: 900, w: 26, h: 62 },
+      { type: 'tower', x: 900, w: 26, h: 46 },
       { type: 'crane', x: 1040, h: 40, back: 12, reach: 34, hook: 14 },
       { type: 'tower', x: 1140, w: 14, h: 28 },
     ],
