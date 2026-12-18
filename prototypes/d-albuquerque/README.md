@@ -2,6 +2,8 @@
 
 Wirf den Marker aufs rote Kreuz. Hol den Schlüssel vom Mast. Lande auf der grünen Startwiese. Der Ballon hat kein Seitenruder. Unten zieht er nach links, weiter oben nach rechts.
 
+![Wurf aufs Kreuz, Rückfahrt im oberen Wind und Landung in Albuquerque](../../docs/feel/04-nachher.webp)
+
 [Flugbuch mit Aufnahmen vor und nach jedem Umbau](../../docs/feel/LOG.md)
 
 ## Spielen

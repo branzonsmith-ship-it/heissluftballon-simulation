@@ -51,7 +51,7 @@
       sandbags: L.sandbags, marker: null, key: false, tookOff: false, groundT: 0,
       pibals: [], known: {}, track: [], drops: [], smoke: [], fx: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
       traffic: makeTraffic(L, r),
-      birds: { x: 300, alt: 70, vx: -3, n: D.flock, scatter: 0, near: false },
+      birds: { x: D.birdX, alt: D.birdAlt, vx: D.birdSpeed, n: D.flock, scatter: 0, near: false },
       plane: { x: L.world.x1 + 600, alt: L.plane.alt, dir: -1, wait: D.aircraftWait },
       result: null, tension: 0, trackT: 0, smokeT: 0,
     };
@@ -121,17 +121,17 @@
     bd.x += bd.vx * dt; bd.scatter = Math.max(0, bd.scatter - dt * D.scatterEnd);
     if (bd.x < L.world.x0 - 100) { bd.x = L.world.x1 + 100; bd.alt = 40 + g.r() * 120; }
     const pl = g.plane;
-    if (pl.wait > 0) { pl.wait -= dt; if (pl.wait <= 0) { pl.dir = -pl.dir; pl.x = pl.dir > 0 ? L.world.x0 - 300 : L.world.x1 + 300; pl.alt = L.plane.alt + (g.r() - 0.5) * 40; } }
+    if (pl.wait > 0) { pl.wait -= dt; if (pl.wait <= 0) { pl.dir = -pl.dir; pl.x = pl.dir > 0 ? L.world.x0 - 300 : L.world.x1 + 300; pl.alt = L.plane.alt + (g.r() - 0.5) * D.aircraftSpread; } }
     else {
       pl.x += pl.dir * D.aircraftSpeed * dt;
-      if (pl.x < L.world.x0 - 320 || pl.x > L.world.x1 + 320) pl.wait = L.plane.every * (0.7 + g.r() * 0.6);
+      if (pl.x < L.world.x0 - 320 || pl.x > L.world.x1 + 320) pl.wait = L.plane.every * (1 + (2 * g.r() - 1) * D.aircraftJitter);
     }
     g.smokeT += dt;
     if (g.smokeT > D.plumeSpacing) {
       g.smokeT = 0;
       for (const cx of L.chimneys) g.smoke.push({ x: cx + 3, alt: 9, age: 0 });
     }
-    for (const s of g.smoke) { s.age += dt; s.alt += 1.0 * dt; s.x += windAt(g, s.x, s.alt) * dt; }
+    for (const s of g.smoke) { s.age += dt; s.alt += D.plumeSpeed * dt; s.x += windAt(g, s.x, s.alt) * dt; }
     g.smoke = g.smoke.filter(s => s.age < D.plumeLife);
   }
 

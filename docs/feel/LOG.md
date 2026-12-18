@@ -52,4 +52,4 @@ Der erste Landeanflug setzte im Versuch mit 3,04 m/s auf. Selbst alle drei Säck
 
 Die Vorführung hat zum Landen nur ihre Zielhöhe gewechselt. Damit fehlte der Ventilstoß, den ein Tastendruck auslöst. Mit dem echten Windfeld kam der Korb bei 20 Hz um 1,25 m hinter der Wiese auf. Die Vorführung benutzt nun denselben Ventilstoß und wirft im Sinkflug einen Sack ab. Beim Wiederholungsflug landete der Korb 0,34 m vom Start entfernt. In allen 16 Kontrollläufen (zwei Windfelder, jeweils 20, 25, 30, 50, 60, 90, 120 und 144 Hz) gab es drei Treffer und eine sanfte Landung. Die beiden Bildfolgen stammen aus der lokalen Canvas-Wiedergabe mit identischem Startwert bei 20 Hz. Der verlinkte Browserlauf prüft die Vorführung zusätzlich bei 25 Hz.
 
-[Vorher](07-vorher.webp) · [Nachher](07-nachher.webp) · [Chromium-Lauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50350081819)
+[Vorher](07-vorher.webp) · [Nachher](07-nachher.webp) · [Chromium-Lauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50350388459)

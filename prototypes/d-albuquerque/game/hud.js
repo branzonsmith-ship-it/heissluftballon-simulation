@@ -52,7 +52,7 @@
     c.beginPath(); c.moveTo(-3 * r, 0); c.lineTo(3 * r, 0); c.stroke(); c.setLineDash([]);
     obs.forEach((o, i) => stamp(c, i, (i - 1) * 3 * r, 0, i === next ? r : r * 0.76, i === next, o.ok, o.missed));
     c.restore();
-    if (scout && !small && H > 430) title(c, W, H);
+    if (scout && !small && H > T.camera.shortHeight) title(c, W, H);
   }
 
   function goal(c, g, W, H, V, o, i) {

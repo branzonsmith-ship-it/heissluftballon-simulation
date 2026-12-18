@@ -8,6 +8,8 @@
   let scene, focused = true;
   let ignition = 0, assist = T.trim.enabled, trim, aim, aimTime, lastCue = '';
   document.documentElement.style.setProperty('--beat', T.cue.blink + 's');
+  document.documentElement.style.setProperty('--hop', -T.cue.hop + 'px');
+  document.documentElement.style.setProperty('--fade', E.fade + 's');
   let W = 0, H = 0, g, keys = {}, pad = { burn: false, vent: false }, ap = null, cheer = 0, headT = 0;
 
   function resize() {

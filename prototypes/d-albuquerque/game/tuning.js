@@ -20,33 +20,35 @@
       marker: { terminal: 7, air: 0.8, drift: 1.5, predictionStep: 0.1, sight: 150, every: 0.055 },
     },
     start: { probeDelay: 0.45, probes: 3, probeSpeed: 7, trailStep: 1.5, impulse: 1.23, preheatGap: 3 },
-    wind: { bands: 14, band: 25, calm: 0.8, hour: 7.2, liveCalm: 0.18, fullArrow: 5, streakCount: 19, streakLength: 4, drift: 0.52 },
+    wind: { bands: 14, band: 25, calm: 0.8, hour: 7.2, liveCalm: 0.18, fullArrow: 5, streakCount: 19, streakLength: 4, streakLimit: 40, drift: 0.52, fade: 0.8 },
     camera: {
-      pixelRatio: 2, ground: 0.265, floor: 108, shortFloor: 82, mapLeft: 0.225, mapLaunch: 0.63,
+      pixelRatio: 2, shortHeight: 430, ground: 0.265, floor: 108, shortFloor: 82, mapLeft: 0.225, mapLaunch: 0.63,
       width: 490, aspect: 0.98, look: 12, lookMax: 70, lookFraction: 0.16, high: 6,
       altitudeFit: 0.35, zoomLimit: 0.52, follow: 5.2, takeoff: 1.16, focus: 0.10, headroom: 71,
-      reveal: 0.66, pullback: 1.05, mapPad: 0.09, report: 396, reportMin: 790, shake: 7, decay: 2.5,
+      reveal: 0.66, pullback: 1.05, mapPad: 0.09, report: 396, reportMin: 790,
+      reportHeight: 0.54, reportLift: 0.26, narrowHeight: 0.30, narrowLift: 0.33, shake: 7, decay: 2.5,
     },
     // Rückmeldung in Echtzeit. Nur die Auslöser beziehen sich auf Meter und m/s.
     feedback: {
       stamp: 1.15, resultDelay: 1.05, cheer: 1.8, victory: 3.2,
       bump: 1.18, fullBump: 4.2, squash: 0.21, spring: 22, settle: 5.2, flop: 0.55,
       near: 62, danger: 29, descent: 1.65, wire: 12, air: 36, warning: 0.23, pulse: 8,
-      nearMiss: 18, bullseye: 6, keyPulse: 5, streak: 15, skyTrail: 0.7,
+      nearMiss: 18, bullseye: 6, keyPulse: 5, glint: 0.4, skyTrail: 0.7, fade: 0.15,
       dust: 11, sand: 14, feathers: 8, goal: 47, finale: 82, splash: 47, sparks: 56,
-      particles: { speed: 43, kick: 12, splash: 20, drag: 0.85, gravity: 69, air: 29,
+      particles: { reducedDivisor: 4, speed: 43, kick: 12, splash: 20, drag: 0.85, gravity: 69, air: 29,
         lifetime: 0.68, confetti: 1.45, spin: 11, paper: 7, chip: 4, ring: 0.52, reach: 61 },
       score: { objective: 100, marker: 40, landing: 25, soft: 20, bag: 5 },
     },
     world: {
-      balloons: 9, plumeSpacing: 1.6, plumeLife: 45, flock: 9, scatterEnd: 0.05, scatterX: 30, scatterY: 25,
+      balloons: 9, plumeSpeed: 1, plumeSpacing: 1.6, plumeLife: 45, flock: 9, scatterEnd: 0.05, scatterX: 30, scatterY: 25,
       pilotTop: 900, pilotBase: 3, trackStep: 1, windBlend: 20, aircraftWait: 25, aircraftSpeed: 9,
+      birdX: 300, birdAlt: 70, birdSpeed: -3, aircraftSpread: 40, aircraftJitter: 0.3,
       aircraftHit: 16, cableMargin: 6, envelope: 24, bagTerminal: 25, bagDrag: 0.2, bagSpin: 4,
     },
     forecast: { seconds: 2.8, points: 11, step: 0.125, refresh: 0.066, width: 3, minLength: 10, opacity: 0.88 },
     feel: {
       bloom: 0.85, expand: 0.047, contract: 0.044, attack: 23, decay: 5.6, pulse: 13,
-      bagPulse: 0.58, flame: 7.7, flicker: 31, hot: 42, range: 40,
+      breath: 0.15, heatGlow: 0.55, bagPulse: 0.58, flame: 7.7, flicker: 31, flutter: 0.16, hot: 42, range: 40,
       plume: 22, ventFlow: 3.2, bagSize: 8, trimBrightness: 0.52,
     },
     sound: {
@@ -77,11 +79,13 @@
     },
     art: {
       size: 1.35, minHeight: 115, scoutHeight: 0.255, maxHeight: 205, compact: 620,
+      scoutWidth: 0.46, flightHeight: 0.27, flightWidth: 0.32, distantFade: 0.55,
       gradient: ['#165781', '#58a7bc', '#ffd69a', '#ff995d'], rim: '#fff3d4', ink: '#172c3e',
       red: '#d93627', sky: '#176383', gold: '#ffba28', green: '#16775e', ground: '#c06838',
       haze: 0.41, mist: 0.36, shade: 0.12, bloom: 0.4, grain: 0.095, vignette: 0.12,
-      sunX: 0.76, sunY: 0.255, sunRadius: 62, skyline: 1.22, paperShadow: 0.35, heroEnd: 44, crowdBounce: 0.6, breeze: 1.5, shadeSpeed: 9,
+      sunX: 0.76, sunY: 0.255, sunRadius: 62, skyline: 1.22, paperShadow: 0.35, heroEnd: 44, crowdBounce: 0.6, breeze: 1.5,
+      flagRate: 9, crowdRate: 5, waveRate: 2, propellerRate: 40, wingRate: 14, streamerRate: 12,
     },
-    cue: { blink: 0.41, dropCycle: 1.65, beat: 4, badge: 20, cursor: 9, verticalDeadband: 0.045, verticalMax: 3, liftScale: 14, flutter: 6 },
+    cue: { blink: 0.41, hop: 7, dropCycle: 1.65, beat: 4, badge: 20, cursor: 9, verticalDeadband: 0.045, verticalMax: 3, liftScale: 14, flutter: 6 },
   };
 })(globalThis.HB = globalThis.HB || {});

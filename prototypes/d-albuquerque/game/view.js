@@ -47,7 +47,7 @@
 
   // ---------- Kamera ----------
   function floor(W, H) {
-    return Math.max(H * K.ground, H <= 430 ? K.shortFloor : K.floor);
+    return Math.max(H * K.ground, H <= K.shortHeight ? K.shortFloor : K.floor);
   }
   function overviewCam(W, H, L) {
     const ppm = W * (K.mapLaunch - K.mapLeft) / -L.target.x;
@@ -79,9 +79,9 @@
       const left = Math.min(g.L.target.x, ...g.track.map(p => p.x));
       const right = Math.max(g.L.pole.x, ...g.track.map(p => p.x));
       const max = Math.max(1, g.st.balloon.maxAltitude);
-      const ppm = Math.min((W - room) * (1 - 2 * K.mapPad) / (right - left), H * (room ? 0.54 : 0.3) / max);
+      const ppm = Math.min((W - room) * (1 - 2 * K.mapPad) / (right - left), H * (room ? K.reportHeight : K.narrowHeight) / max);
       ov.x = (left + right) / 2 - room / (2 * ppm);
-      ov.alt = H * (room ? 0.26 : 0.33) / ppm; ov.ppm = ppm;
+      ov.alt = H * (room ? K.reportLift : K.narrowLift) / ppm; ov.ppm = ppm;
     }
     let target;
     if (g.phase === 'scout') target = ov;
@@ -167,7 +167,7 @@
     ctx.save();
     const hero = o.pattern === 4;
     if (hero) {
-      const breath = fire * (1 + 0.15 * Math.sin(o.time * F.pulse)) * F.expand - exhaust * F.contract;
+      const breath = fire * (1 + F.breath * Math.sin(o.time * F.pulse)) * F.expand - exhaust * F.contract;
       ctx.translate(x, y); ctx.scale(1 + breath, 1 + breath * 0.6); ctx.translate(-x, -y);
     }
     const lift = o.vent ? 0.9 : 0;
@@ -196,7 +196,7 @@
     // Hitze: Glühen von unten
     if (o.heat > 0.02) {
       const gr = ctx.createRadialGradient(x, y - 5 * s, 0, x, y - 9 * s, 13 * s);
-      gr.addColorStop(0, 'rgba(255,170,60,' + (0.55 * o.heat) + ')'); gr.addColorStop(1, 'rgba(255,120,40,0)');
+      gr.addColorStop(0, 'rgba(255,170,60,' + (F.heatGlow * o.heat) + ')'); gr.addColorStop(1, 'rgba(255,120,40,0)');
       ctx.fillStyle = gr; ctx.fillRect(x - 10 * s, y - 25 * s, 20 * s, 22 * s);
     }
     ctx.restore();
@@ -234,7 +234,7 @@
       ctx.restore();
     }
     if (o.burn || (hero && fire > F.trimBrightness * 0.6)) {
-      const f = (hero ? F.flame * (o.burn ? 1 : fire) : 3) * (1 + 0.16 * Math.sin((o.time || 0) * F.flicker));
+      const f = (hero ? F.flame * (o.burn ? 1 : fire) : 3) * (1 + F.flutter * Math.sin((o.time || 0) * F.flicker));
       ctx.save(); ctx.translate(x, y - 2 * s); ctx.scale(s, -s);
       for (const [w, k, col] of [[1.14, 1, '#ff6418'], [0.83, 0.82, '#ffcc27'], [0.45, 0.62, '#fffde6']]) {
         ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-w * 0.48, 0);
@@ -269,7 +269,7 @@
       if ((t.z > 1) !== front) continue;
       const x = sx(t.x, t.z, W), y = sy(t.alt, t.z, H), s = cam.ppm * t.z * VIS;
       if (x < -30 * s || x > W + 30 * s) continue;
-      const fade = 0.55; // blass, damit der eigene Ballon heraussticht
+      const fade = A.distantFade; // blass, damit der eigene Ballon heraussticht
       const cols = t.colors.map((c) => P.mix(c, '#f3d9bf', fade));
       drawBalloon(ctx, x, y, s, { colors: cols, pattern: t.pattern, burn: t.burn > 0.5 && Math.random() < 0.7, heat: t.burn * 0.5, flat: s < 0.9, people: true });
     }
@@ -288,7 +288,7 @@
     const rx0 = sx(L.river.x0, 1, W), rx1 = sx(L.river.x1, 1, W);
     P.cut(ctx, (c) => { c.moveTo(rx0, y0); c.quadraticCurveTo((rx0 + rx1) / 2, y0 + 30, rx1, y0); c.lineTo(rx1, y0 + 12); c.lineTo(rx0, y0 + 12); c.closePath(); }, '#4f8fb8', { border: 1.5 });
     ctx.fillStyle = 'rgba(255,255,255,0.6)';
-    for (let i = 0; i < 6; i++) { const wx = rx0 + (rx1 - rx0) * (i + 0.5) / 6 + Math.sin(g.phaseT * 2 + i) * 3; ctx.fillRect(wx, y0 + 4 + (i % 2) * 4, 10, 2); }
+    for (let i = 0; i < 6; i++) { const wx = rx0 + (rx1 - rx0) * (i + 0.5) / 6 + Math.sin(g.phaseT * A.waveRate + i) * 3; ctx.fillRect(wx, y0 + 4 + (i % 2) * 4, 10, 2); }
     }
     // Der Landestreifen liegt exakt zwischen den beiden Feldgrenzen.
     if (g.key) {
@@ -325,7 +325,7 @@
     P.cut(ctx, (c) => c.rect(px - 0.3 * cam.ppm, y0 - ph, 0.6 * cam.ppm, ph), '#8a5a35', { border: 1.2 });
     P.cut(ctx, (c) => c.rect(px - 2.6 * cam.ppm, y0 - 1.6 * cam.ppm, 5.2 * cam.ppm, 1.2 * cam.ppm), '#3a6ea5', { border: 1 }); // das Auto zum Gewinnen
     if (!g.key) {
-      const glint = 0.6 + 0.4 * Math.sin(g.phaseT * E.keyPulse);
+      const glint = 1 - E.glint + E.glint * Math.sin(g.phaseT * E.keyPulse);
       ctx.save(); ctx.fillStyle = 'rgba(255,215,0,' + glint + ')';
       ctx.beginPath(); ctx.arc(px, y0 - ph, Math.max(4, cam.ppm * 4), 0, Math.PI * 2); ctx.fill(); ctx.restore();
       ctx.save(); ctx.translate(px, y0 - ph); ctx.scale(Math.min(1, cam.ppm / 2), Math.min(1, cam.ppm / 2));
@@ -347,13 +347,13 @@
     for (const fxw of [L.field.x0 - 6, L.field.x1 + 6]) {
       const x = sx(fxw, 1, W), s = cam.ppm;
       ctx.fillStyle = '#5a4030'; ctx.fillRect(x - 0.15 * s, y0 - 8 * s, Math.max(1, 0.3 * s), 8 * s);
-      const dir = Math.sign(gw) || 1, flap = Math.sin(g.phaseT * 9 + fxw) * 0.4 * s;
+      const dir = Math.sign(gw) || 1, flap = Math.sin(g.phaseT * A.flagRate + fxw) * 0.4 * s;
       P.cut(ctx, (c) => { c.moveTo(x, y0 - 8 * s); c.lineTo(x + dir * 4 * s, y0 - 7.3 * s + flap); c.lineTo(x, y0 - 6.4 * s); c.closePath(); }, '#d7263d', { border: 0.8 });
     }
     const HUE = ['#e94f37', '#2e86ab', '#f6c445', '#6a4c93', '#1b998b', '#ff8c42'];
     for (const p of crowd.people) {
       const x = sx(p.x, 1, W), s = cam.ppm; if (x < -10 || x > W + 10) continue;
-      const bob = Math.abs(Math.sin(g.phaseT * 5 + p.x)) * (g.cheer || 0) * A.crowdBounce * s;
+      const bob = Math.abs(Math.sin(g.phaseT * A.crowdRate + p.x)) * (g.cheer || 0) * A.crowdBounce * s;
       ctx.fillStyle = HUE[p.c]; ctx.fillRect(x - 0.35 * s, y0 - p.h * s - bob, 0.7 * s, (p.h - 0.3) * s);
       ctx.fillStyle = '#e8b98a'; ctx.beginPath(); ctx.arc(x, y0 - (p.h + 0.15) * s - bob, 0.28 * s, 0, Math.PI * 2); ctx.fill();
     }
@@ -365,7 +365,7 @@
     const tl = V.toWorld(0, 0, W, H), br = V.toWorld(W, H, W, H);
     while (specks.length < want) specks.push({ x: tl.x + Math.random() * (br.x - tl.x), alt: br.alt + Math.random() * (tl.alt - br.alt), a: Math.random() * 6, c: Math.random() });
     for (const s of specks) {
-      s.x += HB.abq.sim.windAt(g, s.x, s.alt) * simDt; s.a += simDt * 0.8;
+      s.x += HB.abq.sim.windAt(g, s.x, s.alt) * simDt; s.a += simDt * T.wind.fade;
       if (s.x < tl.x - 20 || s.x > br.x + 20 || s.alt > tl.alt + 20 || s.alt < Math.max(1, br.alt)) {
         s.x = tl.x + Math.random() * (br.x - tl.x); s.alt = Math.max(2, br.alt) + Math.random() * (tl.alt - Math.max(2, br.alt));
       }
@@ -377,7 +377,7 @@
     for (const s of specks) {
       const u = HB.abq.sim.windAt(g, s.x, s.alt);
       if (Math.abs(u) < T.wind.calm) continue;
-      const x = sx(s.x, 1, W), y = sy(s.alt, 1, H), len = Math.min(40, Math.abs(u) * T.wind.streakLength) * Math.sign(u);
+      const x = sx(s.x, 1, W), y = sy(s.alt, 1, H), len = Math.min(T.wind.streakLimit, Math.abs(u) * T.wind.streakLength) * Math.sign(u);
       ctx.globalAlpha = T.wind.drift * Math.abs(Math.sin(s.a * 0.5));
       ctx.beginPath(); ctx.moveTo(x - len, y); ctx.lineTo(x, y); ctx.stroke();
     }
@@ -416,7 +416,7 @@
     for (let i = 0; i < bd.n; i++) {
       const ox = (i - bd.n / 2) * 5 + Math.sin(i * 7.3) * sc * 40, oa = -Math.abs(i - bd.n / 2) * 2.2 + Math.cos(i * 3.1) * sc * 30;
       const x = sx(bd.x + ox, 1, W), y = sy(bd.alt + oa, 1, H), s = Math.max(3, cam.ppm * 1.3);
-      const f = Math.sin(g.phaseT * 14 + i) * 0.6;
+      const f = Math.sin(g.phaseT * A.wingRate + i) * 0.6;
       ctx.strokeStyle = '#2b2b2b'; ctx.lineWidth = 1.6; ctx.beginPath();
       ctx.moveTo(x - s, y - f * s); ctx.lineTo(x, y); ctx.lineTo(x + s, y - f * s); ctx.stroke();
     }
@@ -433,7 +433,7 @@
     ctx.fillText('FIESTA!', bx - d * 15 * s, y + 0.3 * s);
     P.cut(ctx, (c) => { c.ellipse(x, y, 6 * s, 1.6 * s, 0, 0, Math.PI * 2); c.moveTo(x - d * 5 * s, y); c.lineTo(x - d * 7 * s, y - 3.4 * s); c.lineTo(x - d * 4 * s, y - 1 * s); }, '#f4f1de', { border: 1.5 });
     P.cut(ctx, (c) => c.rect(x - 1.2 * s, y - 0.6 * s, 3 * s, 1.2 * s), '#2e86ab', { border: 0 });
-    ctx.fillStyle = 'rgba(60,60,60,0.5)'; ctx.fillRect(x + d * 6 * s - 0.4 * s, y - 2.5 * s * Math.abs(Math.sin(g.phaseT * 40)), 0.8 * s, 5 * s * Math.abs(Math.sin(g.phaseT * 40)));
+    ctx.fillStyle = 'rgba(60,60,60,0.5)'; ctx.fillRect(x + d * 6 * s - 0.4 * s, y - 2.5 * s * Math.abs(Math.sin(g.phaseT * A.propellerRate)), 0.8 * s, 5 * s * Math.abs(Math.sin(g.phaseT * A.propellerRate)));
   }
   function drawDrops(ctx, g, W, H) {
     for (const d of g.drops) {
@@ -448,7 +448,7 @@
     if (m) {
       const x = sx(m.x, 1, W), y = sy(m.alt, 1, H), s = Math.max(3, cam.ppm * 0.5);
       ctx.strokeStyle = '#f6c445'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x, y);
-      for (let i = 1; i < 6; i++) ctx.lineTo(x + Math.sin(g.phaseT * 12 + i) * s * 0.6, y - i * s * (m.landed ? 0.15 : 1));
+      for (let i = 1; i < 6; i++) ctx.lineTo(x + Math.sin(g.phaseT * A.streamerRate + i) * s * 0.6, y - i * s * (m.landed ? 0.15 : 1));
       ctx.stroke();
       P.cut(ctx, (c) => c.arc(x, y, s * 0.8, 0, Math.PI * 2), '#d7263d', { border: 1 });
     }
@@ -458,7 +458,7 @@
   V.burst = function (x, alt, kind, n) {
     const COL = { spark: ['#fff27a', '#ffb000', '#ffffff'], splash: ['#8fc4e8', '#ffffff', '#4f8fb8'], sand: ['#c9b48a', '#a68b5b'], confetti: ['#e94f37', '#f6c445', '#2e86ab', '#1b998b', '#6a4c93'], feather: ['#2b2b2b', '#777'] }[kind];
     if (kind === 'confetti' || kind === 'splash' || kind === 'spark') rings.push({x, alt, age: 0});
-    if (reduced) n = Math.ceil(n / 4);
+    if (reduced) n = Math.ceil(n / Q.reducedDivisor);
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2, v = Q.kick + Math.random() * Q.speed;
       fx.push({ x, alt, vx: Math.cos(a) * v, vy: Math.abs(Math.sin(a)) * v + (kind === 'splash' ? Q.splash : 0), spin: Math.sin(i) * Q.spin, life: 1, color: COL[i % COL.length], kind });
@@ -558,8 +558,8 @@
   };
 
   V.playerScale = function (g, W, H) {
-    const min = Math.min(H * A.scoutHeight, A.maxHeight, W * 0.46);
-    const flight = Math.min(A.minHeight, H * 0.27, W * 0.32);
+    const min = Math.min(H * A.scoutHeight, A.maxHeight, W * A.scoutWidth);
+    const flight = Math.min(A.minHeight, H * A.flightHeight, W * A.flightWidth);
     if (g.phase === 'done') {
       const end = ease((g.phaseT - K.reveal) / K.pullback);
       return (flight + (A.heroEnd - flight) * end) / 24;
