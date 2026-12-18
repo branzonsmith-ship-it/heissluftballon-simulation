@@ -51,3 +51,11 @@ Mit Flughilfe blinkt der Marker kurz vor dem berechneten Abwurf. Der Spieler wir
 Die beiden Fahrten zeigen denselben Moment am Pfahl. Die Kamera folgt mit getrennten Zeitkonstanten für Bewegung und Zoom. Beim Abwurf holt sie den Boden mit ins Bild. Der Schlüssel dreht sich aus dem Ring in den Korb. Ein aufsteigender Dreiklang, ein heller Kreis und Papierschnipsel markieren den Fang. Die Effekte laufen in Bildschirmzeit.
 
 Nahe an Fluss, Leitung oder Flugzeug und beim zu schnellen Sinken kurz vor dem Boden setzen ein Puls und eine rote Randtönung ein. Der Korb ruckt je nach Aufprall, bei Bruchlandungen fliegt der Hut weiter. Bei reduzierter Bewegung bleibt die Kamera erschütterungsfrei. Die Ergebniskarte unterscheidet beim Kreuz und beim Pfahl Randtreffer von mittigen und bewertet die Landung. R löscht auch ausstehende Töne und Meldungen. Die Karte kommt nach 1,42 s, der Neustart funktioniert sofort.
+
+## 6 · Nachprüfung des Starts
+
+[Vorher und nachher](06.mp4) · [Änderung](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/commit/1e1ff623cf6799ca1a3d4e8d02bd667c20228672) · [Playwright](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50339788146)
+
+Im ersten Bild war der Ring noch leer. Jetzt finden sich Kreuz, Schlüssel und Fahne schon vor dem Abheben in der Landschaft wieder. Der nächste Schritt ist auf der Fahrkarte farbig hinterlegt. Nach einem Treffer am Kreuz bleibt der Boden noch 0,69 s im Bild.
+
+Die beiden vollständigen Chromium-Flüge mit Tastatur (1280 × 720) und Touch (390 × 844) verwenden die sichtbaren Hinweise, ohne den Spielzustand auszulesen. Beide erreichten nach 69,16 s ab Abheben die Karte mit drei Sternen. Die Version auf dem schmalen Bildschirm ist die eigenständige HTML-Datei. Geprüft wurden auch der nächste Start und das Nachfüllen der drei Säcke.
