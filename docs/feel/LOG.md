@@ -35,3 +35,11 @@ Der gepunktete Pfeil ist die Korbposition in 3,25 s, wenn man jetzt loslässt. E
 [Vorher und nachher](03.mp4) · [Änderung](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/commit/f1a4bdb328b1d6dd5b1bcb31c0be0e31978bedf9) · [Playwright](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50336775231)
 
 P, dann ein bewusst zu langer Brennerstoß. Die helle Lasche zeigt den Wind am Korb, die farbigen Sprossen bewahren die Messungen der Sonde. Im Bild markieren gefiederte Striche die Strömung. Die gelbe Waagrechte am Korb wird in der ruhigen Schicht zum Strich. Der senkrechte Pfeil zeigt Steigen und Sinken, die Punktspur die tatsächliche Weiterfahrt. Beide können beim Schichtwechsel sichtbar vom Wind abweichen. Ein Intervall steigt oder fällt beim Wechsel. Das Ziel bleibt neben der Leiter sichtbar.
+
+## 4 · Die Box in einer guten Minute
+
+[Vorher und nachher](04.mp4) · [Änderung](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/commit/b4d0b195968cdd01d06038b6383f48ac0f45fad4) · [Playwright](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50337659466)
+
+Der Film vergleicht dieselbe Aufgabe in der Vorführung, jeweils am Abwurf ausgerichtet. Wegen der unterschiedlichen Zeiten und Manöver unterscheiden sich hier die Tastenfolgen. Der Musterflug braucht jetzt 73,2 s einschließlich der Erkundung. Die Physik rechnet in festen Schritten, die Uhr läuft sechsfach. Das Kreuz ist ein breites Stoffband, der Schlüssel hängt in einem sichtbaren Fangring. Die neue Wiese erlaubt eine Korrektur im unteren Wind.
+
+Mit Flughilfe blinkt der Marker kurz vor dem berechneten Abwurf. Der Spieler wirft selbst. Brenner und Ventil dosieren einen Stoß, wenn man beim Aufleuchten drückt. Die Hilfe bedient keine Taste von selbst. Ein weiterer Druck übernimmt die Steuerung. „Freie Fahrt“ schaltet die Dosierung nach dem Start und die Hinweise ab. In beiden Fällen muss der Ballon mit dem Höhenwind umkehren. Die Vorführung benutzt dieselben Signale mit 0,54 s Reaktionszeit. Die Tests prüfen das Ergebnis bei verschiedenen Bildraten.
