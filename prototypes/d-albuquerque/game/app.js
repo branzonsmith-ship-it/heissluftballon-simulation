@@ -6,6 +6,8 @@
   HB.abq.paper.init(ctx);
   let W = 0, H = 0, g, keys = {}, pad = { burn: false, vent: false }, ap = null, told = {}, cheer = 0;
 
+  let guided = true, lastCue = null;
+  document.documentElement.style.setProperty('--signal',T.lesson.pulseRate+'s');
   function resize() {
     const dpr = Math.min(T.maxDpr, window.devicePixelRatio || 1);
     W = window.innerWidth; H = window.innerHeight;
@@ -15,11 +17,15 @@
 
   function newGame(auto) {
     g = S.create(HB.abq.level, (Math.random() * 1e9) | 0);
+    g.aid.enabled = auto || guided;
+    $('mode').hidden = !!auto;
+    if(lastCue) $('b-'+lastCue).classList.remove('cue');
+    lastCue = null;
     V.reset(); V.setScene(HB.abq.createScene(cv, HB.abq.level.scene));
     told = {}; ap = auto ? HB.abq.autopilot.create() : null;
     $('result').hidden = true; $('scout').hidden = false; $('pad').hidden = true;
     caption('');
-    if (auto) { S.setPlan(g, []); }
+
   }
 
   // ---------- Text ----------
@@ -34,10 +40,14 @@
     if (k === 'r') return newGame(false);
     if (k === 'a') return newGame(true);
     if (g.phase === 'scout') {
-      if ([' ', 'enter', 'arrowup','w'].includes(k)) return S.launch(g);
+      if ([' ', 'enter', 'arrowup','w'].includes(k)) {
+        S.launch(g); return g.aid.enabled;
+      }
       if (k === 'p') return S.releasePibal(g);
     }
     if (g.phase === 'fly') {
+      if ([' ','arrowup','w'].includes(k)) return S.press(g,'burn');
+      if (k==='v' || k==='arrowdown') return S.press(g,'vent');
       if (k === 's' || k === 'b') S.dropSandbag(g);
       if (k === 'm') S.dropMarker(g);
     }
@@ -48,8 +58,7 @@
     if ([' ', 'arrowup', 'arrowdown'].includes(k)) e.preventDefault();
     if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
     if (k === 'enter' && e.target.tagName === 'BUTTON') return;
-    if (!keys[k]) down(k);
-    keys[k] = true;
+    if (!keys[k]) keys[k] = down(k) ? 'pulse' : true;
   });
   window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
   window.addEventListener('blur', () => {
@@ -58,10 +67,15 @@
 
   const hold = (id, field) => {
     const el = $(id);
-    el.addEventListener('pointerdown', (e) => { e.preventDefault(); AU.start(); pad[field] = true; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointerdown', (e) => { e.preventDefault(); AU.start(); pad[field] = !S.press(g,field); el.setPointerCapture(e.pointerId); });
     for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(ev, () => { pad[field] = false; });
   };
   hold('b-burn', 'burn'); hold('b-vent', 'vent');
+  $('mode').addEventListener('click', () => {
+    guided = !guided; g.aid.enabled = guided;
+    $('mode').textContent = guided ? 'Flughilfe' : 'Freie Fahrt';
+    $('mode').setAttribute('aria-pressed',String(guided));
+  });
   $('b-bag').addEventListener('click', () => S.dropSandbag(g));
   $('b-marker').addEventListener('click', () => S.dropMarker(g));
   $('b-restart').addEventListener('click', () => newGame(false));
@@ -76,7 +90,7 @@
       case 'learned': break;
       case 'shift': AU.blip(e.direction>0?'north':'south'); break;
       case 'launch':
-        AU.blip('launch'); $('scout').hidden = true; $('pad').hidden = false; break;
+        $('mode').hidden=true; AU.blip('launch'); $('scout').hidden = true; $('pad').hidden = false; break;
       case 'liftoff': break;
       case 'sandbag': AU.blip('sandbag'); V.kick(); V.burst(b.x,b.altitude,'sand',10); break;
       case 'thud': AU.blip('thud'); V.burst(e.x, 0.5, 'sand', 14); break;
@@ -136,14 +150,20 @@
     const dt = Math.min(T.maxFrame, (now - last) / 1000); last = now;
     if (ap) HB.abq.autopilot.control(ap, g);
     else {
-      g.ctl.burner = g.phase === 'fly' && !!(keys[' '] || keys['arrowup'] || keys['w'] || pad.burn);
-      g.ctl.vent = g.phase === 'fly' && !!(keys['arrowdown'] || keys['v'] || pad.vent);
+      g.ctl.burner = g.phase === 'fly' && (keys[' ']===true || keys.arrowup===true || keys.w===true || pad.burn);
+      g.ctl.vent = g.phase === 'fly' && (keys.arrowdown===true || keys.v===true || pad.vent);
     }
     S.frame(g, dt);
     for (const e of g.events) handle(e);
     g.events.length = 0;
 
     const b = g.st.balloon;
+    const cue=g.aid.enabled ? g.aid.cue : null;
+    if (cue!==lastCue) {
+      if (lastCue) $('b-'+lastCue).classList.remove('cue');
+      if (cue) { $('b-'+cue).classList.add('cue'); AU.blip('cue'); }
+      lastCue=cue;
+    }
     $('b-pibal').disabled = g.pibals.length >= T.launch.pilotLimit;
     $('b-burn').classList.toggle('on',g.phase==='fly' && g.st.controls.burner);
     $('b-vent').classList.toggle('on',g.phase==='fly' && g.st.controls.vent);

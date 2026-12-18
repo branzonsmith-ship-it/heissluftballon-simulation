@@ -24,3 +24,39 @@ const advance = (g,n) => { for(let i=0;i<n;i++) S.frame(g,1/60); };
   assert.equal(S.dropSandbag(g),false);
   assert.equal(g.drops.length,level.sandbags);
 }
+
+// Keine vorgegebenen Zustände. Nur antippen, wenn ein Hinweis aufleuchtet.
+for (const [fps,lag] of [[30,0.2],[50,0.54],[60,0.9],[120,0.45]]) {
+  const g=game(), b=g.st.balloon;
+  let previous=null, due=0, keys=[], east=false, west=false;
+  S.launch(g);
+  for(let i=0;i<100*fps && g.phase==='fly';i++) {
+    const cue=g.aid.cue;
+    if(cue!==previous) { previous=cue; due=i+Math.round(lag*fps); }
+    if(cue && i===due) {
+      keys.push(cue);
+      assert.ok(cue==='marker'? S.dropMarker(g):S.press(g,cue));
+    }
+    S.frame(g,1/fps);
+    if(b.vx>1)east=true;
+    if(east && b.vx<-1)west=true;
+    g.events.length=0;
+  }
+  assert.deepEqual(keys,['marker','burn','vent','burn']);
+  assert.ok(east && west);
+  assert.equal(g.result?.stars,3,JSON.stringify({fps,lag,result:g.result}));
+  assert.ok(g.simT/level.timeScale>=60 && g.simT/level.timeScale<=90);
+  console.log(fps+' Hz',lag+' s',g.result);
+}
+{
+  const g=game();
+  g.aid.enabled=false;
+  S.launch(g);
+  advance(g,120);
+  assert.equal(S.press(g,'burn'),false);
+  assert.equal(g.dose,null);
+  g.ctl.burner=true;
+  const before=g.st.balloon.innerTemp;
+  advance(g,10);
+  assert.ok(g.st.balloon.innerTemp>before);
+}

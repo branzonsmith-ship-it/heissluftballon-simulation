@@ -74,7 +74,7 @@ async function run(browser, html, label, test) {
     await page.clock.fastForward(20);
     if (t>=start && (t-start)%100===0 && take) {
       const buf = await page.screenshot({type:'jpeg', quality:87});
-      if (label==='nachher' && t===start+1900) emit('shot-action',buf);
+      if (label==='nachher' && t===start+1200) emit('shot-action',buf);
       files.push(buf);
     }
   }

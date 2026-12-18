@@ -48,6 +48,14 @@
       .dock button { flex-direction:row!important; padding:5px 9px; }
       svg { width:20px; height:20px; }
     }
+    #mode { position:fixed; top:min(76px,15vh); left:23px; font: bold 12px Georgia,serif; padding:5px 10px; min-height:30px; border:1px solid; box-shadow:0 2px var(--ink); }
+    #mode[aria-pressed=true]::before { content:"✓"; color:#176542; }
+    #pad button { position:relative }
+    .dock button.cue { outline:3px solid #fff7da; outline-offset:3px; animation:signal var(--signal) ease-in-out infinite alternate }
+    .dock button.cue::before { content:""; position:absolute; top:-28px; left:calc(50% - 11px); border:11px solid transparent; border-top:15px solid var(--paper); filter:drop-shadow(0 2px var(--ink)); }
+    @keyframes signal { to { transform:translateY(-5px); box-shadow:0 6px var(--ink),0 0 25px #fff3a6; } }
+    @media(max-width:600px),(max-height:440px){ #mode {left:12px; top:51px; font-size:11px; min-height:26px} }
+    @media(prefers-reduced-motion:reduce){.dock button.cue { animation:none } }
   </style>
 </head>
 <body>
@@ -56,6 +64,7 @@
     <symbol id="fire" viewBox="0 0 32 32"><path fill="#ed5127" d="M15 2Q25 9 23 16L26 12Q33 28 16 30Q1 29 6 13L10 17Q9 11 15 2Z"/><path fill="#fff1ab" stroke="none" d="M16 15Q24 27 16 28Q8 26 16 15"/></symbol>
   </defs></svg>
   <button id="b-restart" aria-label="Neu starten (R)" title="Neu starten (R)"><svg viewBox="0 0 32 32"><path d="M6 13a11 11 0 1 1 1 9M6 5v8h8"/></svg></button>
+  <button id="mode" aria-pressed="true" title="Leuchtende Taste antippen für einen dosierten Stoß. Im freien Flug die Taste selbst halten.">Flughilfe</button>
   <div id="scout" class="dock">
     <button id="b-pibal"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="11" rx="8" ry="10" fill="#ed5127"/><path d="M16 21q-5 5 1 9"/></svg>Pilotballon <kbd>P</kbd></button>
     <button id="b-go" class="light"><svg><use href="#fire"/></svg>Abheben <kbd>Leertaste</kbd></button>

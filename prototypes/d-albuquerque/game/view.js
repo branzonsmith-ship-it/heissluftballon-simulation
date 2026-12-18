@@ -63,7 +63,7 @@
       if (x > L.field.x0 + 15 && x < L.field.x1 - 15) continue;
       people.push({ x, c: Math.floor(r() * 6), h: 1.6 + r() * 0.3 });
     }
-    for (const x of [-170, -150, 95, 115, 140]) cars.push({ x, c: Math.floor(r() * 5) });
+    for (const x of [-170, -150, 150, 175, 188]) cars.push({ x, c: Math.floor(r() * 5) });
     return { people, cars };
   }
 
@@ -245,9 +245,17 @@
     P.cut(ctx, (c) => c.rect(px - 0.3 * cam.ppm, y0 - ph, 0.6 * cam.ppm, ph), '#8a5a35', { border: 1.2 });
     P.cut(ctx, (c) => c.rect(px - 2.6 * cam.ppm, y0 - 1.6 * cam.ppm, 5.2 * cam.ppm, 1.2 * cam.ppm), '#3a6ea5', { border: 1 }); // das Auto zum Gewinnen
     if (!g.key) {
-      const glint = 0.6 + 0.4 * Math.sin(g.phaseT * 6);
-      ctx.save(); ctx.fillStyle = 'rgba(255,215,0,' + glint + ')';
-      ctx.beginPath(); ctx.arc(px, y0 - ph - 0.5 * cam.ppm, Math.max(3, 0.6 * cam.ppm), 0, Math.PI * 2); ctx.fill(); ctx.restore();
+      const rx=L.pole.rx*cam.ppm,ry=L.pole.ry*cam.ppm;
+      const cy=y0-ph;
+      ctx.save();
+      ctx.beginPath();ctx.ellipse(px,cy,rx,ry,0,0,Math.PI*2);
+      ctx.fillStyle='#ffcb4940';ctx.fill();
+      ctx.strokeStyle='#4b2f24';ctx.lineWidth=6;ctx.stroke();
+      ctx.strokeStyle='#ffcb49';ctx.lineWidth=4;ctx.stroke();
+      ctx.setLineDash([6,8]);ctx.strokeStyle='#fff3d4';ctx.stroke();
+      ctx.setLineDash([]);ctx.fillStyle='#ffcb49';ctx.beginPath();
+      ctx.arc(px,cy,Math.min(16,ry),0,Math.PI*2);ctx.fill();
+      ctx.restore();
     }
     // Stromleitung
     for (const w of L.lines) {
@@ -428,7 +436,7 @@
     drawSpecks(ctx, g, W, H);
     drawBirds(ctx, g, W, H);
     drawDrops(ctx, g, W, H);
-    drawPreview(ctx,g,W,H);
+    if(g.aid.aim===null || g.marker || Math.abs(g.aid.aim-L.target.x)>T.lesson.showAim) drawPreview(ctx,g,W,H);
     // Spielerballon
     const b = g.st.balloon, d = g.st.derived;
     const hero = Math.min(C.heroMax,Math.max(C.heroMin,H*C.heroHeight));

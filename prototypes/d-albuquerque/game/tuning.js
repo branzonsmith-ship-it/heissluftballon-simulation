@@ -4,8 +4,19 @@
   'use strict';
   HB.abq = HB.abq || {};
   HB.abq.tuning = {
-    timeScale: 8, maxFrame: 0.05, maxDpr: 2,
-    launch: { pilotDelay: 0.55, pulseSim: 8.6, scoutSpeed: 1.65, pilotLimit: 3 },
+    timeScale: 6, maxFrame: 0.05, maxDpr: 2,
+    launch: { pilotDelay: 0.55, pulseSim: 8.6, scoutSpeed: 2.4, pilotLimit: 3 },
+    route: {
+      field: {x0:-98,x1:101}, target: {x:-320,r:44,center:9},
+      pole: {x:127,h:35,rx:23,ry:17}, plane: {alt:425,every:70},
+      soft: 2.5, settleSim: 6, poleCenter: 0.45,
+    },
+    lesson: {
+      lead: 0.63, pulseRate: 0.36, climbAt: -300, climbNet: 80, climbLimitSim: 20,
+      ventSim: 3, brakeHeight: 125, brakeSim: 15.8, cueHeight: 155,
+      previewStep: 0.125, lookSim: 225, refreshSim: 0.62, markerLimitSim: 110,
+      demoReaction: 0.54, showAim: 190,
+    },
     camera: {
       startX: 0.69, targetX: 0.19, floor: 0.74, phoneFloor: 0.71, phoneWidth: 620,
       flightWidth: 405, portraitWidth: 236, follow: 6, zoomTime: 1.35,
@@ -18,7 +29,7 @@
       glow: 0.86, plume: 9.5, ventHeight: 8, recoil: 0.09, settle: 5.6,
     },
     sound: {
-      volume: 0.55, roar: 0.7, low: 0.34, hiss: 0.11, air: 0.08, shift: 0.095,
+      volume: 0.55, roar: 0.7, low: 0.34, hiss: 0.11, air: 0.08, cue: 0.11, shift: 0.095,
       ignition: 0.25, attack: 0.018, release: 0.12, ignitionTime: 0.22,
       burnerHz: 580, ventHz: 2200, lowHz: 120, planeRange: 440,
     },

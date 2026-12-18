@@ -22,14 +22,14 @@
       { from: 165, to: null, speed: 5.5 },  // oben: nach Norden (rechts)
     ] },
 
-    field: { x0: -75, x1: 75 },           // Fiesta-Wiese: Start und Ziel
-    target: { x: -470, r: 16 },           // Kreuz für den Marker
-    pole: { x: 200, h: 9 },               // Pfahl mit Autoschlüssel
+    field: HB.abq.tuning.route.field,
+    target: HB.abq.tuning.route.target,
+    pole: HB.abq.tuning.route.pole,
     river: { x0: -1000, x1: -860 },       // Rio Grande
     lines: [{ x0: 470, x1: 610, h: 15 }], // Stromleitung
     world: { x0: -1180, x1: 1000 },       // dahinter: Fluss-Wald bzw. Sandia-Berge
-    plane: { alt: 330, every: 70 },       // Kleinflugzeug, Spielzeit-Sekunden zwischen Überflügen
-    chimneys: [-640, -320, -210, 120, 300, 620],
+    plane: HB.abq.tuning.route.plane,
+    chimneys: [-640, -430, -210, 225, 300, 620],
 
     // Druckfarben der Kulisse, von der Ferne bis zum Rand der Wiese.
     scene: {

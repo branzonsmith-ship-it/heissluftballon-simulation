@@ -59,7 +59,7 @@
   function beacon(c,g,W,H,V,o) {
     if (g.phase==='done')return;
     const [px,py]=V.toScreen(o.x,o.h,W,H);
-    const inset=W<560?72:102, sz=H<440?14:19;
+    const inset=g.phase==='scout'?30:W<560?72:102, sz=H<440?14:19;
     const edge=px<inset||px>W-45||py>H*0.8;
     const [basket]=V.toScreen(g.st.balloon.x,0,W,H);
     const near=!edge && g.phase==='fly' && Math.abs(px-basket)<V.playerSize()*10+sz && g.st.balloon.altitude<o.h+42;
@@ -67,6 +67,11 @@
     const bottom=H*0.71;
     const y=edge?(px<inset||px>W-45?H*0.42:bottom):py-40-Math.sin(g.phaseT*F.bobHz)*F.bob;
     const col=[red,gold,'#1b7355'][o.i];
+    if(o.i===1 && px>=20 && px<=W-20 && py<=H*0.8) {
+      // Der Ring selbst ist der Fangbereich. Der Korbboden muss ihn schneiden.
+      icon(c,1,px,py,12,ink);
+      return;
+    }
     if(!edge)line(c,paper,3,[x,y],[px,py-4]);
     else {
       const theta=px<inset?Math.PI:px>W-45?0:Math.PI/2;
@@ -135,10 +140,24 @@
       line(c,ink,6,[u-6,wy],[u+6,wy]); line(c,paper,3,[u-6,wy],[u+6,wy]);
     }
   }
+  function aim(c,g,W,H,V) {
+    if(g.phase!=='fly'||g.marker||g.aid.aim===null)return;
+    const dist=g.aid.aim-g.L.target.x;
+    if(Math.abs(dist)>HB.abq.tuning.lesson.showAim)return;
+    const [x,y]=V.toScreen(g.aid.aim,0,W,H);
+    if(y>H*0.84 || x<0 || x>W)return;
+    const [bx,by]=V.toScreen(g.st.balloon.x,g.st.balloon.altitude,W,H);
+    const hit=Math.abs(dist)<=g.L.target.r;
+    c.save();
+    c.strokeStyle=hit?'#fff5b4':'#ffecd9';c.lineWidth=2.7;
+    c.setLineDash([6,7]);c.beginPath();c.moveTo(bx,by);c.quadraticCurveTo(bx+(x-bx)*0.28,by+5,x,y);c.stroke();
+    c.restore();
+    disk(c,x,y,hit?8:6,hit?'#13844c':red,2);
+  }
   function draw(c,g,W,H,V) {
     c.save(); c.lineCap=c.lineJoin='round';
     const o=goal(g);
-    ticket(c,g,W,H,o); winds(c,g,W,H,V); beacon(c,g,W,H,V,o);
+    ticket(c,g,W,H,o); winds(c,g,W,H,V); beacon(c,g,W,H,V,o); aim(c,g,W,H,V);
     c.restore();
   }
   HB.abq.hud={draw,goal};
