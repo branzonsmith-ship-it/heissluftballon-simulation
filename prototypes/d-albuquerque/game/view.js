@@ -1,24 +1,26 @@
 // Darstellung: Seitenansicht als 2.5D-Papiercollage mit Parallaxe-Ebenen. Liest den Spielzustand nur.
 (function (HB) {
   'use strict';
-  const P = HB.abq.paper;
+  const P = HB.abq.paper, T = HB.abq.tune, K = T.camera, A = T.art;
   const V = {};
   const ENV_R = 8.7;          // Hüllenradius in m (aus 2800 m³)
-  const VIS = 1.35;           // Ballon etwas größer zeichnen als echt (Lesbarkeit); Kollision bleibt echt
+  const VIS = A.size;           // Ballon etwas größer zeichnen als echt (Lesbarkeit); Kollision bleibt echt
 
   let crowd = null, specks = [], fx = [], cam = null, shake = 0;
 
   // ---------- Kamera ----------
+  function floor(W, H) {
+    return Math.max(H * K.ground, H <= 430 ? K.shortFloor : K.floor);
+  }
   function overviewCam(W, H, L) {
-    const x0 = L.river.x1 - 60, x1 = L.lines[0].x1 + 140;
-    const ppm = W / (x1 - x0);
-    return { x: (x0 + x1) / 2, alt: (H * 0.36) / ppm, ppm };
+    const ppm = W * (K.mapLaunch - K.mapLeft) / -L.target.x;
+    return { x: (0.5 - K.mapLaunch) * W / ppm, alt: (H * 0.5 - floor(W, H)) / ppm, ppm };
   }
   function flyCam(W, H, g) {
     const b = g.st.balloon;
-    const ppm = Math.max(W, H * 1.4) / 430;
-    const lookAhead = Math.max(-60, Math.min(60, b.vx * 9));
-    return { x: b.x + lookAhead, alt: Math.max(b.altitude + 10, (H * 0.36) / ppm), ppm };
+    const ppm = Math.max(W, H * K.aspect) / K.width;
+    const lookAhead = Math.max(-K.lookMax, Math.min(K.lookMax, b.vx * K.look));
+    return { x: b.x + lookAhead, alt: Math.max(b.altitude + K.high, (H * 0.5 - floor(W, H)) / ppm), ppm };
   }
   function lerpCam(a, b, t) {
     // Zoom logarithmisch überblenden, damit es sich wie eine Kamerafahrt anfühlt
@@ -31,14 +33,14 @@
     const ov = overviewCam(W, H, g.L);
     let target;
     if (g.phase === 'scout') target = ov;
-    else if (g.phase === 'fly') target = lerpCam(ov, flyCam(W, H, g), ease(g.phaseT / 1.6));
-    else target = lerpCam(flyCam(W, H, g), ov, ease((g.phaseT - 1.8) / 1.6));
+    else if (g.phase === 'fly') target = lerpCam(ov, flyCam(W, H, g), ease(g.phaseT / K.takeoff));
+    else target = lerpCam(flyCam(W, H, g), ov, ease((g.phaseT - K.reveal) / K.pullback));
     if (!cam || g.phase === 'scout') cam = target;
     else {
-      const k = Math.min(1, dt * 6);
+      const k = Math.min(1, dt * K.follow);
       cam = { x: cam.x + (target.x - cam.x) * k, alt: cam.alt + (target.alt - cam.alt) * k, ppm: cam.ppm + (target.ppm - cam.ppm) * k };
     }
-    shake = Math.max(0, shake - dt * 2.5);
+    shake = Math.max(0, shake - dt * K.decay);
     return cam;
   };
   V.shake = (a) => { shake = Math.max(shake, a); };
@@ -77,6 +79,33 @@
     c.closePath();
   }
 
+  // Gerundete Stoffbahnen und ein Rautenband, wie auf einem gedruckten Fiesta-Plakat.
+  function fiesta(c, x, y, s, red, linen) {
+    c.save(); c.translate(x, y); c.scale(s, -s);
+    const seams = [-1, -0.8, -0.47, -0.10, 0.32, 0.68, 0.9, 1];
+    const colors = ['#9e2030', red, '#ff7628', linen, '#ffa41c', red, '#881d32'];
+    const point = (k, h) => [hw(h) * (k + 0.14 * (k * k - 1) * Math.sin((h - 5) / 7)), h];
+    for (let i = 0; i < seams.length - 1; i++) {
+      c.beginPath();
+      for (let j = 0; j <= 40; j++) c.lineTo(...point(seams[i], 4.3 + j * 0.495));
+      for (let j = 40; j >= 0; j--) c.lineTo(...point(seams[i+1], 4.3 + j * 0.495));
+      c.closePath(); c.fillStyle = colors[i]; c.fill();
+      c.strokeStyle = 'rgba(95,21,24,0.28)'; c.lineWidth = 0.12; c.stroke();
+    }
+    for (const [h, thick, color] of [[15, 3.6, A.ink], [15, 2.8, linen], [5, 1.6, A.ink], [22.9, 0.95, red]]) {
+      c.lineWidth = thick; c.strokeStyle = color; c.beginPath();
+      c.moveTo(-10, h + 1); c.quadraticCurveTo(0, h - 1.6, 10, h + 1); c.stroke();
+    }
+    for (let i = -3; i <= 3; i++) {
+      c.save(); c.translate(i * 3, 14.7 + i * i * 0.12); c.rotate(i * 0.07);
+      c.fillStyle = i % 2 ? red : A.sky; c.beginPath();
+      c.moveTo(-1.35, 0); c.lineTo(0, 1.2); c.lineTo(1.35, 0); c.lineTo(0, -1.2); c.fill(); c.restore();
+    }
+    c.fillStyle = 'rgba(61,14,35,0.31)'; c.beginPath(); c.moveTo(2, 24);
+    c.bezierCurveTo(8, 15, 3, 9, -1, 4); c.lineTo(11, 3); c.lineTo(11, 25); c.fill();
+    c.restore();
+  }
+
   /** x,y: Korbboden in Pixeln; s: Pixel pro Meter; o: {colors, pattern, burn, heat, vent, tilt, bags, key, flat} */
   function drawBalloon(ctx, x, y, s, o) {
     const [c1, c2] = o.colors;
@@ -90,7 +119,9 @@
     if (o.pattern === 1 || o.pattern === 2) {
       ctx.fillStyle = c2; ctx.fillRect(x - ENV_R * s, y - 16.5 * s, ENV_R * 2 * s, 3.2 * s);
     }
-    if (o.pattern !== 1) {
+    if (o.pattern === 4) {
+      fiesta(ctx, x, y, s, c1, c2);
+    } else if (o.pattern !== 1) {
       ctx.fillStyle = o.pattern === 3 ? c1 : c2;
       for (let k = -3; k <= 3; k += 2) {
         ctx.beginPath();
@@ -175,10 +206,10 @@
     for (let i = 0; i < 6; i++) { const wx = rx0 + (rx1 - rx0) * (i + 0.5) / 6 + Math.sin(g.phaseT * 2 + i) * 3; ctx.fillRect(wx, y0 + 4 + (i % 2) * 4, 10, 2); }
     }
     // Ziel-Kreuz
-    const tx = sx(L.target.x, 1, W), tr = L.target.r * cam.ppm;
-    P.cut(ctx, (c) => c.ellipse(tx, y0 + 4, tr * 1.1, 5, 0, 0, Math.PI * 2), '#f7f2e6', { border: 1 });
+    const tx = sx(L.target.x, 1, W), tr = Math.max(19, L.target.r * cam.ppm);
+    P.cut(ctx, (c) => c.ellipse(tx, y0 + 4, tr * 1.1, 10, 0, 0, Math.PI * 2), '#f7f2e6', { border: 1 });
     ctx.save(); ctx.strokeStyle = '#d7263d'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(tx - tr, y0 + 1); ctx.lineTo(tx + tr, y0 + 7); ctx.moveTo(tx + tr, y0 + 1); ctx.lineTo(tx - tr, y0 + 7); ctx.stroke(); ctx.restore();
+    ctx.beginPath(); ctx.moveTo(tx - tr * 0.72, y0 - 3); ctx.lineTo(tx + tr * 0.72, y0 + 11); ctx.moveTo(tx + tr * 0.72, y0 - 3); ctx.lineTo(tx - tr * 0.72, y0 + 11); ctx.stroke(); ctx.restore();
     // Häuser mit Kaminen
     if (!real) for (const cx of L.chimneys) {
       const x = sx(cx, 1, W), s = cam.ppm; if (x < -60 || x > W + 60) continue;
@@ -264,8 +295,8 @@
       for (const q of p.trail) { ctx.beginPath(); ctx.arc(sx(q.x, 1, W), sy(q.alt, 1, H), 2.6, 0, Math.PI * 2); ctx.fill(); }
       if (p.alt < 900) {
         const x = sx(p.x, 1, W), y = sy(p.alt, 1, H);
-        ctx.strokeStyle = '#333'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y + 5); ctx.lineTo(x, y + 12); ctx.stroke();
-        P.cut(ctx, (c) => c.ellipse(x, y, 5, 6, 0, 0, Math.PI * 2), '#ff3b3b', { border: 1.5, tone: false });
+        ctx.strokeStyle = '#333'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y + 8); ctx.lineTo(x, y + 19); ctx.stroke();
+        P.cut(ctx, (c) => c.ellipse(x, y, 8, 10, 0, 0, Math.PI * 2), '#ff3b3b', { border: 1.5, tone: false });
       }
     }
   }
@@ -318,36 +349,6 @@
     }
   }
 
-  // ---------- Beschriftungen: jedes Ding sagt, was es ist ----------
-  function tag(ctx, x, y, text, o) {
-    o = o || {};
-    ctx.save(); ctx.font = (o.bold ? '700 ' : '') + (o.size || 13) + 'px Georgia, serif';
-    const w = ctx.measureText(text).width + 12, h = (o.size || 13) + 9, ty = y - (o.lift == null ? 18 : o.lift);
-    if (o.lift !== 0) { ctx.strokeStyle = 'rgba(42,31,23,0.6)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y - 2); ctx.lineTo(x, ty); ctx.stroke(); }
-    P.cut(ctx, (c) => c.rect(x - w / 2, ty - h, w, h), o.bg || '#fbf6ea', { border: 0, tone: false, sx: 2, sy: 2 });
-    ctx.fillStyle = o.color || '#2a1f17'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(text, x, ty - h / 2 + 0.5); ctx.restore();
-  }
-  function drawLabels(ctx, g, W, H) {
-    const L = g.L, y0 = sy(0, 1, H), on = (x) => x > -60 && x < W + 60;
-    const items = [
-      [L.target.x, '1  Kreuz: Marker hier abwerfen', !(g.marker && g.marker.landed)],
-      [L.pole.x, '2  Schlüssel: knapp drüberfahren', !g.key, L.pole.h],
-      [0, g.phase === 'scout' ? 'Start' : '3  Hier landen', true],
-      [(L.river.x0 + L.river.x1) / 2, 'Rio Grande', true],
-      [(L.lines[0].x0 + L.lines[0].x1) / 2, 'Stromleitung', true, L.lines[0].h],
-    ];
-    for (const [x, text, show, h] of items) {
-      if (!show) continue;
-      const px = sx(x, 1, W); if (!on(px)) continue;
-      tag(ctx, px, y0 - (h || 0) * cam.ppm - 4, text, { lift: 26, color: text === 'Stromleitung' ? '#d7263d' : '#2a1f17' });
-    }
-    if (g.phase === 'scout') {
-      const p = g.pibals[g.pibals.length - 1];
-      if (p && p.alt < 900) tag(ctx, sx(p.x, 1, W), sy(p.alt, 1, H) - 8, 'Pilotballon: zeigt den Wind', { lift: 14, color: '#d7263d' });
-    }
-  }
-
   // ---------- Effekte ----------
   V.burst = function (x, alt, kind, n) {
     const COL = { spark: ['#fff27a', '#ffb000', '#ffffff'], splash: ['#8fc4e8', '#ffffff', '#4f8fb8'], sand: ['#c9b48a', '#a68b5b'], confetti: ['#e94f37', '#f6c445', '#2e86ab', '#1b998b', '#6a4c93'], feather: ['#2b2b2b', '#777'] }[kind];
@@ -369,62 +370,85 @@
     ctx.globalAlpha = 1;
   }
 
+  // Vordere Papierkante. Yuccas und Kies liegen unterhalb der Spielfläche.
+  function foreground(c, W, H) {
+    const y = sy(0, 1, H);
+    if (y > H - 12) return;
+    const dx = (cam.x * cam.ppm * 1.3) % 310, r = P.rng(618);
+    c.save();
+    for (const [a, col] of [[0.24, '#8a3e2d'], [0.49, '#442637'], [0.75, '#192c39']]) {
+      const row = y + a * (H - y);
+      c.fillStyle = col; c.beginPath(); c.moveTo(-2, H);
+      for (let x = -340; x < W + 360; x += 22) {
+        const pos = x - dx;
+        c.lineTo(pos, row + Math.sin(x / 130 + a * 16) * 7 + r() * 5);
+      }
+      c.lineTo(W + 5, H); c.fill();
+    }
+    const pad = Math.min(42, W * 0.06);
+    for (const [x, sign] of [[pad, 1], [W - pad * 1.8, -1]]) {
+      c.save(); c.translate(x, H); c.scale(sign, Math.min(1.3, (H - y) / 160));
+      c.fillStyle = '#172937';
+      for (let i = 0; i < 17; i++) {
+        const end = r() * 145 - 72, top = -(1 - Math.abs(end) / 120) * (62 + r() * 71);
+        c.beginPath(); c.moveTo(-9, 0); c.quadraticCurveTo(end / 2 - 12, top * 0.74, end, top);
+        c.quadraticCurveTo(end / 2 + 10, top * 0.72, 10, 0); c.fill();
+      }
+      c.restore();
+    }
+    c.restore();
+  }
+
   // ---------- Hauptzeichnung ----------
   V.draw = function (ctx, g, W, H, dtReal) {
     const L = g.L;
     if (!crowd) crowd = makeCrowd(L);
-    const simDt = Math.min(dtReal, 0.05) * L.timeScale;
+    const simDt = Math.min(dtReal, T.clock.maxFrame) * L.timeScale;
     updateSpecks(g, W, H, simDt); stepFx(simDt * 0.5);
     ctx.save();
-    if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * 14, (Math.random() - 0.5) * shake * 14);
+    if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * 2 * K.shake, (Math.random() - 0.5) * shake * 2 * K.shake);
     scene.setCamera(cam.x, cam.alt, cam.ppm); scene.update(dtReal);
     const real = !!scene.real;
     const plates = real && scene.syncTraffic(g.traffic);
     const game = () => {
       ctx.save(); const dpr = ctx.canvas.width / W; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * 14, (Math.random() - 0.5) * shake * 14);
+      if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * 2 * K.shake, (Math.random() - 0.5) * shake * 2 * K.shake);
       drawPlay(ctx, g, W, H, real);
       ctx.restore();
     };
     if (real) { scene.setGamePainter(game); scene.draw(); ctx.setTransform(ctx.canvas.width / W, 0, 0, ctx.canvas.width / W, 0, 0); ctx.restore(); }
     else { scene.draw(); if (!plates) drawTraffic(ctx, g, W, H, false); drawPlay(ctx, g, W, H, false); scene.drawFront(); ctx.restore(); }
-    if (!real) P.grain(ctx, W, H, 0.14);
+    foreground(ctx, W, H);
+    P.grain(ctx, W, H, A.grain);
     const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
-    vg.addColorStop(0, 'rgba(60,40,20,0)'); vg.addColorStop(1, 'rgba(60,40,20,0.28)');
+    vg.addColorStop(0, 'rgba(60,40,20,0)'); vg.addColorStop(1, 'rgba(60,40,20,' + A.vignette + ')');
     ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   };
 
   function drawPlay(ctx, g, W, H, real) {
     drawGround(ctx, g, W, H, real);
     drawSmoke(ctx, g, W, H);
-    if (g.phase !== 'fly') drawPibals(ctx, g, W, H);
     if (g.phase === 'done') drawLine(ctx, g.track.concat([{ x: g.st.balloon.x, alt: g.st.balloon.altitude }]), W, H, { color: '#e94f37', width: 3 });
     drawSpecks(ctx, g, W, H);
     drawBirds(ctx, g, W, H);
     drawDrops(ctx, g, W, H);
     // Spielerballon
     const b = g.st.balloon, d = g.st.derived;
-    const s = Math.max(cam.ppm * VIS, 1.1);
+    const min = Math.min(H * A.scoutHeight, A.maxHeight), zoom = g.phase === 'scout' ? 0 : ease(g.phaseT / K.takeoff);
+    const s = Math.max(cam.ppm * VIS, (min + (A.minHeight - min) * zoom) / 24);
     const heat = Math.max(0, Math.min(1, (b.innerTemp - d.outsideTemp - 42) / 40));
     let tilt = 0;
     if (g.phase === 'done' && g.result && (g.result.reason === 'strom' || g.result.reason === 'flugzeug')) tilt = Math.sin(g.phaseT * 30) * 0.05 * Math.max(0, 1 - g.phaseT);
     if (g.phase === 'done' && g.result && !g.result.soft && g.result.reason === 'landed') tilt = 0.35 * Math.min(1, g.phaseT * 3);
     const by = sy(b.altitude, 1, H) + (g.result && g.result.reason === 'river' ? 1.0 * s : 0);
     drawBalloon(ctx, sx(b.x, 1, W), by, s, {
-      colors: g.result && g.result.reason === 'strom' ? ['#3b3b3b', '#555'] : ['#f6c445', '#d7263d'], pattern: 2,
+      colors: g.result && g.result.reason === 'strom' ? ['#3b3b3b', '#555'] : [A.red, A.rim], pattern: 4,
       burn: g.ctl.burner && g.phase === 'fly', heat, vent: g.ctl.vent && g.phase === 'fly', bags: g.sandbags, key: g.key, people: true, tilt,
     });
-    tag(ctx, sx(b.x, 1, W), by - 25 * s, 'Du', { bold: true, size: 15, lift: 12, bg: '#2a1f17', color: '#fbf6ea' });
-    drawLabels(ctx, g, W, H);
+    if (g.phase === 'scout') drawPibals(ctx, g, W, H);
     drawPlane(ctx, g, W, H);
     drawFx(ctx, W, H);
-        scene.drawFront();
-    ctx.restore();
-    P.grain(ctx, W, H, 0.14);
-    const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
-    vg.addColorStop(0, 'rgba(60,40,20,0)'); vg.addColorStop(1, 'rgba(60,40,20,0.28)');
-    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
-  };
+  }
 
   V.reset = function () { fx = []; specks = []; cam = null; shake = 0; };
   HB.abq.view = V;

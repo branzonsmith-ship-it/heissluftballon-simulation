@@ -2,61 +2,88 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prototyp D – Albuquerque: die Box</title>
-  <meta name="claude:search" content="Spielbarer Heißluftballon-Prototyp im Papiercollage-Look: In Albuquerque weht der Wind unten nach Süden und oben nach Norden. Erst 30 Sekunden Winde erkunden (Pilotballon, Rauch, andere Ballone) und die Route zeichnen, dann fahren, nur mit Brenner, Ventil und Sandsäcken: Marker aufs Kreuz, Autoschlüssel vom Pfahl, zurück auf die Startwiese.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Albuquerque · Die Box</title>
   <style>
-    html, body { margin: 0; height: 100%; overflow: hidden; background: #f3e6cf; font-family: Georgia, 'Times New Roman', serif; color: #2a1f17; }
-    #cv { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
-    .slip { background: #fbf6ea; box-shadow: 3px 4px 0 rgba(50,30,15,.3); border-radius: 2px; }
-    #scout { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) rotate(-0.6deg); padding: 12px 18px; display: flex; gap: 14px; align-items: center; }
-    #scout .t { font: italic 15px Georgia, serif; max-width: 360px; line-height: 1.35; }
-    button { font: 700 15px Georgia, serif; padding: 10px 14px; border: 0; border-radius: 3px; cursor: pointer; background: #2a1f17; color: #fbf6ea; box-shadow: 2px 3px 0 rgba(50,30,15,.35); user-select: none; -webkit-user-select: none; }
-    button.light { background: #f6c445; color: #2a1f17; }
-    button.red { background: #d7263d; }
-    button:active { transform: translate(1px, 2px); box-shadow: 1px 1px 0 rgba(50,30,15,.35); }
-    #pad { position: fixed; right: 16px; bottom: 16px; display: grid; grid-template-columns: auto auto; gap: 8px; }
-    #pad button { padding: 14px 16px; }
-    #caption { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); padding: 9px 16px; font: italic 17px Georgia, serif; transition: opacity .4s; pointer-events: none; max-width: 70vw; text-align: center; }
-    #headline { position: fixed; left: 50%; top: 24%; transform: translate(-50%, -50%) rotate(-2deg); font: 900 54px Georgia, serif; letter-spacing: 1px; padding: 6px 22px; pointer-events: none; transition: opacity .3s, transform .3s; text-transform: uppercase; }
-    #result { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(0.8deg); padding: 20px 28px; min-width: 340px; max-width: 460px; }
-    #result h2 { margin: 0 0 4px; font-size: 30px; } #result .row { display: flex; justify-content: space-between; gap: 20px; padding: 5px 0; border-bottom: 1px dashed #c9b48a; font-size: 17px; }
-    #result .star { color: #d7263d; font-weight: 900; } #result .lesson { font-style: italic; margin: 12px 0; line-height: 1.4; }
-    #result .legend { font-size: 13px; color: #6b5a4a; margin-bottom: 12px; }
-    kbd { font: 12px ui-monospace, monospace; background: #fff; border: 1px solid #bba; border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; }
-    #help { position: fixed; left: 16px; bottom: 16px; font-size: 13px; padding: 8px 12px; line-height: 1.6; }
-    button:disabled { opacity: .35; cursor: default; }
-    button kbd { background: transparent; color: inherit; border-color: currentColor; }
-    [hidden] { display: none !important; }
+    :root { --ink:#172c3e; --cream:#fff3d4; --gold:#ffba28; --red:#d93627; }
+    * { box-sizing:border-box }
+    body { margin:0; background:#246889; font-family:Georgia,serif; color:var(--ink); overflow:hidden; }
+    #cv { position:fixed; inset:0; width:100%; height:100%; touch-action:none }
+    [hidden] { display:none !important }
+    .tools, #reset { position:fixed; bottom:max(18px,env(safe-area-inset-bottom)); }
+    .tools { left:50%; transform:translateX(-50%); display:flex; gap:clamp(5px,1vw,12px); align-items:center }
+    button {
+      font:700 16px Georgia,serif; color:var(--ink); background:var(--cream);
+      box-shadow:0 4px 0 #172c3e, 3px 7px 0 #301e1944; border:2px solid var(--ink);
+      border-radius:5px 3px 6px 4px; padding:0 14px; cursor:pointer; display:flex; gap:9px;
+      align-items:center; justify-content:center; min-height:54px; user-select:none;
+      -webkit-user-select:none; -webkit-touch-callout:none; touch-action:none; white-space:nowrap;
+      -webkit-tap-highlight-color:transparent;
+    }
+    button:hover { filter:brightness(1.06) }
+    button:focus-visible { outline:3px solid white; outline-offset:4px }
+    button[aria-pressed=true], button:active { transform:translateY(3px); box-shadow:0 1px 0 var(--ink); filter:saturate(1.35) }
+    button:disabled { opacity:.46; cursor:default; box-shadow:none }
+    button svg { width:26px; height:28px; fill:currentColor; flex:none }
+    kbd { font:700 12px Georgia,serif; padding:3px 6px; border:1px solid; border-bottom-width:2px; border-radius:3px; }
+    .light { background:var(--gold) }
+    .red { background:var(--red); color:#fff9de }
+    #scout button { transform:rotate(-1deg) }
+    #scout .light { transform:rotate(.8deg); min-height:60px }
+    #reset { right:16px; border-radius:50%; min-height:42px; width:42px; padding:0 }
+    #reset svg { width:21px }
+    #headline, #result { position:fixed; left:50%; transform:translate(-50%,-50%) rotate(-1deg); background:var(--cream); padding:14px 22px; box-shadow:5px 6px 0 #172c3e80 }
+    #headline { top:19%; font:bold clamp(20px,4vw,36px) Georgia,serif; pointer-events:none; transition:opacity .15s }
+    #result { top:50%; width:min(92vw,410px); max-height:94%; overflow:auto }
+    #result h2 { margin:6px 0 12px }
+    .row { display:flex; justify-content:space-between; padding:5px 0; border-top:1px dashed #ba9966 }
+    .lesson { margin:12px 0; font-style:italic }
+    #result button { display:inline-flex; margin:4px }
+    .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+    @media(max-width:820px),(pointer:coarse) { kbd { display:none } }
+    @media(max-width:690px) {
+      .tools { width:calc(100% - 16px); justify-content:center }
+      button { font-size:14px; padding:0 9px; gap:5px }
+      #pad button { flex-direction:column; font-size:12px; min-height:62px; width:22%; gap:3px; padding:0 1px }
+      #reset { top:max(10px,env(safe-area-inset-top)); right:10px; bottom:auto; width:38px; min-height:38px }
+    }
+    @media(max-height:430px) {
+      .tools, #reset { bottom:10px }
+      #pad button,#scout button { flex-direction:row; min-height:43px; font-size:13px }
+      #pad button span { display:none }
+    }
+    @media(prefers-reduced-motion:reduce) { * { transition:none !important } }
   </style>
 </head>
 <body>
-  <canvas id="cv"></canvas>
-  <div id="caption" class="slip" style="opacity:0"></div>
-  <div id="headline" class="slip" style="opacity:0"></div>
-
-  <div id="scout" class="slip">
-    <div class="t"><b>Erkunden.</b> Im Flug siehst du kaum etwas. Lass vorher Pilotballone steigen: Was sie zeigen, trägt sich links in deine <b>Windleiter</b> ein – deine einzige Windanzeige im Flug.</div>
-    <button id="b-pibal" class="red">Pilotballon <kbd>P</kbd></button>
-    <button id="b-go" class="light">Abheben! <kbd>Leertaste</kbd></button>
+  <canvas id="cv" aria-label="Albuquerque. Marker aufs Kreuz werfen, Schlüssel am Pfahl greifen und auf der Startwiese landen."></canvas>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="fire" viewBox="0 0 28 30">
+      <path d="M12 1C13 9 3 12 4 20a10 10 0 0 0 20-1c0-4-1-8-4-10l-1 6C18 8 17 5 12 1Z"/>
+      <path fill="#fff3d4" d="M15 14c-1 6-7 6-5 11 2 4 8 3 8-2 0-3-1-6-3-9"/>
+    </symbol>
+  </svg>
+  <div id="scout" class="tools">
+    <button id="b-pibal"><svg viewBox="0 0 26 32"><ellipse cx="13" cy="10" rx="8" ry="10" fill="#d93627"/><path d="M13 18q-5 4-1 7t-1 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Pilotballon <kbd>P</kbd></button>
+    <button id="b-go" class="light"><svg><use href="#fire"/></svg>Abheben <kbd>Leertaste</kbd></button>
   </div>
-
-  <div id="pad" hidden>
-    <button id="b-burn" class="light">Brenner</button><button id="b-vent">Ventil</button>
-    <button id="b-bag">Sandsack</button><button id="b-marker" class="red">Marker</button>
+  <div id="pad" class="tools" hidden>
+    <button id="b-burn" class="light" aria-label="Brenner, Leertaste halten"><svg><use href="#fire"/></svg><span>Brenner</span><kbd>Leertaste</kbd></button>
+    <button id="b-vent" aria-label="Ventil, Pfeil nach unten halten"><svg viewBox="0 0 24 24"><path d="M11 1h3v14l6-6 2 2-10 11L2 11l2-2 7 6Z"/></svg><span>Ventil</span><kbd>↓</kbd></button>
+    <button id="b-bag" aria-label="Sandsack abwerfen, S"><svg viewBox="0 0 24 24"><path d="M7 1h10l-2 5H9Zm2 7h6c5 4 10 15-3 15S4 12 9 8"/></svg><span id="bags">Ballast</span><kbd>S</kbd></button>
+    <button id="b-marker" class="red" aria-label="Marker abwerfen, M"><svg viewBox="0 0 26 28"><path d="m3 17 3-3 7 5 7-5 3 3-6 4 6 4-3 3-7-5-7 5-3-3 6-4ZM11 0h4v8h4l-6 6-6-6h4Z"/></svg><span>Marker</span><kbd>M</kbd></button>
   </div>
-  <div id="help" class="slip" hidden>
-    <kbd>Leertaste</kbd> halten: Brenner · <kbd>↓</kbd> halten: Ventil<br>
-    <kbd>S</kbd> Sandsack abwerfen · <kbd>M</kbd> Marker abwerfen · <kbd>R</kbd> neu
-  </div>
-
-  <div id="result" class="slip" hidden></div>
+  <button id="reset" title="Neu starten (R)" aria-label="Neu starten, R" hidden><svg viewBox="0 0 24 24"><path d="M4 5a10 10 0 1 1-2 11l3-1a7 7 0 1 0 2-8l3 3H1V1Z"/></svg></button>
+  <div class="sr" id="caption" role="status"></div>
+  <div id="headline" style="opacity:0" aria-live="polite"></div>
+  <div id="result" hidden></div>
 
   <script src="../../src/state.js"></script>
   <script src="../../src/physics/constants.js"></script>
   <script src="../../src/physics/atmosphere.js"></script>
   <script src="../../src/physics/balloon.js"></script>
   <script src="game/wind.js"></script>
+  <script src="game/tuning.js"></script>
   <script src="game/level.js"></script>
   <script src="game/sim.js"></script>
   <script src="game/autopilot.js"></script>

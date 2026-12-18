@@ -9,9 +9,7 @@
     id: 'albuquerque',
     title: 'Albuquerque',
     subtitle: 'Die Box',
-    timeScale: 8,          // Spielzeit läuft 8× schneller als echt (Physik bleibt dieselbe)
-    scoutSeconds: 30,      // echte Sekunden zum Erkunden
-
+    timeScale: HB.abq.tune.clock.rate,
     groundTemp: 281.15,    // 8 °C, früher Morgen
     volume: 2800, emptyMass: 340, passengers: 2,
     sandbags: 3, sandbagKg: 15,

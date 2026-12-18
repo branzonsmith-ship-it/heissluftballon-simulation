@@ -36,13 +36,16 @@ fs.mkdirSync(out, { recursive: true });
       }
     };
     const k = page.keyboard;
+    await page.waitForLoadState('networkidle');
     await advance(80);
     await snap('start');
     await k.press('p');
     await advance(3200);
     await snap('pilot');
     await k.down('Space');
-    await advance(1840);
+    await advance(320);
+    await snap('spark');
+    await advance(1520);
     await snap('heat');
     await k.up('Space');
     await advance(2300);
@@ -55,7 +58,8 @@ fs.mkdirSync(out, { recursive: true });
     await k.up('ArrowDown');
     await k.press('r');
     await page.setViewportSize({ width: 390, height: 844 });
-    await advance(120);
+    await page.waitForFunction(() => innerWidth === document.querySelector('canvas').width, null, { polling: 50 });
+    await advance(2000);
     await snap('mobile');
     if (errors.length) throw Error(errors.join('\n'));
   } finally { await b.close(); }

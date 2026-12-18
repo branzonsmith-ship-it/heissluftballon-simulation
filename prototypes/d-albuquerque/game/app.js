@@ -1,25 +1,28 @@
 // Verdrahtung: Eingaben, Spielschleife, Ereignisse → Klang, Effekte, Sätze, Ergebnis.
 (function (HB) {
   'use strict';
-  const S = HB.abq.sim, V = HB.abq.view, AU = HB.abq.audio, $ = (id) => document.getElementById(id);
+  const T = HB.abq.tune, S = HB.abq.sim, V = HB.abq.view, AU = HB.abq.audio, $ = (id) => document.getElementById(id);
   const cv = $('cv'), ctx = cv.getContext('2d');
   HB.abq.paper.init(ctx);
+  let ignition = 0;
   let W = 0, H = 0, g, keys = {}, pad = { burn: false, vent: false }, ap = null, told = {}, cheer = 0;
 
   function resize() {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dpr = Math.min(T.camera.pixelRatio, window.devicePixelRatio || 1);
     W = window.innerWidth; H = window.innerHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   window.addEventListener('resize', resize); resize();
 
   function newGame(auto) {
+    ignition = 0; cheer = 0; keys = {}; pad.burn = pad.vent = false;
+    $('headline').style.opacity = 0;
     g = S.create(HB.abq.level, (Math.random() * 1e9) | 0);
     V.reset(); V.setScene(HB.abq.createScene(cv, HB.abq.level.scene));
     told = {}; ap = auto ? HB.abq.autopilot.create() : null;
-    $('result').hidden = true; $('scout').hidden = false; $('pad').hidden = true; $('help').hidden = true;
+    $('result').hidden = true; $('scout').hidden = false; $('pad').hidden = true; $('reset').hidden = true;
     caption('');
-    if (auto) { S.setPlan(g, []); }
+    $('b-pibal').disabled = false;
   }
 
   // ---------- Text ----------
@@ -29,12 +32,17 @@
   function once(id, t, secs) { if (told[id]) return; told[id] = true; caption(t, secs); }
 
   // ---------- Eingabe ----------
+  function ignite() {
+    S.launch(g);
+    ignition = T.start.impulse;
+  }
+
   function down(k) {
     AU.start();
     if (k === 'r') return newGame(false);
     if (k === 'a') return newGame(true);
     if (g.phase === 'scout') {
-      if (k === ' ' || k === 'enter') return S.launch(g);
+      if ([' ', 'enter', 'arrowup', 'w'].includes(k)) return ignite();
       if (k === 'p') return S.releasePibal(g);
     }
     if (g.phase === 'fly') {
@@ -61,16 +69,18 @@
   $('b-bag').addEventListener('click', () => S.dropSandbag(g));
   $('b-marker').addEventListener('click', () => S.dropMarker(g));
   $('b-pibal').addEventListener('click', () => { AU.start(); S.releasePibal(g); });
-  $('b-go').addEventListener('click', () => { AU.start(); S.launch(g); });
+  // Der Startknopf verschwindet beim Druck. Ein einzelner Feuerstoß reicht zum Abheben.
+  $('b-go').addEventListener('click', () => { AU.start(); if (g.phase === 'scout') ignite(); });
+  $('reset').onclick = () => newGame(false);
 
   // ---------- Ereignisse ----------
   function handle(e) {
     const b = g.st.balloon, L = g.L;
     switch (e.type) {
-      case 'pibal': AU.blip('pibal'); once('pibal', 'Der Pilotballon steigt gleichmäßig und treibt mit dem Wind. Schau links: Die Windleiter füllt sich.', 6); break;
+      case 'pibal': if (!ap) AU.blip('pibal'); $('b-pibal').disabled = g.pibals.length >= T.start.probes; break;
       case 'learned': break;
       case 'launch':
-        AU.blip('launch'); $('scout').hidden = true; $('pad').hidden = false; $('help').hidden = false; break;
+        AU.blip('launch'); $('scout').hidden = true; $('pad').hidden = false; $('reset').hidden = false; break;
       case 'liftoff': once('liftoff', 'Abgehoben. Spürst du den Wind? Nein – du treibst mit ihm. Die Flocken neben dir stehen still.', 6); break;
       case 'sandbag': AU.blip('sandbag'); V.burst(b.x, b.altitude, 'sand', 10); caption('Sandsack weg: sofort leichter. Das ist deine einzige schnelle Korrektur.', 4); break;
       case 'thud': AU.blip('thud'); V.burst(e.x, 0.5, 'sand', 14); break;
@@ -120,19 +130,20 @@
       <div class="lesson">${LESSONS[r.reason](r)}</div>
       <div class="legend"><span style="color:#e94f37">—— deine Fahrt</span></div>
       <button id="b-again" class="light">Nochmal <kbd>R</kbd></button> <button id="b-demo">Vorführung ansehen</button>`;
-    el.hidden = false; $('pad').hidden = true; $('help').hidden = true;
+    el.hidden = false; $('pad').hidden = true; $('reset').hidden = true;
     $('b-again').onclick = () => newGame(false); $('b-demo').onclick = () => newGame(true);
   }
 
   // ---------- Schleife ----------
   let last = performance.now();
   function loop(now) {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const dt = Math.min(T.clock.maxFrame, (now - last) / 1000); last = now;
     if (ap) HB.abq.autopilot.control(ap, g);
     else {
-      g.ctl.burner = g.phase === 'fly' && !!(keys[' '] || keys['arrowup'] || keys['w'] || pad.burn);
+      g.ctl.burner = g.phase === 'fly' && !!(ignition > 0 || keys[' '] || keys['arrowup'] || keys['w'] || pad.burn);
       g.ctl.vent = g.phase === 'fly' && !!(keys['arrowdown'] || keys['v'] || pad.vent);
     }
+    ignition = Math.max(0, ignition - dt);
     S.frame(g, dt);
     for (const e of g.events) handle(e);
     g.events.length = 0;
@@ -150,8 +161,10 @@
     const planeNear = g.plane.wait > 0 ? 0 : Math.max(0, 1 - Math.abs(g.plane.x - b.x) / 500);
     AU.loops(g.ctl.burner, g.ctl.vent, planeNear);
 
-    $('b-bag').textContent = 'Sandsack ×' + g.sandbags; $('b-bag').disabled = g.sandbags === 0;
-    $('b-marker').disabled = !!g.marker;
+    $('b-burn').setAttribute('aria-pressed', g.ctl.burner);
+    $('b-vent').setAttribute('aria-pressed', g.ctl.vent);
+    $('bags').textContent = 'Ballast ' + '•'.repeat(g.sandbags); $('b-bag').disabled = g.sandbags === 0;
+    $('b-marker').disabled = !!g.marker || b.onGround;
     capT -= dt; if (capT <= 0) $('caption').style.opacity = 0;
     headT -= dt; if (headT <= 0) $('headline').style.opacity = 0;
 
@@ -163,5 +176,5 @@
   // Start: sofort über file:// (dort laden keine ES-Module), sonst sobald game/modules.mjs die echten Module eingesetzt hat
   let started = false;
   HB.abq.start = function () { if (started) return; started = true; newGame(false); requestAnimationFrame(loop); };
-  if (location.protocol === 'file:') HB.abq.start(); else setTimeout(HB.abq.start, 6000);
+  if (location.protocol === 'file:') HB.abq.start(); else setTimeout(HB.abq.start, T.clock.loadTimeout * 1000);
 })(globalThis.HB = globalThis.HB || {});

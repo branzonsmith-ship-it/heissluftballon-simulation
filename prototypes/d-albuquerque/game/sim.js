@@ -1,11 +1,11 @@
 // Spiellogik ohne DOM (läuft in Node: test/sim.test.js). Physik kommt unverändert aus src/physics.
-// Phasen: 'scout' (erkunden + Route zeichnen) → 'fly' → 'done'.
+// Phasen: 'scout' (Wind erkunden) → 'fly' → 'done'.
 (function (HB) {
   'use strict';
-  const PH = HB.physics, A = PH.atmosphere;
-  const DT = 1 / 60;             // Physik-Schritt in Spielzeit
+  const PH = HB.physics, T = HB.abq.tune;
+  const DT = T.clock.step;             // Physik-Schritt in Spielzeit
   const ENVELOPE_TOP = 24;
-  const BAND = 25, BANDS = 14;  // Windleiter: 14 Bänder à 25 m (0–350 m)       // m über Korbboden (echte Größe, für Kollisionen)
+  const BAND = T.wind.band, BANDS = T.wind.bands;
 
   // Wind kommt aus dem Wind-Modul (game/wind.js, später das echte aus der Handoff-Datei)
   function windAt(g, x, h) { return g.wind.wind(x, h, g.simT).u; }
@@ -41,14 +41,14 @@
         emptyMass: L.emptyMass + L.sandbags * L.sandbagKg, passengers: L.passengers },
     });
     PH.balloon.computeDerived(st, 0);
-    st.balloon.innerTemp = st.derived.equilibriumTemp - 3; // aufgerüstet, kurz vor dem Abheben
+    st.balloon.innerTemp = st.derived.equilibriumTemp - T.start.preheatGap; // aufgerüstet, kurz vor dem Abheben
     PH.balloon.computeDerived(st, 0);
     const r = rng(seed || 7);
     return {
-      L, st, r, wind: HB.abq.createWindField(L.windProfile), phase: 'scout', phaseT: 0, simT: 0, scoutLeft: L.scoutSeconds,
+      L, st, r, wind: HB.abq.createWindField(L.windProfile), phase: 'scout', phaseT: 0, simT: 0,
       ctl: { burner: false, vent: false },
       sandbags: L.sandbags, marker: null, key: false, tookOff: false, groundT: 0,
-      pibals: [], plan: [], known: {}, track: [], drops: [], smoke: [], fx: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
+      pibals: [], known: {}, track: [], drops: [], smoke: [], fx: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
       traffic: makeTraffic(L, r),
       birds: { x: 300, alt: 70, vx: -3, n: 9, scatter: 0 },
       plane: { x: L.world.x1 + 600, alt: L.plane.alt, dir: -1, wait: 25 },
@@ -58,14 +58,14 @@
 
   // ---------- Aktionen ----------
   function releasePibal(g) {
-    if (g.phase !== 'scout' || g.pibals.length >= 3) return false;
+    if (g.phase !== 'scout' || g.pibals.length >= T.start.probes) return false;
     g.pibals.push({ x: 0, alt: 3, trail: [{ x: 0, alt: 3 }], t: 0 });
     g.events.push({ type: 'pibal' });
     return true;
   }
-  function setPlan(g, pts) { if (g.phase === 'scout') g.plan = pts.map(p => ({ x: p.x, alt: Math.max(0, p.alt) })); }
   function launch(g) {
     if (g.phase !== 'scout') return;
+    if (!g.pibals.length) releasePibal(g);
     g.phase = 'fly'; g.phaseT = 0;
     g.events.push({ type: 'launch' });
   }
@@ -91,10 +91,10 @@
     const L = g.L;
     for (const p of g.pibals) {
       if (p.alt > 900) continue;
-      p.t += dt; p.alt += 4 * dt; p.x += windAt(g, p.x, p.alt) * dt;
+      p.t += dt; p.alt += T.start.probeSpeed * dt; p.x += windAt(g, p.x, p.alt) * dt;
       const band = Math.floor(p.alt / BAND);
       if (band < BANDS && g.known[band] == null) { g.known[band] = windAt(g, p.x, (band + 0.5) * BAND); g.events.push({ type: 'learned', band }); }
-      if (p.t > 2.5) { p.t = 0; p.trail.push({ x: p.x, alt: p.alt }); }
+      if (p.t > T.start.trailStep) { p.t = 0; p.trail.push({ x: p.x, alt: p.alt }); }
     }
     for (const t of g.traffic) {
       t.timer -= dt;
@@ -202,10 +202,10 @@
 
   /** Ein Bildschirm-Frame. dtReal in echten Sekunden. */
   function frame(g, dtReal) {
-    dtReal = Math.min(dtReal, 0.05);
+    dtReal = Math.min(dtReal, T.clock.maxFrame);
     g.phaseT += dtReal;
     const L = g.L;
-    if (g.phase === 'scout') { g.scoutLeft -= dtReal; if (g.scoutLeft <= 0) launch(g); }
+    if (g.phase === 'scout' && !g.pibals.length && g.phaseT >= T.start.probeDelay) releasePibal(g);
     const simDt = dtReal * L.timeScale;
     const n = Math.max(1, Math.round(simDt / DT));
     const h = simDt / n;
@@ -220,5 +220,5 @@
     }
   }
 
-  HB.abq.sim = { create, frame, releasePibal, setPlan, launch, dropSandbag, dropMarker, windAt, DT, ENVELOPE_TOP, BAND, BANDS };
+  HB.abq.sim = { create, frame, releasePibal, launch, dropSandbag, dropMarker, windAt, DT, ENVELOPE_TOP, BAND, BANDS };
 })(globalThis.HB = globalThis.HB || {});
