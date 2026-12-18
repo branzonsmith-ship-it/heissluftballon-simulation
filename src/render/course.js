@@ -19,6 +19,7 @@
     const cam = { x: 0, alt: 0, init: false };
     const inner = P().particles(10, 1), outer = P().particles(10, 2);
     let clock = 0;
+    const juice = HB.render.createJuice();
 
     function resize() {
       const dpr = window.devicePixelRatio || 1;
@@ -31,6 +32,7 @@
     function draw(state, dt) {
       if (canvas.clientWidth !== w || canvas.clientHeight !== h || !bg) resize();
       clock += dt;
+      juice.update(state, dt);
       const b = state.balloon, def = state.course.def;
       const viewH = h - COCKPIT_H;
       if (!cam.init || state.time === 0) { cam.x = b.x; cam.alt = b.altitude; cam.init = true; }
@@ -43,7 +45,9 @@
 
       ctx.save();
       ctx.beginPath(); ctx.rect(0, 0, w, viewH); ctx.clip();
-      ctx.drawImage(bg, 0, 0, w, h);
+      const sh = juice.offset(state);
+      ctx.translate(sh.x, sh.y);
+      ctx.drawImage(bg, -20, -20, w + 40, h + 40);
       P().sky(ctx, w, Math.min(viewH, toY(0)), cam.alt);
       windClouds(ctx, w, def, toX, toY, state.time, cam);
       for (const layer of def.backdrop || []) backdrop(ctx, w, viewH, toY, cam, layer);
@@ -52,9 +56,18 @@
       goal(ctx, def, toX, toY);
 
       const bx = toX(b.x), by = toY(b.altitude);
+      const pose = juice.crashPose(state);
+      ctx.save();
+      if (pose) {
+        // Absturz: um den Korb kippen, Hülle sackt zusammen, alles fällt
+        ctx.translate(bx, by + pose.drop * PX); ctx.rotate(pose.angle); ctx.scale(1, pose.squash); ctx.translate(-bx, -by);
+      }
       P().balloon(ctx, bx, by, state, inner, outer, dt, clock, false, toY(0), HB.courses.play.HEIGHT * PX);
-      if (state.course.crashed) crashMark(ctx, bx, by);
       ctx.restore();
+      juice.drawWorld(ctx, toX, toY, PX);
+      ctx.restore();
+      juice.drawDanger(ctx, w, viewH, state);
+      juice.drawHud(ctx, w, state);
 
       HB.render.cockpit.draw(ctx, 0, viewH, w, COCKPIT_H, state, dt);
     }

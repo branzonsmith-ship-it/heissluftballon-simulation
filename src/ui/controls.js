@@ -32,10 +32,18 @@
     const burner = ref(root, 'burner'), vent = ref(root, 'vent');
 
     const setBurner = (on) => { if (!on || can('burner')) S().controls.burner = on; };
+    // Nach einem Absturz im Parcours: Leertaste, Klick oder R startet sofort neu (kurze Sperre, damit man den Slapstick sieht)
+    let crashedFor = 0;
+    const quickRestart = () => {
+      const c = S().course;
+      if (c && c.crashed && crashedFor > 0.6) { app.reset(); return true; }
+      return false;
+    };
     const hold = (el, isStage) => {
       el.addEventListener('pointerdown', (e) => {
         if (isStage && e.target.closest('input, select, button, label, .plate-ui')) return;
-        e.preventDefault(); el.setPointerCapture && el.setPointerCapture(e.pointerId); setBurner(true);
+        e.preventDefault();
+        if (quickRestart()) return; el.setPointerCapture && el.setPointerCapture(e.pointerId); setBurner(true);
       });
       el.addEventListener('pointerup', () => setBurner(false));
       el.addEventListener('pointercancel', () => setBurner(false));
@@ -49,7 +57,7 @@
 
     window.addEventListener('keydown', (e) => {
       if (e.target.closest && e.target.closest('input, select, textarea')) return;
-      if (e.code === 'Space') { e.preventDefault(); setBurner(true); }
+      if (e.code === 'Space') { e.preventDefault(); if (!e.repeat && quickRestart()) return; setBurner(true); }
       else if (e.code === 'KeyV' && !e.repeat && can('vent')) S().controls.vent = !S().controls.vent;
       else if (e.code === 'KeyP' && !e.repeat) S().controls.paused = !S().controls.paused;
       else if (e.code === 'KeyR' && !e.repeat) app.reset();
@@ -74,7 +82,8 @@
       });
     }
 
-    function update(state) {
+    function update(state, dt) {
+      crashedFor = state.course && state.course.crashed ? crashedFor + dt : 0;
       const sig = state.lesson.id + state.unlocked.params.join();
       if (sig !== shownParams) { shownParams = sig; buildDials(state); }
       root.querySelectorAll('[data-control]').forEach((el) => { el.hidden = !state.unlocked.controls.includes(el.dataset.control); });

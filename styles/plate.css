@@ -112,3 +112,17 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .mode-course .controls { bottom: 26px; }
 .mode-course .intro { top: 26%; }
 .seal.fail .seal-title { color: var(--warm); }
+
+/* Parcours-Spielgefühl: Fehlschlag klein und unten, damit man den Absturz sieht; Medaille; Ton-Knopf */
+.mode-course .seal.fail { top: auto; bottom: 230px; transform: translateX(-50%); width: min(420px, 88%); padding: 12px 18px 14px; animation: fade-in .4s ease .7s both; }
+.mode-course .seal.fail .seal-title { font-size: 20px; margin: 0 0 .2em; }
+.mode-course .seal.fail p { font-size: 17px; margin: 0 0 .6em; }
+.seal-mark.medal { display: inline-grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; font-size: 20px;
+  border: 3px double var(--ink); margin-bottom: 4px; animation: medal-pop .6s cubic-bezier(.2, 1.6, .4, 1) both; }
+.medal-gold { background: #e3c463; color: var(--ink) !important; }
+.medal-silber { background: #d4d4cf; color: var(--ink) !important; }
+.medal-bronze { background: #c88a55; color: var(--ink) !important; }
+@keyframes medal-pop { from { transform: scale(.2) rotate(-30deg); } to { transform: none; } }
+.mute { position: absolute; top: 58px; right: 16px; font: 13px var(--font); background: var(--paper); border: 1px solid var(--ink);
+  color: var(--ink); padding: 2px 8px; cursor: pointer; z-index: 2; }
+.mode-course .seal:not(.fail) { animation: fade-in .6s ease 1.4s both; }

@@ -23,6 +23,7 @@
         state.params.groundTemp = def.groundTemp;
         state.balloon.x = def.start.x;
         state.balloon.innerTemp = Math.max(state.balloon.innerTemp, state.params.groundTemp);
+        HB.lessons.countAttempt(L.id);
       }
       state.unlocked = JSON.parse(JSON.stringify(L.unlocks));
       HB.physics.balloon.computeDerived(state, groundUnder());
@@ -46,6 +47,7 @@
   const panels = [
     HB.ui.createPlate(document.getElementById('plate'), app),
     HB.ui.createControls(document.getElementById('controls'), stage, app),
+    HB.ui.createSound(stage),
   ];
 
   let last = performance.now();

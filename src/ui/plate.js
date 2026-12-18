@@ -23,7 +23,7 @@
       <div class="seal fail plate-ui" data-ref="fail" hidden>
         <p class="seal-title">Fehlgeschlagen.</p>
         <p data-ref="fail-text"></p>
-        <button type="button" data-ref="retry">Noch einmal (R)</button>
+        <button type="button" data-ref="retry">Noch einmal (Leertaste)</button>
       </div>
       <div class="seal plate-ui" data-ref="seal" hidden>
         <div class="seal-mark" aria-hidden="true">✶</div>
@@ -54,6 +54,7 @@
         shownId = L.id; dismissed = false; introTimer = 0;
         ref(root, 'no').textContent = `Tafel ${L.numeral}.`;
         ref(root, 'title').textContent = L.title;
+        root.querySelector('.seal-mark').className = 'seal-mark';
         ref(root, 'intro').textContent = L.intro;
         root.classList.remove('intro-done');
       }
@@ -86,6 +87,9 @@
       if (st.done && !dismissed) {
         if (seal.hidden) {
           seal.hidden = false;
+          const mark = seal.querySelector('.seal-mark');
+          mark.textContent = st.medal || (state.course ? 'Gelandet' : '✶');
+          mark.className = 'seal-mark' + (st.medal ? ' medal medal-' + st.medal.toLowerCase() : '');
           ref(root, 'lesson').textContent = st.lesson || '';
           const last = HB.lessons.index(L.id) === HB.lessons.list().length - 1;
           ref(root, 'next').hidden = last;
