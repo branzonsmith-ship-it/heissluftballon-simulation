@@ -342,3 +342,9 @@ Die freigestellten Midjourney-Motive der letzten Runde stehen einzeln. Am Rand l
 Einzelne schmale Wolkenbänke ersetzen die mehrfach verzogene Fotowolke. Die Sonne liegt darüber, der Grat verdeckt sie zu Beginn. Glanz auf dem Wasser und Licht auf dem Stoff folgen derselben Bewegung. Die Kraniche sind jetzt wenige dunkle Striche hinter dem Berg. Die Kalifornien-Ansicht bleibt wolkenlos. Eine erste Pixelprobe lag mit der Kamera unter der Erde. Die korrigierte Browserprüfung misst die Scheibe in drei Formaten aus der tatsächlichen Startperspektive und dreht das Display mitten im Flug.
 
 [Vorher](38-vorher.webp) · [Nachher](38-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50398491391)
+
+## 39 · Ein Blick ohne Instrumente
+
+Das Auge oben rechts und H blenden Messpfeile, Sonde, Windsäcke, Instrumente, Entwurf und Spuren zusammen aus. Die Messung läuft weiter. Auch bei der Wiedergabe bleibt nur die Szene mit einem blassen Rückschalter. Im Normalbild steht an der Höhe der örtliche Wind. Benachbarte Messschichten mit gleicher Richtung teilen sich einen Pfeil. I gibt die einzelnen Messungen frei, P die Vergleichsspur. Playwright schaltet per Tastatur und Touch und prüft, ob bei freier Sicht noch gestrichelte Pfade oder Windanzeigen gezeichnet werden.
+
+[Vorher](39-vorher.webp) · [Nachher](39-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50398839831)

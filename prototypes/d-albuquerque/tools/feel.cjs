@@ -43,7 +43,7 @@ fs.mkdirSync(out, { recursive: true });
     const snap = async name => {
       const buf = await page.screenshot({path: out + '/' + name + '.jpg', quality: 73});
       console.log(name, await page.locator('body').innerText());
-      if (process.env.PRINT_FRAMES && /^(opening|scouting|drift|spark|aim|mark|ridge|return|home|flare|last|replay|coast-aim|cappadocia-high|mobile|chart.*|weather.*|plan.*|study.*|flight-sun|quiet|load|lens.*|eye.*)$/.test(name)) {
+      if (process.env.PRINT_FRAMES && /^(opening|scouting|drift|spark|aim|mark|ridge|return|home|flare|last|replay|coast-aim|cappadocia-high|mobile|chart.*|weather.*|plan.*|study.*|flight-sun|quiet|load.*|bag|lens.*|eye.*)$/.test(name)) {
         for (const data of buf.toString('base64').match(/.{1,4096}/g)) console.log('frame-' + name + ' ' + data);
       }
     };
@@ -181,9 +181,18 @@ fs.mkdirSync(out, { recursive: true });
     if(beforeMap!==await page.evaluate(()=>JSON.stringify(flight.st)))throw Error('Weitergeflogen in der Windkarte');
     await k.press('Escape');await k.press('r');await advance(3600);
     if(await page.evaluate(()=>!!flight.plan))throw Error('Plan nach Neustart');
-    await k.press('g'); await advance(120); await snap('load');
+    await k.press('g'); await advance(120); await snap('load-three');
+    const beforeLoad=await page.evaluate(()=>[flight.st.derived.equilibriumTemp,flight.pibals[0].alt]);
+    await k.press('ArrowLeft'); await advance(160); await snap('load-two');
+    await k.press('ArrowLeft'); await advance(160); await snap('load');
+    if(!await page.evaluate(([temp,alt])=>flight.st.derived.equilibriumTemp<temp &&
+      flight.st.derived.mass===515 && flight.pibals[0].alt===alt &&
+      document.getElementById('mass').textContent==='515 kg' &&
+      document.getElementById('unload').disabled,beforeLoad))throw Error('Massenbilanz');
     if(!await page.evaluate(()=>flight.sandbags===1 && flight.st.params.emptyMass===flight.L.emptyMass+flight.L.sandbagKg && flight.pibals.length>0))throw Error('Zuladung');
-    await k.press('g'); await k.press('g');
+    await k.press('ArrowRight'); await k.press('ArrowRight');await advance(160);
+    await k.press('Enter');await advance(40);
+    if(await page.locator('#hangar').isVisible() || !await page.evaluate(()=>flight.st.derived.mass===545))throw Error('Hangar');
     await k.down('Space');
     await advance(320);
     await snap('spark');
@@ -207,6 +216,8 @@ fs.mkdirSync(out, { recursive: true });
     await k.press('s');
     await advance(120);
     await snap('bag');
+    if(!await page.evaluate(()=>flight.st.derived.mass===530 && document.getElementById('bags').textContent==='Ballast 30 kg'))
+      throw Error('Restballast');
     await k.down('ArrowDown');
     await advance(560);
     await snap('vent');
@@ -396,6 +407,11 @@ fs.mkdirSync(out, { recursive: true });
     await snap('eye-mobile');
     await tap('eye');await advance(80);
     if(!await page.locator('#b-pibal').isVisible())throw Error('Rückkehr zur Sonde per Touch');
+    await tap('b-load');await advance(120);await snap('load-mobile');
+    await tap('unload');await advance(120);
+    if(!await page.evaluate(()=>flight.st.derived.mass===530))throw Error('Ausladen per Touch');
+    await tap('add-load');await advance(120);
+    await tap('weighed');await advance(100);
     await tap('b-chart');await advance(4400);await snap('chart-mobile');
     await page.touchscreen.tap(160,431);await advance(100);await tap('map-use');
     await advance(2900);

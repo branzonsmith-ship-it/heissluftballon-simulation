@@ -175,6 +175,11 @@
       bark:'#261b24',trees:[[-565,.29,39,1],[-604,.39,18,-1],[216,.28,31,-1]],
       groveSeed:4723,
     },
+    hangar:{
+      compact:720,door:.48,floor:.758,mobileFloor:.795,stand:.46,viewX:-.142,
+      size:.134,mobileSize:.31,maxHeight:.265,interval:.862,close:30,seed:5513,fibers:1750,
+      tones:[[0,'#2b1c29'],[.46,'#653123'],[.61,'#aa4d1f'],[.77,'#ee962d'],[1,'#ffde87']],
+    },
     envelope3d: {
       gores:20, segments:6, rows:36, pixels:256, extent:25, margin:.8, seam:.023, stitch:.24, course:6,
       mouth:3.85, middle:15.5, neck:1.28, shoulder:9.1, control:5.7, cap:8.55,

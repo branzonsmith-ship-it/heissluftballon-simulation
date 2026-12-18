@@ -28,6 +28,7 @@
   $('sound').onclick = toggleSound;
   AU.bind();
   document.documentElement.style.setProperty('--fade', E.fade + 's');
+  let refreshHall=true;
   let W = 0, H = 0, g, keys = {}, pad = { burn: false, vent: false }, ap = null;
 
   // Der Wechsel zwischen den Versuchen erfordert keine neue Seite.
@@ -106,6 +107,7 @@
 
   function resize() {
     const dpr = Math.min(T.camera.pixelRatio, window.devicePixelRatio || 1);
+    refreshHall=true;
     W = window.innerWidth; H = window.innerHeight;
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
     ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
@@ -156,19 +158,55 @@
   }
 
   // ---------- Eingabe ----------
-  function weigh() {
-    if(ap || !S.setLoad(g,g.sandbags%g.capacity+1))return;
+  // Ein- und Ausladen ändert den eigenen Ballon. Die Uhr der Sonde ruht.
+  const Load=HB.abq.loadout;
+  let weighing=false;
+  function showLoad(on) {
+    if(ap || g.phase!=='scout' || exercise)return;
+    weighing=on;
+    if(on)setQuiet(false);
+    keys={};pad.burn=pad.vent=false;AU.menu(on);
+    document.body.classList.toggle('weighing',on);
+    $('hangar').hidden=!on;
+    if(on) {
+      Load.display(g);refreshHall=true;
+      $('hangar').scrollTop=0;
+    }
+    cv.focus();
+  }
+  function changeLoad(delta) {
+    if(!weighing || !S.setLoad(g,g.sandbags+delta))return;
     load=g.sandbags;g.plan=null;
     $('load').textContent='Ballast · '+load*g.L.sandbagKg+' kg';
-    const gap=g.st.derived.equilibriumTemp-g.st.balloon.innerTemp;
-    notice(load+(load===1?' Sack':' Säcke')+'    ·    Noch '+gap.toFixed(1).replace('.',',')+' °C bis zum Schweben');
+    Load.display(g);refreshHall=true;
+    cv.focus();
+  }
+  function loadKey(k){
+    if(['escape','g','enter',' '].includes(k))showLoad(false);
+    if(k==='arrowleft' || k==='-')changeLoad(-1);
+    if(k==='arrowright' || k==='+')changeLoad(1);
+  }
+  $('b-load').onclick=()=>showLoad(true);
+  $('unload').onclick=()=>changeLoad(-1);
+  $('add-load').onclick=()=>changeLoad(1);
+  $('weighed').onclick=()=>showLoad(false);
+  function paintHall(){
+    if(!refreshHall)return;
+    V.updateCamera(g,W,H,0);
+    const cam=V.cam();
+    scene.setRiver(null);
+    scene.setCamera(cam.x+T.hangar.viewX*W/cam.ppm,cam.alt,cam.ppm);
+    scene.setTime(0);
+    scene.draw(W,H);
+    scene.drawFront();
+    Load.hangar(ctx,g,W,H);
+    refreshHall=Object.values(HB.abq.images).some(img=>!img.ready && !img.complete);
   }
   function readWind() {
     if(ap || g.phase==='done')return;
     if(g.phase==='scout')S.releasePibal(g);
     survey.pulse(g);
   }
-  $('b-load').onclick=weigh;
   // Karte und Flug teilen nur den ersten Höhenwunsch und die gezeichnete Spur.
   const Plan=HB.abq.plan,Chart=HB.abq.chart;
   let chart=null;
@@ -257,6 +295,7 @@
     else pulse = dir * T.feel.tap; // Auch zwei Tastaturereignisse zwischen zwei Bildern ergeben einen kurzen Ventil- oder Feuerstoß.
   }
   function altitude(e,initial=false) {
+    if(weighing)return;
     if(chart)return Chart.drag(chart,e,initial);
     if(!g || !trim || exercise || ap || player || menu || g.phase==='done' || !V.cam())return;
     const ground=V.toScreen(0,0,W,H)[1];
@@ -272,6 +311,7 @@
   cv.addEventListener('pointermove',e=>{if(cv.hasPointerCapture(e.pointerId))altitude(e);});
   function down(k) {
     AU.start();
+    if(weighing)return loadKey(k);
     if(chart)return mapKey(k);
     if(k==='k')return showChart();
     if(k==='f' || (menu && k==='escape'))return showMenu(!menu);
@@ -299,7 +339,7 @@
     if (k==='p' || k==='e')return readWind();
     if (g.phase === 'scout') {
       if ([' ', 'enter', 'arrowup', 'w'].includes(k)) return ignite();
-      if (k === 'g') return weigh();
+      if (k === 'g') return showLoad(true);
       if (k === 't') return toggleAssist();
     }
     if (g.phase === 'fly') {
@@ -315,11 +355,12 @@
     const k = e.key.toLowerCase();
     if(menu && e.target.tagName==='SELECT' && k!=='escape')return;
     if(menu && k===' ')return;
+    if (weighing && ['arrowleft','arrowright'].includes(k))e.preventDefault();
     if (chart && ['backspace','arrowleft','arrowright'].includes(k))e.preventDefault();
     if ([' ', 'arrowup', 'arrowdown'].includes(k)) e.preventDefault();
     if (!g) return;
     if (k === 'enter' && e.target.tagName === 'BUTTON') return;
-    if (chart && k===' ' && e.target.tagName==='BUTTON') { e.target.click();return; }
+    if ((chart || weighing) && k===' ' && e.target.tagName==='BUTTON') { e.target.click();return; }
     if (chart && e.repeat && ['arrowleft','arrowright'].includes(k))mapKey(k);
     if (!e.repeat && !keys[k]) down(k);
     keys[k] = true;
@@ -516,6 +557,7 @@
   function loop(now) {
     const dt = Math.min(T.clock.maxFrame, (now - last) / 1000); last = now;
     if (menu) { requestAnimationFrame(loop); return; }
+    if (weighing) { paintHall();requestAnimationFrame(loop);return; }
     if (chart) { mapFrame(dt);requestAnimationFrame(loop);return; }
     if (exercise) { lessonLoop(dt); requestAnimationFrame(loop); return; }
     if (player) { playback(dt); requestAnimationFrame(loop); return; }
@@ -550,7 +592,7 @@
 
     $('b-burn').setAttribute('aria-pressed', fire);
     $('b-vent').setAttribute('aria-pressed', vent);
-    const bags = 'Ballast ' + g.sandbags;
+    const bags = 'Ballast ' + g.sandbags*g.L.sandbagKg+' kg';
     if ($('bags').textContent !== bags) $('bags').textContent = bags;
     $('b-bag').disabled = g.sandbags === 0;
     $('b-marker').disabled = !!g.marker || b.onGround;

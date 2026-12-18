@@ -167,7 +167,7 @@
     c.fillStyle='#522b21';c.fillRect(-1.04,-1.12,2.08,1.12);
     c.fillStyle=scene.light.day>.5?'#d38b3c':'#946257';c.fillRect(scene.light.side>0 ? .33 : -1.04,-1.12,.71,1.12);
     stroke(c,ink,.22,-1.16,-1.18,1.16,-1.18);
-    for(let i=0;i<g.sandbags;i++)ellipse(c,-.7+i*.71,-.64,.225,.4,'#ffcc7b');
+    for(let i=0;i<g.sandbags;i++)HB.abq.loadout.sack(c,-.72+i*.72,-.06,.96,i,g.L.sandbagKg);
     c.restore();
     if(exhaust>.025){
       for(let i=-1;i<=1;i++) {
@@ -279,8 +279,7 @@
     for(const bag of g.drops) {
       c.save(); c.translate(sx(bag.x,1,W),sy(bag.alt,1,H)); c.rotate(bag.landed?1.4:bag.spin);
       const w=F.bagSize;
-      c.fillStyle='#714220'; c.fillRect(-w*.4,-w,w*.8,w);
-      c.fillStyle='#e49b41'; c.fillRect(0,-w,w*.4,w);
+      HB.abq.loadout.sack(c,0,0,w,0,g.L.sandbagKg);
       c.restore();
     }
     if(g.marker){

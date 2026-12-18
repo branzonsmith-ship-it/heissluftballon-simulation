@@ -38,8 +38,9 @@
       stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;filter:drop-shadow(0 1px 3px #07142288)}
     #eye[aria-pressed=false] .closed, #eye[aria-pressed=true] .open {display:none}
     body.quiet > :not(canvas,script), body.quiet .corner > :not(#eye) {visibility:hidden}
-    body.quiet #eye {visibility:visible;opacity:.34}
-    body.quiet #eye:is(:focus-visible,:hover) {opacity:.85}
+    body.quiet #eye {visibility:visible;opacity:.34;transition:none}
+    body.quiet #eye:focus-visible {opacity:.85}
+    @media (hover:hover) {body.quiet #eye:hover {opacity:.85}}
     body.quiet #cv {cursor:default}
     #result {position:fixed; inset:0; pointer-events:none}
     #result button {pointer-events:auto}
@@ -106,6 +107,39 @@
     #map-use {color:#ffdc84}
     @media(max-width:500px) {#scout button, #map-controls button, #pad button {font-size:12px;padding:0 6px}}
     @media(max-width:360px) {#scout button, #map-controls button, #pad button {font-size:11px;padding:0 4px}}
+    body.weighing > :not(canvas,script,#hangar) {visibility:hidden}
+    #hangar {position:fixed;inset:0;overflow:auto;touch-action:pan-y;color:#f8edda;
+      --page:clamp(22px,5.25vw,96px);font-size:clamp(14px,1.12vw,20px)}
+    .docket {position:relative;width:min(36vw,410px);margin:max(20px,calc(46vh - 11.6em)) 0 0 var(--page)}
+    .docket h2 {margin:0 0 1.7em;font-size:.81em;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:#ffbe79}
+    .docket dl {margin:0 0 .45em}
+    .docket dl div,.balance {display:flex;justify-content:space-between;align-items:center}
+    .docket dl div {padding:.16em 0;gap:12px}
+    .docket dd {margin:0;white-space:nowrap}
+    .balance {border-top:1px solid #f8edda55;padding:.48em 0 .2em;margin-top:.7em}
+    .balance output {font-size:clamp(31px,3.8vw,60px);letter-spacing:-.043em;font-weight:400}
+    .balance button {font-size:1.75em;font-weight:300;padding:0}
+    .balance button:first-child {margin-left:-10px}
+    .balance button:last-child {margin-right:-10px}
+    .docket p {margin:0;line-height:1.47}
+    .equilibrium {color:#ffd39b}
+    .principle {padding-top:.7em;color:#d0ced4;max-width:36ch}
+    #weighed {margin-top:1em;padding:0;font-weight:500}
+    @media(max-width:720px),(orientation:portrait){
+      #hangar {background:linear-gradient(#0c1121fa 0 328px,#0c112100 470px)}
+      .docket {margin:max(23px,env(safe-area-inset-top)) auto 0;width:min(86vw,350px)}
+      .docket h2 {margin-bottom:1em}
+      #weighed {margin-top:.4em}
+    }
+    @media(max-height:460px){
+      #hangar {font-size:13px}
+      .docket {margin-top:12px}
+      .docket h2 {margin-bottom:.55em}
+      .balance {margin-top:.32em;padding:.1em 0}
+      .balance output {font-size:30px}
+      #weighed {margin:0}
+      .principle {padding-top:.35em}
+    }
   </style>
 </head>
 <body>
@@ -114,7 +148,7 @@
     <button id="b-pibal"><kbd>P</kbd>Windsonde</button>
     <button id="b-chart" title="Mit den Messungen der Sonde eine Route entwerfen"><kbd>K</kbd>Windkarte</button>
     <button id="b-go"><kbd>↑</kbd>Abheben</button>
-    <button id="b-load" title="Weniger Gewicht verkürzt das Aufheizen. Jeder Sack ist eine Reserve für die Landung."><kbd>G</kbd><span id="load">Ballast</span></button>
+    <button id="b-load" aria-haspopup="dialog" aria-controls="hangar" title="Im Hangar die Startmasse wählen (G)"><kbd>G</kbd><span id="load">Ballast</span></button>
   </div>
   <div id="map-controls" class="tools" hidden>
     <button id="map-close"><kbd>Esc</kbd>Zurück</button>
@@ -138,6 +172,24 @@
   <div id="exercise" class="tools" hidden>
     <button id="exercise-act"><kbd id="exercise-key">↑</kbd><span id="exercise-label">Brenner</span></button>
   </div>
+  <section id="hangar" role="dialog" aria-modal="true" aria-labelledby="mass-title" hidden>
+    <div class="docket">
+      <h2 id="mass-title">Vor dem Start</h2>
+      <dl>
+        <div><dt>Ballon und Korb</dt><dd id="dry-mass"></dd></div>
+        <div><dt id="crew"></dt><dd id="crew-mass"></dd></div>
+        <div><dt id="sand-count"></dt><dd id="sand-mass"></dd></div>
+      </dl>
+      <div class="balance" aria-live="polite">
+        <button id="unload" aria-label="Einen Sack ausladen">−</button>
+        <output id="mass" aria-label="Zu hebende Masse"></output>
+        <button id="add-load" aria-label="Einen Sack einladen">+</button>
+      </div>
+      <p class="equilibrium">Schweben bei <output id="equilibrium"></output> in der Hülle</p>
+      <p class="principle">Mehr Gewicht braucht heißere Luft. Im Sinkflug kann ein abgeworfener Sack den Korb bremsen.</p>
+      <button id="weighed"><kbd>↵</kbd>Zum Startplatz</button>
+    </div>
+  </section>
   <div id="flights" role="dialog" aria-modal="true" aria-label="Flüge" hidden>
     <button id="back" aria-label="Schließen">×</button>
     <div class="sheet">
@@ -218,6 +270,7 @@
   <script src="game/flock.js"></script>
   <script src="game/scene.js"></script>
   <script src="game/envelope.js"></script>
+  <script src="game/loadout.js"></script>
   <script src="game/view.js"></script>
   <script src="game/hud.js"></script>
   <script src="game/replay.js"></script>
