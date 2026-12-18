@@ -468,7 +468,7 @@ fs.mkdirSync(out, { recursive: true });
     await k.press('Escape');
     await k.press('Space');await advance(4900);
     if(await page.evaluate(()=>window.samples)!==2)throw Error('Eigener Brenner oder vorzeitige Musik');
-    await k.press('ArrowUp');await advance(10800);
+    await k.press('ArrowUp');await k.press('ArrowUp');await advance(10800);
     // Ein zweiter kurzer Brennerstoß und der Musikeinsatz über dem Gegenwind.
     if(await page.evaluate(()=>window.samples)!==4)throw Error('Musikeinsatz '+await page.evaluate(()=>window.samples));
     await k.press('f');await tap('sound-clear');
