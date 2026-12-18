@@ -135,7 +135,7 @@
     c.save(); c.textBaseline='middle'; c.textAlign='left';
     ladder(c,g,W,H,trim,details);
     if(g.phase==='fly')motion(c,g,W,H,V);
-    destination(c,g,W,H,V,aim);
+    if(!g.L.lesson)destination(c,g,W,H,V,aim);
     if(aim)sight(c,g,W,H,V,aim);
     c.restore();
   }

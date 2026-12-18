@@ -53,10 +53,22 @@
     }
     @media(max-height:430px) {body {--top:2px} .tools {bottom:env(safe-area-inset-bottom)} }
     @media(prefers-reduced-motion:reduce) {button {transition:none}}
+    #flights {position:fixed; z-index:4; inset:0; overflow:auto; background:linear-gradient(100deg,#06112af5,#101931e8 57%,#1524449e); touch-action:pan-y}
+    #flights .sheet {display:flex; flex-wrap:wrap; gap:5vw; margin:clamp(60px,14vh,200px) 7vw 70px}
+    #flights section {flex:1; min-width:200px}
+    #flights h2 {margin:0 0 1.1em; color:#e7d4be; font:500 13px/1.2 Helvetica,Arial,sans-serif; text-transform:uppercase; letter-spacing:.14em}
+    #chapters button {display:block; text-align:left; font-size:clamp(20px,2.2vw,38px); line-height:1.55; padding:0}
+    #chapters kbd {font-size:12px; vertical-align:middle; margin-right:1.4em}
+    #back {position:absolute; right:var(--edge); top:var(--top); font-size:25px}
+    @media(max-width:620px) {
+      .corner {gap:0}
+      .corner button {min-width:36px;padding:0 6px}
+      #caption {max-width:49vw}
+    }
   </style>
 </head>
 <body>
-  <canvas id="cv" aria-label="Marker aufs Kreuz werfen, den Schlüssel vom Mast holen und wieder am Start landen."></canvas>
+  <canvas id="cv" tabindex="-1" aria-label="Marker aufs Kreuz werfen, den Schlüssel vom Mast holen und wieder am Start landen."></canvas>
   <div id="scout" class="tools">
     <button id="b-pibal"><kbd>P</kbd>Windsonde</button>
     <button id="b-go"><kbd>↑</kbd>Abheben</button>
@@ -73,7 +85,23 @@
     <button id="next" title="Nächste Beobachtung" aria-label="Nächste Beobachtung">→</button>
     <button id="close"><kbd>L</kbd>Zurück</button>
   </div>
+  <div id="exercise" class="tools" hidden>
+    <button id="exercise-act"><kbd id="exercise-key">↑</kbd><span id="exercise-label">Brenner</span></button>
+  </div>
+  <div id="flights" role="dialog" aria-modal="true" aria-label="Flüge" hidden>
+    <button id="back" aria-label="Schließen">×</button>
+    <div class="sheet">
+      <section id="chapters">
+        <h2>Flüge</h2>
+        <button id="go-heat"><kbd>1</kbd>Auftrieb</button>
+        <button id="go-wind"><kbd>2</kbd>Windwechsel</button>
+        <button id="go-weight"><kbd>3</kbd>Ballast</button>
+        <button id="go-box"><kbd>4</kbd>Rundflug</button>
+      </section>
+    </div>
+  </div>
   <div class="corner">
+    <button id="menu" aria-controls="flights" aria-expanded="false" title="Flug wählen (F)"><kbd>F</kbd>Flüge</button>
     <button id="sound" aria-label="Stummschalten" aria-pressed="false" title="Ton (Q)">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/>
       <path class="wave" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="mute" d="m15 9 6 6m-6 0 6-6"/></svg>
@@ -102,6 +130,7 @@
   <script src="game/hud.js"></script>
   <script src="game/replay.js"></script>
   <script src="game/audio.js"></script>
+  <script src="game/lessons.js"></script>
   <script src="game/app.js"></script>
   <script type="module" src="game/modules.mjs"></script>
 </body>

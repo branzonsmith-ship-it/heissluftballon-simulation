@@ -185,6 +185,11 @@
 
   function field(c,g,W,H){
     const L=g.L, k=cam.ppm, y=sy(0,1,H), X=x=>sx(x,1,W);
+    const b=g.st.balloon;
+    const shadow=Math.min(1,Math.max(0,1-b.altitude/115));
+    c.save();c.globalAlpha=.52*shadow;
+    ellipse(c,X(b.x-b.altitude*.94)-V.playerScale(g,W,H)*5,y+1,V.playerScale(g,W,H)*10,2+shadow,'#221d28');c.restore();
+    if(L.lesson)return;
     const river=X(L.river.x0);
     const bank=X(L.river.x1), width=bank-river;
     if (river<W+width && bank>-width) {
@@ -219,10 +224,6 @@
       const flap=Math.sin(g.phaseT*A.flagRate)*1.3;
       for(let i=0;i<4;i++)stroke(c,i%2 ? A.rim : A.red,3.6-i*.35,x+dir*i*3,y-height+flap*i/4,x+dir*(i+1)*3,y-height+flap*(i+1)/4);
     }
-    const b=g.st.balloon;
-    const shadow=Math.min(1,Math.max(0,1-b.altitude/115));
-    c.save();c.globalAlpha=.52*shadow;
-    ellipse(c,X(b.x-b.altitude*.94)-V.playerScale(g,W,H)*5,y+1,V.playerScale(g,W,H)*10,2+shadow,'#221d28');c.restore();
   }
 
   // Der Schlüssel hängt am Teleskopmast des Messwagens. Die Heckklappe gibt eine Sonde frei.
@@ -376,7 +377,7 @@
     scene.setCamera(cam.x,cam.alt,cam.ppm);
     scene.update(dt); scene.draw(W,H);
     field(c,g,W,H);
-    wagon(c,g,W,H);
+    if(!g.L.lesson)wagon(c,g,W,H);
     if(g.replay || g.phase==='done'){
       const R=T.replay;
       const style=g.replay ? {width:R.path} : {width:R.path*.87,dash:[4,3]};

@@ -3,6 +3,7 @@
 (function (HB) {
   'use strict';
   HB.abq.tune = {
+    lessons: { height:32, returnSpeed:.6, hz:60, windLead:4.2, dropLead:9, seed:26 },
     clock: { rate: 8.5, maxFrame: 0.05, step: 1 / 60, loadTimeout: 6 },
     // Höhenhilfe hält nur die vom Spieler gewählte Stufe. Die Geometrie kennt sie nicht.
     trim: {

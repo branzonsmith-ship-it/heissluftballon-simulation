@@ -44,7 +44,7 @@
   }
   function launch(g) {
     if (g.phase !== 'scout') return;
-    if (!g.pibals.length) releasePibal(g);
+    if ((!g.L.lesson || g.L.lesson==='wind') && !g.pibals.length) releasePibal(g);
     g.phase = 'fly'; g.phaseT = 0;
     g.events.push({ type: 'launch' });
   }
@@ -196,7 +196,7 @@
     dtReal = Math.min(dtReal, T.clock.maxFrame);
     g.phaseT += dtReal;
     const L = g.L;
-    if (g.phase === 'scout' && !g.pibals.length && g.phaseT >= T.start.probeDelay) releasePibal(g);
+    if (!L.lesson && g.phase === 'scout' && !g.pibals.length && g.phaseT >= T.start.probeDelay) releasePibal(g);
     const simDt = dtReal * L.timeScale;
     if (g.phase === 'done') return;
     scenery(g, simDt);

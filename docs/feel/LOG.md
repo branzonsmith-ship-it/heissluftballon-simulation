@@ -114,3 +114,15 @@ Der nächste Versuch gehört Menschen, die den Kurs noch nicht kennen. Den erste
 Die Kamera hatte drei verschiedene Maßstäbe für den Start, den Tiefflug und die hohe Schicht. Beim Steigen rückten dadurch auch unbewegliche Gegenstände zusammen. Jetzt fährt die Kamera seitlich mit, hält die Brennweite bis zur Landung fest und zieht erst zum Schluss zurück. Böschung und Wald haben feste Perioden in Weltmetern. Die Bergplatte benutzt dieselbe Tiefenprojektion wie die anderen Ebenen. Der Browser vergleicht den Abbildungsmaßstab nach dem Start, beim Windwechsel und am Mast.
 
 [Vorher](13-vorher.webp) · [Nachher](13-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50364371527)
+
+## 14 · Das ursprüngliche Bildmaterial
+
+Der Ballon, die Mesa, die Häuser und die Yuccas stammen aus den vorhandenen Midjourney-Freistellern in sandbox/assets/plates. Der Heizschein wird in der Silhouette des Ballons maskiert. Der Himmel und der helle Gipfel der letzten Fassung bleiben. Das Ufer, die Häuser und der vordere Pflanzenstreifen folgen unterschiedlichen Entfernungsebenen. Die Hochhäuser stehen nur noch im Osten. Der Vogelschwarm entfällt.
+
+[Vorher](14-vorher.webp) · [Nachher](14-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50364780051)
+
+## 15 · Ein Schlüssel für den Messwagen
+
+Die erste Fassung ließ den Wagen ohne Fahrer nach Hause rollen. Jetzt sitzt der Mast direkt auf dem geparkten Messwagen. Sobald der Schlüssel am Korb hängt, blinkt der Wagen, der Mast fährt ein und die Heckklappe lässt eine kleine Windsonde frei. Die Bewegung der Sonde folgt dem Wind auf ihrer jeweiligen Höhe. Ort und Fangbereich des Schlüssels sind unverändert.
+
+[Vorher](15-vorher.webp) · [Nachher](15-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50365022642)

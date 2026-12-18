@@ -26,6 +26,57 @@
   document.documentElement.style.setProperty('--fade', E.fade + 's');
   let W = 0, H = 0, g, keys = {}, pad = { burn: false, vent: false }, ap = null;
 
+  // Der Wechsel zwischen den Versuchen erfordert keine neue Seite.
+  const Lessons=HB.abq.lessons;
+  let exercise=null, route=Lessons.entry(), menu=false;
+  function showMenu(open) {
+    menu=open;
+    $('flights').hidden=!open;
+    $('menu').setAttribute('aria-expanded',open);
+    if(open) {
+      keys={}; pad.burn=pad.vent=false; AU.loops(false,false,0);
+      $('back').focus();
+    } else $('cv').focus();
+  }
+  $('menu').onclick=()=>showMenu(true);
+  $('back').onclick=()=>showMenu(false);
+  for(const id of Lessons.order) $('go-'+id).onclick=()=>select(id);
+  function select(id) {
+    if(menu)showMenu(false);
+    route=id;
+    Lessons.remember(id);
+    newGame(false);
+  }
+  function tryAction() {
+    AU.start();
+    if(exercise.finished)return select(Lessons.next(exercise));
+    Lessons.act(exercise);
+  }
+  $('exercise-act').onclick=tryAction;
+  function lessonLoop(dt) {
+    const p=exercise,b=g.st.balloon;
+    const finished=p.finished;
+    Lessons.frame(p,dt);
+    for(const e of g.events) {
+      if(e.type==='sandbag') { AU.blip('sandbag'); V.burst(b.x,b.altitude,'sand',E.dust); }
+      if(e.type==='touchdown') { AU.blip('bump'); V.bump(Math.min(1,e.speed/E.fullBump)); }
+    }
+    g.events.length=0;
+    if(!finished && p.success) AU.blip('hit');
+    AU.sky(g);
+    AU.loops(focused && g.ctl.burner && !g.trimming,focused && g.ctl.vent && !g.trimming,0);
+    const action=Lessons.button(p), caption=Lessons.prompt(p);
+    $('exercise-act').disabled=p.acted && !p.finished;
+    $('exercise-act').hidden=!action;
+    $('exercise-key').textContent=p.finished?'↵':p.id==='weight'?'S':'↑';
+    if($('exercise-label').textContent!==action)$('exercise-label').textContent=action;
+    if($('caption').textContent!==caption)$('caption').textContent=caption;
+    V.respond(g,dt);
+    V.updateCamera(g,W,H,dt);
+    V.draw(ctx,g,W,H,dt,true);
+    if(!quiet)Lessons.draw(ctx,p,W,H,V);
+  }
+
   function resize() {
     const dpr = Math.min(T.camera.pixelRatio, window.devicePixelRatio || 1);
     W = window.innerWidth; H = window.innerHeight;
@@ -34,11 +85,13 @@
   window.addEventListener('resize', resize); resize();
 
   function newGame(auto) {
+    if(auto)route='box';
     archive = Replay.create(); player = null; $('playback').hidden = true; setQuiet(false);
     AU.loops(false, false, 0);
     ignition = pulse = messageTime = 0; keys = {}; pad.burn = pad.vent = false;
     $('info').hidden = false;
-    g = S.create(HB.abq.level, (Math.random() * 1e9) | 0);
+    exercise=route!=='box'?Lessons.create(route,HB.abq.level):null;
+    g=exercise?.g || S.create(HB.abq.level, (Math.random() * 1e9) | 0);
     trim = assist && !auto ? HB.abq.trim.create() : null;
     aim = null; aimTime = 0;
     $('assist').hidden = !!auto;
@@ -50,6 +103,12 @@
     $('result').hidden = true; $('scout').hidden = false; $('pad').hidden = true; $('reset').hidden = true;
     $('caption').textContent = '';
     $('b-pibal').disabled = false;
+    $('exercise').hidden=!exercise;
+    $('menu').hidden=false;
+    if(exercise) {
+      $('scout').hidden=true; $('assist').hidden=true; $('info').hidden=true;
+      $('reset').hidden=false;
+    }
   }
 
   function notice(text) {
@@ -77,6 +136,9 @@
   }
   function down(k) {
     AU.start();
+    if(k==='f' || (menu && k==='escape'))return showMenu(!menu);
+    if(['1','2','3','4'].includes(k))return select(Lessons.order[Number(k)-1]);
+    if(menu)return;
     if (k === 'r') return newGame(false);
     if (k === 'q') return toggleSound();
     if (k === 'h') return setQuiet(!quiet);
@@ -87,8 +149,14 @@
       return;
     }
     if (k === 'l' && g.phase === 'done') return startReplay();
-    if (k === 'i' && g.phase !== 'done') return toggleInfo();
+    if (k === 'i' && !exercise && g.phase !== 'done') return toggleInfo();
     if (k === 'a') return newGame(true);
+    if(exercise) {
+      const advance=exercise.finished && [' ','enter','arrowup'].includes(k);
+      const act=exercise.id==='weight' ? ['s','b'].includes(k) : [' ','enter','arrowup','w'].includes(k);
+      if(advance || (!exercise.finished && act))tryAction();
+      return;
+    }
     if (g.phase === 'scout') {
       if ([' ', 'enter', 'arrowup', 'w'].includes(k)) return ignite();
       if (k === 'p') return S.releasePibal(g);
@@ -302,6 +370,8 @@
   let last = performance.now();
   function loop(now) {
     const dt = Math.min(T.clock.maxFrame, (now - last) / 1000); last = now;
+    if (menu) { requestAnimationFrame(loop); return; }
+    if (exercise) { lessonLoop(dt); requestAnimationFrame(loop); return; }
     if (player) { playback(dt); requestAnimationFrame(loop); return; }
     const b = g.st.balloon;
     if (ap) { HB.abq.autopilot.control(ap, g); g.trimming = true; }
