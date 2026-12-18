@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prototyp D – Albuquerque: die Box</title>
+  <meta name="claude:search" content="Spielbarer Heißluftballon-Prototyp im Papiercollage-Look: In Albuquerque weht der Wind unten nach Süden und oben nach Norden. Erst 30 Sekunden Winde erkunden (Pilotballon, Rauch, andere Ballone) und die Route zeichnen, dann fahren, nur mit Brenner, Ventil und Sandsäcken: Marker aufs Kreuz, Autoschlüssel vom Pfahl, zurück auf die Startwiese.">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #f3e6cf; font-family: Georgia, 'Times New Roman', serif; color: #2a1f17; }
+    #cv { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+    .slip { background: #fbf6ea; box-shadow: 3px 4px 0 rgba(50,30,15,.3); border-radius: 2px; }
+    #scout { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) rotate(-0.6deg); padding: 12px 18px; display: flex; gap: 14px; align-items: center; }
+    #scout .t { font: italic 15px Georgia, serif; max-width: 360px; line-height: 1.35; }
+    button { font: 700 15px Georgia, serif; padding: 10px 14px; border: 0; border-radius: 3px; cursor: pointer; background: #2a1f17; color: #fbf6ea; box-shadow: 2px 3px 0 rgba(50,30,15,.35); user-select: none; -webkit-user-select: none; }
+    button.light { background: #f6c445; color: #2a1f17; }
+    button.red { background: #d7263d; }
+    button:active { transform: translate(1px, 2px); box-shadow: 1px 1px 0 rgba(50,30,15,.35); }
+    #pad { position: fixed; right: 16px; bottom: 16px; display: grid; grid-template-columns: auto auto; gap: 8px; }
+    #pad button { padding: 14px 16px; }
+    #caption { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); padding: 9px 16px; font: italic 17px Georgia, serif; transition: opacity .4s; pointer-events: none; max-width: 70vw; text-align: center; }
+    #headline { position: fixed; left: 50%; top: 24%; transform: translate(-50%, -50%) rotate(-2deg); font: 900 54px Georgia, serif; letter-spacing: 1px; padding: 6px 22px; pointer-events: none; transition: opacity .3s, transform .3s; text-transform: uppercase; }
+    #result { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(0.8deg); padding: 20px 28px; min-width: 340px; max-width: 460px; }
+    #result h2 { margin: 0 0 4px; font-size: 30px; } #result .row { display: flex; justify-content: space-between; gap: 20px; padding: 5px 0; border-bottom: 1px dashed #c9b48a; font-size: 17px; }
+    #result .star { color: #d7263d; font-weight: 900; } #result .lesson { font-style: italic; margin: 12px 0; line-height: 1.4; }
+    #result .legend { font-size: 13px; color: #6b5a4a; margin-bottom: 12px; }
+    kbd { font: 12px ui-monospace, monospace; background: #fff; border: 1px solid #bba; border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; }
+    #help { position: fixed; left: 16px; bottom: 16px; font-size: 13px; padding: 8px 12px; line-height: 1.6; }
+    button kbd { background: transparent; color: inherit; border-color: currentColor; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <canvas id="cv"></canvas>
+  <div id="caption" class="slip" style="opacity:0"></div>
+  <div id="headline" class="slip" style="opacity:0"></div>
+
+  <div id="scout" class="slip">
+    <div class="t"><b>Erkunden.</b> Wohin weht es in welcher Höhe? Lass einen Pilotballon steigen, schau auf Rauch und andere Ballone. Dann <b>zeichne deine Route</b> mit der Maus.</div>
+    <button id="b-pibal" class="red">Pilotballon <kbd>P</kbd></button>
+    <button id="b-clear">Route löschen</button>
+    <button id="b-go" class="light">Abheben! <kbd>Leertaste</kbd></button>
+  </div>
+
+  <div id="pad" hidden>
+    <button id="b-burn" class="light">Brenner</button><button id="b-vent">Ventil</button>
+    <button id="b-bag">Sandsack</button><button id="b-marker" class="red">Marker</button>
+  </div>
+  <div id="help" class="slip" hidden>
+    <kbd>Leertaste</kbd> halten: Brenner · <kbd>↓</kbd> halten: Ventil<br>
+    <kbd>S</kbd> Sandsack abwerfen · <kbd>M</kbd> Marker abwerfen · <kbd>R</kbd> neu
+  </div>
+
+  <div id="result" class="slip" hidden></div>
+
+  <script src="../../src/state.js"></script>
+  <script src="../../src/physics/constants.js"></script>
+  <script src="../../src/physics/atmosphere.js"></script>
+  <script src="../../src/physics/balloon.js"></script>
+  <script src="game/wind.js"></script>
+  <script src="game/level.js"></script>
+  <script src="game/sim.js"></script>
+  <script src="game/autopilot.js"></script>
+  <script src="game/paper.js"></script>
+  <script src="game/scene.js"></script>
+  <script src="game/view.js"></script>
+  <script src="game/hud.js"></script>
+  <script src="game/audio.js"></script>
+  <script src="game/app.js"></script>
+</body>
+</html>

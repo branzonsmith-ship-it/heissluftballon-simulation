@@ -2,7 +2,7 @@
 const path = require('path');
 const root = path.join(__dirname, '..', '..', '..');
 for (const f of ['src/state', 'src/physics/constants', 'src/physics/atmosphere', 'src/physics/balloon',
-  'prototypes/d-albuquerque/game/level', 'prototypes/d-albuquerque/game/sim', 'prototypes/d-albuquerque/game/autopilot']) require(path.join(root, f + '.js'));
+  'prototypes/d-albuquerque/game/wind', 'prototypes/d-albuquerque/game/level', 'prototypes/d-albuquerque/game/sim', 'prototypes/d-albuquerque/game/autopilot']) require(path.join(root, f + '.js'));
 const HB = globalThis.HB, S = HB.abq.sim;
 const turnAt = Number(process.argv[2]) || undefined;
 const g = S.create(HB.abq.level, 3);

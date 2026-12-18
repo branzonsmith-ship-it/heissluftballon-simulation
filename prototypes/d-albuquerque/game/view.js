@@ -1,0 +1,379 @@
+// Darstellung: Seitenansicht als 2.5D-Papiercollage mit Parallaxe-Ebenen. Liest den Spielzustand nur.
+(function (HB) {
+  'use strict';
+  const P = HB.abq.paper;
+  const V = {};
+  const ENV_R = 8.7;          // Hüllenradius in m (aus 2800 m³)
+  const VIS = 1.35;           // Ballon etwas größer zeichnen als echt (Lesbarkeit); Kollision bleibt echt
+
+  let crowd = null, specks = [], fx = [], cam = null, shake = 0;
+
+  // ---------- Kamera ----------
+  function overviewCam(W, H, L) {
+    const x0 = L.river.x1 - 60, x1 = L.lines[0].x1 + 140;
+    const ppm = W / (x1 - x0);
+    return { x: (x0 + x1) / 2, alt: (H * 0.36) / ppm, ppm };
+  }
+  function flyCam(W, H, g) {
+    const b = g.st.balloon;
+    const ppm = Math.max(W, H * 1.4) / 430;
+    const lookAhead = Math.max(-60, Math.min(60, b.vx * 9));
+    return { x: b.x + lookAhead, alt: Math.max(b.altitude + 10, (H * 0.36) / ppm), ppm };
+  }
+  function lerpCam(a, b, t) {
+    // Zoom logarithmisch überblenden, damit es sich wie eine Kamerafahrt anfühlt
+    const ppm = Math.exp(Math.log(a.ppm) * (1 - t) + Math.log(b.ppm) * t);
+    return { x: a.x + (b.x - a.x) * t, alt: a.alt + (b.alt - a.alt) * t, ppm };
+  }
+  const ease = (t) => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+
+  V.updateCamera = function (g, W, H, dt) {
+    const ov = overviewCam(W, H, g.L);
+    let target;
+    if (g.phase === 'scout') target = ov;
+    else if (g.phase === 'fly') target = lerpCam(ov, flyCam(W, H, g), ease(g.phaseT / 1.6));
+    else target = lerpCam(flyCam(W, H, g), ov, ease((g.phaseT - 1.8) / 1.6));
+    if (!cam || g.phase === 'scout') cam = target;
+    else {
+      const k = Math.min(1, dt * 6);
+      cam = { x: cam.x + (target.x - cam.x) * k, alt: cam.alt + (target.alt - cam.alt) * k, ppm: cam.ppm + (target.ppm - cam.ppm) * k };
+    }
+    shake = Math.max(0, shake - dt * 2.5);
+    return cam;
+  };
+  V.shake = (a) => { shake = Math.max(shake, a); };
+  V.cam = () => cam;
+
+  function sx(x, p, W) { return W / 2 + (x - cam.x) * cam.ppm * p; }
+  function sy(alt, p, H) { return H / 2 + (cam.alt - alt) * cam.ppm * p; }
+  V.toWorld = function (px, py, W, H) {
+    return { x: cam.x + (px - W / 2) / cam.ppm, alt: cam.alt - (py - H / 2) / cam.ppm };
+  };
+  V.toScreen = (x, alt, W, H) => [sx(x, 1, W), sy(alt, 1, H)];
+
+  // Kulisse (Himmel, Berge, Stadt, Bäume, Vordergrund) kommt aus der Szene: game/scene.js
+  let scene = null;
+  V.setScene = (sc) => { scene = sc; };
+  function makeCrowd(L) {
+    const r = P.rng(2024), people = [], cars = [];
+    for (let x = L.field.x0 - 40; x < L.field.x1 + 40; x += 2.2 + r() * 2) {
+      if (x > L.field.x0 + 15 && x < L.field.x1 - 15) continue;
+      people.push({ x, c: Math.floor(r() * 6), h: 1.6 + r() * 0.3 });
+    }
+    for (const x of [-170, -150, 95, 115, 140]) cars.push({ x, c: Math.floor(r() * 5) });
+    return { people, cars };
+  }
+
+  // ---------- Ballon ----------
+  function hw(y) { // halbe Hüllenbreite in m bei Höhe y über Korbboden
+    if (y < 4.3) return 0;
+    if (y < 15) return 2.2 + (ENV_R - 2.2) * Math.pow(Math.sin((y - 4.3) / (15 - 4.3) * Math.PI / 2), 0.8);
+    const t = (y - 15) / 9; return t >= 1 ? 0 : ENV_R * Math.sqrt(1 - t * t);
+  }
+  function envelopePath(c, x, y, s, lift) {
+    c.moveTo(x - 2.2 * s, y - 4.3 * s);
+    for (let yy = 4.3; yy <= 24; yy += 0.7) c.lineTo(x - hw(yy) * s, y - (yy + (yy > 22 ? lift : 0)) * s);
+    for (let yy = 24; yy >= 4.3; yy -= 0.7) c.lineTo(x + hw(yy) * s, y - (yy + (yy > 22 ? lift : 0)) * s);
+    c.closePath();
+  }
+
+  /** x,y: Korbboden in Pixeln; s: Pixel pro Meter; o: {colors, pattern, burn, heat, vent, tilt, bags, key, flat} */
+  function drawBalloon(ctx, x, y, s, o) {
+    const [c1, c2] = o.colors;
+    ctx.save();
+    if (o.tilt) { ctx.translate(x, y); ctx.rotate(o.tilt); ctx.translate(-x, -y); }
+    const lift = o.vent ? 0.9 : 0;
+    // Silhouette mit Schnittrand und Schatten
+    P.cut(ctx, (c) => { envelopePath(c, x, y, s, lift); c.rect(x - 0.85 * s, y - 1.4 * s, 1.7 * s, 1.4 * s); }, c1, { border: Math.max(1.2, s * 0.35), tone: false });
+    // Bahnen
+    ctx.save(); ctx.beginPath(); envelopePath(ctx, x, y, s, lift); ctx.clip();
+    if (o.pattern === 1 || o.pattern === 2) {
+      ctx.fillStyle = c2; ctx.fillRect(x - ENV_R * s, y - 16.5 * s, ENV_R * 2 * s, 3.2 * s);
+    }
+    if (o.pattern !== 1) {
+      ctx.fillStyle = o.pattern === 3 ? c1 : c2;
+      for (let k = -3; k <= 3; k += 2) {
+        ctx.beginPath();
+        for (let yy = 4.3; yy <= 24.5; yy += 1) ctx.lineTo(x + hw(yy) * s * (k / 4), y - yy * s);
+        for (let yy = 24.5; yy >= 4.3; yy -= 1) ctx.lineTo(x + hw(yy) * s * ((k + 1) / 4), y - yy * s);
+        ctx.fill();
+      }
+    }
+    if (o.pattern === 3) { ctx.fillStyle = c2; ctx.beginPath(); ctx.arc(x, y - 15 * s, 3.2 * s, 0, Math.PI * 2); ctx.fill(); }
+    // Rundung: Rasterschatten auf einer Seite
+    ctx.fillStyle = P.tone(); ctx.fillRect(x + ENV_R * s * 0.25, y - 25 * s, ENV_R * s, 22 * s);
+    ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.beginPath(); ctx.ellipse(x - ENV_R * s * 0.45, y - 16 * s, 1.6 * s, 5 * s, -0.1, 0, Math.PI * 2); ctx.fill();
+    // Hitze: Glühen von unten
+    if (o.heat > 0.02) {
+      const gr = ctx.createRadialGradient(x, y - 5 * s, 0, x, y - 9 * s, 13 * s);
+      gr.addColorStop(0, 'rgba(255,170,60,' + (0.55 * o.heat) + ')'); gr.addColorStop(1, 'rgba(255,120,40,0)');
+      ctx.fillStyle = gr; ctx.fillRect(x - 10 * s, y - 25 * s, 20 * s, 22 * s);
+    }
+    ctx.restore();
+    if (o.vent) { // Ventilspalt oben
+      ctx.strokeStyle = '#3a2a20'; ctx.lineWidth = Math.max(1, s * 0.3);
+      ctx.beginPath(); ctx.moveTo(x - hw(22) * s, y - 22 * s); ctx.lineTo(x + hw(22) * s, y - 22 * s); ctx.stroke();
+    }
+    if (o.flat) { ctx.restore(); return; }
+    // Seile
+    ctx.strokeStyle = '#5a4030'; ctx.lineWidth = Math.max(0.6, s * 0.12);
+    ctx.beginPath();
+    ctx.moveTo(x - 0.8 * s, y - 1.4 * s); ctx.lineTo(x - 2.1 * s, y - 4.4 * s);
+    ctx.moveTo(x + 0.8 * s, y - 1.4 * s); ctx.lineTo(x + 2.1 * s, y - 4.4 * s);
+    ctx.stroke();
+    // Flamme
+    if (o.burn) {
+      const f = 0.8 + Math.random() * 0.5;
+      P.cut(ctx, (c) => { c.moveTo(x - 0.7 * s, y - 1.8 * s); c.quadraticCurveTo(x, y - (1.8 + 4 * f) * s, x + 0.7 * s, y - 1.8 * s); c.closePath(); }, '#ff8a2a', { border: 0, tone: false });
+      P.cut(ctx, (c) => { c.moveTo(x - 0.35 * s, y - 1.8 * s); c.quadraticCurveTo(x, y - (1.8 + 2.6 * f) * s, x + 0.35 * s, y - 1.8 * s); c.closePath(); }, '#ffe27a', { border: 0, tone: false });
+    }
+    // Korb, Leute, Sandsäcke
+    P.cut(ctx, (c) => c.rect(x - 0.85 * s, y - 1.4 * s, 1.7 * s, 1.4 * s), '#a0683a', { border: 0 });
+    ctx.strokeStyle = 'rgba(60,35,15,0.6)'; ctx.lineWidth = Math.max(0.5, s * 0.08);
+    for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(x - 0.85 * s, y - i * 0.35 * s); ctx.lineTo(x + 0.85 * s, y - i * 0.35 * s); ctx.stroke(); }
+    if (o.people) {
+      for (const [dx, col] of [[-0.4, '#f1c27d'], [0.35, '#c68642']]) {
+        P.cut(ctx, (c) => c.arc(x + dx * s, y - 1.75 * s, 0.33 * s, 0, Math.PI * 2), col, { border: 0, tone: false });
+      }
+    }
+    for (let i = 0; i < (o.bags || 0); i++) {
+      const bx = x + (i % 2 ? 1 : -1) * (1.05 + Math.floor(i / 2) * 0.5) * s;
+      P.cut(ctx, (c) => c.ellipse(bx, y - 0.6 * s, 0.32 * s, 0.45 * s, 0, 0, Math.PI * 2), '#c9b48a', { border: 0 });
+    }
+    if (o.key) {
+      ctx.strokeStyle = '#d4a017'; ctx.lineWidth = Math.max(1, s * 0.15);
+      ctx.beginPath(); ctx.arc(x, y + 0.5 * s, 0.3 * s, 0, Math.PI * 2); ctx.moveTo(x, y + 0.8 * s); ctx.lineTo(x, y + 1.6 * s); ctx.lineTo(x + 0.3 * s, y + 1.6 * s); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  V.drawBalloon = drawBalloon;
+
+  function drawTraffic(ctx, g, W, H, front) {
+    for (const t of g.traffic) {
+      if ((t.z > 1) !== front) continue;
+      const x = sx(t.x, t.z, W), y = sy(t.alt, t.z, H), s = cam.ppm * t.z * VIS;
+      if (x < -30 * s || x > W + 30 * s) continue;
+      const fade = front ? 0 : (1 - t.z) * 0.55;
+      const cols = t.colors.map((c) => P.mix(c, '#f3d9bf', fade));
+      drawBalloon(ctx, x, y, s, { colors: cols, pattern: t.pattern, burn: t.burn > 0.5 && Math.random() < 0.7, heat: t.burn * 0.5, flat: s < 0.9, people: true });
+    }
+  }
+
+  // ---------- Boden ----------
+  function drawGround(ctx, g, W, H) {
+    const L = g.L, y0 = sy(0, 1, H);
+    // Boden
+    P.cut(ctx, (c) => c.rect(-10, y0, W + 20, H - y0 + 10), '#dcbb85', { border: 2, sy: -2, sx: 0 });
+    // Wiese
+    const fx0 = sx(L.field.x0 - 30, 1, W), fx1 = sx(L.field.x1 + 30, 1, W);
+    P.cut(ctx, (c) => c.rect(fx0, y0, fx1 - fx0, 14), '#93b95c', { border: 1.5 });
+    // Fluss
+    const rx0 = sx(L.river.x0, 1, W), rx1 = sx(L.river.x1, 1, W);
+    P.cut(ctx, (c) => { c.moveTo(rx0, y0); c.quadraticCurveTo((rx0 + rx1) / 2, y0 + 30, rx1, y0); c.lineTo(rx1, y0 + 12); c.lineTo(rx0, y0 + 12); c.closePath(); }, '#4f8fb8', { border: 1.5 });
+    ctx.fillStyle = 'rgba(255,255,255,0.6)';
+    for (let i = 0; i < 6; i++) { const wx = rx0 + (rx1 - rx0) * (i + 0.5) / 6 + Math.sin(g.phaseT * 2 + i) * 3; ctx.fillRect(wx, y0 + 4 + (i % 2) * 4, 10, 2); }
+    // Ziel-Kreuz
+    const tx = sx(L.target.x, 1, W), tr = L.target.r * cam.ppm;
+    P.cut(ctx, (c) => c.ellipse(tx, y0 + 4, tr * 1.1, 5, 0, 0, Math.PI * 2), '#f7f2e6', { border: 1 });
+    ctx.save(); ctx.strokeStyle = '#d7263d'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(tx - tr, y0 + 1); ctx.lineTo(tx + tr, y0 + 7); ctx.moveTo(tx + tr, y0 + 1); ctx.lineTo(tx - tr, y0 + 7); ctx.stroke(); ctx.restore();
+    // Häuser mit Kaminen
+    for (const cx of L.chimneys) {
+      const x = sx(cx, 1, W), s = cam.ppm; if (x < -60 || x > W + 60) continue;
+      P.cut(ctx, (c) => { c.rect(x - 7 * s, y0 - 6 * s, 12 * s, 6 * s); c.rect(x + 2 * s, y0 - 9 * s, 2 * s, 3 * s); }, '#e0a36f', { border: 1.5 });
+      ctx.fillStyle = '#5a3b2a'; ctx.fillRect(x - 4 * s, y0 - 4 * s, 2 * s, 2 * s); ctx.fillRect(x - 0.5 * s, y0 - 4 * s, 2 * s, 2 * s);
+    }
+    // Autos
+    const CAR = ['#d7263d', '#1b998b', '#f4d35e', '#2e86ab', '#ffffff'];
+    for (const car of crowd.cars) {
+      const x = sx(car.x, 1, W), s = cam.ppm; if (x < -40 || x > W + 40) continue;
+      P.cut(ctx, (c) => { c.rect(x - 2.3 * s, y0 - 1.3 * s, 4.6 * s, 0.9 * s); c.rect(x - 1.3 * s, y0 - 2 * s, 2.4 * s, 0.8 * s); }, CAR[car.c], { border: 1 });
+    }
+    // Pfahl mit Schlüssel
+    const px = sx(L.pole.x, 1, W), ph = L.pole.h * cam.ppm;
+    P.cut(ctx, (c) => c.rect(px - 0.3 * cam.ppm, y0 - ph, 0.6 * cam.ppm, ph), '#8a5a35', { border: 1.2 });
+    P.cut(ctx, (c) => c.rect(px - 2.6 * cam.ppm, y0 - 1.6 * cam.ppm, 5.2 * cam.ppm, 1.2 * cam.ppm), '#3a6ea5', { border: 1 }); // das Auto zum Gewinnen
+    if (!g.key) {
+      const glint = 0.6 + 0.4 * Math.sin(g.phaseT * 6);
+      ctx.save(); ctx.fillStyle = 'rgba(255,215,0,' + glint + ')';
+      ctx.beginPath(); ctx.arc(px, y0 - ph - 0.5 * cam.ppm, Math.max(3, 0.6 * cam.ppm), 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    }
+    // Stromleitung
+    for (const w of L.lines) {
+      const a = sx(w.x0, 1, W), b = sx(w.x1, 1, W), hpx = w.h * cam.ppm;
+      for (const x of [a, b]) P.cut(ctx, (c) => { c.rect(x - 0.4 * cam.ppm, y0 - hpx - 1.5 * cam.ppm, 0.8 * cam.ppm, hpx + 1.5 * cam.ppm); c.rect(x - 2 * cam.ppm, y0 - hpx - 1 * cam.ppm, 4 * cam.ppm, 0.5 * cam.ppm); }, '#6b5a4a', { border: 1 });
+      ctx.save(); ctx.strokeStyle = '#2b2b2b'; ctx.lineWidth = 1.4;
+      for (const off of [-1.2, 1.2]) { ctx.beginPath(); ctx.moveTo(a + off * cam.ppm, y0 - hpx - 0.5 * cam.ppm); ctx.quadraticCurveTo((a + b) / 2, y0 - hpx + 2.5 * cam.ppm, b + off * cam.ppm, y0 - hpx - 0.5 * cam.ppm); ctx.stroke(); }
+      ctx.restore();
+    }
+    // Fahnen und Publikum an der Wiese
+    const gw = HB.abq.sim.windAt(g, 0, 3);
+    for (const fxw of [L.field.x0 - 6, L.field.x1 + 6]) {
+      const x = sx(fxw, 1, W), s = cam.ppm;
+      ctx.fillStyle = '#5a4030'; ctx.fillRect(x - 0.15 * s, y0 - 8 * s, Math.max(1, 0.3 * s), 8 * s);
+      const dir = Math.sign(gw) || 1, flap = Math.sin(g.phaseT * 9 + fxw) * 0.4 * s;
+      P.cut(ctx, (c) => { c.moveTo(x, y0 - 8 * s); c.lineTo(x + dir * 4 * s, y0 - 7.3 * s + flap); c.lineTo(x, y0 - 6.4 * s); c.closePath(); }, '#d7263d', { border: 0.8 });
+    }
+    const HUE = ['#e94f37', '#2e86ab', '#f6c445', '#6a4c93', '#1b998b', '#ff8c42'];
+    for (const p of crowd.people) {
+      const x = sx(p.x, 1, W), s = cam.ppm; if (x < -10 || x > W + 10) continue;
+      const bob = Math.abs(Math.sin(g.phaseT * 5 + p.x)) * (g.cheer || 0) * 0.6 * s;
+      ctx.fillStyle = HUE[p.c]; ctx.fillRect(x - 0.35 * s, y0 - p.h * s - bob, 0.7 * s, (p.h - 0.3) * s);
+      ctx.fillStyle = '#e8b98a'; ctx.beginPath(); ctx.arc(x, y0 - (p.h + 0.15) * s - bob, 0.28 * s, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  // ---------- Luftbewegung sichtbar machen ----------
+  function updateSpecks(g, W, H, simDt) {
+    const want = 70;
+    const tl = V.toWorld(0, 0, W, H), br = V.toWorld(W, H, W, H);
+    while (specks.length < want) specks.push({ x: tl.x + Math.random() * (br.x - tl.x), alt: br.alt + Math.random() * (tl.alt - br.alt), a: Math.random() * 6, c: Math.random() });
+    for (const s of specks) {
+      s.x += HB.abq.sim.windAt(g, s.x, s.alt) * simDt; s.a += simDt * 0.8;
+      if (s.x < tl.x - 20 || s.x > br.x + 20 || s.alt > tl.alt + 20 || s.alt < Math.max(1, br.alt)) {
+        s.x = tl.x + Math.random() * (br.x - tl.x); s.alt = Math.max(2, br.alt) + Math.random() * (tl.alt - Math.max(2, br.alt));
+      }
+    }
+  }
+  function drawSpecks(ctx, W, H) {
+    const COL = ['#ffffff', '#f6c445', '#e94f37'];
+    for (const s of specks) {
+      const x = sx(s.x, 1, W), y = sy(s.alt, 1, H);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(s.a); ctx.fillStyle = COL[Math.floor(s.c * 3)]; ctx.globalAlpha = 0.75;
+      ctx.fillRect(-2.5, -1, 5, 2); ctx.restore();
+    }
+  }
+
+  // ---------- Dinge in der Luft ----------
+  function drawSmoke(ctx, g, W, H) {
+    for (const s of g.smoke) {
+      const x = sx(s.x, 1, W), y = sy(s.alt, 1, H); if (x < -30 || x > W + 30) continue;
+      const r = (1.2 + s.age * 0.12) * cam.ppm, a = Math.max(0, 0.55 - s.age / 45 * 0.55);
+      ctx.fillStyle = 'rgba(120,115,110,' + a + ')'; ctx.beginPath(); ctx.arc(x, y, Math.max(1.5, r), 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  function drawPibals(ctx, g, W, H) {
+    for (const p of g.pibals) {
+      ctx.fillStyle = '#d7263d';
+      for (const q of p.trail) { ctx.beginPath(); ctx.arc(sx(q.x, 1, W), sy(q.alt, 1, H), 2.6, 0, Math.PI * 2); ctx.fill(); }
+      if (p.alt < 900) {
+        const x = sx(p.x, 1, W), y = sy(p.alt, 1, H);
+        ctx.strokeStyle = '#333'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y + 5); ctx.lineTo(x, y + 12); ctx.stroke();
+        P.cut(ctx, (c) => c.ellipse(x, y, 5, 6, 0, 0, Math.PI * 2), '#ff3b3b', { border: 1.5, tone: false });
+      }
+    }
+  }
+  function drawLine(ctx, pts, W, H, style) {
+    if (pts.length < 2) return;
+    ctx.save(); ctx.strokeStyle = style.color; ctx.lineWidth = style.width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if (style.dash) ctx.setLineDash(style.dash);
+    ctx.globalAlpha = style.alpha == null ? 1 : style.alpha;
+    ctx.beginPath(); pts.forEach((q, i) => (i ? ctx.lineTo : ctx.moveTo).call(ctx, sx(q.x, 1, W), sy(q.alt, 1, H)));
+    ctx.stroke(); ctx.restore();
+  }
+  function drawBirds(ctx, g, W, H) {
+    const bd = g.birds, sc = bd.scatter;
+    for (let i = 0; i < bd.n; i++) {
+      const ox = (i - bd.n / 2) * 5 + Math.sin(i * 7.3) * sc * 40, oa = -Math.abs(i - bd.n / 2) * 2.2 + Math.cos(i * 3.1) * sc * 30;
+      const x = sx(bd.x + ox, 1, W), y = sy(bd.alt + oa, 1, H), s = Math.max(3, cam.ppm * 1.3);
+      const f = Math.sin(g.phaseT * 14 + i) * 0.6;
+      ctx.strokeStyle = '#2b2b2b'; ctx.lineWidth = 1.6; ctx.beginPath();
+      ctx.moveTo(x - s, y - f * s); ctx.lineTo(x, y); ctx.lineTo(x + s, y - f * s); ctx.stroke();
+    }
+  }
+  function drawPlane(ctx, g, W, H) {
+    const pl = g.plane; if (pl.wait > 0) return;
+    const x = sx(pl.x, 1, W), y = sy(pl.alt, 1, H), s = Math.max(1.2, cam.ppm), d = pl.dir;
+    if (x < -400 || x > W + 400) return;
+    // Banner hinterher
+    const bx = x - d * 26 * s;
+    ctx.strokeStyle = '#333'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x - d * 5 * s, y); ctx.lineTo(bx, y); ctx.stroke();
+    P.cut(ctx, (c) => c.rect(Math.min(bx, bx - d * 30 * s), y - 3 * s, 30 * s, 6 * s), '#fff6d8', { border: 1.2, tone: false });
+    ctx.fillStyle = '#d7263d'; ctx.font = '700 ' + Math.round(4.2 * s) + 'px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('FIESTA!', bx - d * 15 * s, y + 0.3 * s);
+    P.cut(ctx, (c) => { c.ellipse(x, y, 6 * s, 1.6 * s, 0, 0, Math.PI * 2); c.moveTo(x - d * 5 * s, y); c.lineTo(x - d * 7 * s, y - 3.4 * s); c.lineTo(x - d * 4 * s, y - 1 * s); }, '#f4f1de', { border: 1.5 });
+    P.cut(ctx, (c) => c.rect(x - 1.2 * s, y - 0.6 * s, 3 * s, 1.2 * s), '#2e86ab', { border: 0 });
+    ctx.fillStyle = 'rgba(60,60,60,0.5)'; ctx.fillRect(x + d * 6 * s - 0.4 * s, y - 2.5 * s * Math.abs(Math.sin(g.phaseT * 40)), 0.8 * s, 5 * s * Math.abs(Math.sin(g.phaseT * 40)));
+  }
+  function drawDrops(ctx, g, W, H) {
+    for (const d of g.drops) {
+      const x = sx(d.x, 1, W), y = sy(d.alt, 1, H), s = Math.max(3, cam.ppm * 0.6);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(d.landed ? 0.3 : d.spin);
+      P.cut(ctx, (c) => c.ellipse(0, 0, s * 0.8, s, 0, 0, Math.PI * 2), '#c9b48a', { border: 1 });
+      ctx.restore();
+    }
+    const m = g.marker;
+    if (m) {
+      const x = sx(m.x, 1, W), y = sy(m.alt, 1, H), s = Math.max(3, cam.ppm * 0.5);
+      ctx.strokeStyle = '#f6c445'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x, y);
+      for (let i = 1; i < 6; i++) ctx.lineTo(x + Math.sin(g.phaseT * 12 + i) * s * 0.6, y - i * s * (m.landed ? 0.15 : 1));
+      ctx.stroke();
+      P.cut(ctx, (c) => c.arc(x, y, s * 0.8, 0, Math.PI * 2), '#d7263d', { border: 1 });
+    }
+  }
+
+  // ---------- Effekte ----------
+  V.burst = function (x, alt, kind, n) {
+    const COL = { spark: ['#fff27a', '#ffb000', '#ffffff'], splash: ['#8fc4e8', '#ffffff', '#4f8fb8'], sand: ['#c9b48a', '#a68b5b'], confetti: ['#e94f37', '#f6c445', '#2e86ab', '#1b998b', '#6a4c93'], feather: ['#2b2b2b', '#777'] }[kind];
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, v = 2 + Math.random() * (kind === 'spark' ? 14 : 8);
+      fx.push({ x, alt, vx: Math.cos(a) * v, vy: Math.abs(Math.sin(a)) * v + (kind === 'splash' ? 5 : 0), life: 1, color: COL[i % COL.length], kind });
+    }
+  };
+  function stepFx(dt) {
+    for (const f of fx) { f.life -= dt * (f.kind === 'confetti' ? 0.35 : 0.9); f.vy -= (f.kind === 'confetti' || f.kind === 'feather' ? 2 : 9.8) * dt; f.vx *= 1 - dt; f.x += f.vx * dt; f.alt += f.vy * dt; }
+    fx = fx.filter((f) => f.life > 0);
+  }
+  function drawFx(ctx, W, H) {
+    for (const f of fx) {
+      ctx.globalAlpha = Math.max(0, Math.min(1, f.life * 1.5)); ctx.fillStyle = f.color;
+      const x = sx(f.x, 1, W), y = sy(f.alt, 1, H);
+      if (f.kind === 'spark') ctx.fillRect(x - 1.5, y - 1.5, 3, 3); else ctx.fillRect(x - 3, y - 1.5, 6, 3);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // ---------- Hauptzeichnung ----------
+  V.draw = function (ctx, g, W, H, dtReal) {
+    const L = g.L;
+    if (!crowd) crowd = makeCrowd(L);
+    const simDt = Math.min(dtReal, 0.05) * L.timeScale;
+    updateSpecks(g, W, H, simDt); stepFx(simDt * 0.5);
+    ctx.save();
+    if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * 14, (Math.random() - 0.5) * shake * 14);
+    scene.setCamera(cam.x, cam.alt, cam.ppm); scene.update(dtReal); scene.draw();
+    drawTraffic(ctx, g, W, H, false);
+    drawGround(ctx, g, W, H);
+    drawSmoke(ctx, g, W, H);
+    drawLine(ctx, g.plan, W, H, { color: '#1d3557', width: 3, dash: [10, 8], alpha: g.phase === 'fly' ? 0.55 : 0.9 });
+    drawPibals(ctx, g, W, H);
+    if (g.phase !== 'scout') drawLine(ctx, g.track.concat([{ x: g.st.balloon.x, alt: g.st.balloon.altitude }]), W, H, { color: '#e94f37', width: 3, alpha: g.phase === 'done' ? 0.95 : 0.35 });
+    drawSpecks(ctx, W, H);
+    drawBirds(ctx, g, W, H);
+    drawDrops(ctx, g, W, H);
+    // Spielerballon
+    const b = g.st.balloon, d = g.st.derived;
+    const s = Math.max(cam.ppm * VIS, 1.1);
+    const heat = Math.max(0, Math.min(1, (b.innerTemp - d.outsideTemp - 42) / 40));
+    let tilt = 0;
+    if (g.phase === 'done' && g.result && (g.result.reason === 'strom' || g.result.reason === 'flugzeug')) tilt = Math.sin(g.phaseT * 30) * 0.05 * Math.max(0, 1 - g.phaseT);
+    if (g.phase === 'done' && g.result && !g.result.soft && g.result.reason === 'landed') tilt = 0.35 * Math.min(1, g.phaseT * 3);
+    const by = sy(b.altitude, 1, H) + (g.result && g.result.reason === 'river' ? 1.0 * s : 0);
+    drawBalloon(ctx, sx(b.x, 1, W), by, s, {
+      colors: g.result && g.result.reason === 'strom' ? ['#3b3b3b', '#555'] : ['#f6c445', '#d7263d'], pattern: 2,
+      burn: g.ctl.burner && g.phase === 'fly', heat, vent: g.ctl.vent && g.phase === 'fly', bags: g.sandbags, key: g.key, people: true, tilt,
+    });
+    drawPlane(ctx, g, W, H);
+    drawFx(ctx, W, H);
+    drawTraffic(ctx, g, W, H, true);
+    scene.drawFront();
+    ctx.restore();
+    P.grain(ctx, W, H, 0.22);
+    const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
+    vg.addColorStop(0, 'rgba(60,40,20,0)'); vg.addColorStop(1, 'rgba(60,40,20,0.28)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  };
+
+  V.reset = function () { fx = []; specks = []; cam = null; shake = 0; };
+  HB.abq.view = V;
+})(globalThis.HB = globalThis.HB || {});

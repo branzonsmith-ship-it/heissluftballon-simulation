@@ -6,7 +6,8 @@
   const DT = 1 / 60;             // Physik-Schritt in Spielzeit
   const ENVELOPE_TOP = 24;       // m über Korbboden (echte Größe, für Kollisionen)
 
-  function windAt(L, h) { return A.windAt(0, h, L.winds); }
+  // Wind kommt aus dem Wind-Modul (game/wind.js, später das echte aus der Handoff-Datei)
+  function windAt(g, x, h) { return g.wind.wind(x, h, g.simT).u; }
 
   function rng(seed) {
     let s = (seed >>> 0) || 1;
@@ -35,7 +36,7 @@
 
   function create(L, seed) {
     const st = HB.state.createState({
-      params: { groundTemp: L.groundTemp, windLayers: L.winds, volume: L.volume,
+      params: { groundTemp: L.groundTemp, windLayers: [{ from: -1e9, to: null, speed: 0 }], volume: L.volume,
         emptyMass: L.emptyMass + L.sandbags * L.sandbagKg, passengers: L.passengers },
     });
     PH.balloon.computeDerived(st, 0);
@@ -43,7 +44,7 @@
     PH.balloon.computeDerived(st, 0);
     const r = rng(seed || 7);
     return {
-      L, st, r, phase: 'scout', phaseT: 0, simT: 0, scoutLeft: L.scoutSeconds,
+      L, st, r, wind: HB.abq.createWindField(L.windProfile), phase: 'scout', phaseT: 0, simT: 0, scoutLeft: L.scoutSeconds,
       ctl: { burner: false, vent: false },
       sandbags: L.sandbags, marker: null, key: false, tookOff: false, groundT: 0,
       pibals: [], plan: [], track: [], drops: [], smoke: [], fx: [], events: [],
@@ -89,7 +90,7 @@
     const L = g.L;
     for (const p of g.pibals) {
       if (p.alt > 900) continue;
-      p.t += dt; p.alt += 4 * dt; p.x += windAt(L, p.alt) * dt;
+      p.t += dt; p.alt += 4 * dt; p.x += windAt(g, p.x, p.alt) * dt;
       if (p.t > 2.5) { p.t = 0; p.trail.push({ x: p.x, alt: p.alt }); }
     }
     for (const t of g.traffic) {
@@ -101,7 +102,7 @@
       const want = Math.max(-1.2, Math.min(1.2, (t.targetAlt - t.alt) * 0.05));
       t.vy += (want - t.vy) * Math.min(1, dt * 0.1);
       t.burn = t.vy < want - 0.2 ? 1 : Math.max(0, t.burn - dt);
-      t.alt += t.vy * dt; t.x += windAt(L, t.alt) * dt;
+      t.alt += t.vy * dt; t.x += windAt(g, t.x, t.alt) * dt;
       const span = L.world.x1 - L.world.x0 + 400;
       if (t.x < L.world.x0 - 200) t.x += span;
       if (t.x > L.world.x1 + 200) t.x -= span;
@@ -120,7 +121,7 @@
       g.smokeT = 0;
       for (const cx of L.chimneys) g.smoke.push({ x: cx + 3, alt: 9, age: 0 });
     }
-    for (const s of g.smoke) { s.age += dt; s.alt += 1.0 * dt; s.x += windAt(L, s.alt) * dt; }
+    for (const s of g.smoke) { s.age += dt; s.alt += 1.0 * dt; s.x += windAt(g, s.x, s.alt) * dt; }
     g.smoke = g.smoke.filter(s => s.age < 45);
     for (const d of g.drops) {
       if (d.landed) continue;
@@ -131,7 +132,7 @@
     const m = g.marker;
     if (m && !m.landed) {
       m.vy += (-7 - m.vy) * Math.min(1, dt / 0.8);
-      m.vx += (windAt(L, m.alt) - m.vx) * Math.min(1, dt / 1.5);
+      m.vx += (windAt(g, m.x, m.alt) - m.vx) * Math.min(1, dt / 1.5);
       m.alt += m.vy * dt; m.x += m.vx * dt;
       if (m.alt <= 0) {
         m.alt = 0; m.landed = true; m.dist = Math.abs(m.x - L.target.x);
@@ -163,6 +164,8 @@
   function stepBalloon(g, dt) {
     const L = g.L, st = g.st, b = st.balloon;
     st.controls.burner = g.ctl.burner; st.controls.vent = g.ctl.vent;
+    // Physik bleibt unverändert: sie bekommt den Wind am Ballonort als eine einzige Schicht
+    st.params.windLayers[0].speed = windAt(g, b.x, b.altitude);
     PH.balloon.step(st, dt, 0);
     for (const e of st.events) {
       if (e.type === 'liftoff') { g.tookOff = true; g.events.push({ type: 'liftoff' }); }
