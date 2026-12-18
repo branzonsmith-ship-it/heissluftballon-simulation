@@ -18,7 +18,7 @@ for (const [i, fps] of rates.entries()) {
     g.events.length = 0;
   }
   console.log(fps, 'Hz', g.result?.reason, g.result?.stars, g.result?.x.toFixed(1), g.result?.speed?.toFixed(2));
-  if (g.result?.stars === 3 && g.result.soft && g.result.sandbagsLeft === g.L.sandbags - 1) ok++;
+  if (g.result?.stars === 2 && g.result.soft && g.result.sandbagsLeft === g.L.sandbags - 1) ok++;
 }
 console.log(ok === rates.length ? '✓ Vorführung trifft alle Ziele und landet sanft' : `✗ nur ${ok}/${rates.length} geschafft`);
 process.exit(ok === rates.length ? 0 : 1);

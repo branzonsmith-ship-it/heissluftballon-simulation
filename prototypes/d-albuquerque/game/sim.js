@@ -28,7 +28,7 @@
     return {
       L, st, r, wind: HB.abq.createWindField(L.windProfile), phase: 'scout', phaseT: 0, simT: 0,
       ctl: { burner: false, vent: false },
-      preparedTemp: st.balloon.innerTemp, capacity: L.sandbags, sandbags: L.sandbags, marker: null, key: false, tookOff: false, groundT: 0,
+      preparedTemp: st.balloon.innerTemp, capacity: L.sandbags, sandbags: L.sandbags, marker: null, returning: false, tookOff: false, groundT: 0,
       pibals: [], known: {}, observations: [], track: [], drops: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
       plane: { x: L.world.x1 + 600, alt: L.plane.alt, dir: -1, wait: D.aircraftWait },
       swing: {angle:0,velocity:0},
@@ -185,19 +185,18 @@
       reason,
       marker: g.marker && g.marker.landed ? g.marker.dist : null,
       markerHit: !!(g.marker && g.marker.landed && g.marker.dist <= L.target.r),
-      key: g.key,
       home: reason === 'landed' && inField,
       soft: reason === 'landed' && (g.lastTouch || 0) < L.soft,
       sandbagsLeft: g.sandbags,
       x: b.x, time: g.simT,
     };
     g.result.speed = g.lastTouch ?? null;
-    g.result.stars = (g.result.markerHit ? 1 : 0) + (g.key ? 1 : 0) + (g.result.home ? 1 : 0);
+    g.result.stars = (g.result.markerHit ? 1 : 0) + (g.result.home ? 1 : 0);
     const r = g.result, scores = E.score;
     const aim = r.markerHit ? scores.marker * (1 - r.marker / L.target.r) : 0;
     const center = r.home ? scores.landing * (1 - Math.abs(b.x) / Math.max(Math.abs(L.field.x0), L.field.x1)) : 0;
     r.points = Math.round(r.stars * scores.objective + aim + center
-      + (r.home && r.soft ? scores.soft : 0) + (r.stars === 3 ? r.sandbagsLeft * scores.bag : 0));
+      + (r.home && r.soft ? scores.soft : 0) + (r.stars === 2 ? r.sandbagsLeft * scores.bag : 0));
     g.ctl.burner = g.ctl.vent = false;
     g.events.push({ type: 'finish', reason });
   }
@@ -241,8 +240,9 @@
     if (b.x > L.world.x1) return finish(g, 'berge');
     if (b.x < L.world.x0) return finish(g, 'weg');
 
-    if (!g.key && Math.abs(b.x - L.pole.x) <= L.keyReach && b.altitude >= L.pole.h - L.keyDown && b.altitude <= L.pole.h + L.keyUp) {
-      g.key = true; g.keyAt = g.simT; g.events.push({ type: 'key' });
+    // Erst wenn sich der Korb selbst auf den Rückweg macht, die Umkehr protokollieren.
+    if (!g.returning && b.x<0 && b.vx>L.returnSpeed && b.altitude>T.trim.windChange) {
+      g.returning=true; g.returnAt=g.simT; g.events.push({type:'turn'});
     }
   }
 

@@ -15,7 +15,7 @@
     const change=dir && tape.direction && dir!==tape.direction;
     if(dir)tape.direction=dir;
     const off=!tape.cut && !g.ctl.burner && b.vy>T.cue.coast;
-    const event=g.events.find(e=>['launch','marker','key','sandbag','touchdown'].includes(e.type));
+    const event=g.events.find(e=>['launch','marker','turn','sandbag','touchdown'].includes(e.type));
     const label=event?.type || (change?'wind':off?'coast':null);
     if(off)tape.cut=true;
     if(label)tape.marks.push({t,label});
@@ -30,7 +30,7 @@
     tape.frames.push({
       t,label,simT:g.simT,phaseT:t,phase:'fly',replay:true,trackLength:g.track.length,
       st:{balloon:{...b},derived:{outsideTemp:g.st.derived.outsideTemp}},
-      swing:{...g.swing},ctl:{...g.ctl},trimming:g.trimming,sandbags:g.sandbags,key:g.key,keyAt:g.keyAt,
+      swing:{...g.swing},ctl:{...g.ctl},trimming:g.trimming,sandbags:g.sandbags,returning:g.returning,returnAt:g.returnAt,
       marker:g.marker && {...g.marker},drops:g.drops.map(d=>({...d})),
       plane:{...g.plane},tension:g.tension,
     });
@@ -65,7 +65,7 @@
       coast:'Der Ballon steigt nach dem Heizstoß weiter.',
       marker:'Der Wind trägt den Marker mit.',
       wind:'Der Wind hat die Richtung gewechselt.',
-      key:'Schlüssel am Korb.',
+      turn:'Jetzt fährt auch der Korb zurück.',
       sandbag:'−'+frame.L.sandbagKg+' kg    ·    Die Gewichtskraft sinkt sofort.',
       touchdown:'Bodenkontakt.',
     };

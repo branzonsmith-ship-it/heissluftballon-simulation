@@ -14,9 +14,9 @@
     if (g.phase !== 'fly') return;
     if (ap.stage === 'marker' && b.x < L.target.x + L.marker.sight && S.impact(g).x <= L.target.x) {
       S.dropMarker(g); ap.stage = 'climb'; ap.trim.target = T.upper;
-    } else if (ap.stage === 'climb' && b.x > L.pole.x + (ap.turnAt ?? L.trialTurn)) {
+    } else if (ap.stage === 'climb' && b.x > (ap.turnAt ?? L.trialTurn)) {
       ap.stage = 'down'; ap.trim.target = T.approach;
-    } else if (ap.stage === 'down' && g.key) ap.stage = 'home';
+    } else if (ap.stage === 'down' && g.returning && b.vx < 0) ap.stage = 'home';
     // Auch die Vorführung muss den Ventilstoß beim Stufenwechsel auslösen.
     if (ap.stage === 'home' && b.x < L.trialLand) {
       HB.abq.trim.choose(ap.trim, -1, g.phaseT);

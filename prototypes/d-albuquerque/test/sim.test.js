@@ -1,4 +1,4 @@
-// node prototypes/d-albuquerque/test/sim.test.js – Autopilot fliegt das Level; alle drei Aufgaben müssen klappen.
+// node prototypes/d-albuquerque/test/sim.test.js – Autopilot fliegt das Level; beide Aufgaben müssen klappen.
 const path = require('path');
 const root = path.join(__dirname, '..', '..', '..');
 for (const f of ['src/state', 'src/physics/constants', 'src/physics/atmosphere', 'src/physics/balloon',
@@ -24,6 +24,6 @@ for (let frame = 0; frame < 2000 && !slow.result; frame++) {
   S.frame(slow, 1 / 20);
   slow.events.length = 0;
 }
-const ok = g.result?.stars === 3 && slow.result?.stars === 3 && slow.result.soft;
-console.log(ok ? '✓ Autopilot schafft alle drei Aufgaben' : '✗ Autopilot scheitert');
+const ok = g.result?.stars === 2 && slow.result?.stars === 2 && slow.result.soft;
+console.log(ok ? '✓ Autopilot schafft Abwurf und Rückkehr' : '✗ Autopilot scheitert');
 process.exit(ok ? 0 : 1);

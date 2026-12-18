@@ -228,3 +228,9 @@ Im [Ausgangsflug](https://github.com/branzonsmith-ship-it/heissluftballon-simula
 3. Der Berg steht im Morgenlicht, die Hülle bleibt im selben Licht. Die Fahrt hat keine sichtbare Tageszeit.
 4. Über dem Fluss bewegt sich außer der Sonde kaum etwas. Die Fotomotive der Serie sind kaum als einzelne bewegliche Objekte erschlossen.
 5. Die beiden anderen Landschaften sind nur im Freiflug erreichbar. Ein gelungener Flug hat keine Fortsetzung.
+
+## 25 · Offenes Ufer
+
+Alle Gebäude, die Türme, der Spiegel und die Leitung sind entfernt. Aus der [vierten Aufnahme der Hügelserie](https://www.midjourney.com/jobs/48b53dfb-372c-49ca-822a-c3d56017ee9c?index=3) ist ein eigener, hinter dem Ufer verlaufender Bergrücken ausgeschnitten. Er teilt die Projektion der restlichen Landschaft. 2.044 Prüfungen decken jetzt auch die Anschlüsse der Bildstreifen ab.
+
+[Vorher](25-vorher.webp) · [Nachher](25-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50378904517)

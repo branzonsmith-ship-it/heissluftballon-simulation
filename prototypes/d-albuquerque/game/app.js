@@ -257,9 +257,6 @@
         V.burst(g.marker.x, 0, 'sand', E.dust);
         notice((e.hit ? 'Treffer' : 'Daneben') + '    ·    ' + metres(e.dist) + ' vom Kreuz');
         break;
-      case 'key':
-        AU.blip('key'); notice('Messwagen aufgeschlossen.');
-        break;
       case 'touchdown':
         if (e.speed > E.bump) {
           AU.blip('bump'); V.bump(Math.min(1, e.speed / E.fullBump));
@@ -289,10 +286,9 @@
   function tip(r) {
     if (r.reason === 'strom') return 'Über die Leitung kommst du nur, wenn du schon vorher heizt.';
     if (r.reason === 'river' || r.reason === 'weg') return 'Nach dem Abwurf heizen. Erst weiter oben trägt dich der Wind zurück.';
-    if (r.reason === 'flugzeug' || r.reason === 'berge') return 'Am Mast das Ventil öffnen. Unten trägt dich der Wind zurück.';
+    if (r.reason === 'flugzeug' || r.reason === 'berge') return 'Nach dem Überflug das Ventil öffnen. Unten trägt dich der Wind zurück.';
     if (!r.markerHit) return r.marker == null ? 'Sobald der Ring im Kreuz liegt, den Marker werfen.' :
       g.marker.x < g.L.target.x ? 'Der Wind trägt den Marker mit. Beim nächsten Mal früher werfen.' : 'Den Marker etwas später werfen, wenn der Ring im Kreuz liegt.';
-    if (!r.key) return 'In der Höhe am Mast vorbeifahren, dann zum Schlüssel hinunter.';
     if (!r.home) return r.x < 0 ? 'Der Korb sinkt mit Verzögerung. Früher das Ventil öffnen.' : 'Erst näher an der Fahne zur Landung ansetzen.';
     if (!r.soft) return r.sandbagsLeft ?
       'Beim nächsten Anflug einen Sandsack abwerfen, sobald der Korb sinkt.' :
@@ -317,13 +313,13 @@
       weg: 'Es geht noch eine ganze Weile so weiter.',
       berge: 'Hinter dem Berg kommt noch einer.',
     };
-    const status = ending[r.reason] || (r.stars === 3 ? 'Wieder am Start.' :
-      !r.soft ? 'Die Bodenprobe ist abgeschlossen.' : r.stars + ' von 3 Zielen');
+    const status = ending[r.reason] || (r.stars === 2 ? 'Treffer. Wieder am Start.' :
+      !r.soft ? 'Die Bodenprobe ist abgeschlossen.' : r.home ? 'Wieder am Wagen. Das X bleibt frei.' : r.markerHit ? 'Treffer. Landefeld verfehlt.' : 'Außenlandung.');
     const freeReport='<p class="lead">'+(r.reason==='landed'?'Landung':'Ende der Strecke')+'</p>'+
       '<p class="facts">'+metres(r.x)+' vom Start　·　'+metres(g.st.balloon.maxAltitude)+' Gipfelhöhe'+touchdown+'</p>';
     el.innerHTML = `<div class="report">${g.L.free ? freeReport : `
         <p class="lead">${status}</p>
-        <p class="facts">${marker}　·　${r.key ? 'Schlüssel an Bord' : 'Schlüssel am Messwagen'}　·　${landing}${touchdown}</p>
+        <p class="facts">${marker}　·　${landing}${touchdown}</p>
         <p class="facts">${reserve}${comparison}</p>
         <p>${tip(r)}</p>`}
       </div>
@@ -334,48 +330,50 @@
     $('b-demo').onclick = () => newGame(true);
   }
 
-  // Die Hinweise markieren nur ein Bedienfeld. Keine Aktion erfolgt ohne Eingabe.
-  function cues(g, b, dt) {
-    let next = '';
-    aimTime -= dt;
-    if(g.phase==='scout' && !ap)next='go';
-    if (g.phase === 'fly' && !g.L.free) {
-      if (!g.marker && !b.onGround && Math.abs(b.x - g.L.target.x) < g.L.marker.sight) {
-        if (aimTime <= 0 || !aim) { aim = S.impact(g); aimTime = g.L.marker.every; }
-        if (aim.hit) next = 'marker';
-      } else aim = null;
-      if (trim && (g.marker?.landed || (!g.marker && b.x < g.L.target.x - g.L.target.r))) {
-        if (!g.key && trim.target < T.trim.windChange && b.x < g.L.target.x + T.trim.climbCue) next = 'burn';
-        if (!g.key && trim.target >= T.trim.windChange && b.x >= g.L.pole.x + T.trim.descendOffset) next = 'vent';
-        if (g.key && trim.target > 0 && b.x <= T.trim.landAt) next = 'vent';
-        // Genau ein Hinweis im letzten Sinkflug, auch mit kleiner Startbeladung.
-        if (g.key && trim.target < 0 && !b.onGround && b.vy <= -g.L.trialBrake &&
-            g.sandbags && !g.drops.some(d=>d.time>=g.keyAt)) next='bag';
-      }
-    } else aim = null;
-    messageTime = Math.max(0, messageTime - dt);
-    let note = '';
-    if (g.phase === 'fly') {
-      const wind = S.windAt(g, b.x, b.altitude);
-      if (next === 'marker') note = 'Jetzt abwerfen';
-      else if (next === 'bag') note = 'S    Einen Sack abwerfen und sanfter landen';
-      else if (next === 'vent') note = g.key ? '↓    Zur Landung sinken' : '↓    Zum Schlüssel sinken';
-      else if (next === 'burn') note = '↑    Zum Gegenwind aufsteigen';
-      else if (messageTime > 0) note = message;
-      else if (g.phaseT < T.cue.firstClimb) {
-        if (b.onGround) note = 'Zuerst wird die Luft warm.';
-        else if (b.vy > T.cue.coast && archive.cut) note = 'Flamme aus. Der Ballon steigt weiter.';
-      }
-      else if (aim && !g.marker) note = 'Der Ring zeigt den Aufschlag.';
-      else if (!trim && g.marker?.landed && !g.key && wind < 0 && b.x < 0) note = 'Oben weht der Wind zurück.';
-      else if (!g.key && g.marker?.landed && wind > 0 && b.vx < 0) note = 'Der Wind dreht vor dem Ballon.';
-      else if (!trim && g.key) note = 'Zwischen den Windsäcken landen.';
-      else if (!trim && b.x >= g.L.pole.x && !g.key) note = 'Zum Schlüssel sinken.';
-      if (ap) note = 'Vorführung';
+  // Die Hinweise folgen dem Flug. Der Windwechsel ist die Lösung, kein zusätzliches Sammelziel.
+  function cues(g,b,dt) {
+    const L=g.L;
+    let next='', note='';
+    aimTime-=dt;
+    messageTime=Math.max(0,messageTime-dt);
+    if(g.phase==='scout' && !ap) {
+      next='go';
+      note='Wirf den Marker aufs X. Lande wieder beim Wagen.';
     }
-    if(g.L.free && g.phase!=='done')note=messageTime>0?message:g.L.label;
+    if(g.phase==='fly' && !L.free) {
+      const wind=S.windAt(g,b.x,b.altitude);
+      if(!g.marker && !b.onGround && Math.abs(b.x-L.target.x)<L.marker.sight) {
+        if(aimTime<=0 || !aim){aim=S.impact(g);aimTime=L.marker.every;}
+        if(aim.hit)next='marker';
+      } else aim=null;
+      const back=g.marker?.landed || (!g.marker && b.x<L.target.x-L.target.r);
+      if(trim && back) {
+        if(!g.returning && trim.target<T.trim.windChange && b.x<L.target.x+T.trim.climbCue)next='burn';
+        if(trim.target>=T.trim.windChange && b.x>=L.descentX)next='vent';
+        if(g.returning && trim.target===T.trim.approach && b.x<=T.trim.landAt && b.vx<0)next='vent';
+        if(g.returning && trim.target<0 && !b.onGround && b.vy<=-L.trialBrake &&
+            g.sandbags && !g.drops.some(d=>d.time>=g.returnAt))next='bag';
+      }
+      if(next==='marker')note='M    Jetzt den Marker abwerfen';
+      else if(next==='burn')note='↑    Steig in den Wind nach rechts';
+      else if(next==='vent')note=trim.target===T.trim.approach?'↓    Jetzt beim Wagen landen':'↓    Zurück in den Bodenwind';
+      else if(next==='bag')note='S    Ein Sack bremst den Fall';
+      else if(g.phaseT<T.cue.firstClimb) {
+        if(b.onGround)note='Die Luft wird wärmer.';
+        else if(b.vy>T.cue.coast && archive.cut)note='Flamme aus. Der Ballon steigt weiter.';
+      }
+      else if(aim)note='Der Ring zeigt, wo der Marker landet.';
+      else if(!g.marker && !back)note='Wirf den Marker ins rote X.';
+      else if(!g.returning && back && wind>0 && b.vx<0)note='Der Wind dreht vor dem Ballon.';
+      else if(!trim && !g.returning && back)note='Oben weht der Wind zurück.';
+      else if(!trim && b.x>=L.descentX)note='Zum Landen in den Bodenwind sinken.';
+      else if(g.returning && !b.onGround)note='Lande zwischen den beiden Windsäcken.';
+    }else aim=null;
+    if(g.L.free && g.phase!=='done')note=g.L.label;
+    if(messageTime>0 && !next && g.phase!=='done')note=message;
     if(g.phase==='scout' && messageTime>0)note=message;
-    else if(g.scan && g.previous && !next && !messageTime)note='Gold    ·    Letzter Flug';
+    else if(g.scan && g.previous && !messageTime && g.phase==='scout')note='Gold    ·    Letzter Flug';
+    if(ap)note=g.phase==='done'?'':'Vorführung';
     if ($('caption').textContent !== note) $('caption').textContent = note;
     if (next !== lastCue) {
       if (lastCue) $('b-' + lastCue).classList.remove('cue');

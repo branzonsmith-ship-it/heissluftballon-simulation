@@ -74,7 +74,7 @@
     const ov = overviewCam(W, H);
     if (g.phase === 'done') {
       const left = Math.min(g.L.free?0:g.L.target.x, ...g.track.map(p => p.x));
-      const right = Math.max(g.L.free?0:g.L.pole.x, ...g.track.map(p => p.x));
+      const right = Math.max(g.L.free?0:g.L.field.x1+T.car.park, ...g.track.map(p => p.x));
       const max = Math.max(1, g.st.balloon.maxAltitude);
       const ppm = Math.min(ov.ppm*K.maxEndScale, W * (1 - 2 * K.mapPad) / Math.max(1,right - left), H * K.reportHeight / max);
       ov.x = (left + right) / 2;
@@ -116,15 +116,6 @@
   function ellipse(c,x,y,rx,ry,color) {
     c.fillStyle=color; c.beginPath(); c.ellipse(x,y,rx,ry,0,0,2*Math.PI); c.fill();
   }
-  function key(c,x,y,s) {
-    c.save(); c.translate(x,y); c.scale(s,s); c.rotate(-0.74);
-    for(const [color,w] of [[ink,3.6],['#ffcc42',1.8]]) {
-      stroke(c,color,w, -2,0,7,0,7,3); stroke(c,color,w, 4,0,4,2);
-      c.beginPath(); c.arc(-5,0,3.5,0,Math.PI*2); c.stroke();
-    }
-    c.restore();
-  }
-
   function balloon(c,x,y,s,g,W,H) {
     const age=g.phaseT,r=g.result;
     const bad=r && (['strom','river','flugzeug'].includes(r.reason) || (r.reason==='landed' && !r.soft && !r.home));
@@ -158,7 +149,6 @@
     c.fillStyle='#d38b3c';c.fillRect(-1.04,-1.12,.71,1.12);
     stroke(c,ink,.22,-1.16,-1.18,1.16,-1.18);
     for(let i=0;i<g.sandbags;i++)ellipse(c,-.7+i*.71,-.64,.225,.4,'#ffcc7b');
-    if(g.key)key(c,0,1.25,.25);
     c.restore();
     if(exhaust>.025){
       for(let i=-1;i<=1;i++) {
@@ -207,7 +197,7 @@
     const h=Math.min(r*.28,9);
     for(const d of [-1,1])stroke(c,T.cue.targetColor,Math.max(3,h*.61),tx+d*r,y-h,tx-d*r,y+h);
     const left=X(L.field.x0), right=X(L.field.x1);
-    if(g.key || g.result){
+    if(g.marker?.landed || g.result){
       c.fillStyle='#bcad58';c.fillRect(left,y-2,right-left,5);
       stroke(c,'#faf8dd',2,left,y,right,y);
     }
@@ -220,65 +210,43 @@
     }
   }
 
-  // Der Schlüssel hängt am Teleskopmast des Messwagens. Die Heckklappe gibt eine Sonde frei.
+  // Der tatsächliche Aufsetzpunkt entscheidet, wie weit die Mannschaft fährt.
+  // Kabine und Ladung sind separate Ausschnitte desselben Fotos. Die Naben rollen mit dem Weg.
   function wagon(c,g,W,H) {
-    const D=T.car;
-    const age=g.key?(g.simT-g.keyAt)/g.L.timeScale+(g.phase==='done'?g.phaseT:0):-1;
-    const x=sx(g.L.pole.x,1,W),y=sy(0,1,H)+D.drop;
-    const open=ease((age-D.retract)/D.hatch);
-    const s=Math.max(D.min,Math.min(D.max,cam.ppm*D.size));
-    if(x < -100*s || x>W+120*s)return;
-    const blink=age>=0 && age<D.wait && age%D.beat<D.flash;
-    const top=sy(g.L.pole.h,1,H);
-    const roof=y-19*s;
-    if (age<D.retract) {
-      const mast=top+(roof-top)*ease(age/D.retract);
-      stroke(c,ink,1.3,x,roof,x,mast,x+5,mast);
-      if(!g.key)key(c,x,top,Math.min(1.6,Math.max(.83,cam.ppm*.79)));
-    }
-    c.save(); c.translate(x,y); c.scale(s,s);
-    function poly(color,...p) {
-      c.beginPath(); c.moveTo(p[0],p[1]);
-      for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);
-      c.closePath(); c.fillStyle=color; c.fill();
-    }
-    const run=16*scene.light.run,dy=16*scene.light.skew;
-    poly(scene.light.shadow,-18,0,18,0,20+run,dy,-18+run,dy);
+    const D=T.car, photos=HB.abq.images;
+    if(!photos.truck?.ready || !photos.freight?.ready)return;
+    const origin=sx(g.L.field.x1+D.park,1,W),y=sy(0,1,H)+D.drop*cam.ppm;
+    const width=Math.min(D.max,Math.max(D.min,cam.ppm*D.width));
+    const s=width/D.source;
+    const age=g.result?.home&&!reduced?Math.max(0,g.phaseT-D.wait):0;
+    const f=ease(age/D.drive);
+    const stop=sx(g.st.balloon.x,1,W)+width*D.stop;
+    const shift=Math.min(0,stop-origin)*f;
+    const x=origin+shift;
+    if(x < -width || x>W+width)return;
+    const brake=Math.max(0,age-D.drive);
+    const jolt=Math.sin(brake*D.beat)*Math.exp(-brake*D.decay);
+    const rumble=Math.sin(shift/D.road)*f*(1-f);
+    c.save(); c.translate(x,y);
+    const sun=scene.light;
     c.save();
-    // Elfenbeinfarbener Kombi mit Gepäckträger und einer Leiter auf dem Dach.
-    poly('#302526',-23,-6,-22,-9,-11,-10,-4,-16,17,-16,21,-10,21,-3,-22,-3);
-    poly('#ffedae',-22,-7,-22,-9,-11,-10,-4,-16,17,-16,20,-10,20,-5,-22,-5);
-    poly('#193143',-10,-10,-3,-15,16,-15,18,-10);
-    stroke(c,'#d7c38c',1,3,-15,3,-10); stroke(c,'#d7c38c',1,10,-15,10,-10);
-    stroke(c,'#87361f',2,-22,-7,19,-7); stroke(c,'#f3d9a1',1,-23,-4,21,-4);
-    stroke(c,ink,1,-1,-16,-1,-18,14,-18,14,-16); stroke(c,'#683b28',1.4,-5,-19,18,-19);
-    stroke(c,blink?'#ff8b16':'#ca2215',2,20,-9,20,-5);
-    stroke(c,'#fff9e6',2,-22,-9,-22,-6);
+    c.transform(1,0,-sun.run,-sun.skew,0,0);
+    c.fillStyle=sun.shadow;c.globalAlpha=sun.cast;
+    c.fillRect(-width*.39,-width*.28,width*.78,width*.28);
     c.restore();
-    for(const ax of [-14,13]) {
-      ellipse(c,ax,-3.6,3.8,3.8,'#141623');
-      ellipse(c,ax,-3.6,1.85,1.85,'#d2c19a');
-    }
-    c.save(); c.translate(18,-15); c.rotate(-open*1.94);
-    stroke(c,ink,2.4,0,0,3,11);
-    stroke(c,'#f8dd88',1,0,0,3,11); c.restore();
-    if(blink) {
-      poly('#fffccbca',-22,-9,-64,-11,-64,-3,-22,-6);
-      ellipse(c,-22,-7,3.5,3.5,'white');
+    ellipse(c,0,0,width*.43,width*.023,'#211d26c9');
+    c.scale(-s,s);
+    c.translate(-D.source*.5,-D.height);
+    c.save();c.translate(D.pivotX,D.pivotY);
+    c.rotate(D.swing*(jolt+rumble));
+    c.drawImage(photos.freight,-D.pivotX,-D.pivotY+D.shock*(rumble-jolt),D.source,D.height);
+    c.restore();
+    c.drawImage(photos.truck,0,0,D.source,D.height);
+    for(const [id,cx,cy,r] of D.wheels)if(photos[id]?.ready) {
+      c.save();c.translate(cx,cy);c.rotate(-shift/(D.radius*s));
+      c.drawImage(photos[id],-r,-r,r*2,r*2);c.restore();
     }
     c.restore();
-    if(g.key && age>D.probeWait) {
-      const elapsed=age-D.probeWait;
-      const h=T.start.probeSpeed*elapsed*D.probeRate;
-      if(h>T.world.pilotTop)return;
-      let p=g.L.pole.x+26*s/cam.ppm;
-      const n=Math.ceil(h/D.step), dt=elapsed*D.probeRate/n;
-      for(let i=0;i<n;i++)p+=g.wind.wind(p,h*(i+.5)/n,g.keyAt+D.probeWait*g.L.timeScale+i*dt).u*dt;
-      const px=sx(p,1,W);
-      const py=y-s*12-h*cam.ppm;
-      stroke(c,ink,.8,px,py,px+1,py+10);
-      ellipse(c,px,py,D.probeRadius,D.probeRadius*1.2,'#fffef1');
-    }
   }
 
   function objects(c,g,W,H){

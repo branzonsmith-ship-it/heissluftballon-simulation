@@ -51,6 +51,7 @@ fs.mkdirSync(out, { recursive: true });
     await page.waitForLoadState('networkidle');
     await advance(80);
     if(!await page.evaluate(()=>!flight.L.lesson && document.getElementById('b-go').classList.contains('cue')))throw Error('Kein direkter Einstieg');
+    if(!await page.evaluate(()=>document.body.innerText.includes('Lande wieder beim Wagen.')))throw Error('Auftrag fehlt');
     await snap('opening');
     await advance(2300);
     if(!await page.evaluate(()=>flight.pibals.length===1 && flight.latest))throw Error('Keine automatische Sonde');
@@ -126,8 +127,7 @@ fs.mkdirSync(out, { recursive: true });
           const g = window.flight, b = g.st.balloon;
           if (stage === 'approach') return b.x < g.L.target.x + 82;
           if (stage === 'mark') return g.marker?.landed;
-          if (stage === 'pole') return b.x < g.L.pole.x + 45 && b.vx < 0 && b.x > g.L.pole.x;
-          if (stage === 'key') return g.key;
+          if (stage === 'inbound') return b.x < g.L.descentX + 45 && b.vx < 0 && b.x > g.L.descentX;
           return g.result;
         };
         for (let i = 0; i < 3000 && !ready() && !window.flight.result; i++) {
@@ -161,11 +161,11 @@ fs.mkdirSync(out, { recursive: true });
     await advance(7600);await snap('ridge');
     await follow('vent', 'ArrowDown', 860, 'return');
     if (await page.evaluate(z=>Math.abs(HB.abq.view.cam().ppm-z)>1e-6,lens)) throw Error('Zoom am Wendepunkt');
-    await until('pole', 'pole');
-    await until('key', 'key');
+    await until('inbound', 'inbound');
+    if(!await page.evaluate(()=>flight.returning))throw Error('Keine Umkehr');
     if (await page.evaluate(z=>Math.abs(HB.abq.view.cam().ppm-z)>1e-6,lens)) throw Error('Zoom im Flug');
     await follow('vent', 'ArrowDown', 720, 'home');
-    await snap('hatch');
+    await snap('field');
     // Auch beim Bremsen nur auf den sichtbaren Hinweis reagieren.
     await follow('bag','s',320,'flare');
     if(await page.evaluate(()=>document.getElementById('b-bag').classList.contains('cue')))throw Error('Zweiter Sack angefordert');
@@ -173,7 +173,7 @@ fs.mkdirSync(out, { recursive: true });
     await until('landing', 'landing');
     const score = await page.evaluate(() => window.flight.result);
     const seconds = score.time / await page.evaluate(() => window.flight.L.timeScale);
-    if (!score.soft || score.stars !== 3 || seconds < 60 || seconds > 90) throw Error(JSON.stringify(score));
+    if (!score.soft || score.stars !== 2 || seconds < 60 || seconds > 90) throw Error(JSON.stringify(score));
     console.log('RESULT', JSON.stringify(score));
     // Auch beim Rückzug bleiben Ufer und Vordergrund in ihrer Tiefenfolge.
     for(const [ms,name] of [[640,'rest'],[950,'zoom-a'],[950,'zoom-b'],[950,'zoom-c'],[910,'wide']]) {
@@ -237,7 +237,7 @@ fs.mkdirSync(out, { recursive: true });
     await k.press('a');
     await advance(120);
     await until('landing', 'demo');
-    if (!await page.evaluate(() => flight.result.stars === 3 && flight.result.soft)) throw Error('Vorführung');
+    if (!await page.evaluate(() => flight.result.stars === 2 && flight.result.soft)) throw Error('Vorführung');
     await k.press('r');
     await k.press('t');
     await page.setViewportSize({ width: 390, height: 844 });
@@ -297,7 +297,7 @@ fs.mkdirSync(out, { recursive: true });
         const sim = HB.abq.sim, frame = sim.frame;
         sim.frame = (g, dt) => { frame(g, dt); window.flight = g; };
       });
-      await packed.waitForFunction(()=>['hill','cirrus'].every(k=>HB.abq.images[k]?.ready));
+      await packed.waitForFunction(()=>['hill','cirrus','truck','front','wheel','freight'].every(k=>HB.abq.images[k]?.ready));
       await packed.waitForFunction(() => window.flight?.pibals.length && flight.wind.real);
       await packed.keyboard.press('Space');
       await packed.waitForFunction(() => flight.tookOff && flight.st.balloon.altitude > 4);
@@ -326,7 +326,7 @@ fs.mkdirSync(out, { recursive: true });
         [.21, () => audio.sky(g)],
         [1.22, () => audio.loops(false,false,0)],
         [3.8, () => audio.blip('sandbag')],
-        [5.1, () => audio.blip('key')],
+        [5.1, () => audio.blip('hit')],
         [6.8, () => audio.loops(false,true,0)],
         [7.3, () => audio.loops(false,false,0)],
       ];

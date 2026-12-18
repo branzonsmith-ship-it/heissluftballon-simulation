@@ -26,14 +26,14 @@
     trim: {
       enabled: true, lower: 55, upper: 196, approach: 18, land: -4, extra: 32, limit: 340,
       pulse: 0.13, maxSpeed: 2, slope: 0.05, ahead: 12, margin: 1.2, final: 15.7,
-      climbCue: 95, descendOffset: 4, landAt: 107, windChange: 130,
+      climbCue: 95, landAt: 107, windChange: 130,
     },
     course: {
-      field: { x0: -94, x1: 94 }, target: { x: -345, r: 39 }, pole: { x: 165, h: 17 },
+      field: { x0: -94, x1: 94 }, target: { x: -345, r: 39 }, descentX:169, returnSpeed:.6,
       river: { x0: -1000, x1: -860 }, lines: [],
       world: { x0: -1180, x1: 1000 }, plane: { alt: 330, every: 70 },
-      keyReach: 10, keyUp: 5, keyDown: 5, settle: 7, soft: 2.5,
-      sandbags: 3, sandbagKg: 15, trialTurn: 54, trialLand: 88, trialBrake: 0.95,
+      settle: 7, soft: 2.5,
+      sandbags: 3, sandbagKg: 15, trialTurn: 219, trialLand: 88, trialBrake: 0.95,
       marker: { terminal: 7, air: 0.8, drift: 1.5, predictionStep: 0.1, sight: 150, every: 0.055 },
     },
     start: { probeDelay: 0.45, probes: 3, probeSpeed: 7, probeLife: 185, trailStep: 1.5, trailOpacity: 0.78, trailFade: 1.15, impulse: 1.23, preheatGap: 3 },
@@ -77,8 +77,9 @@
       stroke: '#fffce7', shadow: '#151831', alpha: 0.58,
     },
     car: {
-      wait:.72, beat:.36, flash:.17, drop:7, min:.51, max:1.75, size:.72,
-      retract:.36, hatch:.62, probeWait:1.08, probeRate:5.2, step:2, probeRadius:5.7,
+      park:34,drop:3.3,width:57,min:41,max:115,stop:.89,wait:.32,drive:2.1,
+      source:602,height:280, radius:43, wheels:[['wheel',177.5,241,28.5],['front',512.5,238.5,29]],
+      pivotX:186,pivotY:153,beat:13,road:5,decay:3.3,swing:.068,shock:11,
     },
     sound: {
       master:.60, floor:.0002, tail:.042, buffer:5, maxMB:32, attack:.004,
@@ -96,7 +97,6 @@
         thud:[[150,.28,.56,0,.55],[830,.34,.12,.038,.72]],
         lock:[[1950,.055,.12,0,2.4]], marker:[[1270,.135,.18,0,1.1]],
         hit:[[280,.29,.45,0,1],[1440,.26,.13,.033,.6]],
-        key:[[2050,.099,.32,0,3.8],[1330,.13,.22,.036,2.2],[420,.16,.47,.29,1.2]],
         zap:[[4300,.16,.25,0,.58]], crash:[[162,.73,.68,0,.7]],
         splash:[[840,.99,.42,0,.46],[1825,.59,.2,.11,.73]],
         bump:[[135,.34,.78,0,.58],[474,.18,.38,.07,1.3],[1175,.42,.12,.105,1.3]],
@@ -106,7 +106,7 @@
     // Tiefen im Parallaxemodul. 0 ist die Ebene der Gondel, negative Werte liegen davor.
     plates: { mesa:'S3-3', brush:'S5-1', mass:'S1-1' },
     light: {run:2.24, skew:.093, cast:.72, shadow:'#24213a', fadeHeight:187, warmth:1},
-    localPlates: {hill:'game/art/hill.webp',cirrus:'game/art/cirrus.webp'},
+    localPlates: {truck:'game/art/truck.webp',freight:'game/art/freight.webp',wheel:'game/art/wheel.webp',front:'game/art/front.webp',hill:'game/art/hill.webp',cirrus:'game/art/cirrus.webp'},
     landscape: {
       clouds:[[.972,.715,.416,.4,.06,.65],[.958,.897,.397,.194,.028,.37],[.982,.143,.465,.179,.023,.24]],
       layers: [

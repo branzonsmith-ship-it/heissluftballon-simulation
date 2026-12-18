@@ -57,8 +57,8 @@ function flight(fps, reaction, seed, brake = false, bags=L.sandbags) {
       const ready = [
         () => Math.abs(b.x - L.target.x) < L.marker.sight && S.impact(g).hit,
         () => g.marker.landed,
-        () => b.x >= L.pole.x + T.trim.descendOffset,
-        () => g.key && b.x <= T.trim.landAt,
+        () => b.x >= L.descentX,
+        () => g.returning && b.vx<0 && b.x <= T.trim.landAt,
       ][actions.length];
       if (ready?.()) wait = Math.round(reaction * fps);
     }
@@ -78,16 +78,16 @@ function flight(fps, reaction, seed, brake = false, bags=L.sandbags) {
   const elapsed = g.simT / L.timeScale;
   console.log(fps, reaction, elapsed.toFixed(1), g.result?.stars, g.result?.reason, g.result?.speed?.toFixed(2), g.result?.points);
   assert(turned && actions.length === 4);
-  assert.equal(g.result?.stars, 3);
+  assert.equal(g.result?.stars, 2);
   assert(elapsed >= 60 && elapsed <= 90);
   assert(tape.finished && tape.frames.at(-1).st.balloon.x === b.x);
   const marker = tape.marks.find(m=>m.label==='marker');
-  assert(marker && tape.marks.some(m=>m.label==='wind') && tape.marks.some(m=>m.label==='key'));
+  assert(marker && tape.marks.some(m=>m.label==='wind') && tape.marks.some(m=>m.label==='turn'));
   const player = R.play(tape), saved = JSON.stringify(g);
   player.at = marker.t;
   const drop = R.sample(player,g);
   assert(Number.isFinite(drop.swing.angle));
-  assert(!drop.key && drop.marker && !drop.marker.landed && drop.sandbags===bags);
+  assert(!drop.returning && drop.marker && !drop.marker.landed && drop.sandbags===bags);
   R.skip(player,1);
   assert(player.at>marker.t && R.sample(player,g).track.length>drop.track.length);
   R.skip(player,-1);
