@@ -20,7 +20,12 @@
     refresh -= dt;
     if (g.replay || g.phase !== 'fly') { trajectory = []; refresh = 0; return; }
     if (refresh <= 0 || lastBags !== g.sandbags || lastBurn !== burn || lastVent !== vent) {
-      trajectory = HB.abq.sim.forecast(g); refresh = T.forecast.refresh;
+      const peek=g.lookAhead, plan=HB.abq.plan;
+      if(peek && g.known[0]!=null) {
+        const start=plan.origin(g,peek.trim,peek.ignition);
+        trajectory=plan.project(start,g.known,g.L.timeScale,peek.trim.target,T.plan.peekLength).points;
+      } else trajectory=HB.abq.sim.forecast(g);
+      refresh=T.forecast.refresh;
       lastBags = g.sandbags; lastBurn = burn; lastVent = vent;
     }
   };
@@ -340,7 +345,7 @@
     const flight=Math.min(A.maxHeight,W*A.flightWidth,Math.max(normal*VIS*24,Math.min(H*A.flightHeight,A.minHeight*1.45)));
     return Math.max(A.heroEnd,flight*ppm/normal)/24;
   };
-  V.draw = function(c,g,W,H,dt,quiet=false){
+  V.draw = function(c,g,W,H,dt,quiet=false,landscapeOnly=false){
     const base=cam;
     if(shake>0){
       const a=K.shake*shake/cam.ppm;
@@ -349,8 +354,10 @@
     scene.setCamera(cam.x,cam.alt,cam.ppm);
     scene.setTime(g.simT/g.L.timeScale);
     scene.update(dt); scene.draw(W,H);
+    if(landscapeOnly){scene.drawFront();cam=base;return;}
     field(c,g,W,H);
     if(!g.L.lesson && !g.L.free)wagon(c,g,W,H);
+    if(!quiet && g.plan)HB.abq.chart.drawOnRoute(c,g,W,H,V);
     if(g.replay || g.phase==='done'){
       const R=T.replay;
       const style=g.replay ? {width:R.path} : {width:R.path*.87,dash:[4,3]};

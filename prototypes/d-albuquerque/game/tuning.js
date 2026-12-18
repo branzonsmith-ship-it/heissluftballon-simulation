@@ -50,6 +50,13 @@
       pulse: 0.13, maxSpeed: 2, slope: 0.05, ahead: 12, margin: 1.2, final: 15.7,
       climbCue: 95, landAt: 107, windChange: 130,
     },
+    plan: {
+      peek:2.5, peekLength:11, control:1/30, physics:1/15, sample:.2, min:2, max:52, initial:14, pins:6,
+      left:-770, right:590, margin:105, width:870, freeWidth:710, grid:100,
+      point:4, spacing:148, arrow:4.2, speed:1, head:3.5, fade:.43,
+      ink:'#07152c', gold:'#ffdc84', chalk:'#fafff7', field:'#b6f3eb',
+      overlay:.70, line:2, dash:[5,5], alpha:.71, glint:1.55,
+    },
     course: {
       field: { x0: -94, x1: 94 }, target: { x: -345, r: 39 }, descentX:169, returnSpeed:.6,
       river: { x0: -1000, x1: -860 }, lines: [],

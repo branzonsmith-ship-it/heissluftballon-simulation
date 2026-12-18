@@ -122,7 +122,7 @@
     g.requested=trim?.target;
     $('assist').hidden = !!auto;
     $('assist').setAttribute('aria-pressed', assist);
-    $('mode').textContent = assist ? 'Höhenhilfe' : 'Handflug';
+    modeLabel();
     if (level.scene!==sceneDef) {
       sceneDef=level.scene; scene=HB.abq.createScene(cv,sceneDef);
     }
@@ -146,7 +146,7 @@
   // ---------- Eingabe ----------
   function weigh() {
     if(ap || !S.setLoad(g,g.sandbags%g.capacity+1))return;
-    load=g.sandbags;
+    load=g.sandbags;g.plan=null;
     $('load').textContent='Ballast · '+load*g.L.sandbagKg+' kg';
     const gap=g.st.derived.equilibriumTemp-g.st.balloon.innerTemp;
     notice(load+(load===1?' Sack':' Säcke')+'    ·    Noch '+gap.toFixed(1).replace('.',',')+' °C bis zum Schweben');
@@ -157,7 +157,72 @@
     survey.pulse(g);
   }
   $('b-load').onclick=weigh;
-  $('b-survey').onclick=readWind;
+  // Karte und Flug teilen nur den ersten Höhenwunsch und die gezeichnete Spur.
+  const Plan=HB.abq.plan,Chart=HB.abq.chart;
+  let chart=null;
+  function showChart() {
+    if(menu || ap || exercise || player || g.phase==='done' || chart)return;
+    if(!trim){readWind();return;}
+    chart=Plan.create(g,trim,ignition);
+    keys={};pad.burn=pad.vent=false;pulse=0;
+    setQuiet(false);
+    AU.loops(false,false,0);AU.menu(true);
+    document.body.classList.add('planning');
+    $('map-controls').hidden=false;
+    $('use-label').textContent=g.phase==='scout'?'Abheben':'Weiter';
+    cv.focus();
+  }
+  function hideChart(use) {
+    if(!chart)return;
+    if(use) {
+      Plan.refresh(chart,g);
+      const path=Plan.trace(chart);
+      if(!path.length)return;
+      g.plan=path;
+      HB.abq.trim.set(trim,path[0].target,g.phaseT,g.phase==='fly');
+      g.requested=trim.target;
+      if(g.phase==='scout')ignite();
+    }
+    chart=null;keys={};AU.menu(false);cv.focus();
+    document.body.classList.remove('planning');$('map-controls').hidden=true;
+  }
+  function mapKey(k) {
+    if(k==='escape' || k==='k')hideChart(false);
+    else if(k===' ')hideChart(true);
+    else if(k==='enter')Plan.pin(chart,g);
+    else if(k==='backspace')Plan.undo(chart);
+    else if(k==='arrowup' || k==='arrowdown')Plan.adjust(chart,k==='arrowup'?1:-1);
+    else if(k==='arrowright' || k==='arrowleft')Plan.span(chart,chart.seconds+(k==='arrowright'?1:-1));
+    else if(k==='p' && g.phase==='scout')S.releasePibal(g);
+  }
+  function mapFrame(dt) {
+    // Am Boden läuft die Sonde weiter. In der Luft bleibt auch die Thermik stehen.
+    if(g.phase==='scout') {
+      S.frame(g,dt);survey.tick(g,dt);
+      for(const e of g.events)handle(e);
+      g.events.length=0;
+    }
+    if(g.phase==='scout' || !V.cam())V.updateCamera(g,W,H,0);
+    V.draw(ctx,g,W,H,0,true,true);
+    chart.age+=dt;
+    Chart.draw(ctx,chart,g,W,H);
+    $('map-pin').disabled=chart.preview.unknown || chart.preview.landed || chart.pins.length>=T.plan.pins;
+    $('map-undo').disabled=!chart.pins.length;
+    $('map-use').disabled=!chart.pins.length && !chart.preview.end.t;
+  }
+  $('b-chart').onclick=showChart;
+  $('b-survey').onclick=showChart;
+  $('map-pin').onclick=()=>{Plan.pin(chart,g);cv.focus();};
+  $('map-undo').onclick=()=>{Plan.undo(chart);cv.focus();};
+  $('map-use').onclick=()=>{AU.start();hideChart(true);};
+  $('map-close').onclick=()=>hideChart(false);
+  function modeLabel() {
+    $('mode').textContent=assist?'Höhenhilfe':'Handflug';
+    $('b-chart').hidden=!trim;
+    $('b-survey').innerHTML=trim?'<kbd>K</kbd>Karte':'<kbd>P</kbd>Wind';
+    $('burn-label').textContent=trim?'Höher':'Brenner';
+    $('vent-label').textContent=trim?'Tiefer':'Ventil';
+  }
   function ignite() {
     S.launch(g);
     if(g.scan)g.scan.age=Math.max(g.scan.age,T.survey.hold-T.survey.fade);
@@ -171,7 +236,7 @@
     assist = !assist; trim = assist ? HB.abq.trim.create(g.L) : null;
     g.requested=trim?.target;
     $('assist').setAttribute('aria-pressed', assist);
-    $('mode').textContent = assist ? 'Höhenhilfe' : 'Handflug';
+    modeLabel();
   }
   $('assist').onclick = toggleAssist;
   function choose(dir) {
@@ -179,7 +244,8 @@
     if (trim) { HB.abq.trim.choose(trim,dir,g.phaseT);g.requested=trim.target; }
     else pulse = dir * T.feel.tap; // Auch zwei Tastaturereignisse zwischen zwei Bildern ergeben einen kurzen Ventil- oder Feuerstoß.
   }
-  function altitude(e) {
+  function altitude(e,initial=false) {
+    if(chart)return Chart.drag(chart,e,initial);
     if(!g || !trim || exercise || ap || player || menu || g.phase==='done' || !V.cam())return;
     const ground=V.toScreen(0,0,W,H)[1];
     let h=Math.round((ground-e.clientY)/V.cam().ppm/T.trim.snap)*T.trim.snap;
@@ -189,11 +255,13 @@
   }
   cv.addEventListener('pointerdown',e=>{
     if(e.button!==0)return;
-    cv.setPointerCapture(e.pointerId);altitude(e);
+    cv.setPointerCapture(e.pointerId);altitude(e,true);
   });
   cv.addEventListener('pointermove',e=>{if(cv.hasPointerCapture(e.pointerId))altitude(e);});
   function down(k) {
     AU.start();
+    if(chart)return mapKey(k);
+    if(k==='k')return showChart();
     if(k==='f' || (menu && k==='escape'))return showMenu(!menu);
     if(/^[1-6]$/.test(k))return select(routes[Number(k)-1]);
     if(menu)return;
@@ -234,9 +302,11 @@
     const k = e.key.toLowerCase();
     if(menu && e.target.tagName==='SELECT' && k!=='escape')return;
     if(menu && k===' ')return;
+    if (chart && ['backspace','arrowleft','arrowright'].includes(k))e.preventDefault();
     if ([' ', 'arrowup', 'arrowdown'].includes(k)) e.preventDefault();
     if (!g) return;
     if (k === 'enter' && e.target.tagName === 'BUTTON') return;
+    if (chart && e.repeat && ['arrowleft','arrowright'].includes(k))mapKey(k);
     if (!e.repeat && !keys[k]) down(k);
     keys[k] = true;
   });
@@ -437,6 +507,7 @@
   function loop(now) {
     const dt = Math.min(T.clock.maxFrame, (now - last) / 1000); last = now;
     if (menu) { requestAnimationFrame(loop); return; }
+    if (chart) { mapFrame(dt);requestAnimationFrame(loop);return; }
     if (exercise) { lessonLoop(dt); requestAnimationFrame(loop); return; }
     if (player) { playback(dt); requestAnimationFrame(loop); return; }
     const b = g.st.balloon;
@@ -476,6 +547,13 @@
     $('b-marker').disabled = !!g.marker || b.onGround;
     $('b-marker').hidden = !g.L.target || !!g.marker || !!g.L.free;
 
+    if(trim && g.phase==='fly') {
+      if(g.lastRequest!==trim.target || g.drops.length!==g.lastDrop) {
+        g.peekUntil=g.phaseT+T.plan.peek;
+        g.lastRequest=trim.target;g.lastDrop=g.drops.length;
+      }
+      g.lookAhead=g.phaseT<g.peekUntil?{trim,ignition}:null;
+    }
     V.respond(g, dt);
     V.updateCamera(g, W, H, dt);
     V.draw(ctx, g, W, H, dt, quiet);

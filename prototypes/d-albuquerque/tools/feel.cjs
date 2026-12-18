@@ -124,6 +124,24 @@ fs.mkdirSync(out, { recursive: true });
     if(!await page.evaluate(()=>flight.latest && flight.latest.to<=flight.pibals[0].alt &&
         flight.observations.every(a=>a.u===a.dx/a.dt) && !!HB.abq.sim.reversal(flight)))throw Error('Driftmessung');
     await k.press('i');
+    // Erst am Boden entwerfen, dann selbst fliegen. Kein automatischer Wechsel am Punkt.
+    await advance(3200);await k.press('k');await advance(160);await snap('chart');
+    await k.press('Enter');await k.press('ArrowUp');await advance(80);await snap('chart-mid');
+    await k.press('ArrowUp');await advance(80);await snap('chart-high');
+    await page.touchscreen.tap(615,456);await advance(80);await snap('chart-span');
+    await k.press('Enter');await advance(60);
+    await k.press('Backspace');await advance(60);
+    await k.press('Enter');await page.touchscreen.tap(400,319);await advance(80);await snap('chart-final');
+    await k.press('Space');await advance(12500);await snap('plan-live');
+    await advance(2900);
+    if(!await page.evaluate(()=>flight.phase==='fly' && flight.plan?.length===3 &&
+        flight.plan[1].target===196 && flight.plan[2].target===80 && flight.requested===55))
+      throw Error('Entwurf hat automatisch gesteuert oder falsche Höhe');
+    const beforeMap=await page.evaluate(()=>JSON.stringify(flight.st));
+    await k.press('k');await advance(900);await snap('plan-air');
+    if(beforeMap!==await page.evaluate(()=>JSON.stringify(flight.st)))throw Error('Weitergeflogen in der Windkarte');
+    await k.press('Escape');await k.press('r');await advance(3600);
+    if(await page.evaluate(()=>!!flight.plan))throw Error('Plan nach Neustart');
     await k.press('g'); await advance(120); await snap('load');
     if(!await page.evaluate(()=>flight.sandbags===1 && flight.st.params.emptyMass===flight.L.emptyMass+flight.L.sandbagKg && flight.pibals.length>0))throw Error('Zuladung');
     await k.press('g'); await k.press('g');
@@ -332,8 +350,10 @@ fs.mkdirSync(out, { recursive: true });
     await page.waitForFunction(() => innerWidth === document.querySelector('canvas').width, null, { polling: 50 });
     await advance(2000);
     await snap('mobile');
-    await tap('b-go');
+    await tap('b-chart');await advance(4400);await snap('chart-mobile');
+    await page.touchscreen.tap(160,431);await advance(100);await tap('map-use');
     await advance(2900);
+    if(!await page.evaluate(()=>flight.plan?.length===1 && flight.requested>110))throw Error('Karte per Touch');
     await tap('b-bag');
     await advance(160);
     await snap('touch');

@@ -54,7 +54,7 @@
       else hi=mid;
     }
     const p=a[lo];
-    return {...p,L:g.L,wind:g.wind,track:g.track.slice(0,p.trackLength)};
+    return {...p,L:g.L,wind:g.wind,plan:g.plan,track:g.track.slice(0,p.trackLength)};
   }
   function note(player,frame) {
     const mark=player.tape.marks.findLast(m=>m.t<=player.at);

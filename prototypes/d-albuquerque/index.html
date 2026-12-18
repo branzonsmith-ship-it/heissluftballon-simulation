@@ -92,20 +92,31 @@
     #flights #mix {min-width:215px}
     #flights :is(button,input,label,select) {touch-action:manipulation}
     @media(max-width:700px){#flights .sheet {flex-direction:column; gap:26px} #flights section{width:100%}}
+    body.planning > :not(canvas,script,#map-controls) {visibility:hidden}
+    #map-use {color:#ffdc84}
+    @media(max-width:500px) {#scout button, #map-controls button, #pad button {font-size:12px;padding:0 6px}}
+    @media(max-width:360px) {#scout button, #map-controls button, #pad button {font-size:11px;padding:0 4px}}
   </style>
 </head>
 <body>
   <canvas id="cv" tabindex="-1" title="Klicken oder ziehen, um eine Höhe zu wählen." aria-label="Wirf den Marker aufs X und lande wieder beim Wagen."></canvas>
   <div id="scout" class="tools">
     <button id="b-pibal"><kbd>P</kbd>Windsonde</button>
+    <button id="b-chart" title="Mit den Messungen der Sonde eine Route entwerfen"><kbd>K</kbd>Windkarte</button>
     <button id="b-go"><kbd>↑</kbd>Abheben</button>
     <button id="b-load" title="Weniger Gewicht verkürzt das Aufheizen. Jeder Sack ist eine Reserve für die Landung."><kbd>G</kbd><span id="load">Ballast</span></button>
   </div>
+  <div id="map-controls" class="tools" hidden>
+    <button id="map-close"><kbd>Esc</kbd>Zurück</button>
+    <button id="map-undo" disabled><kbd>⌫</kbd>Rückgängig</button>
+    <button id="map-pin" title="Hier beginnt der nächste Abschnitt." disabled><kbd>↵</kbd>Punkt setzen</button>
+    <button id="map-use" title="Nur die erste Höhe wird übernommen. Den Rest fliegst du selbst."><kbd>␣</kbd><span id="use-label">Abheben</span></button>
+  </div>
   <div id="pad" class="tools" hidden>
-    <button id="b-burn" aria-label="Brenner, Pfeil nach oben oder Leertaste"><kbd>↑</kbd>Brenner</button>
-    <button id="b-vent" aria-label="Ventil, Pfeil nach unten"><kbd>↓</kbd>Ventil</button>
+    <button id="b-burn"><kbd>↑</kbd><span id="burn-label">Höher</span></button>
+    <button id="b-vent"><kbd>↓</kbd><span id="vent-label">Tiefer</span></button>
     <button id="b-bag" aria-label="Sandsack abwerfen, S"><kbd>S</kbd><span id="bags">Ballast</span></button>
-    <button id="b-survey" title="Gemessene Winde und die vorige Route einblenden"><kbd>P</kbd>Wind</button>
+    <button id="b-survey" title="Windkarte und Messungen"><kbd>P</kbd>Wind</button>
     <button id="b-marker" aria-label="Marker abwerfen, M"><kbd>M</kbd>Abwurf</button>
   </div>
   <div id="playback" class="tools" hidden>
@@ -180,6 +191,8 @@
   <script src="game/level.js"></script>
   <script src="game/sim.js"></script>
   <script src="game/trim.js"></script>
+  <script src="game/plan.js"></script>
+  <script src="game/chart.js"></script>
   <script src="game/autopilot.js"></script>
   <script src="game/paper.js"></script>
   <script src="game/plates.js"></script>

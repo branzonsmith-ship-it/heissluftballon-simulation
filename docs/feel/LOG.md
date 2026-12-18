@@ -284,3 +284,9 @@ Der Vorhalt setzt erst in Fahrt ein. Uferkurven werden entlang der Geländeebene
 Aus 16 neuen V9-Entwürfen wurden vier Ansichten ausgewählt. [Sandia](https://www.midjourney.com/jobs/c887d3ba-8348-4343-a346-614209c999ba?index=0) hat eine freigestellte Gratlinie für den Sonnenaufgang. Die [Pappeln](https://www.midjourney.com/jobs/7b7c0a5a-c3c3-4289-a15c-c8c652e03cbc?index=2) stehen am nahen Ufer. [Big Sur](https://www.midjourney.com/jobs/d37a6f62-2397-45cf-a949-c6753703c1f2?index=3) besteht aus vier einzeln geschnittenen Landzungen mit eigener Tiefe. Im Tal tritt [vulkanischer Tuff](https://www.midjourney.com/jobs/36363fa2-833b-4293-84c6-b309dbe856e9?index=0) vor die fernen Hänge. Die Orte sind freie Bildinterpretationen. Vergleich aus den beiden Spielständen mit demselben Eingabeskript im lokalen Canvas.
 
 [Vorher](31-vorher.webp) · [Nachher](31-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50387455988)
+
+## 32 · Das Spiel verrät keine Tasten mehr
+
+Der Ton für den richtigen Abwurf und die Empfehlung für den nächsten Tastendruck sind entfernt. Der Ring ist eine Flugbahnprognose ohne Trefferfarbe. Die Höhe lässt sich am Himmel ziehen oder stufenweise wählen. Körner wandern mit den gemessenen Strömungen. Im Vergleich sieht man dieselben Eingaben im lokalen Canvas. Der zweite Aufwärtsimpuls reicht jetzt bis 125 m. Für den Klangtest musste der Pilot daher eine weitere Schicht durchqueren.
+
+[Vorher](32-vorher.webp) · [Nachher](32-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50388706676)
