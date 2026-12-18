@@ -41,7 +41,7 @@ function physics() {
   assert(Object.keys(g.known).length === S.BANDS);
 }
 
-// Der Regler kennt keine Ziele. Der Test drückt nach jedem sichtbaren Signal genau einmal.
+// Der Testpilot hat einen eigenen Flugplan. Der Regler kennt keine Ziele.
 function flight(fps, reaction, seed, brake = false, bags=L.sandbags) {
   const g = S.create(L, seed), b = g.st.balloon, trim = Tr.create();
   assert(S.setLoad(g,bags));
@@ -64,7 +64,7 @@ function flight(fps, reaction, seed, brake = false, bags=L.sandbags) {
     }
     if (wait != null && --wait <= 0) {
       if (!actions.length) S.dropMarker(g);
-      else Tr.choose(trim, actions.length === 1 ? 1 : -1, g.phaseT);
+      else Tr.set(trim,[null,196,18,-4][actions.length],g.phaseT);
       actions.push(g.phaseT); wait = null;
     }
     Object.assign(g.ctl, Tr.control(trim, b.altitude, b.vy, g.phaseT, L.timeScale));

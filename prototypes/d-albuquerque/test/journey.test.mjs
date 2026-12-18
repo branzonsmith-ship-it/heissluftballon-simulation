@@ -1,12 +1,12 @@
-// Gleiche Steuerung und Wetterfelder wie im Browser. Ein Tastendruck pro Hinweis.
+// Vorab festgelegte Flüge mit denselben Wetterfeldern wie im Browser.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { createWindField } from '../../../wind/index.js';
 const require = createRequire(import.meta.url);
 for (const name of ['state','physics/constants','physics/atmosphere','physics/balloon']) require('../../../src/' + name);
-for (const name of ['wind','tuning','level','sim','trim','regions','guide']) require('../game/' + name);
-const {sim:S,trim:R,tune:T,regions,guide}=HB.abq;
+for (const name of ['wind','tuning','level','sim','trim','regions']) require('../game/' + name);
+const {sim:S,trim:R,tune:T,regions}=HB.abq;
 const ids=Object.keys(T.itinerary);
 HB.abq.profiles=Object.fromEntries(ids.map(id=>[id,JSON.parse(readFileSync(new URL('../../../wind/profiles/'+id+'.json',import.meta.url)))]));
 HB.abq.createWindField=p=>{
@@ -19,7 +19,13 @@ function flight(id,fps,load,reaction) {
   S.setLoad(g,load); S.launch(g);
   for(let i=0;i<fps*105 && !g.result;i++) {
     const aim=L.target && !g.marker && !b.onGround && Math.abs(b.x-L.target.x)<L.marker.sight ? S.impact(g) : null;
-    const [cue]=guide(g,tr,aim,false);
+    const coast=id==='coast';
+    const cue=[
+      ()=>(coast?aim?.hit:b.altitude>=34) && (coast?'marker':'burn'),
+      ()=>b.x>=(coast?635:674) && 'vent',
+      ()=>(coast?b.x>=1194:b.x<=573 && b.vx<0) && 'vent',
+      ()=>b.vy<=-.95 && 'bag',
+    ][actions.length]?.();
     if(!pending && cue) {
       pending=cue;
       delay=cue==='bag' ? .32 : reaction;
@@ -28,7 +34,7 @@ function flight(id,fps,load,reaction) {
       actions.push(pending);
       if(pending==='marker')S.dropMarker(g);
       else if(pending==='bag')S.dropSandbag(g);
-      else R.choose(tr,pending==='burn'?1:-1,g.phaseT);
+      else R.set(tr,pending==='burn'?335:actions.length===2?18:-4,g.phaseT);
       pending='';
     }
     if(!L.target)assert.equal(S.dropMarker(g),false);

@@ -278,3 +278,9 @@ Zuerst wird die Geometrie korrigiert, dann werden die Ebenen getrennt. Damit die
 Der Vorhalt setzt erst in Fahrt ein. Uferkurven werden entlang der Geländeebene projiziert. Der Vordergrund kommt nach der Gondel, die Räder des Wagens zählen Meter. Ein neuer Chromium-Test misst die gezeichneten Kanten während Schwenk, Steigflug und Rückzug. Beim ersten Durchlauf lag die Vordergrundebene auf dem isolierten Test-Canvas bei doppelter Pixeldichte um den Faktor zwei daneben. Die Ebene setzt ihre Transformation jetzt selbst.
 
 [Vorher](30-vorher.webp) · [Nachher](30-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50386892122)
+
+## 31 · Vier neue Serien, sieben Bildschichten
+
+Aus 16 neuen V9-Entwürfen wurden vier Ansichten ausgewählt. [Sandia](https://www.midjourney.com/jobs/c887d3ba-8348-4343-a346-614209c999ba?index=0) hat eine freigestellte Gratlinie für den Sonnenaufgang. Die [Pappeln](https://www.midjourney.com/jobs/7b7c0a5a-c3c3-4289-a15c-c8c652e03cbc?index=2) stehen am nahen Ufer. [Big Sur](https://www.midjourney.com/jobs/d37a6f62-2397-45cf-a949-c6753703c1f2?index=3) besteht aus vier einzeln geschnittenen Landzungen mit eigener Tiefe. Im Tal tritt [vulkanischer Tuff](https://www.midjourney.com/jobs/36363fa2-833b-4293-84c6-b309dbe856e9?index=0) vor die fernen Hänge. Die Orte sind freie Bildinterpretationen. Vergleich aus den beiden Spielständen mit demselben Eingabeskript im lokalen Canvas.
+
+[Vorher](31-vorher.webp) · [Nachher](31-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50387455988)

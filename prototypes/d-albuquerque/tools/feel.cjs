@@ -41,17 +41,17 @@ fs.mkdirSync(out, { recursive: true });
     });
     const advance = ms => page.evaluate(t => window.advance(t), ms);
     const snap = async name => {
-      const buf = await page.screenshot({path: out + '/' + name + '.jpg', quality: 80});
+      const buf = await page.screenshot({path: out + '/' + name + '.jpg', quality: 73});
       console.log(name, await page.locator('body').innerText());
-      if (process.env.PRINT_FRAMES) {
+      if (process.env.PRINT_FRAMES && /^(opening|scouting|drift|spark|aim|mark|ridge|return|home|flare|last|replay|coast-aim|cappadocia-high|mobile|chart.*|weather.*|plan.*|study.*)$/.test(name)) {
         for (const data of buf.toString('base64').match(/.{1,4096}/g)) console.log('frame-' + name + ' ' + data);
       }
     };
     const k = page.keyboard;
     await page.waitForLoadState('networkidle');
     await advance(80);
-    if(!await page.evaluate(()=>!flight.L.lesson && document.getElementById('b-go').classList.contains('cue')))throw Error('Kein direkter Einstieg');
-    if(!await page.evaluate(()=>document.body.innerText.includes('Lande wieder beim Wagen.')))throw Error('Auftrag fehlt');
+    if(!await page.evaluate(()=>!flight.L.lesson && !document.querySelector('.cue') && !document.getElementById('scout').hidden))throw Error('Kein direkter Einstieg');
+    if(!await page.evaluate(()=>document.body.innerText.includes('Zurück zum Wagen.')))throw Error('Auftrag fehlt');
     await snap('opening');
     await advance(2300);
     if(!await page.evaluate(()=>flight.pibals.length===1 && flight.latest))throw Error('Keine automatische Sonde');
@@ -158,7 +158,7 @@ fs.mkdirSync(out, { recursive: true });
     await snap('turn');
     await advance(4600);
     await snap('sink');
-    // Separater Handflug. Die Entscheidungen hier sehen nur die hervorgehobene Taste.
+    // Unabhängiger, vorab festgelegter Testflug.
     await k.press('r');
     await advance(1000);
     await k.press('Space');
@@ -181,20 +181,35 @@ fs.mkdirSync(out, { recursive: true });
       await advance(120);
       await snap(name);
     };
+    // Festgelegter Testflug. Nur Messwerte und Streckenmarken, kein Signal der Oberfläche.
     const follow = async (control, key, reaction, name) => {
-      await page.evaluate(id => {
-        for (let i = 0; i < 1400; i++) {
-          if (document.getElementById(id).classList.contains('cue')) return;
-          window.advance(40, false);
+      await page.evaluate(({control,name})=>{
+        for(let i=0;i<2000;i++){
+          const g=flight,b=g.st.balloon,L=g.L;
+          if(document.querySelector('.cue'))throw Error('Steuerhinweis im Flug');
+          if(control==='marker' && Math.abs(b.x-L.target.x)<L.marker.sight &&
+            Math.abs(HB.abq.sim.impact(g).x-L.target.x)<=L.target.r)return;
+          if(control==='burn' && (L.leg?b.altitude>=34:g.marker?.landed))return;
+          if(control==='bag' && b.vy<=-.95)return;
+          if(control==='vent'){
+            const last=name==='home'||name.endsWith('-land');
+            if(!last && b.x>=(L.id==='coast'?635:L.leg?674:169))return;
+            if(last && (L.id==='coast'?b.x>=1194:b.vx<0 && b.x<=(L.leg?573:107)))return;
+          }
+          window.advance(40,false);
         }
-        throw Error('Kein Hinweis für ' + id + ' ' + JSON.stringify(window.flight.result));
-      }, 'b-' + control);
+        throw Error('Flugmarke fehlt '+name+' '+JSON.stringify(flight.result));
+      },{control,name});
       await advance(reaction);
-      if (name) await snap(name);
-      await k.down(key);
-      await advance(120);
-      await k.up(key);
-      await advance(120);
+      if(name)await snap(name);
+      const count=await page.evaluate(({control,name})=>{
+        const leg=flight.L.id==='cappadocia';
+        if(control==='burn')return leg?4:2;
+        if(control==='vent' && name!=='home' && !name.endsWith('-land'))return leg?5:flight.L.leg?1:3;
+        return 1;
+      },{control,name});
+      for(let i=1;i<count;i++)await k.press(key);
+      await k.down(key);await advance(120);await k.up(key);await advance(120);
     };
     const lens = await page.evaluate(() => HB.abq.view.cam().ppm);
     await until('approach', 'approach');
@@ -213,9 +228,8 @@ fs.mkdirSync(out, { recursive: true });
     if (await page.evaluate(z=>Math.abs(HB.abq.view.cam().ppm-z)>1e-6,lens)) throw Error('Zoom im Flug');
     await follow('vent', 'ArrowDown', 720, 'home');
     await snap('field');
-    // Auch beim Bremsen nur auf den sichtbaren Hinweis reagieren.
     await follow('bag','s',320,'flare');
-    if(await page.evaluate(()=>document.getElementById('b-bag').classList.contains('cue')))throw Error('Zweiter Sack angefordert');
+    if(await page.evaluate(()=>flight.drops.length!==1))throw Error('Sandsack fehlt');
     await snap('brake');
     await until('landing', 'landing');
     const score = await page.evaluate(() => window.flight.result);
@@ -429,7 +443,7 @@ fs.mkdirSync(out, { recursive: true });
     header.writeUInt16LE(2,32); header.writeUInt16LE(16,34); header.write('data',36); header.writeUInt32LE(pcm.length,40);
     const wav=Buffer.concat([header,pcm]);
     fs.writeFileSync(out+'/klang.wav',wav);
-    if(process.env.PRINT_FRAMES)for(const data of wav.toString('base64').match(/.{1,4096}/g)) console.log('sound-clip '+data);
+    if(process.env.PRINT_AUDIO)for(const data of wav.toString('base64').match(/.{1,4096}/g)) console.log('sound-clip '+data);
     // Die Testdatei läuft durch denselben Dateidialog wie eine eigene Aufnahme.
     await page.reload();
     await page.waitForFunction(()=>window.HB?.abq?.profiles,null,{polling:100});

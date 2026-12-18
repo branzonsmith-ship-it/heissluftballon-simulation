@@ -10,7 +10,7 @@
     quiet = on;
     document.body.classList.toggle('quiet', quiet);
   }
-  let ignition = 0, assist = T.trim.enabled, trim, aim, aimTime, lastCue = '';
+  let ignition = 0, assist = T.trim.enabled, trim, aim, aimTime;
   let details = false, pulse = 0, message = '', messageTime = 0;
   function toggleInfo() {
     details = !details; $('info').setAttribute('aria-pressed', details);
@@ -119,6 +119,7 @@
     $('b-load').hidden=!!auto;
     trim = assist && !auto ? HB.abq.trim.create(g.L) : null;
     aim = null; aimTime = 0;
+    g.requested=trim?.target;
     $('assist').hidden = !!auto;
     $('assist').setAttribute('aria-pressed', assist);
     $('mode').textContent = assist ? 'Höhenhilfe' : 'Handflug';
@@ -168,15 +169,29 @@
   function toggleAssist() {
     if (g.phase !== 'scout' || ap) return;
     assist = !assist; trim = assist ? HB.abq.trim.create(g.L) : null;
+    g.requested=trim?.target;
     $('assist').setAttribute('aria-pressed', assist);
     $('mode').textContent = assist ? 'Höhenhilfe' : 'Handflug';
   }
   $('assist').onclick = toggleAssist;
   function choose(dir) {
     if (g.phase !== 'fly') return;
-    if (trim) HB.abq.trim.choose(trim, dir, g.phaseT);
+    if (trim) { HB.abq.trim.choose(trim,dir,g.phaseT);g.requested=trim.target; }
     else pulse = dir * T.feel.tap; // Auch zwei Tastaturereignisse zwischen zwei Bildern ergeben einen kurzen Ventil- oder Feuerstoß.
   }
+  function altitude(e) {
+    if(!g || !trim || exercise || ap || player || menu || g.phase==='done' || !V.cam())return;
+    const ground=V.toScreen(0,0,W,H)[1];
+    let h=Math.round((ground-e.clientY)/V.cam().ppm/T.trim.snap)*T.trim.snap;
+    if(g.phase==='scout')h=Math.max(T.trim.approach,h);
+    HB.abq.trim.set(trim,h,g.phaseT,g.phase==='fly');
+    g.requested=trim.target;
+  }
+  cv.addEventListener('pointerdown',e=>{
+    if(e.button!==0)return;
+    cv.setPointerCapture(e.pointerId);altitude(e);
+  });
+  cv.addEventListener('pointermove',e=>{if(cv.hasPointerCapture(e.pointerId))altitude(e);});
   function down(k) {
     AU.start();
     if(k==='f' || (menu && k==='escape'))return showMenu(!menu);
@@ -357,37 +372,27 @@
     else $('b-demo').onclick = () => newGame(true);
   }
 
-  // Die Hinweise folgen dem Flug. Der Windwechsel ist die Lösung, kein zusätzliches Sammelziel.
+  // Auftrag und Beobachtungen. Keine Auswertung künftiger Treffer.
   function cues(g,b,dt) {
     const L=g.L;
-    let next='', note='';
     aimTime-=dt;
     messageTime=Math.max(0,messageTime-dt);
-    if(g.phase==='scout' && !ap) {
-      next='go';
-      note=L.leg?L.label+'    ·    '+L.task:'Wirf den Marker aufs X. Lande wieder beim Wagen.';
+    if(g.phase==='fly' && L.target && !L.free && !g.marker && !b.onGround) {
+      if(aimTime<=0 || !aim){aim=S.impact(g);aimTime=L.marker.every;}
+    } else aim=null;
+    let note='';
+    if(g.phase!=='done') {
+      if(ap)note='Vorführung';
+      else if(L.free)note=L.label;
+      else if(messageTime>0)note=message;
+      else if(g.phase==='scout')note=L.leg?L.label+'    ·    '+L.task:'Marker aufs X. Zurück zum Wagen.';
+      else if(g.marker && !g.marker.landed)note='Marker unterwegs';
+      else if(g.marker || !L.target)note='Landung beim Wagen';
+      else note='Marker aufs X';
     }
-    if(g.phase==='fly' && !L.free) {
-      if(L.target && !g.marker && !b.onGround && Math.abs(b.x-L.target.x)<L.marker.sight) {
-        if(aimTime<=0 || !aim){aim=S.impact(g);aimTime=L.marker.every;}
-      } else aim=null;
-      [next,note]=HB.abq.guide(g,trim,aim,archive.cut);
-    }else aim=null;
-    if(g.L.free && g.phase!=='done')note=g.L.label;
-    if(messageTime>0 && !next && g.phase!=='done')note=message;
-    if(g.phase==='scout' && messageTime>0)note=message;
-    else if(g.scan && g.previous && !messageTime && g.phase==='scout')note='Gold    ·    Letzter Flug';
-    if(ap)note=g.phase==='done'?'':'Vorführung';
-    if ($('caption').textContent !== note) $('caption').textContent = note;
-    if (next !== lastCue) {
-      if (lastCue) $('b-' + lastCue).classList.remove('cue');
-      if (next) $('b-' + next).classList.add('cue');
-      if (next === 'marker' && !ap) AU.blip('lock');
-      lastCue = next;
-    }
+    if($('caption').textContent!==note)$('caption').textContent=note;
   }
 
-  // Die Kamera bleibt nach der Rückfahrt stehen. In der Gesamtansicht entsteht die Route von neuem.
   function startReplay() {
     if (!archive.finished || player) return;
     player = Replay.play(archive);

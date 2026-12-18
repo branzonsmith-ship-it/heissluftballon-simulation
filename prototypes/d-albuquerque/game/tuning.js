@@ -33,12 +33,12 @@
     },
     itinerary: {
       coast:{
-        label:'Kalifornien', task:'Wirf den Marker aufs X. Lande weiter rechts beim Wagen.',
+        label:'Kalifornien', task:'Marker aufs X. Dann zum Wagen.',
         target:{x:470,r:42}, field:{x0:1172,x1:1272}, descentX:635, finalX:1194,
         approachAt:38,
       },
       cappadocia:{
-        label:'Kappadokien', task:'Steig aus dem Tal. Lande drüben beim Wagen.',
+        label:'Kappadokien', task:'Lande beim Wagen auf der anderen Talseite.',
         target:null, field:{x0:435,x1:595}, climbAt:34, upper:335, descentX:674, finalX:573,
       },
     },
@@ -46,7 +46,7 @@
     clock: { rate: 8.5, maxFrame: 0.05, step: 1 / 60, loadTimeout: 6 },
     // Höhenhilfe hält nur die vom Spieler gewählte Stufe. Die Geometrie kennt sie nicht.
     trim: {
-      enabled: true, lower: 55, upper: 196, approach: 18, land: -4, extra: 32, limit: 340,
+      enabled: true, lower: 55, upper: 196, approach: 18, land: -4, steps:[125,196,265,335], limit:340, groundSnap:9, snap:5,
       pulse: 0.13, maxSpeed: 2, slope: 0.05, ahead: 12, margin: 1.2, final: 15.7,
       climbCue: 95, landAt: 107, windChange: 130,
     },
@@ -59,6 +59,7 @@
       marker: { terminal: 7, air: 0.8, drift: 1.5, predictionStep: 0.1, sight: 150, every: 0.055 },
     },
     start: { probeDelay: 0.45, probes: 3, probeSpeed: 7, probeLife: 185, trailStep: 1.5, trailOpacity: 0.78, trailFade: 1.15, impulse: 1.23, preheatGap: 3 },
+    flow:{spacing:143, jitter:8, rate:1.55, tail:1.52, head:1.15, stroke:.92, near:.68, scout:.65, opacity:.34},
     survey: {
       hold:5.8, appear:.22, fade:1.2, spread:.92, step:136, minWidth:100, stagger:.618, stride:2, margin:74,
       stroke:1.1, baseLength:7, length:4.7, maxLength:49, head:3.3, point:1.5, opacity:.57,
@@ -117,7 +118,7 @@
         release:[[2600,.17,.092,0,.5]], pibal:[[1050,.21,.066,0,.67]],
         sandbag:[[1500,.28,.18,0,.73],[235,.26,.56,.047,.55]],
         thud:[[150,.28,.56,0,.55],[830,.34,.12,.038,.72]],
-        lock:[[1950,.055,.12,0,2.4]], marker:[[1270,.135,.18,0,1.1]],
+        marker:[[1270,.135,.18,0,1.1]],
         hit:[[280,.29,.45,0,1],[1440,.26,.13,.033,.6]],
         zap:[[4300,.16,.25,0,.58]], crash:[[162,.73,.68,0,.7]],
         splash:[[840,.99,.42,0,.46],[1825,.59,.2,.11,.73]],
@@ -173,7 +174,7 @@
       flightHeight: 0.175, flightWidth: 0.21, heroEnd: 25, flagRate: 6,
       rim: '#fff9e7', ink: '#131b28', red: '#da4524', sky: '#326594', gold: '#ffcb5b', green: '#246352',
     },
-    cue: {
+    instruments: {
       ruler: 0.43, base: 0.59, span: 300, windWidth: 18, liftScale: 14, verticalDeadband: 0.045,
       verticalMax: 3, dropCycle: 2.2, leader: 32, compactLeader: 20, cueMargin: 28, windOffset: 23, arrowScale: 1.72,
       lineWidth: 1.4, darkThreshold: 4, minTicks: 1,

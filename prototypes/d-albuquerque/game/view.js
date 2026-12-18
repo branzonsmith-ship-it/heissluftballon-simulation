@@ -204,7 +204,7 @@
     if(L.target){
       const tx=X(L.target.x), r=Math.max(15,k*L.target.r);
       const h=Math.min(r*.28,9);
-      for(const d of [-1,1])stroke(c,T.cue.targetColor,Math.max(3,h*.61),tx+d*r,y-h,tx-d*r,y+h);
+      for(const d of [-1,1])stroke(c,T.instruments.targetColor,Math.max(3,h*.61),tx+d*r,y-h,tx-d*r,y+h);
     }
     const left=X(L.field.x0), right=X(L.field.x1);
     if(!L.target || g.marker?.landed || g.result){
@@ -358,6 +358,7 @@
       drawLine(c,g.track,W,H,{...style,color:R.stroke});
     }
     if(!quiet) {
+      HB.abq.survey.currents(c,g,W,H,V);
       HB.abq.survey.draw(c,g,W,H,V);
       ghost(c,g,W,H);
     }

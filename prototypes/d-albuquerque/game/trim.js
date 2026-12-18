@@ -3,16 +3,18 @@
 (function (HB) {
   'use strict';
   const T = HB.abq.tune.trim;
-  function create({upper=T.upper,approachAt=T.windChange}={}) { return { upper, approachAt, target: T.lower, lastTime: null, pulseUntil: 0, sign: 0 }; }
-
-  function choose(trim, direction, time) {
-    if (direction > 0) {
-      trim.target = trim.target < 0 ? T.lower : trim.target < trim.upper ? trim.upper : Math.min(T.limit, trim.target + T.extra);
-    } else {
-      trim.target = trim.target > trim.approachAt ? T.approach : T.land;
-    }
-    trim.sign = direction;
-    trim.pulseUntil = time + T.pulse;
+  function create() {return {target:T.lower,lastTime:null,pulseUntil:0,sign:0};}
+  function set(trim,height,time,pulse=true) {
+    const next=height<=T.groundSnap?T.land:Math.min(T.limit,height);
+    if(next===trim.target)return;
+    trim.sign=Math.sign(next-trim.target);
+    trim.target=next;
+    trim.pulseUntil=pulse?time+T.pulse:0;
+  }
+  function choose(trim,direction,time) {
+    const stops=[T.land,T.approach,T.lower,...T.steps];
+    const next=direction>0?stops.find(h=>h>trim.target):stops.findLast(h=>h<trim.target);
+    if(next!=null)set(trim,next,time);
   }
 
   function control(trim, altitude, vy, now, scale) {
@@ -27,5 +29,5 @@
       vent: ahead > want + T.margin || (trim.target <= 0 && altitude < T.final),
     };
   }
-  HB.abq.trim = { create, choose, control };
+  HB.abq.trim = { create, choose, set, control };
 })(globalThis.HB = globalThis.HB || {});

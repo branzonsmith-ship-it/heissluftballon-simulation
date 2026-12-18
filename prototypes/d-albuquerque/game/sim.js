@@ -154,8 +154,12 @@
   function impact(g) {
     const b = g.st.balloon, dt = g.L.marker.predictionStep;
     const m = { x: b.x, alt: b.altitude, vx: b.vx, vy: b.vy };
-    for (let t = g.simT; m.alt > 0; t += dt) advanceMarker(m, g, t, dt);
-    return { x: m.x, hit: Math.abs(m.x - g.L.target.x) <= g.L.target.r };
+    const track=[{...m}];
+    for (let t = g.simT; m.alt > 0; t += dt) {
+      advanceMarker(m,g,t,dt);
+      track.push({x:m.x,alt:Math.max(0,m.alt)});
+    }
+    return { track, x: m.x, hit: Math.abs(m.x - g.L.target.x) <= g.L.target.r };
   }
   function falling(g, dt) {
     const L = g.L;

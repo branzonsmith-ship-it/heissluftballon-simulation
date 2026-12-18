@@ -30,7 +30,7 @@
       advance(run,1/K.hz);
       g.events.length=0;
     }
-    if(id==='weight')R.choose(run.trim,-1,g.phaseT);
+    if(id==='weight')R.set(run.trim,T.trim.land,g.phaseT);
     return run;
   }
   function create(id,level) {
@@ -42,7 +42,7 @@
     if(p.finished || p.acted)return;
     const g=p.g;
     if(p.id==='heat')S.launch(g);
-    if(p.id==='wind')R.choose(p.run.trim,1,g.phaseT);
+    if(p.id==='wind')R.set(p.run.trim,T.trim.upper,g.phaseT);
     if(p.id==='weight' && !S.dropSandbag(g))return;
     p.acted=true;
   }

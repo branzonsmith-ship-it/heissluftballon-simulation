@@ -14,7 +14,7 @@
     const dir=Math.abs(u)>T.wind.calm ? Math.sign(u) : 0;
     const change=dir && tape.direction && dir!==tape.direction;
     if(dir)tape.direction=dir;
-    const off=!tape.cut && !g.ctl.burner && b.vy>T.cue.coast;
+    const off=!tape.cut && !g.ctl.burner && b.vy>T.instruments.coast;
     const event=g.events.find(e=>['launch','marker','turn','sandbag','touchdown'].includes(e.type));
     const label=event?.type || (change?'wind':off?'coast':null);
     if(off)tape.cut=true;
