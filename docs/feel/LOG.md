@@ -348,3 +348,17 @@ Einzelne schmale Wolkenbänke ersetzen die mehrfach verzogene Fotowolke. Die Son
 Das Auge oben rechts und H blenden Messpfeile, Sonde, Windsäcke, Instrumente, Entwurf und Spuren zusammen aus. Die Messung läuft weiter. Auch bei der Wiedergabe bleibt nur die Szene mit einem blassen Rückschalter. Im Normalbild steht an der Höhe der örtliche Wind. Benachbarte Messschichten mit gleicher Richtung teilen sich einen Pfeil. I gibt die einzelnen Messungen frei, P die Vergleichsspur. Playwright schaltet per Tastatur und Touch und prüft, ob bei freier Sicht noch gestrichelte Pfade oder Windanzeigen gezeichnet werden.
 
 [Vorher](39-vorher.webp) · [Nachher](39-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50398839831)
+
+## 40 · Was hebt der Ballon?
+
+G öffnet vor dem Start die Halle. Bei zwei Personen und drei Säcken muss die Hülle 545 kg tragen. Jeder ausgeladene Sack verringert die Masse um 15 kg. Bei 545 kg beträgt die Temperatur der Innenluft zum Schweben im Startmodell 59,6 °C, bei 515 kg sind es 56,3 °C. Beide Werte kommen aus dem gemeinsamen Modell. Im Flug zeigt die Waage den verbleibenden Ballast in Kilogramm. Ein zweiter Test verwendet eine andere Korbmasse, eine Person und Säcke zu 11 kg.
+
+[Vorher](40-vorher.webp) · [Nachher](40-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50399411224)
+
+## 41 · Nachkontrolle an der Küste und im Tufftal
+
+Beim Anflug auf das Küstenfeld zog sich eine helle Stelle am Rand des mittleren Kaps zu einem Streifen auseinander. Die drei vorhandenen Ausschnitte derselben Midjourney-Aufnahme überschneiden sich jetzt früher. Außerhalb des Fotos läuft seine Farbfläche weiter. Die Risse im Fels klingen an der Schnittkante aus. Vor der unteren Kante der Tuffwand liegt ein schmaler Hang mit eigener Tiefe.
+
+[Vorher](41-vorher.webp) · [Nachher](41-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50400371497)
+
+Für die Abschnitte 36 bis 38 stammen die Bildfolgen aus den lokalen Canvas-Kontrollfahrten, für 39 bis 41 aus Chromium. Die Browsertests liefen in allen Abschnitten. Die drei Testflüge endeten mit weichen Landungen im Feld. Der getrennte Kontrollflug nach festem Eingabeplan dauerte 71,1 Spielsekunden und setzte den Marker 4,9 m neben die Mitte des Kreuzes. Beim Öffnen der Einzeldatei rief das Spiel keine weiteren Netzressourcen ab. Die Prüfung mit Erstspielern steht noch aus.
