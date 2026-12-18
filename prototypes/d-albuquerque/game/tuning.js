@@ -68,7 +68,7 @@
     },
     forecast: { seconds: 2.8, points: 11, step: 0.125, refresh: 0.066, width: 1.35, minLength: 10, opacity: 0.78 },
     feel: {
-      tap: 0.08, bloom: 0.85, expand: 0.018, contract: 0.016, attack: 23, decay: 5.6, pulse: 13,
+      tap: 0.08, bloom: 0.85, attack: 23, decay: 5.6, pulse: 13,
       breath: 0.15, heatGlow: 0.24, bagPulse: 0.58, flame: 7.7, flicker: 31, flutter: 0.16, hot: 42, range: 40,
       plume: 22, ventFlow: 3.2, bagSize: 8, trimBrightness: 0.52,
     },
@@ -104,7 +104,7 @@
       },
     },
     // Tiefen im Parallaxemodul. 0 ist die Ebene der Gondel, negative Werte liegen davor.
-    plates: { fabric:'balloon', mesa:'S3-3', brush:'S5-1', mass:'S1-1' },
+    plates: { mesa:'S3-3', brush:'S5-1', mass:'S1-1' },
     light: {run:2.24, skew:.093, cast:.72, shadow:'#24213a', fadeHeight:187, warmth:1},
     localPlates: {dish:'game/art/dish.webp',cirrus:'game/art/cirrus.webp'},
     landscape: {
@@ -124,6 +124,14 @@
         {depth:.62,items:[[815,317,54],[998,432,66],[1114,298,55]]},
       ],
       groveSeed:4723, trunkSeed:78,
+    },
+    envelope3d: {
+      gores:20, segments:6, rows:36, pixels:256, extent:25, margin:.8, seam:.023, stitch:.24, course:6,
+      mouth:3.85, middle:15.5, neck:1.28, shoulder:9.1, control:5.7, cap:8.55,
+      gravityArm:14, damping:.85, azimuth:.83, elevation:.69, angleStep:.005,
+      pressure:.008, flare:.93, lightStep:55, sky:.135, haze:.075, inner:.56,
+      colors:[[236,62,20],[255,128,24],[255,207,114],[25,52,64],[161,38,24]],
+      panels:[0,0,1,1,0,3,3,4,0,1,2,2,0,0,3,3,4,0,1,0],
     },
     art: {
       size: 1.25, minHeight: 82, maxHeight: 146, compact: 620,

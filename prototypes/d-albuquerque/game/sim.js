@@ -31,6 +31,7 @@
       preparedTemp: st.balloon.innerTemp, capacity: L.sandbags, sandbags: L.sandbags, marker: null, key: false, tookOff: false, groundT: 0,
       pibals: [], known: {}, track: [], drops: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
       plane: { x: L.world.x1 + 600, alt: L.plane.alt, dir: -1, wait: D.aircraftWait },
+      swing: {angle:0,velocity:0},
       result: null, tension: 0, trackT: 0,
     };
   }
@@ -167,6 +168,14 @@
     // Physik bleibt unverändert: sie bekommt den Wind am Ballonort als eine einzige Schicht
     st.params.windLayers[0].speed = windAt(g, b.x, b.altitude);
     PH.balloon.step(st, dt, 0);
+    // Gedämpftes Pendel der Aufhängung im beschleunigten Bezugssystem.
+    // Es liest die Kräfte nur. Flugbahn und Fangpunkt bleiben die des gemeinsamen Moduls.
+    const C=PH.constants, d=st.derived, pend=g.swing, rig=T.envelope3d;
+    const inertia=d.mass+d.innerAirMass+C.ADDED_MASS*d.displacedAirMass;
+    const ax=d.forces.netX/inertia;
+    const restoring=(ax*Math.cos(pend.angle)-C.G*Math.sin(pend.angle))/rig.gravityArm;
+    pend.velocity+=dt*(restoring-rig.damping*pend.velocity);
+    pend.angle+=dt*pend.velocity;
     for (const e of st.events) {
       if (e.type === 'liftoff') { g.tookOff = true; g.events.push({ type: 'liftoff' }); }
       if (e.type === 'touchdown' && g.tookOff) {

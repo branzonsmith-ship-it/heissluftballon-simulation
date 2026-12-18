@@ -125,59 +125,48 @@
     c.restore();
   }
 
-  let light;
-  function balloon(c,x,y,s,g) {
-    const age=g.phaseT, r=g.result;
+  function balloon(c,x,y,s,g,W,H) {
+    const age=g.phaseT,r=g.result;
     const bad=r && (['strom','river','flugzeug'].includes(r.reason) || (r.reason==='landed' && !r.soft && !r.home));
-    const fall=bad ? E.flop*ease(age/Q.ring) : 0;
-    const bounce=reduced ? 0 : intensity*Math.exp(-bumpAge*E.settle)*Math.sin(Math.min(bumpAge,1)*E.spring);
-    const breath=fire*F.expand*(1+F.breath*Math.sin(age*F.pulse))-exhaust*F.contract;
-    c.save(); c.translate(x,y); c.scale(s,s);
-    c.rotate(fall + bounce*E.squash*0.2);
-    c.scale(1+breath+fall*0.22,1+breath*0.62-E.squash*bounce-fall);
-    // Der originale Midjourney-Freisteller ist an der Unterkante des Korbs registriert.
-    // Ein eigenes, maskiertes Bild für den Brenner hält das Licht innerhalb der Seide.
-    const fabric=HB.abq.images.fabric;
+    const fall=bad?E.flop*ease(age/Q.ring):0;
+    const bounce=reduced?0:intensity*Math.exp(-bumpAge*E.settle)*Math.sin(Math.min(bumpAge,1)*E.spring);
     const heat=Math.max(0,Math.min(1,(g.st.balloon.innerTemp-g.st.derived.outsideTemp-F.hot)/F.range));
-    const flare=Math.min(1,heat*F.heatGlow+fire*F.bloom);
-    if(fabric.width) {
-      if(!light) {
-        light=document.createElement('canvas');
-        light.width=fabric.width; light.height=fabric.height;
-        const lc=light.getContext('2d'), w=light.width, h=light.height;
-        lc.drawImage(fabric,0,0);
-        lc.globalCompositeOperation='source-in';
-        const grad=lc.createRadialGradient(w*.5,h*.89,0,w*.5,h*.78,w*.63);
-        grad.addColorStop(0,'#ffffbc'); grad.addColorStop(.38,'#ff9122');
-        grad.addColorStop(1,'#ff300000');
-        lc.fillStyle=grad; lc.fillRect(0,0,w,h);
-      }
-      const w=24*fabric.width/fabric.height;
-      c.save(); c.imageSmoothingQuality='high';
-      c.drawImage(fabric,-w/2,-24,w,24);
-      c.globalCompositeOperation='screen'; c.globalAlpha=flare;
-      c.drawImage(light,-w/2,-24,w,24);
-      c.restore();
-    } else {
-      ellipse(c,0,-13,9,11,'#cc3c1b');
-      stroke(c,ink,.3,0,-4,0,-1);
-      c.fillStyle=ink;c.fillRect(-1,-1.5,2,1.5);
+    const glow=Math.min(1,heat*F.heatGlow+fire*F.bloom*(1+F.breath*Math.sin(age*F.pulse)));
+    const D=T.envelope3d, h=T.world.envelope;
+    const angle=(reduced?0:g.swing?.angle||0)+fall+bounce*E.squash*.2;
+    const pitch=(scene.horizon-y+s*D.middle)*D.elevation/H;
+    const yaw=(x/W-.5)*D.azimuth;
+    const shell=HB.abq.envelope.render(g.L.volume,yaw,pitch,glow,scene.light);
+    c.save();c.translate(x,y);c.scale(s,s);
+    c.rotate(angle);c.scale(1+fall*.22,1-E.squash*bounce-fall);
+    // Aufhängung und Korb laufen vom physikalischen Kontaktpunkt nach oben.
+    for(const d of [-1,1]) {
+      stroke(c,ink,.114,d*.99,-1,d*1.41,-4.5);
+      stroke(c,ink,.086,d*.83,-1.2,d*3.35,-7.3);
     }
+    if(fire>.02) {
+      const flame=fire*F.flame*(1+F.flutter*Math.cos(age*F.flicker));
+      ellipse(c,0,-2.14-flame*.5,.57,flame*.5,'#ff912a');
+      ellipse(c,0,-2.14-flame/3,.27,flame/3,'#ffffcd');
+    }
+    c.imageSmoothingQuality='high';
+    c.drawImage(shell,-D.extent*.5,-h-D.margin,D.extent,D.extent);
+    stroke(c,'#301d1a',.26,-1,-2.12,1,-2.12);
+    stroke(c,'#281e27',.37,-.43,-2.24,.44,-2.24);
+    c.save();c.rotate(-angle);
+    c.fillStyle='#522b21';c.fillRect(-1.04,-1.12,2.08,1.12);
+    c.fillStyle='#d38b3c';c.fillRect(-1.04,-1.12,.71,1.12);
+    stroke(c,ink,.22,-1.16,-1.18,1.16,-1.18);
+    for(let i=0;i<g.sandbags;i++)ellipse(c,-.7+i*.71,-.64,.225,.4,'#ffcc7b');
+    if(g.key)key(c,0,1.25,.25);
+    c.restore();
     if(exhaust>.025){
       for(let i=-1;i<=1;i++) {
         const f=(age*F.ventFlow+(i+1)/3)%1;
         c.globalAlpha=exhaust*(1-f);
-        stroke(c,A.rim,.28, i,-24.3,1.8*i,-25-f*F.plume/s);
+        stroke(c,A.rim,.28,i,-h-.3,1.8*i,-h-1-f*F.plume/s);
       }
-      c.globalAlpha=1;
     }
-    if(fire>.02){
-      const flame=fire*F.flame*(1+F.flutter*Math.cos(age*F.flicker));
-      ellipse(c,0,-2.1-flame/2,.67,flame/2,'#ffaf29');
-      ellipse(c,0,-2.1-flame/3,.35,flame/3,'#ffffda');
-    }
-    for(let i=0;i<g.sandbags;i++)ellipse(c,-.85+i*.84,-.63,.24,.43,'#e1a15e');
-    if(g.key)key(c,0,1.25,.25);
     c.restore();
   }
 
@@ -395,7 +384,7 @@
     }
     objects(c,g,W,H);
     const b=g.st.balloon;
-    balloon(c,sx(b.x,1,W),sy(b.altitude,1,H),V.playerScale(g,W,H),g);
+    balloon(c,sx(b.x,1,W),sy(b.altitude,1,H),V.playerScale(g,W,H),g,W,H);
     drawFx(c,W,H);scene.drawFront();
     cam=base;
   };
