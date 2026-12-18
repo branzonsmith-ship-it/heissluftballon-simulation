@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prototyp A – Hangar &amp; Bruchlandung</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #20262e; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #222; }
+    canvas#game { display: block; width: 100vw; height: 100vh; touch-action: none; }
+    .screen { position: fixed; inset: 0; display: none; }
+    .screen.on { display: flex; }
+
+    /* Hangar */
+    #hangar { background: #2b323c; color: #f3f3f3; gap: 14px; padding: 14px; overflow: auto; }
+    #hangar h1 { font-size: 22px; margin: 0 0 4px; }
+    #hangar .col { background: #353e4a; border-radius: 12px; padding: 14px; }
+    #levels { width: 220px; flex: none; display: flex; flex-direction: column; gap: 8px; }
+    .lvl { background: #414b59; border: 2px solid transparent; border-radius: 10px; padding: 8px 10px; cursor: pointer; text-align: left; color: inherit; font: inherit; }
+    .lvl.sel { border-color: #f2d14b; background: #4b5666; }
+    .lvl b { display: block; font-size: 15px; }
+    .lvl small { color: #c5ccd6; }
+    .stars { color: #f2d14b; letter-spacing: 2px; font-size: 14px; }
+    .stars .off { color: #66707e; }
+    #loadout { width: 380px; flex: none; display: flex; flex-direction: column; gap: 12px; }
+    .row label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #c5ccd6; margin-bottom: 5px; }
+    .seg { display: flex; gap: 6px; flex-wrap: wrap; }
+    .seg button, .step button, .tog { background: #414b59; color: #fff; border: 2px solid transparent; border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 14px; cursor: pointer; }
+    .seg button.sel, .tog.sel { border-color: #f2d14b; background: #56606f; }
+    .seg button small, .tog small { display: block; font-size: 11px; color: #c5ccd6; }
+    .step { display: flex; align-items: center; gap: 10px; }
+    .step span { min-width: 120px; font-size: 15px; font-weight: 700; }
+    #brief { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 420px; }
+    #brief p { margin: 0; color: #dde3ea; }
+    #chart { width: 100%; flex: 1; min-height: 260px; background: #fff; border-radius: 10px; }
+    #verdict { font-size: 18px; font-weight: 800; }
+    #go { background: #f2d14b; color: #222; font-size: 20px; font-weight: 800; border: 0; border-radius: 12px; padding: 14px; cursor: pointer; }
+    #go:disabled { background: #777; color: #bbb; cursor: not-allowed; }
+    .keys { font-size: 12px; color: #aab3bf; }
+
+    /* Ergebnis */
+    #result { align-items: center; justify-content: center; pointer-events: none; }
+    #result .card { pointer-events: auto; background: rgba(255,255,255,0.97); border-radius: 16px; padding: 22px 28px; min-width: 340px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+    #result h2 { margin: 0 0 6px; font-size: 28px; }
+    #result .quip { font-size: 17px; color: #555; margin-bottom: 10px; font-style: italic; }
+    #result .bigstars { font-size: 36px; color: #f2b90f; letter-spacing: 6px; }
+    #result .bigstars .off { color: #ddd; }
+    #result ul { list-style: none; padding: 0; margin: 8px 0 14px; color: #444; font-size: 14px; text-align: left; }
+    #result button { font: inherit; font-weight: 700; font-size: 15px; border: 0; border-radius: 10px; padding: 10px 16px; margin: 0 4px; cursor: pointer; background: #e9ecf1; }
+    #result button.main { background: #f2d14b; }
+
+    /* Touch-Knöpfe */
+    #pad { position: fixed; left: 12px; bottom: 12px; display: none; gap: 10px; }
+    #pad.on { display: flex; }
+    #pad button { width: 92px; height: 64px; border-radius: 14px; border: 0; font: inherit; font-weight: 800; font-size: 14px; background: rgba(255,255,255,0.85); user-select: none; -webkit-user-select: none; touch-action: none; }
+    #pad button.hot { background: #ffb020; }
+    #pad button.cool { background: #7db6ea; }
+    #banner { position: fixed; top: 12px; left: 12px; color: #222; background: rgba(255,255,255,0.85); padding: 6px 12px; border-radius: 10px; font-weight: 700; display: none; }
+    #banner.on { display: block; }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hangar" class="screen on">
+    <div id="levels" class="col"><h1>Hangar</h1></div>
+    <div id="loadout" class="col"></div>
+    <div id="brief" class="col">
+      <h1 id="lvlTitle"></h1>
+      <p id="lvlHint"></p>
+      <canvas id="chart"></canvas>
+      <div id="verdict"></div>
+      <button id="go">Losfahren ⏎</button>
+      <div class="keys">Im Flug: <b>Leertaste/↑</b> Brenner · <b>↓/V</b> Ventil · <b>S</b> Sandsack abwerfen · <b>R</b> nochmal · <b>H</b> Hangar</div>
+    </div>
+  </div>
+
+  <div id="result" class="screen"><div class="card"></div></div>
+  <div id="banner"></div>
+  <div id="pad"><button id="bBurn" class="hot">FLAMME</button><button id="bVent" class="cool">VENTIL</button><button id="bSand">SAND</button></div>
+
+  <!-- gemeinsame Physik des Hauptspiels (unverändert) -->
+  <script src="../../src/state.js"></script>
+  <script src="../../src/physics/constants.js"></script>
+  <script src="../../src/physics/atmosphere.js"></script>
+  <script src="../../src/physics/balloon.js"></script>
+  <!-- Prototyp A -->
+  <script src="levels.js"></script>
+  <script src="sim.js"></script>
+  <script src="ragdoll.js"></script>
+  <script src="render.js"></script>
+  <script src="cockpit.js"></script>
+  <script src="sound.js"></script>
+  <script src="hangar.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
