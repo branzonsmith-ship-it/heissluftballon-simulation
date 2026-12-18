@@ -29,3 +29,9 @@ Alle Filme in diesem Log sind stumme Playwright-Aufnahmen mit identischen Eingab
 Der zweite Brennerstoß beginnt nach 1,6 s und endet bei 2,24 s. Dann fallen ein Sack und kurz darauf öffnet das Ventil. Die Flamme zündet mit einem kurzen tiefen Ton, zwei gefilterten Rauschanteilen, Licht und einer sich spannenden Hülle. Beim Ablassen steigen helle Streifen aus der Krone auf. Das Geräusch und der Rückstoß des abgeworfenen Sacks kommen sofort.
 
 Der gepunktete Pfeil ist die Korbposition in 3,25 s, wenn man jetzt loslässt. Eine Kopie des Zustands durchläuft dieselbe Ballonphysik samt Wind und restlichem Startstoß bis zum Aufsetzen. Ein Regressionstest prüft Vorhersage, unveränderten Originalzustand und das sofort reduzierte Gewicht bei stetiger Geschwindigkeit.
+
+## 3 · Wind und Fahrt auseinanderhalten
+
+[Vorher und nachher](03.mp4) · [Änderung](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/commit/f1a4bdb328b1d6dd5b1bcb31c0be0e31978bedf9) · [Playwright](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50336775231)
+
+P, dann ein bewusst zu langer Brennerstoß. Die helle Lasche zeigt den Wind am Korb, die farbigen Sprossen bewahren die Messungen der Sonde. Im Bild markieren gefiederte Striche die Strömung. Die gelbe Waagrechte am Korb wird in der ruhigen Schicht zum Strich. Der senkrechte Pfeil zeigt Steigen und Sinken, die Punktspur die tatsächliche Weiterfahrt. Beide können beim Schichtwechsel sichtbar vom Wind abweichen. Ein Intervall steigt oder fällt beim Wechsel. Das Ziel bleibt neben der Leiter sichtbar.
