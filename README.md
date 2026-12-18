@@ -15,3 +15,5 @@ Bedienung: gedrückt halten (Maus, Finger oder Leertaste) = Flamme · V = Ventil
 - Mitmachen: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Physikalisches Modell: [docs/physik.md](docs/physik.md)
 - Bildvorlagen und Lizenzen: [docs/bildquellen.md](docs/bildquellen.md)
+- Aufträge für weitere KI-Sitzungen: [docs/handoffs/](docs/handoffs/README.md)
+- Screenshots aller Tafeln: `node tools/screenshots.js` (braucht Playwright)

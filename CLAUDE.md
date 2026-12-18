@@ -60,6 +60,8 @@ src/main.js             verdrahtet alles, Spielschleife (feste Physik-Schrittwei
 styles/theme.css        Design-Tokens (Papier, Tinte, Lavierungen, Schrift) – auch für den Canvas
 styles/plate.css        Layout der Tafel
 assets/fonts/           IM Fell English (OFL), offline eingebunden
+tools/screenshots.js    Screenshots aller Tafeln (Playwright) für Vergleiche und Reviews
+docs/handoffs/          eigenständige Aufträge für weitere KI-Sitzungen
 ```
 
 ## Zustandsvertrag (`src/state.js`)
