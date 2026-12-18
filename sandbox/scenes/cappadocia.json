@@ -1,0 +1,258 @@
+{
+ "id": "cappadocia",
+ "title": "Kappadokien",
+ "profile": "cappadocia",
+ "palette": {
+  "tuff": "#ecc9b4",
+  "orange": "#f2893a",
+  "rose": "#c58a78",
+  "plum": "#6b4a5c",
+  "cream": "#f7ead6",
+  "herb": "#8a9668"
+ },
+ "windColors": {
+  "plus": "#f2893a",
+  "minus": "#6b4a5c"
+ },
+ "view": {
+  "anchorY": 0.74,
+  "zoom": 1.4
+ },
+ "start": {
+  "x": -700,
+  "h": 190
+ },
+ "chimneys": [
+  -1200,
+  350,
+  1450
+ ],
+ "flags": [
+  -900,
+  -350,
+  0,
+  300,
+  800
+ ],
+ "groundFromProfile": {
+  "color": "#c78a6c",
+  "texture": "assets/photos/capp-cones-1935.jpg",
+  "textureRect": [
+   0,
+   0.3,
+   1,
+   0.7
+  ],
+  "wash": 0.85
+ },
+ "times": [
+  {
+   "t": 5,
+   "sky": [
+    "#514a86",
+    "#f2893a"
+   ],
+   "haze": "#e2b8a8",
+   "hazeStrength": 0.49,
+   "ambient": "#3a2748",
+   "ambientStrength": 0.42
+  },
+  {
+   "t": 6.5,
+   "sky": [
+    "#8fb7d6",
+    "#fbd3a0"
+   ],
+   "haze": "#f0d6c4",
+   "hazeStrength": 0.53,
+   "ambient": "#5a3a50",
+   "ambientStrength": 0.14
+  },
+  {
+   "t": 13,
+   "sky": [
+    "#58b2d8",
+    "#f3ece0"
+   ],
+   "haze": "#e8e2dc",
+   "hazeStrength": 0.5,
+   "ambient": "#000000",
+   "ambientStrength": 0
+  },
+  {
+   "t": 19,
+   "sky": [
+    "#6a4c8c",
+    "#f4a06a"
+   ],
+   "haze": "#d3a6a8",
+   "hazeStrength": 0.46,
+   "ambient": "#3c2450",
+   "ambientStrength": 0.4
+  }
+ ],
+ "layers": [
+  {
+   "id": "sun",
+   "depth": 0.97,
+   "x": 420,
+   "y": 300,
+   "shape": {
+    "kind": "ellipse",
+    "rx": 70,
+    "ry": 70
+   },
+   "color": "#ffd9a0",
+   "haze": false,
+   "ambient": false,
+   "shadow": false
+  },
+  {
+   "id": "plateau",
+   "depth": 0.9,
+   "x": 0,
+   "y": -40,
+   "repeat": 3200,
+   "sway": 0.3,
+   "color": "#8a5f7a",
+   "shape": {
+    "kind": "ridge",
+    "style": "mesa",
+    "width": 3200,
+    "height": 330,
+    "base": 240,
+    "features": 4,
+    "roughness": 0.5,
+    "seed": 61
+   }
+  },
+  {
+   "id": "cones-far",
+   "depth": 0.68,
+   "x": 200,
+   "y": -40,
+   "repeat": 2600,
+   "sway": 0.4,
+   "color": "#c98a78",
+   "shape": {
+    "kind": "ridge",
+    "style": "cones",
+    "width": 2600,
+    "height": 300,
+    "base": 240,
+    "features": 9,
+    "seed": 67,
+    "step": 6
+   },
+   "texture": "assets/photos/capp-cones-1935.jpg",
+   "textureRect": [
+    0,
+    0.2,
+    1,
+    0.8
+   ],
+   "wash": 0.9
+  },
+  {
+   "id": "cones-mid",
+   "depth": 0.4,
+   "x": -300,
+   "y": -40,
+   "repeat": 2100,
+   "sway": 0.6,
+   "color": "#e6b79c",
+   "shape": {
+    "kind": "ridge",
+    "style": "cones",
+    "width": 2100,
+    "height": 250,
+    "base": 220,
+    "features": 6,
+    "seed": 71,
+    "step": 5
+   }
+  },
+  {
+   "id": "orchard",
+   "depth": 0.2,
+   "x": 0,
+   "y": -30,
+   "repeat": 1300,
+   "sway": 1,
+   "color": "#7f8f58",
+   "shape": {
+    "kind": "ridge",
+    "style": "rolling",
+    "width": 1300,
+    "height": 40,
+    "base": 160,
+    "features": 22,
+    "roughness": 1,
+    "seed": 73,
+    "step": 9
+   }
+  },
+  {
+   "id": "poplars",
+   "depth": -0.22,
+   "x": 0,
+   "y": -80,
+   "repeat": 900,
+   "sway": 2,
+   "color": "#4a5836",
+   "shapes": [
+    {
+     "kind": "polygon",
+     "points": [
+      [
+       -14,
+       0
+      ],
+      [
+       -10,
+       120
+      ],
+      [
+       0,
+       170
+      ],
+      [
+       10,
+       120
+      ],
+      [
+       14,
+       0
+      ]
+     ]
+    },
+    {
+     "kind": "polygon",
+     "points": [
+      [
+       46,
+       0
+      ],
+      [
+       50,
+       90
+      ],
+      [
+       58,
+       130
+      ],
+      [
+       66,
+       90
+      ],
+      [
+       70,
+       0
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "worldHalfWidth": 1900
+}

@@ -1,0 +1,22 @@
+{
+  "id": "albuquerque",
+  "name": "Albuquerque – die Box",
+  "note": "Handgebaut. Morgens fließt kalte Luft im Rio-Grande-Tal nach Süden, darüber weht es nach Norden. Gegen Mittag löst Thermik die Box auf. Im Bild: links = Süden, rechts = Norden.",
+  "lat": 35.196, "lon": -106.597,
+  "axisDeg": 0,
+  "seed": 1783,
+  "t0": 7,
+  "blend": 30,
+  "layers": [
+    { "id": "drainage", "label": "Talwind nach Süden", "from": -100, "to": 110, "dir": 0, "speed": 4.5, "gust": 0.3,
+      "keys": [ { "t": 5, "speed": 4.8, "gust": 0.25 }, { "t": 8, "speed": 4.5, "gust": 0.3 }, { "t": 10.5, "speed": 1.5, "gust": 0.9 }, { "t": 13, "speed": -2.0, "gust": 1.6 }, { "t": 18, "speed": -1.0, "gust": 1.0 }, { "t": 22, "speed": 3.5, "gust": 0.3 } ] },
+    { "id": "calm", "label": "Zwischenschicht, fast still", "from": 110, "to": 165, "dir": 180, "speed": 0.4, "gust": 0.2,
+      "keys": [ { "t": 7, "speed": 0.4, "gust": 0.2 }, { "t": 13, "speed": 2.5, "gust": 1.4 }, { "t": 21, "speed": 0.6, "gust": 0.3 } ] },
+    { "id": "upper", "label": "Höhenwind nach Norden", "from": 165, "to": null, "dir": 180, "speed": 5.5, "gust": 0.5,
+      "keys": [ { "t": 6, "speed": 5.5, "gust": 0.5 }, { "t": 13, "speed": 7.0, "dir": 225, "gust": 1.8 }, { "t": 20, "speed": 5.0, "dir": 190, "gust": 0.7 } ] }
+  ],
+  "vertical": [
+    { "id": "mesa-thermal", "x": 520, "radius": 150, "top": 700, "inflow": 0.5, "keys": [ { "t": 9, "w": 0 }, { "t": 13, "w": 3.2 }, { "t": 16, "w": 2.6 }, { "t": 19, "w": 0 } ] },
+    { "id": "river-sink", "x": -930, "radius": 140, "top": 300, "keys": [ { "t": 6, "w": -0.5 }, { "t": 13, "w": -1.4 }, { "t": 20, "w": -0.4 } ] }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+ "note": "Bildplatten aus Midjourney (18.12.2026, Basic-Plan). Quelle in source/, freigestellt nach plates/ mit tools/cutout.py. crop/clear in Pixeln der Quelle: [x0, y0, x1, y1]. Zweite Lieferung (S1–S5): je vier Kacheln aus Midjourney V9 mit --tile x, links/rechts nahtlos.",
+ "plates": [
+  {
+   "src": "source/balloon.png",
+   "out": "balloon.png",
+   "key": "white",
+   "crop": [
+    0,
+    0,
+    896,
+    1160
+   ],
+   "minArea": 30,
+   "hitTolerance": 0.012,
+   "hueVariants": {
+    "-b": 95,
+    "-c": 40,
+    "-d": 140
+   }
+  },
+  {
+   "src": "source/S1-1.png",
+   "out": "S1-1.png",
+   "key": "skyline",
+   "autoBase": true,
+   "fullWidth": true,
+   "minArea": 400
+  },
+  {
+   "src": "source/S1-2.png",
+   "out": "S1-2.png",
+   "key": "skyline",
+   "autoBase": true,
+   "fullWidth": true,
+   "minArea": 400
+  },
+  {
+   "src": "source/S1-3.png",
+   "out": "S1-3.png",
+   "key": "skyline",
+   "autoBase": true,
+   "fullWidth": true,
+   "minArea": 400
+  },
+  {
+   "src": "source/S1-4.png",
+   "out": "S1-4.png",
+   "key": "skyline",
+   "autoBase": true,
+   "fullWidth": true,
+   "minArea": 400
+  },
+  {
+   "src": "source/S3-1.png",
+   "out": "S3-1.png",
+   "key": "skyline",
+   "autoBase": true,
+   "fullWidth": true,
+   "minArea": 400
+  },
+  {
+   "src": "source/S3-2.png",
+   "out": "S3-2.png",
+   "key": "skyline",
+   "autoBase": true,
+   "fullWidth": true,
+   "minArea": 400
+  },
+  {
+   "src": "source/S3-3.png",
+   "out": "S3-3.png",
+   "key": "skyline",
+   "autoBase": true,
+   "fullWidth": true,
+   "minArea": 400
+  },
+  {
+   "src": "source/S3-4.png",
+   "out": "S3-4.png",
+   "key": "skyline",
+   "autoBase": true,
+   "fullWidth": true,
+   "minArea": 400
+  },
+  {
+   "src": "source/S2-1.png",
+   "out": "S2-1.png",
+   "key": "skyline",
+   "autoBase": true,
+   "fullWidth": true,
+   "minArea": 400
+  },
+  {
+   "src": "source/S2-2.png",
+   "out": "S2-2.png",
+   "key": "skyline",
+   "autoBase": true,
+   "fullWidth": true,
+   "minArea": 400
+  },
+  {
+   "src": "source/S2-3.png",
+   "out": "S2-3.png",
+   "key": "skyline",
+   "autoBase": true,
+   "fullWidth": true,
+   "minArea": 400
+  },
+  {
+   "src": "source/S4-1.png",
+   "out": "S4-1.png",
+   "key": "skyholes",
+   "autoBase": true,
+   "fullWidth": false,
+   "minArea": 150,
+   "tol": 24,
+   "hitParts": 1,
+   "roll": -1281
+  },
+  {
+   "src": "source/S4-4.png",
+   "out": "S4-4.png",
+   "key": "skyholes",
+   "autoBase": true,
+   "fullWidth": true,
+   "minArea": 150,
+   "tol": 24,
+   "hitParts": 1
+  },
+  {
+   "src": "source/S5-1.png",
+   "out": "S5-1.png",
+   "key": "skyholes",
+   "autoBase": true,
+   "fullWidth": true,
+   "minArea": 80,
+   "tol": 24
+  }
+ ],
+ "unused": {
+  "note": "Himmel am Horizont grau-oliv statt blau: der Freisteller trennt ihn nicht sauber. Quellen liegen in source/.",
+  "files": [
+   "S2-4.png",
+   "S4-2.png",
+   "S4-3.png",
+   "S5-2.png",
+   "S5-3.png",
+   "S5-4.png"
+  ]
+ }
+}

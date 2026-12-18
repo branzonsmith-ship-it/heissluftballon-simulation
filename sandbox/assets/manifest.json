@@ -1,0 +1,22 @@
+{
+  "note": "Fotos für die Kulissen. Nur gemeinfreie oder ausdrücklich freigegebene Archivbilder. `use` sagt, welche Ebene das Bild als Textur bekommt. `verified: true` = Bildadresse und Rechtevermerk wurden am 18.12.2026 im Katalog nachgelesen; die Bilder selbst hat noch niemand angesehen – Ausschnitte (textureRect in den Szenen) sind geschätzt und müssen im Sandkasten nachgestellt werden.",
+  "allowedLicenses": ["public domain", "pd", "cc0", "no known restrictions"],
+  "photos": [
+    { "file": "abq-sandia.jpg", "loc": "https://www.loc.gov/item/2020743352/", "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/66200/66237v.jpg", "verified": true,
+      "title": "View of the Sandia Mountains and the New Mexico desert, near Bernalillo, above Albuquerque", "creator": "Carol M. Highsmith", "year": 2021, "rights": "No known restrictions on publication (Highsmith Archive)", "use": "albuquerque: sandia" },
+    { "file": "abq-clouds.jpg", "loc": "https://www.loc.gov/item/2020743159/", "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/66200/66274v.jpg", "verified": true,
+      "title": "Puffy cumulus clouds dip low over the Sandia Mountains", "creator": "Carol M. Highsmith", "year": 2021, "rights": "No known restrictions on publication (Highsmith Archive)", "use": "albuquerque: cloud-a" },
+    { "file": "abq-houses.jpg", "loc": "https://www.loc.gov/item/2020743359/", "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/66200/66244v.jpg", "verified": true,
+      "title": "Houses beneath the Sandia Mountains on the fringe between town and desert", "creator": "Carol M. Highsmith", "year": 2021, "rights": "No known restrictions on publication (Highsmith Archive)", "use": "albuquerque: town" },
+    { "file": "abq-plains-1943.jpg", "loc": "https://www.loc.gov/item/2017846728/", "url": "https://tile.loc.gov/storage-services/service/pnp/fsa/8d14000/8d14700/8d14790v.jpg", "verified": true,
+      "title": "Plains to the east of Albuquerque, New Mexico, under the Sandia Mountains", "creator": "Farm Security Administration / Office of War Information", "year": 1943, "rights": "No known restrictions", "use": "albuquerque: mesa (Schwarzweiß, wird eingefärbt)" },
+    { "file": "abq-fiesta.jpg", "loc": "https://www.loc.gov/item/2010630855/", "verified": true,
+      "title": "Annual balloon festival, Albuquerque, New Mexico", "creator": "Carol M. Highsmith", "year": 2006, "rights": "No known restrictions on publication (Highsmith Archive)", "use": "Vorlage für Ballon-Statisten (noch nicht eingebaut, muss freigestellt werden)" },
+    { "file": "coast-fog.jpg", "loc": "https://www.loc.gov/resource/highsm.22115/", "verified": false,
+      "title": "Fog rolls across the Golden Gate Bridge, San Francisco, California", "creator": "Carol M. Highsmith", "year": 2012, "rights": "No known restrictions on publication (Highsmith Archive)", "use": "coast: headland-mid" },
+    { "file": "coast-route1.jpg", "loc": "https://www.loc.gov/item/2013632228/", "verified": false,
+      "title": "Scenic views along Route 1 near the Pacific Ocean in Northern California", "creator": "Carol M. Highsmith", "rights": "zu prüfen (Highsmith Archive, vermutlich ohne Einschränkung)", "use": "coast: ground" },
+    { "file": "capp-cones-1935.jpg", "loc": "https://www.loc.gov/resource/ppmsca.17410/?sp=4", "verified": false,
+      "title": "Trip to Cappadocia, 1935, vol. II – Cones opposite Tchaouch In", "creator": "John D. Whiting / American Colony Photo Department", "year": 1935, "rights": "zu prüfen (Matson-/Whiting-Sammlung, in der Regel ohne bekannte Einschränkung)", "use": "cappadocia: cones-far, ground (Schwarzweiß, wird eingefärbt)" }
+  ]
+}

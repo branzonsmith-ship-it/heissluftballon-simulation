@@ -1,0 +1,24 @@
+{
+  "id": "coast",
+  "name": "Kalifornische Küste – Seewind und Nebel",
+  "note": "Handgebaut. Morgens liegt Nebel über dem Meer und es ist fast still, schwacher Landwind. Ab Mittag schiebt der Seewind kühle Luft ins Land, die Front wandert landeinwärts und hebt die Luft an; darüber fließt es zurück aufs Meer. Im Bild: links = Meer (Westen), rechts = Land (Osten).",
+  "lat": 36.27, "lon": -121.81,
+  "axisDeg": 90,
+  "seed": 1849,
+  "t0": 9,
+  "blend": 40,
+  "fog": { "depth": 0.35, "keys": [ { "t": 6, "base": 0, "top": 190, "density": 0.95 }, { "t": 10, "base": 40, "top": 230, "density": 0.85 }, { "t": 14, "base": 120, "top": 260, "density": 0.45 }, { "t": 19, "base": 30, "top": 210, "density": 0.9 } ], "x1": 300 },
+  "layers": [
+    { "id": "marine", "label": "Seewind", "from": -50, "to": 260, "dir": 270, "speed": 0.5, "gust": 0.2,
+      "extent": { "x1": 300, "fade": 500 },
+      "keys": [ { "t": 6, "speed": -1.2, "gust": 0.15, "x1": 4000 }, { "t": 10, "speed": 0.6, "gust": 0.2, "x1": 100 }, { "t": 13, "speed": 5.0, "gust": 0.8, "x1": 700 }, { "t": 16, "speed": 7.5, "gust": 1.2, "x1": 1500 }, { "t": 20, "speed": 2.0, "gust": 0.4, "x1": 1800 }, { "t": 24, "speed": -1.0, "gust": 0.15, "x1": 4000 } ] },
+    { "id": "inversion", "label": "Sperrschicht", "from": 260, "to": 380, "dir": 270, "speed": 0.5, "gust": 0.1 },
+    { "id": "return", "label": "Rückstrom aufs Meer", "from": 380, "to": null, "dir": 90, "speed": 1.5, "gust": 0.4,
+      "keys": [ { "t": 6, "speed": 1.0 }, { "t": 15, "speed": 4.5, "gust": 0.8 }, { "t": 22, "speed": 1.5 } ] }
+  ],
+  "vertical": [
+    { "id": "sea-breeze-front", "radius": 220, "top": 480, "inflow": 0.3, "keys": [ { "t": 10, "x": 100, "w": 0 }, { "t": 13, "x": 700, "w": 1.8 }, { "t": 16, "x": 1500, "w": 2.4 }, { "t": 20, "x": 1800, "w": 0 } ] },
+    { "id": "cliff-lift", "x": 60, "radius": 90, "top": 260, "keys": [ { "t": 10, "w": 0.2 }, { "t": 15, "w": 2.0 }, { "t": 20, "w": 0.3 }, { "t": 2, "w": 0 } ] }
+  ],
+  "terrain": [ [-2000, 0], [-60, 0], [40, 85], [600, 110], [1400, 240], [2400, 420] ]
+}

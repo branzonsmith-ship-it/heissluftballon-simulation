@@ -1,0 +1,273 @@
+{
+ "id": "coast",
+ "title": "Kalifornische Küste",
+ "profile": "coast",
+ "palette": {
+  "fog": "#d5dcdc",
+  "teal": "#1f8a8c",
+  "deep": "#125866",
+  "coral": "#ef6a55",
+  "sand": "#e6d3ae",
+  "cliff": "#55654a"
+ },
+ "windColors": {
+  "plus": "#ef6a55",
+  "minus": "#125866"
+ },
+ "view": {
+  "anchorY": 0.78,
+  "zoom": 1.4
+ },
+ "start": {
+  "x": 120,
+  "h": 310
+ },
+ "chimneys": [
+  420,
+  980
+ ],
+ "flags": [
+  130,
+  600,
+  1300
+ ],
+ "groundFromProfile": {
+  "color": "#7d8a4a",
+  "texture": "assets/photos/coast-route1.jpg",
+  "textureRect": [
+   0,
+   0.4,
+   1,
+   0.6
+  ],
+  "wash": 0.5
+ },
+ "fog": {
+  "depth": 0.3,
+  "color": "#e3e8e6",
+  "soft": 30,
+  "veil": 0.35,
+  "drift": 5,
+  "lump": 0.3
+ },
+ "times": [
+  {
+   "t": 6,
+   "sky": [
+    "#8fa3ad",
+    "#e9d9c6"
+   ],
+   "haze": "#d5dcdc",
+   "hazeStrength": 0.58,
+   "ambient": "#2c3a4a",
+   "ambientStrength": 0.3
+  },
+  {
+   "t": 10,
+   "sky": [
+    "#7fc0cf",
+    "#e6efe9"
+   ],
+   "haze": "#d9e4e4",
+   "hazeStrength": 0.56,
+   "ambient": "#000000",
+   "ambientStrength": 0.04
+  },
+  {
+   "t": 15,
+   "sky": [
+    "#49b3cf",
+    "#dff0ee"
+   ],
+   "haze": "#d3e6ea",
+   "hazeStrength": 0.5,
+   "ambient": "#000000",
+   "ambientStrength": 0
+  },
+  {
+   "t": 19.5,
+   "sky": [
+    "#51608f",
+    "#f29a7a"
+   ],
+   "haze": "#c9b0b6",
+   "hazeStrength": 0.49,
+   "ambient": "#2a2848",
+   "ambientStrength": 0.4
+  }
+ ],
+ "layers": [
+  {
+   "id": "sun",
+   "depth": 0.97,
+   "x": -420,
+   "y": 380,
+   "shape": {
+    "kind": "ellipse",
+    "rx": 58,
+    "ry": 58
+   },
+   "color": "#fff3d0",
+   "haze": false,
+   "ambient": false,
+   "shadow": false
+  },
+  {
+   "id": "ocean-far",
+   "depth": 0.93,
+   "x": 0,
+   "y": 0,
+   "color": "#177f8c",
+   "edge": 0,
+   "shadow": false,
+   "shape": {
+    "kind": "rect",
+    "w": 5000,
+    "h": 400,
+    "y": -400
+   },
+   "haze": false
+  },
+  {
+   "id": "headland-far",
+   "depth": 0.8,
+   "x": 1500,
+   "y": -20,
+   "sway": 0.3,
+   "color": "#5e7460",
+   "shape": {
+    "kind": "ridge",
+    "style": "cliff",
+    "width": 2600,
+    "height": 300,
+    "base": 200,
+    "features": 4,
+    "seed": 7,
+    "tile": false
+   }
+  },
+  {
+   "id": "headland-mid",
+   "depth": 0.55,
+   "x": 1700,
+   "y": -20,
+   "sway": 0.4,
+   "color": "#4d5f40",
+   "shape": {
+    "kind": "ridge",
+    "style": "cliff",
+    "width": 2400,
+    "height": 230,
+    "base": 200,
+    "features": 5,
+    "seed": 19,
+    "tile": false
+   },
+   "texture": "assets/photos/coast-fog.jpg",
+   "textureRect": [
+    0,
+    0.3,
+    1,
+    0.7
+   ],
+   "wash": 0.6
+  },
+  {
+   "id": "ocean",
+   "depth": 0.0,
+   "x": -2000,
+   "y": 0,
+   "color": "#1f8a8c",
+   "edge": 2,
+   "shadow": false,
+   "shape": {
+    "kind": "rect",
+    "w": 4000,
+    "h": 500,
+    "y": -502
+   }
+  },
+  {
+   "id": "lighthouse",
+   "depth": 0.0,
+   "x": 130,
+   "y": 0,
+   "onTerrain": true,
+   "sway": 0.3,
+   "color": "#f4efe4",
+   "shapes": [
+    {
+     "kind": "polygon",
+     "points": [
+      [
+       -7,
+       0
+      ],
+      [
+       -5,
+       34
+      ],
+      [
+       5,
+       34
+      ],
+      [
+       7,
+       0
+      ]
+     ]
+    },
+    {
+     "kind": "rect",
+     "w": 14,
+     "h": 7,
+     "y": 34,
+     "color": "#ef6a55"
+    },
+    {
+     "kind": "polygon",
+     "points": [
+      [
+       -8,
+       41
+      ],
+      [
+       0,
+       49
+      ],
+      [
+       8,
+       41
+      ]
+     ],
+     "color": "#ef6a55"
+    }
+   ]
+  },
+  {
+   "id": "cypress",
+   "depth": -0.2,
+   "x": 700,
+   "y": 20,
+   "sway": 2,
+   "color": "#2f4a3c",
+   "shapes": [
+    {
+     "kind": "cloud",
+     "w": 220,
+     "h": 80,
+     "lumps": 5,
+     "seed": 12,
+     "y": 60
+    },
+    {
+     "kind": "rect",
+     "w": 12,
+     "h": 60,
+     "color": "#4a3a30"
+    }
+   ]
+  }
+ ],
+ "worldHalfWidth": 1900
+}
