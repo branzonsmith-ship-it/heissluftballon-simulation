@@ -209,6 +209,21 @@
         ctx.stroke();
       }
       E.label(ctx, 'Hochspannung', toX((o.x1 + o.x2) / 2), toY(o.h + 6), { italic: true, size: 12 });
+    } else if (o.type === 'tower') {
+      const l = toX(o.x - o.w / 2), r = toX(o.x + o.w / 2), top = toY(o.h), gy = toY(0);
+      ctx.fillRect(l, top, r - l, gy - top); ctx.strokeRect(l, top, r - l, gy - top);
+      for (let y = top + 8; y < gy - 8; y += 12) for (let wx = l + 5; wx < r - 7; wx += 10) ctx.strokeRect(wx, y, 5, 6);
+    } else if (o.type === 'crane') {
+      const X = toX(o.x), top = toY(o.h), gy = toY(0), jib = toY(o.h + 2.5);
+      ctx.lineWidth = 1;
+      ctx.strokeRect(X - 4, top, 8, gy - top);
+      for (let y = top; y < gy - 8; y += 8) { ctx.beginPath(); ctx.moveTo(X - 4, y); ctx.lineTo(X + 4, y + 8); ctx.stroke(); }
+      ctx.strokeRect(toX(o.x - o.back), jib, toX(o.x + o.reach) - toX(o.x - o.back), top - jib);
+      ctx.beginPath(); ctx.moveTo(X, toY(o.h + 4)); ctx.lineTo(toX(o.x - o.back), jib); ctx.moveTo(X, toY(o.h + 4)); ctx.lineTo(toX(o.x + o.reach), jib); ctx.stroke();
+      ctx.fillStyle = ink(); ctx.fillRect(toX(o.x - o.back), jib, 10, top - jib + 6);
+      const hx = toX(o.x + o.reach * 0.75), hy = toY(o.h - o.hook);
+      ctx.beginPath(); ctx.moveTo(hx, top); ctx.lineTo(hx, hy); ctx.stroke();
+      ctx.beginPath(); ctx.arc(hx, hy + 4, 4, -Math.PI / 2, Math.PI); ctx.stroke();
     } else if (o.type === 'viaduct') {
       const deckTop = toY(o.deck + o.thickness), deckBot = toY(o.deck);
       const l = toX(o.x1 - o.pierW / 2), r = toX(o.x2 + o.pierW / 2);
@@ -216,6 +231,8 @@
       ctx.save(); ctx.beginPath(); ctx.rect(l, deckTop, r - l, deckBot - deckTop); ctx.clip();
       for (let x2 = l; x2 < r; x2 += 10) { ctx.beginPath(); ctx.moveTo(x2, deckTop); ctx.lineTo(x2, deckBot); ctx.stroke(); }
       ctx.restore();
+      // Pfeiler neben der Flugbahn: blass, man fliegt davor vorbei
+      if (o.piersBehind) ctx.globalAlpha = 0.35;
       for (const px of o.piers) {
         const pl = toX(px - o.pierW / 2), pr = toX(px + o.pierW / 2);
         ctx.fillRect(pl, deckBot, pr - pl, toY(-6) - deckBot); ctx.strokeRect(pl, deckBot, pr - pl, toY(-6) - deckBot);
@@ -223,6 +240,7 @@
         E.hatch(ctx, { x: pl, y: deckBot, w: pr - pl, h: toY(-6) - deckBot }, 0, 4, 0.5, ink());
         ctx.restore();
       }
+      ctx.globalAlpha = 1;
       // Bögen zwischen den Pfeilern
       for (let k = 0; k < o.piers.length - 1; k++) {
         const a = toX(o.piers[k] + o.pierW / 2), c = toX(o.piers[k + 1] - o.pierW / 2);
