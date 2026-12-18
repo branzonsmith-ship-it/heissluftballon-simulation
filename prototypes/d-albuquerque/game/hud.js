@@ -23,6 +23,19 @@
     const length = Math.sign(u)*w*(.44+.56*Math.min(1,Math.abs(u)/T.wind.fullArrow));
     arrow(c,x-length/2,y,length,0,Math.min(w*.22,5));
   }
+  // Im Flug genügt ein Pfeil pro zusammenhängender Strömung. Die
+  // Messansicht löst dieselben Beobachtungen wieder in 25-m-Schritte auf.
+  function bands(known,details) {
+    const rows=[];
+    for(const [i,value] of Object.entries(known)) {
+      const dir=Math.abs(value)<T.wind.calm?0:Math.sign(value);
+      const prev=rows.at(-1), n=Number(i);
+      if(!details && prev && prev.dir===dir && prev.to===n) {
+        prev.sum+=value;prev.to++;
+      } else rows.push({dir,from:n,to:n+1,sum:value});
+    }
+    return rows;
+  }
   // Skala und Probe liegen im selben Höhenmaßstab wie der Korb. Es gibt
   // keinen Zeiger für eine vermeintlich richtige Schicht.
   function ladder(c,g,W,H,V,trim,details) {
@@ -30,20 +43,29 @@
     const x=small?16:Math.max(28,W*.032);
     const y=V.toScreen(0,0,W,H)[1], k=V.cam().ppm;
     const step=k*S.BAND, pos=y-b.altitude*k, top=small?94:68;
-    const levels=Math.max(1,Object.keys(g.known).length,Math.ceil(b.altitude/S.BAND));
+    const levels=Math.max(1,...Object.keys(g.known).map(i=>Number(i)+1),Math.ceil(b.altitude/S.BAND));
     const lower=Math.min(H-T.camera.shortFloor,y);
     c.save();c.shadowColor='#081025ed';c.shadowBlur=3;
     c.lineWidth=1;c.strokeStyle=c.fillStyle=white;
-    c.globalAlpha=.52;line(c,x,Math.max(top,y-levels*step),x,lower);
-    for(let i=0;i<levels;i++) {
-      const row=y-i*step, mid=row-step*.5;
-      if(row<top || mid>lower)continue;
-      if(row<=lower){ c.globalAlpha=.64;line(c,x,row,x+(i%4?4:9),row); }
-      if(mid<top || g.known[i]==null || Math.abs(mid-pos)<Math.min(15,step*.6))continue;
-      c.globalAlpha=.84;wind(c,x+22,mid,g.known[i],C.windWidth);
+    const upper=Math.max(top,y-levels*step);
+    if(upper<lower){c.globalAlpha=.41;line(c,x,upper,x,lower);}
+    for(let i=0;i<=levels;i++) {
+      const row=y-i*step;
+      if(row<top || row>lower || (!details && i%4))continue;
+      c.globalAlpha=.6;line(c,x,row,x+(i%4?4:8),row);
+    }
+    for(const {from,to,sum} of bands(g.known,details)) {
+      const bottom=Math.min(lower,y-from*step), high=Math.max(top,y-to*step);
+      if(high>=bottom)continue;
+      const mid=(bottom+high)*.5;
+      if(!details && high>top){
+        c.globalAlpha=.72;line(c,x-2,high,x+9,high);
+      }
+      if(Math.abs(mid-pos)<C.separation || (!details && pos<=bottom && pos>=high))continue;
+      c.globalAlpha=.91;wind(c,x+22,mid,sum/(to-from),C.windWidth);
     }
     c.globalAlpha=1;
-    if(trim) {
+    if(trim && (details || g.phase!=='scout')) {
       const target=clamp(y-Math.max(0,trim.target)*k,top,lower);
       c.fillStyle=amber;
       c.beginPath();c.moveTo(x-1,target);c.lineTo(x-9,target-4);c.lineTo(x-9,target+4);c.fill();
@@ -73,20 +95,16 @@
         if(turn)rows.push('Gegenwind ab Schicht '+turn.above.from+'–'+turn.above.to+' m');
       }
       const start = y - levels*step - rows.length * 17;
-      const atRight = start < 64;
+      const atRight = start < top;
       if (atRight) c.textAlign = 'right';
-      rows.forEach((v,i)=>c.fillText(v,atRight?W-x:x,(atRight?66:start)+i*(small?15:17)));
+      rows.forEach((v,i)=>c.fillText(v,atRight?W-x:x,(atRight?top:start)+i*(small?15:17)));
     }
     c.restore();
   }
   function motion(c,g,W,H,V) {
     const b=g.st.balloon, [x,y]=V.toScreen(b.x,b.altitude,W,H);
-    const scale=V.playerScale(g,W,H), u=S.windAt(g,b.x,b.altitude);
-    // Zwei unabhängige Messungen. Der Korb kann bei der Umkehr noch gegen den örtlichen Wind treiben.
-    const onSalt=y-scale*9>V.horizon()+C.darkThreshold;
-    c.save(); c.strokeStyle=onSalt?ink:white; c.lineWidth=C.lineWidth;
-    c.shadowColor=onSalt?white:'#071228'; c.shadowBlur=3;
-    wind(c,x+(Math.sign(u)||1)*(scale*8+C.windOffset),y-scale*9,u,C.windWidth*C.arrowScale);
+    const scale=V.playerScale(g,W,H);
+    c.save();c.lineWidth=C.lineWidth;c.shadowBlur=3;
     c.strokeStyle=white; c.shadowColor='#071228';
     if(Math.abs(b.vy)>C.verticalDeadband) {
       const len=C.liftScale*(.6+Math.min(1,Math.abs(b.vy)/C.verticalMax));
@@ -103,10 +121,12 @@
     const [bx,by]=V.toScreen(b.x,b.altitude,W,H);
     const small=W<T.art.compact, reach=small?C.compactLeader:C.leader;
     const low=H-Math.max(76,H*.14);
-    const px=clamp(x,C.cueMargin,W-C.cueMargin), py=Math.min(y-reach,low);
+    const inset=x<C.cueMargin?C.cueMargin+C.clearance:C.cueMargin;
+    const px=clamp(x,inset,W-C.cueMargin), py=Math.min(y-reach,low);
     const onScreen=x===px && y<=low+reach;
     if(drop && !onScreen && y<=low+reach && x>=-L.target.r*V.cam().ppm*.6 && x<=W+L.target.r*V.cam().ppm*.6)return;
     if(onScreen && Math.abs(px-bx)<V.playerScale(g,W,H)*9+14 && by>=py-7)return;
+    if(onScreen && drop)return;
     const label=drop?'Marker':'Landefeld';
     c.save(); c.textAlign='center'; c.font='500 '+(small?12:14)+'px'+font;
     const light=(onScreen?py-8:Math.min(H*.68,py))<V.horizon();
@@ -127,14 +147,8 @@
         for(const sign of [-1,1])line(c,middle-C.targetWidth,Y-sign*C.targetHeight,middle+C.targetWidth,Y+sign*C.targetHeight);
       } else c.fillText(label,middle,Y-1);
     } else {
-      const top=py-8;
-      if(Math.abs(x-bx)>54 || by<top-12)c.fillText(label,clamp(x,46,W-46),top);
-      if(drop) {
-        const t=(g.phaseT/C.dropCycle)%1;
-        const yy=py+(reach-16)*t*t;
-        c.globalAlpha=1-t**4;
-        arrow(c,x,yy,0,10,3.8);
-      } else line(c,x,py,x,y-11);
+      if(Math.abs(x-bx)>54 || by<py-20)c.fillText(label,clamp(x,46,W-46),py-8);
+      line(c,x,py,x,y-11);
     }
     c.restore();
   }

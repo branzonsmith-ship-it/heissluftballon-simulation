@@ -43,7 +43,7 @@ fs.mkdirSync(out, { recursive: true });
     const snap = async name => {
       const buf = await page.screenshot({path: out + '/' + name + '.jpg', quality: 73});
       console.log(name, await page.locator('body').innerText());
-      if (process.env.PRINT_FRAMES && /^(opening|scouting|drift|spark|aim|mark|ridge|return|home|flare|last|replay|coast-aim|cappadocia-high|mobile|chart.*|weather.*|plan.*|study.*|flight-sun|quiet|load|lens.*)$/.test(name)) {
+      if (process.env.PRINT_FRAMES && /^(opening|scouting|drift|spark|aim|mark|ridge|return|home|flare|last|replay|coast-aim|cappadocia-high|mobile|chart.*|weather.*|plan.*|study.*|flight-sun|quiet|load|lens.*|eye.*)$/.test(name)) {
         for (const data of buf.toString('base64').match(/.{1,4096}/g)) console.log('frame-' + name + ' ' + data);
       }
     };
@@ -56,6 +56,29 @@ fs.mkdirSync(out, { recursive: true });
     await advance(2300);
     if(!await page.evaluate(()=>flight.pibals.length===1 && flight.latest))throw Error('Keine automatische Sonde');
     await snap('scouting');
+    // Nur die Anzeige wechselt. Die Sonde misst weiter und die Steuerung bleibt aktiv.
+    await page.evaluate(()=>{
+      const ctx=document.getElementById('cv').getContext('2d'),old=ctx.setLineDash.bind(ctx);
+      ctx.setLineDash=pattern=>{
+        if(document.body.classList.contains('quiet') && pattern.length)throw Error('Spur trotz freier Sicht');
+        return old(pattern);
+      };
+      for(const [object,key] of [[HB.abq.survey,'draw'],[HB.abq.survey,'currents'],[HB.abq.hud,'draw']]){
+        const draw=object[key];
+        object[key]=(...args)=>{
+          if(document.body.classList.contains('quiet'))throw Error('Windanzeige bei freier Sicht');
+          return draw(...args);
+        };
+      }
+    });
+    const eye=async closed=>{
+      await page.locator('#eye').evaluate(e=>e.click());
+      await advance(40);
+      if(!await page.evaluate(q=>document.body.classList.contains('quiet')===q &&
+          document.getElementById('eye').getAttribute('aria-pressed')===String(q) &&
+          getComputedStyle(document.getElementById('eye')).visibility==='visible',closed))throw Error('Auge');
+    };
+    await eye(true);await snap('eye-scout');await eye(false);
     await page.waitForFunction(()=>Object.keys(HB.abq.tune.localPlates).every(k=>HB.abq.images[k]?.ready),null,{polling:50});
     // Die gerasterten Fußpunkte messen. Auch die echte Parallaxe und DPR durchlaufen.
     await page.evaluate(()=>{
@@ -288,6 +311,7 @@ fs.mkdirSync(out, { recursive: true });
     await advance(3650);
     if (!await page.locator('#playback').isVisible()) throw Error('Wiederholung fehlt');
     await snap('replay');
+    await eye(true);await snap('eye-replay');await eye(false);
     await k.press('Space');
     await advance(120);
     const paused = await page.locator('#caption').textContent();
@@ -366,6 +390,12 @@ fs.mkdirSync(out, { recursive: true });
     await page.waitForFunction(() => innerWidth === document.querySelector('canvas').width, null, { polling: 50 });
     await advance(2000);
     await snap('mobile');
+    await k.press('p');
+    await tap('eye');await advance(160);
+    if(await page.locator('#b-pibal').isVisible())throw Error('Sonde noch eingeblendet');
+    await snap('eye-mobile');
+    await tap('eye');await advance(80);
+    if(!await page.locator('#b-pibal').isVisible())throw Error('Rückkehr zur Sonde per Touch');
     await tap('b-chart');await advance(4400);await snap('chart-mobile');
     await page.touchscreen.tap(160,431);await advance(100);await tap('map-use');
     await advance(2900);

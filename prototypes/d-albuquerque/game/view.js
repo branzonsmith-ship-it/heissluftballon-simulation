@@ -179,7 +179,7 @@
     c.restore();
   }
 
-  function field(c,g,W,H){
+  function field(c,g,W,H,quiet){
     const L=g.L, k=cam.ppm, y=sy(0,1,H), X=x=>sx(x,1,W);
     const b=g.st.balloon;
     const sun=scene.light;
@@ -214,6 +214,7 @@
     for(const x of [left,right]){
       const span=Math.min(A.maxFlag,Math.max(A.minFlag,A.flag*k)),height=span*A.poleHeight/A.flag;
       stroke(c,ink,1,x,y,x,y-height);
+      if(quiet)continue;
       const flap=Math.sin(g.phaseT*A.flagRate)*1.3;
       for(let i=0;i<4;i++)stroke(c,i%2 ? A.rim : A.red,span*(.27-i*.025),x+dir*i*span/4,y-height+flap*i/4,x+dir*(i+1)*span/4,y-height+flap*(i+1)/4);
     }
@@ -258,14 +259,14 @@
     c.restore();
   }
 
-  function objects(c,g,W,H){
+  function objects(c,g,W,H,quiet){
     if(g.plane.wait<=0) {
       const p=g.plane;
       c.save();c.translate(sx(p.x,1,W),sy(p.alt,1,H));c.scale(p.dir*cam.ppm,cam.ppm);
       stroke(c,'#635458',2,-7,-3,-5,0,7,0);
       stroke(c,ink,.7,-6,.8,6,.8);stroke(c,ink,1.6,-3,-2,2,0,-3,3);c.restore();
     }
-    if(!g.replay && g.phase!=='done') for(const p of g.pibals){
+    if(!quiet && !g.replay && g.phase!=='done') for(const p of g.pibals){
       // Beim Start läuft die Messung weiter. Die Spur verschwindet nach der höchsten Messschicht.
       const above = p.alt - S.BANDS*S.BAND;
       const fade = 1 - ease(above/(T.start.probeSpeed*g.L.timeScale*T.start.trailFade));
@@ -339,7 +340,7 @@
     const flight=Math.min(A.maxHeight,W*A.flightWidth,Math.max(normal*VIS*24,Math.min(H*A.flightHeight,A.minHeight*1.45)));
     return Math.max(A.heroEnd,flight*ppm/normal)/24;
   };
-  V.draw = function(c,g,W,H,dt,quiet=false,landscapeOnly=false){
+  V.draw = function(c,g,W,H,dt,quiet=false,landscapeOnly=false,details=false){
     const base=cam;
     if(shake>0){
       const a=K.shake*shake/cam.ppm;
@@ -350,21 +351,21 @@
     scene.setTime(g.simT/g.L.timeScale);
     scene.update(dt); scene.draw(W,H);
     if(landscapeOnly){scene.drawFront();cam=base;return;}
-    field(c,g,W,H);
+    field(c,g,W,H,quiet);
     if(!g.L.lesson && !g.L.free)wagon(c,g,W,H);
     if(!quiet && g.plan)HB.abq.chart.drawOnRoute(c,g,W,H,V);
-    if(g.replay || g.phase==='done'){
+    if(!quiet && (g.replay || g.phase==='done')){
       const R=T.replay;
       const style=g.replay ? {width:R.path} : {width:R.path*.87,dash:[4,3]};
       drawLine(c,g.track,W,H,{...style,width:style.width+1.25,color:R.shadow,alpha:R.alpha});
       drawLine(c,g.track,W,H,{...style,color:R.stroke});
     }
     if(!quiet) {
-      HB.abq.survey.currents(c,g,W,H,V);
+      if(details && !g.scan)HB.abq.survey.currents(c,g,W,H,V);
       HB.abq.survey.draw(c,g,W,H,V);
-      ghost(c,g,W,H);
+      if(details || g.lookAhead || g.requested==null)ghost(c,g,W,H);
     }
-    objects(c,g,W,H);
+    objects(c,g,W,H,quiet);
     const b=g.st.balloon;
     balloon(c,sx(b.x,1,W),sy(b.altitude,1,H),V.playerScale(g,W,H),g,W,H);
     drawFx(c,W,H);scene.drawFront();

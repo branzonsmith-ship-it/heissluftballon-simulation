@@ -33,7 +33,14 @@
     #caption,.report {position:fixed; left:var(--edge); top:calc(var(--top) + 13px); max-width:55vw;
       text-shadow:0 1px 6px #05111db0; pointer-events:none}
     #caption {letter-spacing:.01em}
-    body.quiet > :not(canvas,script) {visibility:hidden}
+    #eye {padding-inline:10px}
+    #eye svg {width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.55;
+      stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;filter:drop-shadow(0 1px 3px #07142288)}
+    #eye[aria-pressed=false] .closed, #eye[aria-pressed=true] .open {display:none}
+    body.quiet > :not(canvas,script), body.quiet .corner > :not(#eye) {visibility:hidden}
+    body.quiet #eye {visibility:visible;opacity:.34}
+    body.quiet #eye:is(:focus-visible,:hover) {opacity:.85}
+    body.quiet #cv {cursor:default}
     #result {position:fixed; inset:0; pointer-events:none}
     #result button {pointer-events:auto}
     #b-forward {color:#ffd27c}
@@ -51,7 +58,7 @@
       #caption {max-width:53vw; font-size:13px}
       .report .facts {font-size:12px}
     }
-    @media(max-width:760px) {
+    @media(max-width:825px) {
       .corner {top:2px}
       .corner kbd {display:none}
       #caption, .report {top:48px}
@@ -77,6 +84,7 @@
       .corner button {min-width:36px;padding:0 6px}
       #caption {max-width:78vw}
     }
+    @media(max-width:365px) { .corner button,#eye {min-width:34px;padding-inline:5px} }
     #flights select,#flights label {display:block; position:relative; font:inherit; color:inherit;
         border:0; border-bottom:1px solid #ffffff50; height:45px; line-height:45px; padding:0;
         width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; background:transparent; cursor:pointer}
@@ -101,7 +109,7 @@
   </style>
 </head>
 <body>
-  <canvas id="cv" tabindex="-1" title="Klicken oder ziehen, um eine Höhe zu wählen." aria-label="Wirf den Marker aufs X und lande wieder beim Wagen."></canvas>
+  <canvas id="cv" tabindex="-1" aria-description="Klicken oder ziehen, um eine Höhe zu wählen." aria-label="Wirf den Marker aufs X und lande wieder beim Wagen."></canvas>
   <div id="scout" class="tools">
     <button id="b-pibal"><kbd>P</kbd>Windsonde</button>
     <button id="b-chart" title="Mit den Messungen der Sonde eine Route entwerfen"><kbd>K</kbd>Windkarte</button>
@@ -181,6 +189,12 @@
     <button id="info" aria-pressed="false" title="Sondendrift am Boden, Temperatur, Wind und Steigrate während der Fahrt"><kbd>I</kbd>Messwerte</button>
     <button id="assist" title="Die Höhenhilfe hält die gewählte Höhe mit Brenner und Ventil. T für Handsteuerung."><kbd>T</kbd><span id="mode">Höhenhilfe</span></button>
     <button id="reset" title="Neu starten (R)" aria-label="Neu starten, R" hidden><kbd>R</kbd>↺</button>
+    <button id="eye" aria-label="Freie Sicht" aria-keyshortcuts="h" aria-pressed="false" title="Instrumente ausblenden (H)">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <g class="open"><path d="M1.5 12Q12 -2 22.5 12Q12 26 1.5 12Z"/><circle cx="12" cy="12" r="3.1"/></g>
+        <path class="closed" d="M2 9Q12 21 22 9M6 12.7L4 16M12 15v3.5M18 12.7l2 3.3"/>
+      </svg>
+    </button>
   </div>
   <div id="caption" role="status"></div>
   <div id="result" role="region" aria-label="Flugauswertung" aria-live="polite" hidden></div>

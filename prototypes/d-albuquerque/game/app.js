@@ -8,8 +8,11 @@
   let scene, focused = true, archive, player = null, quiet = false;
   function setQuiet(on) {
     quiet = on;
+    $('eye').setAttribute('aria-pressed',String(on));
+    $('eye').title=(on?'Instrumente einblenden':'Instrumente ausblenden')+' (H)';
     document.body.classList.toggle('quiet', quiet);
   }
+  $('eye').onclick=()=>{setQuiet(!quiet);cv.focus();};
   let ignition = 0, assist = T.trim.enabled, trim, aim, aimTime;
   let details = false, pulse = 0, message = '', messageTime = 0;
   function toggleInfo() {
@@ -345,7 +348,6 @@
       case 'pibal':
         if(!ap) {
           AU.blip('pibal');
-          if(g.phase==='scout' && g.previous && !g.scan)survey.pulse(g);
         }
         if(g.pibals.length>=T.start.probes)$('b-pibal').innerHTML='<kbd>P</kbd>Wind lesen';
         break;
@@ -502,7 +504,7 @@
     $('caption').textContent = 'Wiederholung    ·    ' + Replay.note(player, p);
     V.respond(p, step);
     V.updateCamera({...g, phaseT: T.camera.reveal + T.camera.pullback}, W, H, dt);
-    V.draw(ctx, p, W, H, step);
+    V.draw(ctx, p, W, H, step, quiet);
     if (!quiet) HB.abq.hud.draw(ctx, p, W, H, V);
     const hear = !player.paused && focused && !p.trimming;
     AU.loops(hear && p.ctl.burner, hear && p.ctl.vent, 0);
@@ -563,7 +565,7 @@
     }
     V.respond(g, dt);
     V.updateCamera(g, W, H, dt);
-    V.draw(ctx, g, W, H, dt, quiet);
+    V.draw(ctx, g, W, H, dt, quiet, false, details);
     if (!quiet) HB.abq.hud.draw(ctx, g, W, H, V, aim, trim, details);
     requestAnimationFrame(loop);
   }

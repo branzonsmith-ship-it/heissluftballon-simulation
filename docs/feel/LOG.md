@@ -336,3 +336,9 @@ Der erste Vergleich zeigt den Höhengewinn und die Schlussfahrt. Jeder Bildstrei
 Die freigestellten Midjourney-Motive der letzten Runde stehen einzeln. Am Rand läuft ihre Farbfläche aus. Die gespiegelten Berge, die Pappelreihe und die Sträucher entfallen. Die wenigen kahlen Bäume und ihre Schatten teilen sich eine Verzweigung und je einen festen Wurzelpunkt. Beide Flussufer treffen die Flugbahn an den Kollisionsgrenzen. Den Rest übernehmen eine dünne Uferkante und ein einziger Vordergrund. Alle drei Orte sind im Vergleich enthalten.
 
 [Vorher](37-vorher.webp) · [Nachher](37-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50397804224)
+
+## 38 · Freie Sonnenscheibe und ein entfernter Schwarm
+
+Einzelne schmale Wolkenbänke ersetzen die mehrfach verzogene Fotowolke. Die Sonne liegt darüber, der Grat verdeckt sie zu Beginn. Glanz auf dem Wasser und Licht auf dem Stoff folgen derselben Bewegung. Die Kraniche sind jetzt wenige dunkle Striche hinter dem Berg. Die Kalifornien-Ansicht bleibt wolkenlos. Eine erste Pixelprobe lag mit der Kamera unter der Erde. Die korrigierte Browserprüfung misst die Scheibe in drei Formaten aus der tatsächlichen Startperspektive und dreht das Display mitten im Flug.
+
+[Vorher](38-vorher.webp) · [Nachher](38-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50398491391)

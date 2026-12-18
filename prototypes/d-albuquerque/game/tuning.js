@@ -190,7 +190,7 @@
     },
     instruments: {
       ruler: 0.43, base: 0.59, span: 300, windWidth: 18, liftScale: 14, verticalDeadband: 0.045,
-      verticalMax: 3, dropCycle: 2.2, leader: 32, compactLeader: 20, cueMargin: 28, windOffset: 23, arrowScale: 1.72,
+      verticalMax: 3, separation: 15, clearance: 35, leader: 32, compactLeader: 20, cueMargin: 28,
       lineWidth: 1.4, darkThreshold: 4, minTicks: 1,
       targetColor:'#dd3015', targetWidth:12, targetHeight:4, targetStroke:2.8, aimRadius: 9, firstClimb: 4.8, coast: 0.32,
     },
