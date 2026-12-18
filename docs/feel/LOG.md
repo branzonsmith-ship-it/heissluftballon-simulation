@@ -23,3 +23,9 @@ Der erste Pilot startet nach 0,45 s. Weitere Ballone per P. Der blinkende Abwurf
 Die Nadel über der Hülle folgt der echten Steigrate. Der waagerechte Pfeil folgt der Luft am Korb, auch ohne Erkundung. Die schwarze Sprosse trägt dasselbe Zeichen. Bei der Wende kann der Korb noch nach links laufen, obwohl dort schon Wind nach rechts weht. Die Kamera dämpft mit der verstrichenen Zeit, blickt voraus und zoomt beim Steigen heraus. Der Zielpfeil berücksichtigt jetzt auch die Höhe. Gezeigt sind Start, Ballast und Ventil.
 
 [Vorher](02-vorher.webp) · [Nachher](02-nachher.webp) · [Chromium-Lauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50346055613)
+
+## 3 · Schub spüren, Trägheit sehen
+
+Vier Momente aus demselben Flug. Brenner, Loslassen, Sack und Ventil. Die gepunktete Linie zeigt den Korbboden nach 2,8 s freier Fahrt bei geschlossenen Ventilen, mit dem echten Windfeld. Ein Abwurf färbt sie kurz gelb. Der Modellzustand wird ausschließlich für die Prognose kopiert. Das geänderte Korbgewicht steht sofort fest, es gibt keinen Geschwindigkeitssprung. Der Gasstoß setzt mit einem Knacken ein, das Ventil zischt. Ton ist in den WebP-Aufnahmen nicht enthalten.
+
+[Vorher](03-vorher.webp) · [Nachher](03-nachher.webp) · [Chromium-Lauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50346827056)
