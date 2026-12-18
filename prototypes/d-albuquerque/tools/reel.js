@@ -70,8 +70,8 @@ async function shoot(browser) {
     execFileSync(process.env.FFMPEG||'ffmpeg',[
       '-hide_banner','-loglevel','error','-y','-f','image2pipe','-framerate',String(fps),
       '-vcodec','mjpeg','-i','-','-f','s16le','-ar',String(hz),'-ac','1','-i',wav,
-      '-vf','scale=768:432','-c:v','libx264','-preset','slow','-crf','26','-maxrate','390k',
-      '-bufsize','540k','-pix_fmt','yuv420p','-c:a','aac','-b:a','64k','-movflags','+faststart',movie,
+      '-vf','scale=768:432','-c:v','libx264','-preset','slow','-crf','28','-maxrate','275k',
+      '-bufsize','300k','-pix_fmt','yuv420p','-c:a','aac','-b:a','48k','-movflags','+faststart',movie,
     ],{input:Buffer.concat(frames)});
   } finally {fs.unlinkSync(wav);}
   console.log('Film',frames.length,'Bilder',frames.length/fps,'s',fs.statSync(movie).size,'Bytes');

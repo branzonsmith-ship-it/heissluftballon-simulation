@@ -53,4 +53,5 @@ Bei HTTP lädt [game/modules.mjs](game/modules.mjs) das Windprofil aus `wind/` m
 
 - In der Repo-Wurzel `python3 -m http.server` starten und `/prototypes/d-albuquerque/` öffnen.
 - `node prototypes/d-albuquerque/tools/site.js` packt die Serverfassung in `dist/site/`.
-- `node prototypes/d-albuquerque/test/realwind.test.mjs` prüft fünf Flüge mit dem Windprofil von Albuquerque.
+- `node prototypes/d-albuquerque/test/realwind.test.mjs` prüft fünf Flüge mit dem Windprofil von Albuquerque bei 25 bis 120 Hz.
+- Für den siebten Vergleich die gepackte Serverfassung lokal ausliefern. In `prototypes/d-albuquerque/` etwa mit `python3 -m http.server 8000 --directory dist/site`. Dann `TAKE=7 BEFORE=95d4d9b node tools/flight.js` für den Start und `URL=http://127.0.0.1:8000/ node test/browser.test.js` für eine ganze Runde. Im langen Servertest zeichnet der Browser Stichproben, während die Bedienelemente jeden Schritt mitlaufen.
