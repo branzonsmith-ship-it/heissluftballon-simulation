@@ -99,7 +99,7 @@
     const low=H-Math.max(76,H*.14);
     const px=clamp(x,C.cueMargin,W-C.cueMargin), py=Math.min(y-reach,low);
     const onScreen=x===px && y<=low+reach;
-    if(drop && !onScreen && y<=low+reach && x>=0 && x<=W)return;
+    if(drop && !onScreen && y<=low+reach && x>=-L.target.r*V.cam().ppm*.6 && x<=W+L.target.r*V.cam().ppm*.6)return;
     if(onScreen && Math.abs(px-bx)<V.playerScale(g,W,H)*9+14 && by>=py-7)return;
     const label=drop?'Abwurf':'Landung';
     c.save(); c.textAlign='center'; c.font='500 '+(small?12:14)+'px'+font;

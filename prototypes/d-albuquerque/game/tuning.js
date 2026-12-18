@@ -10,6 +10,12 @@
         coast:{name:'Kalifornische Küste',hour:14,scene:{
           kind:'coast',lighting:{run:1.04,skew:.073,cast:.51,warmth:.58},horizon:.565,layers:[],sky:['#263e80','#5788b8','#c1ccdf'],
           water:['#56729a','#438da7','#7ab7b2','#ebddb4'],sand:['#ecdfba','#fff1cb','#fff9da'],
+          capes:[
+            ['sur',.964,.144,.492,.308,.59],
+            ['mist',.93,.366,.397,.355,.78],
+            ['cape',.891,.576,.351,.378,.98],
+            ['promontory',.836,.841,.413,.629,1],
+          ],
           tide:{swell:2.9,width:4,tempo:.58,seed:405,glints:734,sparkle:1.9,glimmer:.6,x:.68,span:.36,ray:25},
           mist:{height:285,fade:840},
           headland:.81, surf:.49,shoreBend:.102, boat:.86, sail:61, shorePeriod:332, dunes:['#ead8ad','#d5a77e','#524231'],
@@ -17,9 +23,9 @@
         cappadocia:{name:'Kappadokien',hour:6,scene:{
           kind:'valley',backshore:.54,lighting:{side:-1,run:2.65,skew:.125,cast:.8,warmth:1.17},horizon:.617,sky:['#222648','#ac7080','#ffd695'],
           layers:[
-            {art:'mass', depth:.86,width:5110,height:821,x:490,opacity:.61,foot:'#a1604d'},
-            {art:'limestone', depth:.727,width:3320,height:390,x:-5,opacity:.79,mirror:true,foot:'#ab6c5a'},
-            {art:'hill',depth:.56,width:2450,height:154,x:670,opacity:.96,mirror:true,foot:'#c7815d'},
+            {art:'mass', depth:.86,width:5410,height:956,x:490,opacity:.59,foot:'#a1604d'},
+            {art:'tuff', depth:.714,width:2900,height:493,x:-130,opacity:.91,mirror:true,foot:'#512942'},
+            {art:'hill',depth:.56,width:2450,height:128,x:-262,opacity:.96,mirror:true,foot:'#c7815d'},
           ],
           sand:['#daa063','#fdd79c','#ffebb9'],dunes:['#e4ad55','#aa4530','#48202a'],
         }},
@@ -120,10 +126,10 @@
       },
     },
     // Tiefen im Parallaxemodul. 0 ist die Ebene der Gondel, negative Werte liegen davor.
-    plates: { mesa:'S3-3', brush:'S5-1', mass:'S1-1', limestone:'S3-4' },
+    plates: { mesa:'S3-3', brush:'S5-1', mass:'S1-1' },
     daylight: {
       climb:44, sunrise:16, edgeHeight:81, penumbra:32, length:1.04, indirect:.21,
-      start:-.012, incline:.226, radius:.018, east:.763, travel:.047, bloom:19, glare:.84, disc:'#fffbd8',
+      start:.094, incline:.286, radius:.020, east:.84, travel:.064, bloom:19, glare:1, disc:'#fffbd8',
       glints:71, seed:7521, flicker:2.25, reflect:.9,
       sky:'#666bac', twilight:.34, rock:'#a897bb', floor:'#e0d9fa', linger:.69, feather:.26,
     },
@@ -134,19 +140,24 @@
       hz:1.55, lag:.49, angle:.43, elevation:.22, sweep:1.02, bob:.026, opacity:.84, far:.76,
       rootX:96, rootY:15, pivot:26, joint:39,
     },
-    localPlates: {crane:'game/art/crane.webp',wing:'game/art/wing.webp',truck:'game/art/truck.webp',freight:'game/art/freight.webp',wheel:'game/art/wheel.webp',front:'game/art/front.webp',hill:'game/art/hill.webp',cirrus:'game/art/cirrus.webp'},
+    localPlates: {
+      sandia:'game/art/sandia.webp',bosque:'game/art/bosque.webp',tuff:'game/art/tuff.webp',
+      sur:'game/art/sur.webp',mist:'game/art/mist.webp',cape:'game/art/cape.webp',promontory:'game/art/promontory.webp',
+      crane:'game/art/crane.webp',wing:'game/art/wing.webp',truck:'game/art/truck.webp',freight:'game/art/freight.webp',wheel:'game/art/wheel.webp',front:'game/art/front.webp',hill:'game/art/hill.webp',cirrus:'game/art/cirrus.webp'},
     landscape: {
       clouds:[[.972,.715,.416,.4,.06,.65],[.958,.897,.397,.194,.028,.37],[.982,.143,.465,.179,.023,.24]],
       layers: [
-        {art:'mesa', depth:.87, width:3890, height:211, x:1114, opacity:.64, foot:'#563337'},
-        {art:'hill', depth:.82, width:5670, height:151, x:760, opacity:1, mirror:true,foot:'#2e2634'},
-        {art:'brush', depth:-.73, width:402, height:36, x:14, opacity:.89, foot:'#141416'},
+        {art:'mesa', depth:.873, width:4620, height:216, x:1114, opacity:.41, foot:'#563337'},
+        {art:'hill', depth:.82, width:5670, height:129, x:760, opacity:1, mirror:true,foot:'#2e2634'},
+        {art:'brush', depth:-.73, width:402, height:28, x:38, opacity:.89, foot:'#141416'},
       ],
-      plateHeight:.79, summit:.265, foot:.964, horizon:.573, far:.949,
-      woodWidth:1290, woodHeight:16, lakePeriod:1560, ridgePeriod:139, grassPeriod:271,
+      horizon:.561, far:.938, panoramaMin:1.13,
+      crest:['sandia',.938,-.05,1.106,.151,1],basin:'#242c57',
+      dawn:['#102d73','#3058a2','#788fc3','#f7be96','#f29958'],
+      woodWidth:330, woodHeight:37, foliage:.89, lakePeriod:1560, ridgePeriod:139, grassPeriod:271,
       bank:-.26, near:-.87, reedHeight:14, grain:.048,
-      backshore:.80, grove:.55, shore:.625, bankSample:11, shoreBend:.104,
-      trees:[[.46,154,22],[.26,231,20]],
+      backshore:.80, grove:.562, shore:.602, bankSample:11, shoreBend:.104,
+      trees:[[.36,220,16],[.17,303,9]],
       groveSeed:4723, trunkSeed:78,
     },
     envelope3d: {
@@ -155,7 +166,7 @@
       gravityArm:14, damping:.85, azimuth:.83, elevation:.69, angleStep:.005,
       pressure:.008, flare:.93, lightStep:55, sky:.135, haze:.075, inner:.56, sunGain:1.17, transmission:.36, fill:.41, lightPrecision:96,
       colors:[[236,62,20],[255,128,24],[255,207,114],[25,52,64],[161,38,24]],
-      panels:[0,0,1,1,0,3,3,4,0,1,2,2,0,0,3,3,4,0,1,0],
+      panels:[0,0,1,2,0,3,3,4,0,1,2,2,0,0,3,3,4,0,1,0],
     },
     art: {
       size: 1.25, minHeight: 82, maxHeight: 146, compact: 620,

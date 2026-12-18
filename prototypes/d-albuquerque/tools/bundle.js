@@ -21,7 +21,6 @@ for (const id of Object.keys(HB.abq.tune.regions.places)) {
   const profile='wind/profiles/'+id+'.json';
   pack[profile]=JSON.parse(read(profile));
 }
-pack.ridge = 'data:image/webp;base64,' + fs.readFileSync(path.join(dir, 'game/ridge.webp'), 'base64');
 
 const escape = source => source.replace(/<\/script/gi, '<\\/script');
 let html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');

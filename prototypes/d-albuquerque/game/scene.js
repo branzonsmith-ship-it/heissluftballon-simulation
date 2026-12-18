@@ -2,8 +2,6 @@
 (function (HB) {
   'use strict';
   const P = HB.abq.paper;
-  const ridge = new Image();
-  ridge.src = globalThis.HB_PACKAGE?.ridge || new URL('game/ridge.webp', location.href).href;
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   function gradient(c, y, h, ...colors) {
     const g = c.createLinearGradient(0, y, 0, y + h);
@@ -45,23 +43,6 @@
       shape(c, '#181722', 212,600, 246,580, 248,547, 267,543, 282,589, 306,600);
     });
   }
-  function woodland(seed) {
-    const r = P.rng(seed);
-    return plate(1800, 144, (c, w, h) => {
-      for (let i = 0; i < 4200; i++) {
-        const x = r() * w;
-        const y = 52 + i * 0.023 + 21 * Math.sin(x / 177) + 10 * Math.cos(x / 46) + 29 * r();
-        const radius = 4 + r() * 13;
-        c.fillStyle = P.mix('#272930', '#695350', r() * 0.7 + 0.3 - i / 14500);
-        c.beginPath(); c.arc(x, y, radius, 0, Math.PI * 2); c.fill();
-        c.fillStyle = 'rgba(255,191,99,0.42)';
-        for (let k = 0; k < 10; k++) {
-          const a = r() * 1.65;
-          c.fillRect(x + Math.cos(a) * radius - r() * 3, y - Math.sin(a) * radius, 1 + r() * 2, 1.3);
-        }
-      }
-    });
-  }
   function createScene(canvas, def) {
     const c = canvas.getContext('2d');
     const light=HB.abq.daylight,base={...HB.abq.tune.light,...def.lighting};
@@ -71,7 +52,6 @@
       view:{anchorY:0.5}, style:{grain:0}, atmosphere:{sky}, layers:[],
     });
     const trees = Array.from({length:6}, (_, i) => trunk(def.trunkSeed + i*113));
-    const woods = woodland(def.groveSeed);
     const noise = P.rng(def.groveSeed);
     const grain = c.createPattern(plate(257,257,(ctx,w,h) => {
       const im = ctx.createImageData(w,h);
@@ -105,16 +85,9 @@
     }
     function coast() {
       const d=project(0,0,def.headland);
-      // Ein ferner Felssporn und ein einzelnes Segel vor der Lichtkante.
-      c.beginPath(); c.moveTo(W,horizon); c.lineTo(0,horizon);
-      for(let x=0;x<W+12;x+=8) {
-        const u=(x-d.x)/d.k;
-        const height=Math.max(0,144*Math.sin(u/606-1.6)+56*Math.cos(u/238)+24*Math.sin(u/74));
-        c.lineTo(x,horizon-d.k*height);
-      }
-      c.lineTo(W,horizon); c.closePath(); c.fillStyle=gradient(c,horizon-85,85,'#4e6693','#9499b4'); c.fill();
       const depth=Math.max(1,ground-horizon);
       c.fillStyle=gradient(c,horizon,depth,...def.water); c.fillRect(0,horizon,W,H);
+      for(const row of def.capes)profile(row);
       const p=project(0,0,def.surf);
       const bank=HB.abq.projection.bank(project,def.surf,W,def.shorePeriod,
         x=>-def.shoreBend*(Math.sin(x)+.15*Math.cos(x*3)),def.bankSample);
@@ -163,23 +136,32 @@
       shape(c,'#eee8c2',x+2,y-s*.77,x+s*.4,y,x+2,y);
       shape(c,'#2c415f',x-s*.5,y,x+s*.52,y,x+s*.3,y+1.6,x-s*.33,y+1.6);
     }
+    // Jeder Horizont hat einen Ortsanker. Eine Kameraänderung skaliert Motiv und
+    // Abstand zum Anker gemeinsam. Die gespiegelte Fortsetzung bleibt am selben Kamm.
+    function profile(row) {
+      const [art,d,left,span,aspect,alpha]=row;
+      const img=HB.abq.images[art];
+      if(!img?.width)return;
+      const p=project(0,0,d);
+      const full=Math.max(W,H*def.panoramaMin)*p.k/((1-d)*normal);
+      const width=span*full, h=width*aspect;
+      const x=p.x+(left-.5)*full;
+      c.save();c.globalAlpha=alpha;
+      for(let n=art==='sandia'?Math.floor(-x/width):0;x+n*width<W && (art==='sandia'||n<2);n++) {
+        c.save();c.translate(x+n*width,p.y);
+        if(n%2){c.translate(width,0);c.scale(-1,1);}
+        c.drawImage(img,-.38,-h,width+.76,h+.4);
+        c.restore();
+      }
+      c.restore();
+    }
     function far() {
       const p=project(0,0,def.far);
-      const h=Math.max(W/2.5,H*def.plateHeight)*p.k/(normal*(1-def.far));
-      const w=h*3,y=p.y-h*def.foot;
-      const x=clamp(p.x-w*(.255+(.5-def.summit)*W/(Math.max(W/2.5,H*def.plateHeight)*3)),W-w-1,0);
-      if(ridge.width) {
-        c.drawImage(ridge,x,y,w,h);
-        if(y>0) {
-          c.drawImage(ridge,0,0,ridge.width,1,x,0,w,y+1);
-          c.fillStyle=gradient(c,0,y,'#071940','#0a245300');c.fillRect(0,0,W,y);
-        }
-      } else {
-        c.fillStyle=gradient(c,0,p.y,...sky); c.fillRect(0,0,W,p.y);
-        shape(c,'#d17438',0,p.y-H*.16,W*.25,p.y-H*.33,W*.67,p.y,0,p.y);
-      }
+      c.fillStyle=gradient(c,0,p.y,...def.dawn);c.fillRect(0,0,W,H);
+      // Das Sonnenlicht liegt hinter der ausgeschnittenen Gratlinie.
       light.sunrise(c,sun,W,H,p.y);
-      c.fillStyle='#956049';c.fillRect(0,p.y-1,W,H);
+      profile(def.crest);
+      c.fillStyle=def.basin;c.fillRect(0,p.y-1,W,H);
     }
     function strip(layer) {
       const img=HB.abq.images[layer.art];
@@ -223,10 +205,16 @@
     function riverbank() {
       const {x:origin,y,k}=project(0,0,def.grove);
       const w=def.woodWidth*k, h=def.woodHeight*k;
-      c.fillStyle='#352634';c.fillRect(0,y-h*.13,W,h*.14);
-      c.fillStyle='#3d30414a';c.fillRect(0,y,W,1.5*k);
-      for(let i=Math.floor(-origin/w);origin+i*w<W;i++)
-        c.drawImage(woods,origin+w*i,y-h,w+1,h+.7);
+      const img=HB.abq.images.bosque;
+      if(!img?.width)return;
+      c.save();
+      c.globalAlpha=def.foliage;
+      for(let i=Math.floor(-origin/w);origin+w*i<W;i++) {
+        c.save();c.translate(origin+w*i,y);
+        if(i%2){c.translate(w,0);c.scale(-1,1);}
+        c.drawImage(img,-.5,-h,w+1,h+.65);c.restore();
+      }
+      c.restore();
     }
     function lake() {
       if(def.kind==='coast')return coast();

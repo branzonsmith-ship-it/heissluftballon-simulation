@@ -272,3 +272,9 @@ Im [Ausgangsflug](https://github.com/branzonsmith-ship-it/heissluftballon-simula
 5. Die Küste sieht aus wie ein Diagramm. Dieselben roten Hänge stehen in zwei Ländern. Der Himmel im Bergfoto bestimmt sogar die Silhouette des Sonnenaufgangs.
 
 Zuerst wird die Geometrie korrigiert, dann werden die Ebenen getrennt. Damit die Karte sich auf das Flugbild legen lässt, müssen beide denselben Boden zeigen. Danach folgen die Flugentscheidungen, der Entwurf und der Wettervergleich.
+
+## 30 · Der Boden darf nicht mitfahren
+
+Der Vorhalt setzt erst in Fahrt ein. Uferkurven werden entlang der Geländeebene projiziert. Der Vordergrund kommt nach der Gondel, die Räder des Wagens zählen Meter. Ein neuer Chromium-Test misst die gezeichneten Kanten während Schwenk, Steigflug und Rückzug. Beim ersten Durchlauf lag die Vordergrundebene auf dem isolierten Test-Canvas bei doppelter Pixeldichte um den Faktor zwei daneben. Die Ebene setzt ihre Transformation jetzt selbst.
+
+[Vorher](30-vorher.webp) · [Nachher](30-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50386892122)

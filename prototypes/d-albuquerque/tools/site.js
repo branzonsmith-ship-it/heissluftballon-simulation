@@ -16,7 +16,6 @@ fs.writeFileSync(path.join(out, 'index.html'), html);
 fs.mkdirSync(path.join(out, 'game'), { recursive: true });
 fs.copyFileSync(path.join(dir, 'game', 'modules.mjs'), path.join(out, 'game', 'modules.mjs'));
 for (const f of ['wind/index.js', 'wind/importer.js', 'parallax/index.js', 'parallax/geometry.js']) copy(f);
-fs.copyFileSync(path.join(dir, 'game/ridge.webp'), path.join(out, 'game/ridge.webp'));
 for (const file of require('./plates.cjs')) copy(file);
 for(const file of Object.values(HB.abq.tune.localPlates)) {
   const dest=path.join(out,file);
