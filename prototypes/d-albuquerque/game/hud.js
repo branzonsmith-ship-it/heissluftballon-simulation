@@ -105,7 +105,7 @@
       if (next) {
         const [sxp] = V.toScreen(next.x, 0, W, Hh);
         if (sxp < 0 || sxp > W) {
-          const right = sxp > W, ax = right ? W - 210 : 30, ay = Hh * 0.5;
+          const right = sxp > W, ax = right ? W - 210 : 160, ay = Hh * 0.5;
           slip(ctx, ax - 6, ay - 22, 96, 44, right ? 0.03 : -0.03);
           icon(ctx, next.k, ax + (right ? 22 : 62), ay, 9);
           ctx.fillStyle = '#2a1f17'; ctx.beginPath();

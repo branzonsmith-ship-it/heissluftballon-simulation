@@ -160,9 +160,10 @@
   }
 
   // ---------- Boden ----------
-  function drawGround(ctx, g, W, H) {
+  function drawGround(ctx, g, W, H, real) {
     const L = g.L, y0 = sy(0, 1, H);
-    // Boden
+    // Boden, Wiese, Fluss: liefert die echte Kulisse selbst
+    if (!real) {
     P.cut(ctx, (c) => c.rect(-10, y0, W + 20, H - y0 + 10), '#dcbb85', { border: 2, sy: -2, sx: 0 });
     // Wiese
     const fx0 = sx(L.field.x0 - 30, 1, W), fx1 = sx(L.field.x1 + 30, 1, W);
@@ -172,13 +173,14 @@
     P.cut(ctx, (c) => { c.moveTo(rx0, y0); c.quadraticCurveTo((rx0 + rx1) / 2, y0 + 30, rx1, y0); c.lineTo(rx1, y0 + 12); c.lineTo(rx0, y0 + 12); c.closePath(); }, '#4f8fb8', { border: 1.5 });
     ctx.fillStyle = 'rgba(255,255,255,0.6)';
     for (let i = 0; i < 6; i++) { const wx = rx0 + (rx1 - rx0) * (i + 0.5) / 6 + Math.sin(g.phaseT * 2 + i) * 3; ctx.fillRect(wx, y0 + 4 + (i % 2) * 4, 10, 2); }
+    }
     // Ziel-Kreuz
     const tx = sx(L.target.x, 1, W), tr = L.target.r * cam.ppm;
     P.cut(ctx, (c) => c.ellipse(tx, y0 + 4, tr * 1.1, 5, 0, 0, Math.PI * 2), '#f7f2e6', { border: 1 });
     ctx.save(); ctx.strokeStyle = '#d7263d'; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.moveTo(tx - tr, y0 + 1); ctx.lineTo(tx + tr, y0 + 7); ctx.moveTo(tx + tr, y0 + 1); ctx.lineTo(tx - tr, y0 + 7); ctx.stroke(); ctx.restore();
     // Häuser mit Kaminen
-    for (const cx of L.chimneys) {
+    if (!real) for (const cx of L.chimneys) {
       const x = sx(cx, 1, W), s = cam.ppm; if (x < -60 || x > W + 60) continue;
       P.cut(ctx, (c) => { c.rect(x - 7 * s, y0 - 6 * s, 12 * s, 6 * s); c.rect(x + 2 * s, y0 - 9 * s, 2 * s, 3 * s); }, '#e0a36f', { border: 1.5 });
       ctx.fillStyle = '#5a3b2a'; ctx.fillRect(x - 4 * s, y0 - 4 * s, 2 * s, 2 * s); ctx.fillRect(x - 0.5 * s, y0 - 4 * s, 2 * s, 2 * s);
@@ -375,9 +377,25 @@
     updateSpecks(g, W, H, simDt); stepFx(simDt * 0.5);
     ctx.save();
     if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * 14, (Math.random() - 0.5) * shake * 14);
-    scene.setCamera(cam.x, cam.alt, cam.ppm); scene.update(dtReal); scene.draw();
-    drawTraffic(ctx, g, W, H, false);
-    drawGround(ctx, g, W, H);
+    scene.setCamera(cam.x, cam.alt, cam.ppm); scene.update(dtReal);
+    const real = !!scene.real;
+    const plates = real && scene.syncTraffic(g.traffic);
+    const game = () => {
+      ctx.save(); const dpr = ctx.canvas.width / W; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (shake > 0) ctx.translate((Math.random() - 0.5) * shake * 14, (Math.random() - 0.5) * shake * 14);
+      drawPlay(ctx, g, W, H, real);
+      ctx.restore();
+    };
+    if (real) { scene.setGamePainter(game); scene.draw(); ctx.setTransform(ctx.canvas.width / W, 0, 0, ctx.canvas.width / W, 0, 0); ctx.restore(); }
+    else { scene.draw(); if (!plates) drawTraffic(ctx, g, W, H, false); drawPlay(ctx, g, W, H, false); scene.drawFront(); ctx.restore(); }
+    if (!real) P.grain(ctx, W, H, 0.14);
+    const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
+    vg.addColorStop(0, 'rgba(60,40,20,0)'); vg.addColorStop(1, 'rgba(60,40,20,0.28)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  };
+
+  function drawPlay(ctx, g, W, H, real) {
+    drawGround(ctx, g, W, H, real);
     drawSmoke(ctx, g, W, H);
     if (g.phase !== 'fly') drawPibals(ctx, g, W, H);
     if (g.phase === 'done') drawLine(ctx, g.track.concat([{ x: g.st.balloon.x, alt: g.st.balloon.altitude }]), W, H, { color: '#e94f37', width: 3 });

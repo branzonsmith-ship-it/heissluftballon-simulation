@@ -160,6 +160,8 @@
     HB.abq.hud.draw(ctx, g, W, H, V);
     requestAnimationFrame(loop);
   }
-  newGame(false);
-  requestAnimationFrame(loop);
+  // Start: sofort über file:// (dort laden keine ES-Module), sonst sobald game/modules.mjs die echten Module eingesetzt hat
+  let started = false;
+  HB.abq.start = function () { if (started) return; started = true; newGame(false); requestAnimationFrame(loop); };
+  if (location.protocol === 'file:') HB.abq.start(); else setTimeout(HB.abq.start, 6000);
 })(globalThis.HB = globalThis.HB || {});

@@ -30,3 +30,12 @@ die einzige Windanzeige ist → Fahren mit Brenner, Ventil und drei Sandsäcken 
 
 Zeit läuft 8× schneller als echt; die Physik selbst bleibt dieselbe. Der Ballon wird 1,35× größer gezeichnet,
 Kollisionen nutzen die echte Größe.
+
+## Echte Module aus Handoff D
+
+`game/modules.mjs` lädt `wind/` und `parallax/` (Repo-Wurzel) samt Albuquerque-Kulisse und Bildplatten aus `sandbox/` und
+ersetzt damit die Platzhalter `wind.js` und `scene.js`. Das braucht einen Server (`python3 -m http.server` in der Repo-Wurzel,
+dann `/prototypes/d-albuquerque/`). Per Doppelklick (file://) laden keine ES-Module – dann laufen die Platzhalter, das Spiel geht trotzdem.
+
+- Vorschau als Ordner: `node prototypes/d-albuquerque/tools/site.js` → `dist/site/`
+- Mit echtem Wind (Böen, Tagesgang) lösbar: `node prototypes/d-albuquerque/test/realwind.test.mjs`
