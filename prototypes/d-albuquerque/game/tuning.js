@@ -48,6 +48,10 @@
       breath: 0.15, heatGlow: 0.55, bagPulse: 0.58, flame: 7.7, flicker: 31, flutter: 0.16, hot: 42, range: 40,
       plume: 22, ventFlow: 3.2, bagSize: 8, trimBrightness: 0.52,
     },
+    replay: {
+      hz: 30, rate: 4, limit: 9000, note: 6, gap: 0.32, hold: 0.44, hero: 45, path: 1.65,
+      stroke: '#fffce7', shadow: '#151831', alpha: 0.58,
+    },
     car: {
       park: 38, home: -53, wait: 0.68, drive: 3.25, beat: 0.34, flash: 0.16, drop: 6,
       min: 0.61, max: 1.56, size: 0.65, dust: 11, billows: 8, bounce: 45, spring: 1.15,

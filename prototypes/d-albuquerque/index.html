@@ -34,6 +34,7 @@
     #caption,.report {position:fixed; left:var(--edge); top:calc(var(--top) + 13px); max-width:55vw;
       text-shadow:0 1px 6px #05111db0; pointer-events:none}
     #caption {letter-spacing:.01em}
+    body.quiet > :not(canvas,script) {visibility:hidden}
     #result {position:fixed; inset:0; pointer-events:none}
     #result button {pointer-events:auto}
     .report {max-width:90vw}
@@ -66,6 +67,12 @@
     <button id="b-bag" aria-label="Sandsack abwerfen, S"><kbd>S</kbd><span id="bags">Ballast</span></button>
     <button id="b-marker" aria-label="Marker abwerfen, M"><kbd>M</kbd>Abwurf</button>
   </div>
+  <div id="playback" class="tools" hidden>
+    <button id="prev" title="Vorige Beobachtung" aria-label="Vorige Beobachtung">←</button>
+    <button id="pause"><kbd>␣</kbd><span id="transport">Pause</span></button>
+    <button id="next" title="Nächste Beobachtung" aria-label="Nächste Beobachtung">→</button>
+    <button id="close"><kbd>L</kbd>Zurück</button>
+  </div>
   <div class="corner">
     <button id="sound" aria-label="Stummschalten" aria-pressed="false" title="Ton (Q)">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/>
@@ -92,6 +99,7 @@
   <script src="game/scene.js"></script>
   <script src="game/view.js"></script>
   <script src="game/hud.js"></script>
+  <script src="game/replay.js"></script>
   <script src="game/audio.js"></script>
   <script src="game/app.js"></script>
   <script type="module" src="game/modules.mjs"></script>

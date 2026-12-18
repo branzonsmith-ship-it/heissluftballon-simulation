@@ -82,3 +82,11 @@ Kein Titel im Bild, keine Knopfleiste mit Kacheln, keine Zeitwertung. Der Maßst
 Im Handflug wird ein Tastendruck zwischen zwei Bildern als kurzer Impuls ans reale Ventil oder an den Brenner weitergegeben. Der Wärmetransport bleibt unangetastet. In der ersten Aufnahme hatte die Ergebnisregion keine eigene Ausdehnung. Der zweite Browserlauf prüft den Neustart per Berührung und die Einzeldatei erfolgreich.
 
 [Vorher](09-vorher.webp) · [Nachher](09-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50358234270)
+
+## 10 · Der Wagen
+
+Ein leerer Kombi unter dem Mast. Mit dem Schlüssel am Korb blinken die Scheinwerfer zweimal. Der Wagen fährt vor, wartet bei den Windsäcken und lässt nach der Landung seine eigene Sonde steigen. Ein kurzer Doppellaut ersetzt den Jubel. Das Auto bewegt sich in der Darstellung. Es nimmt keinen Einfluss auf die Flugkräfte oder die Zielerkennung.
+
+Der Klang besteht aus wenigen gestimmten Schwebungen mit verschieden langen Pausen. Die Windrichtung am Korb wechselt den Tonvorrat. Ein tiefer Ton reagiert auf die Nähe von Leitungen, Flugzeug und Boden. Q schaltet den Ton stumm. Der Browserlauf prüft den Schalter, die Aufnahmen sind stumm.
+
+[Vorher](10-vorher.webp) · [Nachher](10-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50358646938)

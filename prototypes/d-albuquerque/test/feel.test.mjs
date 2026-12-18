@@ -6,8 +6,8 @@ import { createRequire } from 'node:module';
 import { createWindField } from '../../../wind/index.js';
 const require = createRequire(import.meta.url);
 for (const name of ['state','physics/constants','physics/atmosphere','physics/balloon']) require('../../../src/' + name);
-for (const name of ['wind','tuning','level','sim','trim']) require('../game/' + name);
-const { sim: S, trim: Tr, level: L, tune: T } = globalThis.HB.abq;
+for (const name of ['wind','tuning','level','sim','trim','replay']) require('../game/' + name);
+const { sim: S, trim: Tr, replay: R, level: L, tune: T } = globalThis.HB.abq;
 const field = createWindField(JSON.parse(readFileSync(new URL('../../../wind/profiles/albuquerque.json', import.meta.url))));
 const fallback = HB.abq.createWindField;
 const real = () => ({ wind: (x,h,t) => field.wind(x,h,T.wind.hour * 3600 + t) });
@@ -44,7 +44,7 @@ function physics() {
 // Der Regler kennt keine Ziele. Der Test drückt nach jedem sichtbaren Signal genau einmal.
 function flight(fps, reaction, seed, brake = false) {
   const g = S.create(L, seed), b = g.st.balloon, trim = Tr.create();
-  const actions = [];
+  const actions = [], tape = R.create();
   let wait = null, turned = false;
   S.launch(g);
   for (let f = 0; f < fps * 100 && !g.result; f++) {
@@ -66,13 +66,27 @@ function flight(fps, reaction, seed, brake = false) {
     Object.assign(g.ctl, Tr.control(trim, b.altitude, b.vy, g.phaseT, L.timeScale));
     if (g.phaseT < T.start.impulse) { g.ctl.burner = true; g.ctl.vent = false; }
     if (brake && actions.length === 4 && b.vy < -0.95 && !g.drops.length) S.dropSandbag(g);
-    tick(g, fps);
+    S.frame(g, 1/fps);
+    R.record(tape, g);
+    g.events.length = 0;
   }
   const elapsed = g.simT / L.timeScale;
   console.log(fps, reaction, elapsed.toFixed(1), g.result?.stars, g.result?.reason, g.result?.speed?.toFixed(2), g.result?.points);
   assert(turned && actions.length === 4);
   assert.equal(g.result?.stars, 3);
   assert(elapsed >= 60 && elapsed <= 90);
+  assert(tape.finished && tape.frames.at(-1).st.balloon.x === b.x);
+  const marker = tape.marks.find(m=>m.label==='marker');
+  assert(marker && tape.marks.some(m=>m.label==='wind') && tape.marks.some(m=>m.label==='key'));
+  const player = R.play(tape), saved = JSON.stringify(g);
+  player.at = marker.t;
+  const drop = R.sample(player,g);
+  assert(!drop.key && drop.marker && !drop.marker.landed && drop.sandbags===L.sandbags);
+  R.skip(player,1);
+  assert(player.at>marker.t && R.sample(player,g).track.length>drop.track.length);
+  R.skip(player,-1);
+  assert.deepEqual(R.sample(player,g),drop);
+  assert.equal(JSON.stringify(g),saved,'Wiederholung darf den Flug nicht verändern');
   return g.result;
 }
 for (const wind of [fallback, real]) {

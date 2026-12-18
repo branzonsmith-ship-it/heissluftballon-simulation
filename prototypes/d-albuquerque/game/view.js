@@ -18,7 +18,7 @@
     fire = easeTo(fire, burn || (g.trimming && g.ctl.burner ? F.trimBrightness : 0));
     exhaust = easeTo(exhaust, vent || (g.trimming && g.ctl.vent ? F.trimBrightness : 0));
     refresh -= dt;
-    if (g.phase !== 'fly') { trajectory = []; refresh = 0; return; }
+    if (g.replay || g.phase !== 'fly') { trajectory = []; refresh = 0; return; }
     if (refresh <= 0 || lastBags !== g.sandbags || lastBurn !== burn || lastVent !== vent) {
       trajectory = HB.abq.sim.forecast(g); refresh = T.forecast.refresh;
       lastBags = g.sandbags; lastBurn = burn; lastVent = vent;
@@ -376,10 +376,11 @@
   V.playerScale = function(g,W,H,ppm=cam?.ppm || 1) {
     const scout = Math.min(H*A.scoutHeight,A.maxHeight,W*A.scoutWidth);
     const flight = Math.max(ppm*VIS*24,Math.min(A.minHeight,H*A.flightHeight,W*A.flightWidth));
+    if(g.replay)return T.replay.hero/24;
     if(g.phase==='done')return (flight+(A.heroEnd-flight)*ease((g.phaseT-K.reveal)/K.pullback))/24;
     return (scout+(flight-scout)*(g.phase==='scout'?0:ease(g.phaseT/K.takeoff)))/24;
   };
-  V.draw = function(c,g,W,H,dt){
+  V.draw = function(c,g,W,H,dt,quiet=false){
     const base=cam;
     if(shake>0){
       const a=K.shake*shake/cam.ppm;
@@ -389,8 +390,14 @@
     scene.update(dt); scene.draw(W,H);
     field(c,g,W,H);
     wagon(c,g,W,H);
-    if(g.phase==='done')drawLine(c,g.track,W,H,{color:A.rim,width:1.5,dash:[4,3]});
-    ghost(c,g,W,H); objects(c,g,W,H);
+    if(g.replay || g.phase==='done'){
+      const R=T.replay;
+      const style=g.replay ? {width:R.path} : {width:R.path*.87,dash:[4,3]};
+      drawLine(c,g.track,W,H,{...style,width:style.width+1.25,color:R.shadow,alpha:R.alpha});
+      drawLine(c,g.track,W,H,{...style,color:R.stroke});
+    }
+    if(!quiet)ghost(c,g,W,H);
+    objects(c,g,W,H);
     const b=g.st.balloon;
     balloon(c,sx(b.x,1,W),sy(b.altitude,1,H),V.playerScale(g,W,H),g);
     drawFx(c,W,H);scene.drawFront();

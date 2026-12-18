@@ -4,7 +4,12 @@
   const T = HB.abq.tune, S = HB.abq.sim, V = HB.abq.view, AU = HB.abq.audio, $ = (id) => document.getElementById(id);
   const E = T.feedback;
   const cv = $('cv'), ctx = cv.getContext('2d');
-  let scene, focused = true;
+  const Replay = HB.abq.replay;
+  let scene, focused = true, archive, player = null, quiet = false;
+  function setQuiet(on) {
+    quiet = on;
+    document.body.classList.toggle('quiet', quiet);
+  }
   let ignition = 0, assist = T.trim.enabled, trim, aim, aimTime, lastCue = '';
   let details = false, pulse = 0, message = '', messageTime = 0;
   function toggleInfo() {
@@ -29,6 +34,7 @@
   window.addEventListener('resize', resize); resize();
 
   function newGame(auto) {
+    archive = Replay.create(); player = null; $('playback').hidden = true; setQuiet(false);
     AU.loops(false, false, 0);
     ignition = pulse = messageTime = 0; keys = {}; pad.burn = pad.vent = false;
     $('info').hidden = false;
@@ -73,7 +79,15 @@
     AU.start();
     if (k === 'r') return newGame(false);
     if (k === 'q') return toggleSound();
-    if (k === 'i') return toggleInfo();
+    if (k === 'h') return setQuiet(!quiet);
+    if (player) {
+      if (k === 'l' || k === 'escape') stopReplay();
+      else if (k === ' ') togglePause();
+      else if (k === 'arrowleft' || k === 'arrowright') Replay.skip(player, k === 'arrowleft' ? -1 : 1);
+      return;
+    }
+    if (k === 'l' && g.phase === 'done') return startReplay();
+    if (k === 'i' && g.phase !== 'done') return toggleInfo();
     if (k === 'a') return newGame(true);
     if (g.phase === 'scout') {
       if ([' ', 'enter', 'arrowup', 'w'].includes(k)) return ignite();
@@ -150,7 +164,7 @@
   const metres = n => Math.abs(n).toFixed(1).replace('.', ',') + ' m';
   function finish(reason) {
     const b = g.st.balloon;
-    $('pad').hidden = true; $('info').hidden = true;
+    $('pad').hidden = true; $('info').hidden = true; setQuiet(false);
     if (reason === 'strom') {
       AU.blip('zap'); V.bump(1);
       V.burst(b.x, b.altitude + T.world.envelope / 2, 'spark', E.sparks);
@@ -196,9 +210,10 @@
         <p class="facts">${marker}　·　${r.key ? 'Schlüssel an Bord' : 'Schlüssel am Mast'}　·　${landing}</p>
         <p>${tip(r)}</p>
       </div>
-      <div class="tools"><button id="b-again"><kbd>R</kbd>Nochmal</button><button id="b-demo"><kbd>A</kbd>Vorführung</button></div>`;
+      <div class="tools"><button id="b-again"><kbd>R</kbd>Nochmal</button><button id="b-replay"><kbd>L</kbd>Wiederholung</button><button id="b-demo"><kbd>A</kbd>Vorführung</button></div>`;
     el.hidden = false; $('reset').hidden = true;
     $('b-again').onclick = () => newGame(false);
+    $('b-replay').onclick = startReplay;
     $('b-demo').onclick = () => newGame(true);
   }
 
@@ -245,10 +260,50 @@
     }
   }
 
+  // Die Kamera bleibt nach der Rückfahrt stehen. In der Gesamtansicht entsteht die Route von neuem.
+  function startReplay() {
+    if (!archive.finished || player) return;
+    player = Replay.play(archive);
+    $('playback').hidden = false; $('result').hidden = true; $('reset').hidden = true;
+    $('transport').textContent = 'Pause';
+    AU.start(); V.reset();
+  }
+  function stopReplay() {
+    player = null; setQuiet(false); $('playback').hidden = true;
+    $('caption').textContent = '';
+    AU.loops(false, false, 0); V.reset();
+    g.phaseT = Math.max(g.phaseT, T.camera.reveal + T.camera.pullback);
+    showResult();
+  }
+  function togglePause() {
+    if (!player) return;
+    player.paused = !player.paused;
+    $('transport').textContent = player.paused ? 'Weiter' : 'Pause';
+  }
+  $('pause').onclick = togglePause;
+  $('close').onclick = stopReplay;
+  $('prev').onclick = () => Replay.skip(player, -1);
+  $('next').onclick = () => Replay.skip(player, 1);
+
+  function playback(dt) {
+    if (!player.paused) player.at += dt * T.replay.rate;
+    if (player.at > player.end + T.replay.hold * T.replay.rate) { stopReplay(); return; }
+    const p = Replay.sample(player, g);
+    const step = player.paused ? 0 : dt;
+    $('caption').textContent = 'Wiederholung    ·    ' + Replay.note(player, p);
+    V.respond(p, step);
+    V.updateCamera({...g, phaseT: T.camera.reveal + T.camera.pullback}, W, H, dt);
+    V.draw(ctx, p, W, H, step);
+    const hear = !player.paused && focused && !p.trimming;
+    AU.loops(hear && p.ctl.burner, hear && p.ctl.vent, 0);
+    AU.sky(player.paused ? g : p);
+  }
+
   // ---------- Schleife ----------
   let last = performance.now();
   function loop(now) {
     const dt = Math.min(T.clock.maxFrame, (now - last) / 1000); last = now;
+    if (player) { playback(dt); requestAnimationFrame(loop); return; }
     const b = g.st.balloon;
     if (ap) { HB.abq.autopilot.control(ap, g); g.trimming = true; }
     else {
@@ -264,6 +319,7 @@
     ignition = Math.max(0, ignition - dt);
     pulse = Math.sign(pulse) * Math.max(0, Math.abs(pulse) - dt);
     S.frame(g, dt);
+    Replay.record(archive, g);
     for (const e of g.events) handle(e);
     g.events.length = 0;
 
@@ -286,8 +342,8 @@
 
     V.respond(g, dt);
     V.updateCamera(g, W, H, dt);
-    V.draw(ctx, g, W, H, dt);
-    HB.abq.hud.draw(ctx, g, W, H, V, aim, trim, details);
+    V.draw(ctx, g, W, H, dt, quiet);
+    if (!quiet) HB.abq.hud.draw(ctx, g, W, H, V, aim, trim, details);
     requestAnimationFrame(loop);
   }
   // Start: sofort über file:// (dort laden keine ES-Module), sonst sobald game/modules.mjs die echten Module eingesetzt hat
