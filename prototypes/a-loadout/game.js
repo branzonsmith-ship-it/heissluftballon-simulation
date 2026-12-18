@@ -141,6 +141,7 @@
         const res = run.result;
         if (res.kind !== 'fail') {
           res.envColor = R.envColor(run);
+          if (res.speed) res.vy = -res.speed; // Physik setzt vy beim Aufsetzen auf 0
           game.rd = A.ragdoll.create(run, res);
           crashFx(run, res);
         }
@@ -179,13 +180,16 @@
     let tx, ty, tz;
     if (game.rd) {
       const f = A.ragdoll.focus(game.rd);
-      tx = f.x; ty = f.y + 6; tz = zoomFlight() * 2.4;
+      tx = f.x; ty = f.y + 4; tz = zoomFlight() * 3.2;
       cam.ox = viewW * 0.5; cam.oy = H * 0.55;
     } else {
-      tz = zoomFlight();
-      tx = b.x + (viewW * 0.12) / tz; // Blick nach vorn
+      // Boden bleibt immer im Bild: je höher, desto weiter herausgezoomt
+      const g = Math.min(S.groundAt(run.level, b.x), S.groundAt(run.level, b.x + 80));
+      const span = b.altitude + 27 * run.scale + 14 - g;
+      tz = Math.min(zoomFlight(), (H - 40) / span);
+      tx = b.x + (viewW * 0.14) / tz; // Blick nach vorn
       const half = (H * 0.5) / tz;
-      ty = Math.max(b.altitude + 12 * run.scale, S.groundAt(run.level, b.x) + half - 10);
+      ty = g + half - 18 / tz;
       cam.ox = viewW * 0.5; cam.oy = H * 0.5;
     }
     const k = 1 - Math.pow(0.03, dt);

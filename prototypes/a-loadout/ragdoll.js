@@ -8,8 +8,8 @@
   function create(run, res) {
     const S = A.sim, sc = run.scale, b = run.state.balloon, L = run.level;
     const rd = { pts: [], sticks: [], ring: [], people: [], bags: [], basket: [], ropes: [], level: L,
-      pressure: 1, lift: 0.9, tearAt: -1, t: 0, envColor: res.envColor || '#d0563a', fire: res.key === 'overheat', splash: res.key === 'water' };
-    const x0 = b.x, y0 = b.altitude;
+      pressure: 1, lift: 0.85, tearAt: -1, t: 0, envColor: res.envColor || '#d0563a', fire: res.key === 'overheat', splash: res.key === 'water' };
+    const x0 = b.x, y0 = b.altitude + 0.12; // knapp über dem Boden beginnen, sonst katapultiert die Bodenkorrektur
     // Aufprall-Geschwindigkeit, im Spiel-Zeitraffer sichtbar übertrieben
     const vx = (res.vx || 0) * 1.6, vy = (res.vy || 0) * 1.6;
     const P = (x, y, r, o) => { const p = Object.assign({ x, y, px: x, py: y, vx, vy, r, inv: 1, grav: 1, fric: 0.6, contact: false }, o); rd.pts.push(p); return p; };
@@ -18,7 +18,7 @@
     // Korb
     const w = 1.5, h = 1.1;
     const k = [P(x0 - w / 2, y0, 0.05), P(x0 + w / 2, y0, 0.05), P(x0 + w / 2, y0 + h, 0.05), P(x0 - w / 2, y0 + h, 0.05)];
-    k.forEach((p) => { p.inv = 0.25; p.fric = 0.8; });
+    k.forEach((p) => { p.inv = 0.05; p.fric = 0.8; }); // schwer: der Stoff hängt am Korb, nicht umgekehrt
     rd.basket = k;
     for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) stick(k[i], k[j], 1);
 
@@ -32,10 +32,11 @@
         px = x0 + Math.cos(a) * R * (1 - t * (1 - mouthR / R));
         py = cy + Math.sin(a) * R * (1 - t) + (mouthY - cy) * t;
       }
-      const p = P(px, py, 0.35, { inv: 3, fric: 0.3, env: true });
+      const p = P(px, py, 0.35, { inv: 3, fric: 0.3, env: true, liftW: 0.75 + 0.5 * (Math.sin(a) + 1) / 2 }); // oben sitzt die heißeste Luft
       rd.ring.push(p);
     }
     for (let i = 0; i < N; i++) stick(rd.ring[i], rd.ring[(i + 1) % N], 0.9, 1.7, 'skin');
+    for (let i = 0; i < N; i++) stick(rd.ring[i], rd.ring[(i + 2) % N], 0.06, 1.5, 'bend'); // etwas Formsteifigkeit
     rd.area0 = area(rd.ring);
     // Seile vom Korbrand zum Mund (die zwei untersten Ringpunkte sind die Mundränder)
     const mL = rd.ring[N - 1], mR = rd.ring[1];
@@ -67,10 +68,10 @@
 
     // Absturzart
     if (res.part === 'envelope' || res.key === 'overheat') tear(rd, res.cx, res.cy);
-    else rd.lift = 0.7;
-    if (res.key === 'hard') { rd.lift = 0.3; k.forEach((p) => { p.vx += 2.5; }); }
+    else rd.lift = 0.85;
+    if (res.key === 'hard') { rd.lift = 0.6; k.forEach((p) => { p.vx += 2.5; }); }
     if (res.kind === 'landed') { // Rumpel-Landung: Korb kippt, Leute purzeln
-      rd.lift = res.key === 'soft' ? 0.8 : 0.5; rd.gentle = true;
+      rd.lift = res.key === 'soft' ? 0.97 : 0.8; rd.gentle = true;
       k[2].vx += res.key === 'soft' ? 0 : 2.5; k[3].vx += res.key === 'soft' ? 0 : 2.5;
       rd.people.forEach((pp, i) => Object.values(pp).forEach((p) => { if (p && p.x != null) { p.vx = (i % 2 ? 1.5 : -1.5) + (res.key === 'soft' ? 0 : 1.5); p.vy = 3 + i * 0.4; } }));
     }
@@ -87,7 +88,8 @@
       rd.sticks = rd.sticks.filter((s) => !(s.kind === 'skin' && ((s.a === a && s.b === c) || (s.a === c && s.b === a))));
       if (cx != null) break;
     }
-    rd.tearAt = best; rd.torn = true; rd.lift = 0.5;
+    rd.tearAt = best; rd.torn = true; rd.lift = 0.6;
+    rd.sticks = rd.sticks.filter((s) => s.kind !== 'bend');
   }
 
   function area(ring) {
@@ -105,11 +107,11 @@
   function substep(rd, dt) {
     const S = A.sim, L = rd.level;
     // Druck und Auftrieb lassen nach (gerissen: schnell)
-    rd.pressure = Math.max(0, rd.pressure - dt * (rd.torn ? 0.9 : 0.25));
-    rd.lift = Math.max(0, rd.lift - dt * (rd.torn ? 0.35 : 0.12));
+    rd.pressure = Math.max(0, rd.pressure - dt * (rd.torn ? 2.5 : rd.gentle ? 0.25 : 0.6));
+    rd.lift = Math.max(0, rd.lift - dt * (rd.torn ? 0.6 : rd.gentle ? 0.15 : 0.25));
     for (const p of rd.pts) {
       p.px = p.x; p.py = p.y;
-      const g = p.env ? G * (0.25 - rd.lift * 0.9) : G;
+      const g = p.env ? G * (1 - Math.min(1.05, rd.lift * p.liftW)) * 0.6 : G; // Stoff: Restauftrieb hält ihn erst noch oben
       p.vy -= g * dt;
       const drag = p.env ? 0.6 : 0.02;
       p.vx *= 1 - drag * dt; p.vy *= 1 - drag * dt;
@@ -120,7 +122,11 @@
         const a = st.a, b = st.b;
         const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1e-6;
         if (st.brk && d > st.len * st.brk) { st.broken = true; continue; }
-        if (st.kind === 'rope' && d < st.len) continue; // Seile drücken nicht
+        if (st.kind === 'rope') { // Seile ziehen nur den Stoff zum Korb – der schwere Korb gibt nicht nach
+          if (d < st.len) continue;
+          const k = ((d - st.len) / d) * st.stiff;
+          b.x -= dx * k; b.y -= dy * k; continue;
+        }
         const w = a.inv + b.inv; if (!w) continue;
         const k = ((d - st.len) / d / w) * st.stiff;
         a.x += dx * k * a.inv; a.y += dy * k * a.inv;
@@ -128,7 +134,7 @@
       }
       rd.sticks = rd.sticks.filter((s) => !s.broken);
       // Innendruck der Hülle: Fläche auf Sollwert drücken
-      if (rd.pressure > 0.02) {
+      if (rd.pressure > 0.02 && !rd.torn) {
         const ring = rd.ring, N = ring.length;
         const target = rd.area0 * (0.15 + 0.85 * rd.pressure);
         let per = 0; for (let i = 0; i < N; i++) { const a = ring[i], b = ring[(i + 1) % N]; per += Math.hypot(b.x - a.x, b.y - a.y); }
@@ -153,7 +159,7 @@
     for (const p of rd.pts) {
       p.contact = false;
       const g = S.supportAt(L, p.x) + p.r;
-      if (p.y < g) { p.y = g; p.contact = true; if (rd.splash && S.onWater(L, p.x)) p.y = g - p.r * 0.6; }
+      if (p.y < g) { p.y = g; if (p.py < g) p.py = g; p.contact = true; /* kein Katapult aus dem Boden */ if (rd.splash && S.onWater(L, p.x)) p.y = g - p.r * 0.6; }
       for (const R of rects) {
         if (p.x < R.x0 - p.r || p.x > R.x1 + p.r || p.y < R.y0 - p.r || p.y > R.y1 + p.r) continue;
         const dl = p.x - (R.x0 - p.r), dr = R.x1 + p.r - p.x, db = p.y - (R.y0 - p.r), dt = R.y1 + p.r - p.y;

@@ -131,8 +131,19 @@
       }
       ctx.stroke(); ctx.setLineDash([]);
     };
-    curve(150, '#9cb7d6', [6, 5]); curve(0, '#2c6fbf');
-    ctx.fillStyle = '#9cb7d6'; ctx.textAlign = 'left'; ctx.font = F(11, 600); ctx.fillText('in 150 m Höhe (dünnere Luft)', X(t0 + 4), Y(S.liftAt(L, lo, 273.15 + 70)) + 18);
+    // Vergleich: die anderen Hüllengrößen als graue Kurven
+    for (const k of Object.keys(S.ENVELOPES)) {
+      if (k === lo.envelope) continue;
+      const other = Object.assign({}, lo, { envelope: k });
+      ctx.strokeStyle = '#c8cdd4'; ctx.lineWidth = 2; ctx.setLineDash([6, 5]); ctx.beginPath();
+      for (let t = t0; t <= t1; t += 2) { const kg = Math.max(0, S.liftAt(L, other, t + 273.15)); t === t0 ? ctx.moveTo(X(t), Y(kg)) : ctx.lineTo(X(t), Y(kg)); }
+      ctx.stroke(); ctx.setLineDash([]);
+      const kgEnd = S.liftAt(L, other, 273.15 + 118);
+      if (kgEnd < ymax) { ctx.fillStyle = '#9aa1aa'; ctx.font = F(11, 700); ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillText(`Hülle ${S.ENVELOPES[k].label}`, X(118), Y(kgEnd) - 3); }
+    }
+    curve(0, '#2c6fbf');
+    ctx.fillStyle = '#2c6fbf'; ctx.font = F(12, 800); ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+    ctx.fillText(`deine Hülle (${S.ENVELOPES[lo.envelope].label})`, X(118), Y(S.liftAt(L, lo, 273.15 + 118)) + 6);
     // Masse gestapelt als Band
     const parts = S.massParts(lo, lo.bottles * S.BOTTLE_GAS, lo.sand);
     const stack = [['Hülle', parts.envelope, '#d0563a'], ['Brenner + Gas', parts.burner + parts.fuel, '#888'], ['Instrumente', parts.instruments, '#5b8'], ['Sand', parts.sand, '#c9b07a'], ['Menschen', parts.people, '#e3a21a']];

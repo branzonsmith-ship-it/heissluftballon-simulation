@@ -160,10 +160,16 @@
     for (const s of rd.ropes) if (rd.sticks.includes(s)) { ctx.beginPath(); ctx.moveTo(s.a.x, s.a.y); ctx.lineTo(s.b.x, s.b.y); ctx.stroke(); }
     // Hülle als Stoffbahn (gerissene Kanten bleiben offen)
     const ring = rd.ring, N = ring.length;
-    ctx.fillStyle = rd.envColor; ctx.globalAlpha = 0.92;
-    ctx.beginPath(); ring.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.closePath(); ctx.fill();
-    ctx.globalAlpha = 1;
-    ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 0.15;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    {
+      ctx.fillStyle = rd.envColor; ctx.globalAlpha = rd.torn ? 0.55 : 0.92;
+      ctx.beginPath(); ring.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    // Stoffbahnen: dicke Striche je Hautsegment, gerissene Stellen bleiben offen
+    ctx.strokeStyle = rd.envColor; ctx.lineWidth = rd.torn ? 0.9 : 0.4;
+    for (const s of rd.sticks) if (s.kind === 'skin') { ctx.beginPath(); ctx.moveTo(s.a.x, s.a.y); ctx.lineTo(s.b.x, s.b.y); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 0.12;
     for (const s of rd.sticks) if (s.kind === 'skin') { ctx.beginPath(); ctx.moveTo(s.a.x, s.a.y); ctx.lineTo(s.b.x, s.b.y); ctx.stroke(); }
     // Korb
     const k = rd.basket;

@@ -28,7 +28,7 @@
     const pad = 10, gap = 10;
     const gaugeH = 64;
     const avail = h - pad * 2 - gap * 3 - gaugeH;
-    const hT = avail * 0.34, hW = avail * 0.28, hP = avail - hT - hW;
+    const hT = Math.min(190, avail * 0.27), hW = avail * 0.3, hP = avail - hT - hW;
     let yy = y + pad;
     thermo(ctx, x + pad, yy, w - pad * 2, hT, run, game); yy += hT + gap;
     if (run.lo.instruments.waage) scale(ctx, x + pad, yy, w - pad * 2, hW, run); else box(ctx, x + pad, yy, w - pad * 2, hW, 'II  Waage', true);
@@ -78,34 +78,30 @@
     }
   }
 
-  // II. Waage: Tragkraft der Hülle gegen alles, was dranhängt
+  // II. Waage: links was die Hülle tragen kann, rechts was dranhängt. Die schwerere Seite sinkt.
   function scale(ctx, x, y, w, h, run) {
-    box(ctx, x, y, w, h, 'II  Waage');
+    box(ctx, x, y, w, h, 'II  Waage: Tragkraft gegen Gewicht');
     const d = run.state.derived, parts = A.sim.massParts(run.lo, run.fuel, run.sand);
     const lift = d.liftKg, mass = d.mass, net = lift - mass;
-    const cx = x + w / 2, cy = y + h * 0.42, arm = w * 0.34;
-    const ang = Math.max(-0.35, Math.min(0.35, -net / 120));
-    // Ständer
-    ctx.fillStyle = '#555'; ctx.beginPath(); ctx.moveTo(cx - 10, y + h - 10); ctx.lineTo(cx + 10, y + h - 10); ctx.lineTo(cx, cy); ctx.fill();
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
-    ctx.strokeStyle = '#333'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-arm, 0); ctx.lineTo(arm, 0); ctx.stroke();
-    ctx.restore();
-    const lx = cx - Math.cos(ang) * arm, ly = cy - Math.sin(ang) * arm, rx = cx + Math.cos(ang) * arm, ry = cy + Math.sin(ang) * arm;
-    const unit = (h * 0.42) / Math.max(1000, lift, mass);
-    // links: Tragkraft (zieht nach OBEN – darum als Ballon-Säule nach oben gezeichnet)
-    const lh = Math.max(2, lift * unit);
-    ctx.fillStyle = '#7db6ea'; ctx.fillRect(lx - 22, ly - lh, 44, lh);
-    ctx.fillStyle = '#123'; ctx.font = F(12, 700); ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
-    ctx.fillText(`hebt ${fmt(lift)} kg`, lx, ly - lh - 2);
-    // rechts: Gewicht gestapelt, hängt nach unten
-    const stack = [['Leute', parts.people, '#e3a21a'], ['Hülle', parts.envelope, '#d0563a'], ['Brenner+Gas', parts.burner + parts.fuel, '#888'], ['Sand', parts.sand, '#c9b07a'], ['Instr.', parts.instruments, '#5b8']];
-    let yy = ry;
-    for (const [, kg, col] of stack) { const hh = kg * unit; ctx.fillStyle = col; ctx.fillRect(rx - 22, yy, 44, hh); yy += hh; }
-    ctx.fillStyle = '#123'; ctx.textBaseline = 'top'; ctx.fillText(`wiegt ${fmt(mass)} kg`, rx, Math.min(yy + 2, y + h - 16));
-    // Urteil
-    ctx.font = F(15, 800); ctx.textBaseline = 'top'; ctx.textAlign = 'left';
+    ctx.font = F(15, 800); ctx.textBaseline = 'top'; ctx.textAlign = 'right';
     ctx.fillStyle = net > 2 ? '#c0392b' : net < -2 ? '#2c6fbf' : '#222';
-    ctx.fillText(net > 2 ? `${fmt(net)} kg zu leicht` : net < -2 ? `${fmt(-net)} kg zu schwer` : 'ausgeglichen', x + 12, y + 28);
+    ctx.fillText(net > 2 ? `${fmt(net)} kg zu leicht → steigt` : net < -2 ? `${fmt(-net)} kg zu schwer → sinkt` : 'ausgeglichen → schwebt', x + w - 12, y + 9);
+    const cx = x + w / 2, cy = y + h * 0.66, arm = w * 0.33;
+    const ang = Math.max(-0.3, Math.min(0.3, net / 100)); // Tragkraft überwiegt → linke Schale sinkt
+    ctx.fillStyle = '#555'; ctx.beginPath(); ctx.moveTo(cx - 12, y + h - 8); ctx.lineTo(cx + 12, y + h - 8); ctx.lineTo(cx, cy); ctx.fill();
+    const lx = cx - Math.cos(ang) * arm, ly = cy + Math.sin(ang) * arm, rx = cx + Math.cos(ang) * arm, ry = cy - Math.sin(ang) * arm;
+    ctx.strokeStyle = '#333'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(rx, ry); ctx.stroke();
+    const unit = (h * 0.36) / Math.max(900, lift, mass), bw = Math.min(70, w * 0.18);
+    // links: Tragkraft
+    const lh = Math.max(2, lift * unit);
+    ctx.fillStyle = '#7db6ea'; ctx.fillRect(lx - bw / 2, ly - 3 - lh, bw, lh);
+    ctx.fillStyle = '#123'; ctx.font = F(12, 700); ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.fillText(`trägt ${fmt(lift)} kg`, lx, ly - lh - 5);
+    // rechts: Gewicht gestapelt
+    const stack = [['Hülle', parts.envelope, '#d0563a'], ['Brenner+Gas', parts.burner + parts.fuel, '#888'], ['Instr.', parts.instruments, '#5b8'], ['Sand', parts.sand, '#c9b07a'], ['Leute', parts.people, '#e3a21a']];
+    let yy = ry - 3;
+    for (const [, kg, col] of stack) { const hh = kg * unit; ctx.fillStyle = col; ctx.fillRect(rx - bw / 2, yy - hh, bw, hh); yy -= hh; }
+    ctx.fillStyle = '#123'; ctx.fillText(`wiegt ${fmt(mass)} kg`, rx, yy - 2);
   }
 
   // III. Wind nach Höhe, Hindernisse voraus, eigene Höhe, Prognose
@@ -121,7 +117,7 @@
     // Hindernisse voraus (nächste 200 m), als Balken über ihren Höhenbereich, je näher desto dunkler
     const { rects, segs } = sim.shapes(L);
     const all = rects.concat(segs.map((S) => ({ x0: Math.min(S.ax, S.bx), x1: Math.max(S.ax, S.bx), y0: Math.min(S.ay, S.by) - 0.5, y1: Math.max(S.ay, S.by) + 0.5, name: S.name })));
-    const zoneX = px, zoneW = pw * 0.42;
+    const zoneX = px, zoneW = pw * 0.6;
     ctx.textAlign = 'left';
     for (const R of all) {
       const dist = R.x0 - b.x;
@@ -137,11 +133,11 @@
     ctx.lineTo(zoneX + zoneW, py + ph); ctx.fill();
     ctx.fillStyle = '#888'; ctx.font = F(10, 500); ctx.textBaseline = 'top'; ctx.fillText('jetzt → 200 m voraus', zoneX + 2, py + ph + 1);
     // Windpfeile rechts
-    const wx = px + pw * 0.72;
+    const wx = px + pw * 0.8;
     ctx.strokeStyle = '#ddd'; ctx.beginPath(); ctx.moveTo(wx, py); ctx.lineTo(wx, py + ph); ctx.stroke();
     for (let a = 5; a < top; a += 10) {
       const u = HB.physics.atmosphere.windAt(0, a, L.wind);
-      const len = (u / 9) * (pw * 0.26);
+      const len = (u / 9) * (pw * 0.18);
       ctx.strokeStyle = u >= 0 ? '#2e9b57' : '#d2452f'; ctx.fillStyle = ctx.strokeStyle; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(wx, Y(a)); ctx.lineTo(wx + len, Y(a)); ctx.stroke();
       const s = Math.sign(len) || 1; ctx.beginPath(); ctx.moveTo(wx + len + s * 6, Y(a)); ctx.lineTo(wx + len, Y(a) - 4); ctx.lineTo(wx + len, Y(a) + 4); ctx.fill();

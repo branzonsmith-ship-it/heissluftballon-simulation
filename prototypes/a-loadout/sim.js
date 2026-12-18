@@ -158,7 +158,7 @@
     // Vorgeheizt starten (wie beim echten Start): knapp unter der Schwebetemperatur
     HB.physics.balloon.computeDerived(state, state.balloon.altitude);
     const eq = state.derived.equilibriumTemp;
-    state.balloon.innerTemp = Math.min(C.MAX_INNER_TEMP - 8, isFinite(eq) ? eq - 4 : C.MAX_INNER_TEMP - 8);
+    state.balloon.innerTemp = Math.min(C.MAX_INNER_TEMP - 8, isFinite(eq) ? eq - 2 : C.MAX_INNER_TEMP - 8);
     const run = {
       level, lo, state, scale: envScale(lo),
       fuel: lo.bottles * BOTTLE_GAS, fuelMax: lo.bottles * BOTTLE_GAS, sand: lo.sand, time: 0,
