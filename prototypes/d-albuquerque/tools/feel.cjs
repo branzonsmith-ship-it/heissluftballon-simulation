@@ -10,7 +10,7 @@ fs.mkdirSync(out, { recursive: true });
   try {
     const page = await b.newPage({ viewport: { width: 960, height: 540 }, hasTouch: true });
     const errors = [];
-    page.on('pageerror', e => errors.push(e.message));
+    page.on('pageerror', e => { errors.push(e.message); console.error('Error in game',e.stack); });
     page.on('console', m => { if (m.type() === 'warning') console.log(m.text()); });
     // Zeitsteuerung von außen. Auch bei langsamer GPU erhält das Spiel alle Einzelbilder.
     await page.addInitScript(() => {
@@ -120,7 +120,7 @@ fs.mkdirSync(out, { recursive: true });
         for (let i = 0; i < 3000 && !ready() && !window.flight.result; i++) {
           window.advance(40, false);
         }
-        if (!ready()) throw Error('Etappe verfehlt: ' + stage + ' ' + JSON.stringify(window.flight.result));
+        if (!ready()) throw Error('Etappe verfehlt: ' + stage + ' ' + JSON.stringify([flight.phase,flight.phaseT,flight.st.balloon,flight.result,document.body.innerText]));
       }, stage);
       await advance(120);
       await snap(name);
@@ -203,6 +203,7 @@ fs.mkdirSync(out, { recursive: true });
     await advance(120);
     if (await page.evaluate(() => flight.phase !== 'scout')) throw Error('Neustart über Flugbuch');
     await k.press('t');
+    if(await page.locator('#assist').getAttribute('aria-pressed')!=='false')throw Error('Handflug nicht aktiv');
     await k.down('Space');
     await advance(1200);
     await k.up('Space');
