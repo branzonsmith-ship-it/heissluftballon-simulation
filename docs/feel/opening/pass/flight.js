@@ -1,9 +1,9 @@
-// Eine Strecke, eine Uhr. Der Zustand läuft durch den Schnitt hindurch.
-// Das gemeinsame Modell verarbeitet jeden Stoß im festen Zeitschritt von Prototyp D.
+// Ein Druck öffnet ein Ventil für eine feste Zeit. Ort, Luft und Wärme bleiben beim
+// Aufsetzen erhalten. Fahrt und Vorschau verwenden denselben Schritt und dasselbe Windfeld.
 (function(HB){
  'use strict';
- const K=PassSettings,T=HB.abq.tune,L=HB.abq.level,B=HB.physics.balloon;
- const dt=T.clock.step;
+ const K=PassSettings,T=HB.abq.tune,L=HB.abq.level,B=HB.physics.balloon,G=K.graph;
+ const dt=T.clock.step,ticks=seconds=>Math.round(seconds/dt);
  function flight(field){
    const state=HB.state.createState({
      params:{volume:L.volume,passengers:L.passengers,groundTemp:L.groundTemp,
@@ -11,62 +11,95 @@
        windLayers:[{from:-1e4,to:null,speed:0}]},
      balloon:{innerTemp:273.15+K.temp}
    });
-   const b=state.balloon,history=[],commands=[];
-   let phase='ready',ticks=0,remaining=0,action='',acc=0,wonAt=null,dirty=true,forecast=0;
+   const live={state,tick:0,action:'',remaining:0,at:null,phase:'ready',burnEnd:null,top:0,
+     lifted:false,landings:0,lastPeak:0,ignitions:0,vents:0};
+   let acc=0;
    function wind(x,h,t){return field.wind(x,h,T.wind.hour*3600+t).u}
    state.params.windLayers[0].speed=wind(0,0,0);
    B.computeDerived(state,0);
-   function press(key){
-     if(phase==='ready'&&key==='start')phase='flying';
-     else if(phase!=='flying'||(key!=='heat'&&key!=='vent')||remaining)return false;
-     remaining=Math.round(K[key]/dt);action=key;
-     commands.push({tick:ticks,action,x:b.x,h:b.altitude});dirty=true;
+   function extinguish(p){
+     const b=p.state.balloon;
+     p.burnEnd={tick:p.tick,h:b.altitude,temp:b.innerTemp-273.15};
+     p.top=b.altitude;
+   }
+   function press(p,key){
+     if(key!=='heat'&&key!=='vent')return false;
+     if(p.action==='heat'&&key==='vent')extinguish(p);
+     if(key==='heat'){p.ignitions++;p.burnEnd=null}
+     else p.vents++;
+     // Erneuter Druck verlängert ab jetzt. Kein Stapel unsichtbarer Befehle.
+     p.phase='live';p.action=key;p.remaining=ticks(K[key]);
      return true;
    }
-   function step(){
-     state.params.windLayers[0].speed=wind(b.x,b.altitude,ticks*dt);
-     state.controls.burner=remaining>0&&action!=='vent';
-     state.controls.vent=remaining>0&&action==='vent';
-     state.events.length=0;
-     B.step(state,dt,0);
-     if(remaining&&!--remaining)action='';
-     ticks++;dirty=true;
-     if(state.events.some(e=>e.type==='touchdown'))phase='landed';
-     else if(b.altitude>K.limit)phase='high';
-     else {
-       if(wonAt===null&&-b.x>=K.goal)wonAt=ticks*dt;
-       if(-b.x>=K.finish)phase='complete';
+   function step(p){
+     const s=p.state,b=s.balloon;
+     if(p.at===p.tick){p.at=null;press(p,'heat')}
+     s.params.windLayers[0].speed=wind(b.x,b.altitude,p.tick*dt);
+     s.controls.burner=p.action==='heat';
+     s.controls.vent=p.action==='vent';
+     s.events.length=0;
+     B.step(s,dt,0);
+     p.tick++;
+     if(p.remaining&&!--p.remaining){
+       if(p.action==='heat')extinguish(p);
+       p.action='';
      }
-     if(phase!=='flying'){remaining=0;action=''}
-     if(phase!=='flying'||ticks%Math.round(K.historyStep/dt)===0)history.push({x:b.x,h:b.altitude,t:ticks*dt});
+     if(p.burnEnd)p.top=Math.max(p.top,b.altitude);
+     if(!b.onGround)p.lifted=true;
+     p.lastPeak=Math.max(p.lastPeak,b.altitude);
+     if(s.events.some(e=>e.type==='touchdown')){
+       p.landings++;p.at=null;
+     }
+     // Am ruhenden Korb wartet die Modelluhr auf den nächsten Handgriff.
+     if(!p.remaining&&b.altitude===0&&s.derived.netKg<=0){p.phase='rest';p.at=null}
    }
    function advance(seconds){
-     if(phase!=='flying')return;
+     if(live.phase!=='live')return;
      acc+=seconds*K.rate;
-     while(acc>=dt-1e-10&&phase==='flying'){step();acc-=dt}
+     while(acc>=dt-1e-10&&live.phase==='live'){step(live);acc-=dt}
+     if(live.phase==='rest')acc=0;
    }
-   // Die Höhenprognose hat eine eigene Kopie. Kein Eingriff in die Fahrt.
-   // Das Windfeld wirkt im verwendeten Modell nur horizontal.
-   function coast(){
-     if(!dirty)return forecast;
-     dirty=false;
-     if(phase!=='flying')return forecast=b.altitude;
-     const copy={params:state.params,controls:{},balloon:{...b},time:state.time,events:[]};
-     for(let i=0;i<Math.round(K.forecast/dt);i++){
-       copy.controls.burner=i<remaining&&action!=='vent';
-       copy.controls.vent=i<remaining&&action==='vent';
-       B.step(copy,dt,0);
-       if(copy.events.some(e=>e.type==='touchdown'))break;
+   function copy(){
+     return {...live,at:null,state:{balloon:{...state.balloon},time:state.time,controls:{},events:[],
+       params:{...state.params,windLayers:state.params.windLayers.map(l=>({...l}))}}};
+   }
+   function delayTicks(seconds){
+     return ticks(Math.min(G.future,Math.max(0,seconds)));
+   }
+   // Keine zweite Physik für das Diagramm. Nur der angesetzte Heizstoß unterscheidet die Kurven.
+   function trace(seconds=null){
+     const p=copy(),points=[],stride=ticks(G.step),end=ticks(G.future);
+     if(seconds!==null&&p.phase==='live')p.at=p.tick+delayTicks(seconds);
+     const target=p.at;
+     let fired=false,near=p.state.balloon.altitude;
+     for(let i=0;i<=end;i++){
+       const b=p.state.balloon;
+       if(i===ticks(G.near))near=b.altitude;
+       if(i%stride===0||p.phase!=='live'||i===end)points.push({t:i*dt,h:b.altitude,x:b.x});
+       if(i===end||p.phase!=='live')break;
+       if(target===p.tick)fired=true;
+       step(p);
      }
-     return forecast=copy.balloon.altitude;
+     return {points,fired,near:points.at(-1).t<G.near?points.at(-1).h:near};
+   }
+   function schedule(seconds){
+     if(seconds===null){live.at=null;return true}
+     if(live.phase!=='live'||!Number.isFinite(seconds)||seconds<0||seconds>=G.future)return false;
+     if(!trace(seconds).fired)return false;
+     live.at=live.tick+delayTicks(seconds);
+     return true;
    }
    function read(){
-     return {phase,time:ticks*dt,tick:ticks,x:b.x,h:b.altitude,vy:b.vy,vx:b.vx,
-       action,burning:action==='heat'||action==='start',venting:action==='vent',
-       pulse:remaining*dt,wind:state.derived.wind,temp:b.innerTemp-273.15,
-       grounded:b.onGround,wonAt,forecast:coast(),history,commands};
+     const b=state.balloon,d=state.derived,p=live;
+     return {phase:p.phase,tick:p.tick,time:p.tick*dt,x:b.x,h:b.altitude,vy:b.vy,vx:b.vx,
+       action:p.action,burning:p.action==='heat',venting:p.action==='vent',pulse:p.remaining*dt,
+       wind:d.wind,slip:d.wind-b.vx,temp:b.innerTemp-273.15,outside:d.outsideTemp-273.15,
+       net:d.netKg,insideMass:d.innerAirMass,displaced:d.displacedAirMass,load:d.mass,
+       grounded:b.onGround,landings:p.landings,ignitions:p.ignitions,vents:p.vents,lifted:p.lifted,
+       overheat:d.overheated,top:p.top,peak:p.lastPeak,burnEnd:p.burnEnd?{...p.burnEnd}:null,
+       scheduled:p.at===null?null:(p.at-p.tick)*dt};
    }
-   return {press,advance,read,wind};
+   return {press:key=>press(live,key),advance,read,wind,trace,schedule};
  }
  globalThis.lowPass=flight;
 })(globalThis.HB);

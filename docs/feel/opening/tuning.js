@@ -54,18 +54,18 @@ globalThis.RiseSettings={
   sound:{level:.35,fire:.24,burnHz:178,seat:.07,tail:.11},
 };
 
-// 11 · Eine einzige niedrige Fahrt über die Salzebene. Alle Abstände ab Start in m.
-// Der erste Stoß löst den Korb, jede weitere Eingabe öffnet genau ein Ventil.
+// 12 · Die gleiche Ventilzeit bei jedem Druck, auch auf dem Startfeld.
+// Zeit in Sekunden, Strecke in Metern. Die Spieluhr läuft in Echtzeit.
 globalThis.PassSettings={
-  temp:63.2, tanks:1, start:2.30, heat:1.10, vent:.45, rate:2.35,
-  limit:5, first:16, goal:50, spacing:25, finish:200, historyStep:.20,
-  forecast:5, maxFrame:.10, cut:.87, maxPixels:3000,
-  lens:{minSpan:40, minHeight:48, floor:.766, seat:.67, horizon:.616, lag:.29,
-    foreground:1.55, farDepth:105, slopeDepth:43, peakX:.195, peakUV:.327,
-    minWidth:.78,maxWidth:1.95, farCover:1.11, fieldMarks:2480, saltContrast:.19,
-    grain:.62, backRow:.092},
-  silk:{red:'#d33517',dark:'#8c1813',lit:'#ff6a30',width:3.3,band:.68,folds:28,flutter:3.25},
-  dial:{offset:3.6,minGap:24,inks:['#16203a','#ac3116']},
+  temp:64.4,tanks:1,heat:1.10,vent:.45,rate:1,maxFrame:.14,cut:2.05,maxPixels:3000,
+  graph:{future:50,step:.25,refresh:.18,near:5,grid:10,minHeight:4,margin:1.13,
+    minute:60,drag:7,point:4.2,stroke:1.65,ink:'#1a2037',heat:'#aa3215'},
+  lens:{minSpan:43,minHeight:58,floor:.711,seat:.67,portraitSeat:.59,horizon:.552,lag:.34,
+    climb:.113,foreground:1.41,farDepth:420,slopeDepth:86,peakX:.20,peakUV:.337,
+    minWidth:.83,maxWidth:1.87,farCover:1.19,fieldMarks:1780,saltContrast:.22,grain:.64},
+  silk:{red:'#d33517',dark:'#8c1813',lit:'#ff6a30',folds:24,band:.39,width:2.58,
+    flutter:3.25,mast:3.6,first:18,spacing:115,relative:2.9},
+  dial:{offset:3.5,minGap:24,inks:['#16203a','#b02313']},
   audio:{ventHz:1450,hiss:.062,impact:.27,felt:.23},
   music:{gain:.18,fadeIn:1.4,muteFade:.04},
   portrait:{zoom:.72,x:-90,y:92},

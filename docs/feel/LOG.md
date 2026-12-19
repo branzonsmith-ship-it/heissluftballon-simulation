@@ -444,3 +444,9 @@ Ausgangsstand ist [11](11/flug-nach.jpg). Die [erste Fahrt ohne zweite Eingabe](
 3. Der erste Stoß ist mehr als doppelt so lang wie jeder weitere. Das erschwert das Abschätzen.
 4. Über 5 m endet die Fahrt, auch wenn der Korb in der nächsten Sekunde wieder sänke. Rote Bänder lesen sich als Ziellinien.
 5. Die Flugbahn nach Brennschluss bleibt unsichtbar. Der Pfeil zeigt nur eine einzelne Höhe voraus. Zwei Vermutungen lassen sich nicht vergleichen.
+
+### Flugmodell und Eingabe
+
+[Vorher](12/vorher.csv) und [vier Flugkurven](12/flugkurven.csv). Ein Impuls öffnet den Brenner für 1,1 s. Ein erneuter Druck zählt die Zeit vom letzten Druck an, das Gegenventil übernimmt sofort. Die gemeinsame Physik und das Windfeld laufen mit 60 Schritten pro Sekunde. Die Luft ist anfangs knapp unter der Schwebetemperatur. In Echtzeit hebt der Korb nach rund drei Sekunden ab und erreicht nach rund 27 Sekunden seinen Scheitel. Aufsetzen beendet den Versuch an Ort und Stelle. Bis zum nächsten Handgriff ruht die Modelluhr.
+
+Die Vorschau kopiert den Zustand einschließlich Restlaufzeit und rechnet bis zu 50 s voraus. Die [Testflüge](opening/pass/flight.test.cjs) vergleichen jeden Punkt der Kurve mit der tatsächlichen späteren Position. Die zweite Kurve verändert ausschließlich den Zeitpunkt eines weiteren Heizstoßes.

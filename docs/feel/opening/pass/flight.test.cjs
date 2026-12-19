@@ -1,34 +1,53 @@
 const assert=require('node:assert/strict'),start=require('./model.cjs'),K=PassSettings;
-function fly(seq,hz=0){
- const p=start();assert(!p.press('heat'));assert(p.press('start'));assert(!p.press('start'));
- function wait(seconds){
-   if(!hz)return p.advance(seconds);
-   const frames=Math.floor(seconds*hz);
-   for(let j=0;j<frames;j++)p.advance(1/hz);
-   p.advance(seconds-frames/hz);
+const launch=()=>{const p=start();assert(p.press('heat'));return p};
+const sim=launch();assert.equal(sim.read().pulse,K.heat);
+sim.advance(.15);assert(sim.press('vent'));assert(sim.read().venting);assert(!sim.read().burning);
+sim.advance(.1);assert(sim.press('heat'));assert(sim.read().burning);
+sim.advance(.6);assert(sim.press('heat'));assert.equal(sim.read().pulse,K.heat);
+const f=launch();f.advance(K.heat);const off=f.read();
+assert(!off.burning&&off.h<.01&&off.net>0);
+f.advance(2);assert(!f.read().grounded);
+f.advance(23);assert(f.read().h>2&&f.read().vy>0);
+f.advance(16);const landed=f.read();
+assert.equal(landed.phase,'rest');assert.equal(landed.landings,1);
+assert(landed.x < -30);assert(landed.peak>2&&landed.peak<3);
+f.advance(75);assert.deepEqual(f.read(),landed);
+f.press('heat');assert.equal(f.read().x,landed.x);assert.equal(f.read().temp,landed.temp);
+for(let i=0;i<3;i++){f.advance(1.2);f.press('heat')}
+f.advance(5);assert(!f.read().grounded&&f.read().x<landed.x);
+// Die Physik hinter beiden Kurven muss einschließlich der horizontalen Bewegung stimmen.
+for(const impulse of [null,.5,4,10,20,25,30,39,44]){
+ const a=launch(),before=a.read(),course=a.trace(impulse);
+ assert.deepEqual(a.read(),before);
+ if(impulse!==null){
+   assert.equal(a.schedule(impulse),course.fired);
+   if(impulse===44)assert(!course.fired);
  }
- let at=0;
- for(const n of seq){
-   wait(Math.abs(n)-at);at=Math.abs(n);
-   assert(p.press(n<0?'vent':'heat'));assert(!p.press('heat'));
+ let prev=0;
+ for(const {t,h,x} of course.points){
+   a.advance(t-prev);prev=t;assert.equal(a.read().h,h);assert.equal(a.read().x,x);
  }
- wait(70-at);return p.read();
+ assert.equal(a.read().scheduled,null);
 }
-const idle=fly([]),early=fly([8]),late=fly([17]),win=fly([12]);
-assert.equal(idle.phase,'landed');assert.equal(idle.wonAt,null);
-assert(-idle.x>K.first&&-idle.x<K.goal);
-assert.equal(early.phase,'high');assert.equal(early.wonAt,null);
-assert.equal(late.phase,'landed');assert.equal(late.wonAt,null);
-assert(win.wonAt&&-win.x>K.goal);assert(fly([8,-9]).wonAt);
-const course=[12,17,22,28,33.8,42.3,44.9,49],long=fly(course);
-assert.equal(long.phase,'complete');assert(long.wonAt<long.time);
-for(const fps of [15,30,60,120])assert.deepEqual(fly(course,fps),long);
-const p=start();p.press('start');p.advance(7);const a=p.read();p.advance(1);
-assert(p.read().x<a.x);assert(p.read().h>a.h);assert.equal(p.read().phase,'flying');
-p.advance(4);const prior=p.read();
-assert(p.press('heat'));const on=p.read();
-assert.equal(on.h,prior.h);assert.equal(on.vy,prior.vy);assert(on.burning);
-p.advance(K.forecast/K.rate);
-assert(Math.abs(on.forecast-p.read().h)<1e-8);
-p.advance(60);const end=p.read();assert(!p.press('heat'));p.advance(1);assert.deepEqual(p.read(),end);
-console.log('Boden, Höhe, Rettung, Steigen nach Brennschluss und Strecke bis '+K.finish+' m bei 15–120 Hz geprüft.');
+const p=launch();assert(p.schedule(12));assert(p.schedule(14));assert(p.schedule(null));
+p.advance(20);assert.equal(p.read().ignitions,1);
+const direct=launch(),planned=launch();
+planned.schedule(13.5);
+for(const a of [direct,planned])a.advance(13.5);
+direct.press('heat');
+for(const a of [direct,planned])a.advance(40);
+assert.deepEqual(direct.read(),planned.read());
+const stopped=launch();stopped.schedule(37);stopped.advance(5);stopped.press('vent');stopped.advance(50);
+assert.equal(stopped.read().ignitions,1);assert.equal(stopped.read().phase,'rest');
+assert.equal(stopped.read().scheduled,null);
+function high(rate){
+ const p=launch();
+ for(let j=0;j<125*rate;j++){
+   if(j&&j<7*rate&&j%rate===0)p.press('heat');
+   p.advance(1/rate);
+ }
+ return p.read();
+}
+const tall=high(15);assert(tall.peak>100&&tall.phase==='live'&&tall.x < -50);
+for(const rate of [30,60,120])assert.deepEqual(high(rate),tall);
+console.log('Durchgängiger Handflug, unmittelbare Ventilwechsel, erneutes Abheben, Gegenproben und exakte Vorhersagen bei 15–120 Hz.');
