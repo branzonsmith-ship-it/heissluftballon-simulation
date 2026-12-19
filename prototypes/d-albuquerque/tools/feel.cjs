@@ -43,7 +43,7 @@ fs.mkdirSync(out, { recursive: true });
     const snap = async name => {
       const buf = await page.screenshot({path: out + '/' + name + '.jpg', quality: 73});
       console.log(name, await page.locator('body').innerText());
-      if (process.env.PRINT_FRAMES && /^(opening|scouting|liftWarm|spark|heat|coast|quiet|ridge|eye-scout|standalone|chart|mobile|selection|coast-start|cappadocia-high|study-record|weather[0-9]+|field-.+)$/.test(name)) {
+      if (process.env.PRINT_FRAMES && /^(opening|scouting|spark|heat|coast|quiet|ridge|mobile|selection|study-record|field-.+|lens-.+)$/.test(name)) {
         for (const data of buf.toString('base64').match(/.{1,4096}/g)) console.log('frame-' + name + ' ' + data);
       }
     };
@@ -196,8 +196,11 @@ fs.mkdirSync(out, { recursive: true });
     await k.down('Space');
     await advance(320);
     await snap('spark');
+    const padY=await page.evaluate(()=>HB.abq.view.toScreen(0,0,innerWidth,innerHeight)[1]);
     await advance(1520);
     await snap('heat');
+    if(!await page.evaluate(y=>Math.abs(HB.abq.view.toScreen(0,0,innerWidth,innerHeight)[1]-y)<.1 &&
+       flight.st.balloon.altitude>1,padY))throw Error('Startplatz bewegt sich vor dem Abheben');
     await k.up('Space');
     await advance(2300);
     await snap('coast');
@@ -291,6 +294,10 @@ fs.mkdirSync(out, { recursive: true });
     await advance(3600); await snap('flight-west');
     await follow('vent', 'ArrowDown', 860, 'return');
     if (await page.evaluate(z=>Math.abs(HB.abq.view.cam().ppm-z)>1e-6,lens)) throw Error('Zoom am Wendepunkt');
+    await k.press('i');
+    await advance(2640);await snap('field-sink');
+    await advance(2080);await snap('field-low');
+    await k.press('i');
     await until('inbound', 'inbound');
     if(!await page.evaluate(()=>flight.returning))throw Error('Keine Umkehr');
     if (await page.evaluate(z=>Math.abs(HB.abq.view.cam().ppm-z)>1e-6,lens)) throw Error('Zoom im Flug');

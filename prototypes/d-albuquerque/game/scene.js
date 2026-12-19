@@ -240,6 +240,31 @@
       }
       c.closePath();c.fillStyle=dye;c.fill();
     }
+    // Salzkrusten aus der Landschaftsstudie. Die Flecken sitzen im Gelände,
+    // jeder mit eigenem Abstand zur Kamera. Bei einer Fahrt oder einem Wechsel
+    // der Brennweite folgen sie derselben Projektion wie das Flussbett.
+    const crust=[];
+    if(!def.kind && def.salt) {
+      const K=def.salt,rng=P.rng(K.seed);
+      for(let i=0;i<K.count;i++)crust.push({
+        x:rng()*K.span,depth:K.near+(K.far-K.near)*rng(),
+        length:K.grain+K.mark*rng()**4,bright:rng()<K.highlight,
+      });
+    }
+    function salt() {
+      if(!crust.length)return;
+      const K=def.salt;
+      c.save();c.globalAlpha=K.opacity;
+      for(const fleck of crust) {
+        const {x,y,k}=project(fleck.x,0,fleck.depth);
+        if(y>H || y<0)continue;
+        const stride=K.span*k,w=fleck.length*k;
+        c.fillStyle=fleck.bright?K.light:K.dark;
+        for(let l=x-Math.floor((x+w)/stride)*stride;l<W;l+=stride)
+          c.fillRect(l,y,w,K.grain*k);
+      }
+      c.restore();
+    }
     function lake() {
       if(def.kind==='coast')return coast();
       const p=project(0,0,def.backshore);
@@ -247,6 +272,7 @@
       c.fillStyle=gradient(c,start,Math.max(1,ground-start),...(def.sand||['#d19c73','#f3d9ac','#ffedc5']));
       c.fillRect(0,start-.8,W,H);
       if(def.kind)return;
+      salt();
       const line=project(0,0,def.shore);
       const depth=Math.max(1,line.y-p.y);
       c.fillStyle=gradient(c,p.y,depth,'#516490','#78b6b0','#ead4a6');
@@ -274,7 +300,7 @@
     ];
     function snag(x,d,size,lean) {
       const p=project(x,0,d), h=size*p.k;
-      if(p.x<-h*.5 || p.x>W+h*sun.run || p.y-h>H)return;
+      if(p.x<-h*(.5+Math.max(0,sun.castX)) || p.x>W+h*(.5+Math.max(0,-sun.castX)) || p.y-h>H)return;
       c.save();c.translate(p.x,p.y);
       for(const shadow of [true,false]){
         c.fillStyle=shadow?base.shadow:def.bark;

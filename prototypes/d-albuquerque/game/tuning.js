@@ -90,7 +90,7 @@
     camera: {
       pixelRatio: 2, shortHeight: 430, ground: 0.243, floor: 92, shortFloor: 75,
       width: 666, height: 399, aspect: 0.72, mapLaunch: 0.658,
-      verticalFollow:.205, look: 10, lookMax: 55, lookFraction: 0.11, follow: 3.65, hold:3.2, takeoff: 9.4, headroom: 44,
+      verticalFollow:.205, fixedFloor:9, floorEase:21, look: 10, lookMax: 55, lookFraction: 0.11, follow: 3.65, hold:3.2, takeoff: 9.4, headroom: 44,
       reveal: 0.72, pullback: 3.1, mapPad: 0.145, reportHeight: 0.45, reportLift: 0.246,
       maxEndScale: 0.78, shake: 2.45, decay: 2.5,
     },
@@ -174,6 +174,8 @@
       crest:{art:'sandia',depth:.938,x:90,width:13150,crop:.76,slope:-1.22,foot:'#152f5c'},
       dawn:['#102d73','#3058a2','#788fc3','#f7be96','#f29958'],
       lakePeriod:1680,grain:.035,
+      salt:{seed:82341,span:1890,count:2540,near:-.82,far:.73,mark:13.6,grain:.52,
+        opacity:.215,light:'#fff8e0',dark:'#a0664d',highlight:.32},
       margin:{samples:680,coastSpan:1.35,span:.65,tones:10,feather:.095,grain:.036},
       backshore:.824,shore:.69,bankSample:18,shoreBend:.086,
       bend:{drift:310,sweep:102,turn:5.1,join:.012,samples:30,dye:['#6997a5','#719bad','#6994aa','#638ca3','#5a7f9e','#546f93','#455f81','#374e74']},
@@ -196,7 +198,7 @@
       colors:[[236,62,20],[255,128,24],[255,207,114],[25,52,64],[161,38,24]],
       panels:[0,0,1,2,0,3,3,4,0,1,2,2,0,0,3,3,4,0,1,0],
     },
-    fieldLight: {flatten:.186, basket:1.18, contact:4, opacity:.67, shade:'#241527', softness:.48},
+    fieldLight: {flatten:.32, basket:1.18, contact:4, opacity:.67, shade:'#241527', softness:.48},
     silk: {
       pole:24, sections:4, width:13, band:3.3, min:8, max:26, folds:15, stripes:5,
       relative:2.8, flutter:5.7, bend:1.02, ripple:1.9, tilt:.47, basket:3.6, knot:1.08, arm:2.12,

@@ -64,7 +64,9 @@
     const lead=Math.min(K.lookMax,W*K.lookFraction/ppm);
     const look=Math.max(-lead,Math.min(lead,b.vx*K.look));
     const top=V.playerScale(g,W,H,ppm)*24+K.headroom;
-    const alt=Math.max(b.altitude+(top-H*.5)/ppm,(H*.5-floor(W,H))/ppm+b.altitude*K.verticalFollow);
+    // Beim Abheben ruht der Blick am Boden. Erst danach folgt er der Gondel.
+    const following=ease((b.altitude-K.fixedFloor)/K.floorEase);
+    const alt=Math.max(b.altitude+(top-H*.5)/ppm,(H*.5-floor(W,H))/ppm+b.altitude*K.verticalFollow*following);
     return { x:b.x+look,alt,ppm };
   }
   function lerpCam(a, b, t) {
@@ -219,7 +221,9 @@
       ellipse(c,0,0,size*D.basket,size*D.softness,D.shade);
     }
     c.translate(h*k*sun.castX,h*k*sun.skew);
-    c.transform(sun.castX*size,sun.skew*size,0,size*D.flatten,0,0);
+    // Der Schatten bleibt im Maßstab des Felds, auch wenn der Korb für kleine
+    // Bildschirme größer gezeichnet ist. So reicht er nicht bis zum Zielkreuz.
+    c.transform(sun.castX*k,sun.skew*k,0,k*D.flatten,0,0);
     c.fillStyle=sun.shadow;c.globalAlpha=sun.cast*(1-ease(h/sun.fadeHeight));
     c.beginPath();
     for(const dir of [1,-1])for(let i=0;i<mesh.rings.length;i++) {
