@@ -88,7 +88,8 @@
     const b=g.st.balloon, ppm=lens(W,H);
     const lead=Math.min(K.lookMax,W*K.lookFraction/ppm);
     const look=Math.max(-lead,Math.min(lead,b.vx*K.look));
-    const top=V.playerScale(g,W,H,ppm)*24+K.headroom;
+    // Platz für den Auftrag und die Anzeige der Steigrate auch am Gipfel.
+    const top=V.playerScale(g,W,H,ppm)*24+(W<=K.compactWidth?K.compactHeadroom:K.headroom);
     // Beim Abheben ruht der Blick am Boden. Erst danach folgt er der Gondel.
     const following=ease((b.altitude-K.fixedFloor)/K.floorEase);
     const alt=Math.max(b.altitude+(top-H*.5)/ppm,(H*.5-floor(W,H))/ppm+b.altitude*K.verticalFollow*following);

@@ -50,6 +50,15 @@ async function play(browser,file,tag) {
   for(let n=0;n<4;n++)await key('ArrowUp');
   await wait(18160);await shot('cross1');
   await wait(3400);await shot('cross2');
+  if(tag==='nach') {
+    const gap=await page.evaluate(()=>{
+      const view=HB.abq.view,b=flight.st.balloon;
+      const [,base]=view.toScreen(b.x,b.altitude,innerWidth,innerHeight);
+      const envelope=base-24*view.playerScale(flight,innerWidth,innerHeight);
+      return envelope-document.getElementById('caption').getBoundingClientRect().bottom;
+    });
+    assert(gap>30,'Zu wenig Platz für den Steigpfeil unter dem Auftrag: '+gap);
+  }
   const crossing=await page.evaluate(()=>flight.result?.reason??flight.phase);
   await key('r');await wait(800);await key('Space');
   await wait(4400);await key('m');await wait(1700);await shot('miss1');

@@ -82,6 +82,7 @@
   }
   function showMenu(open) {
     if(menu===open)return;
+    if(open && paused)setPaused(false);
     menu=open;
     AU.menu(open || paused);
     $('flights').hidden=!open;
@@ -218,6 +219,7 @@
     $('result').hidden = true; $('scout').hidden = false; $('pad').hidden = true; $('reset').hidden = true;
     $('caption').textContent = '';
     $('caption').removeAttribute('data-still');
+    $('caption').setAttribute('aria-live','polite');
     delete $('caption').dataset.place;
     const label=level.free || level.leg ? level.label : 'Albuquerque';
     if(!exercise && !auto)$('caption').dataset.place=label+(day && route==='box'?' · '+T.mornings[day].label:'');
@@ -397,6 +399,7 @@
   function down(k) {
     AU.start();
     if(paused) {
+      if(k==='f')return showMenu(true);
       if(k==='escape' || k==='enter' || k===' ')setPaused(false);
       else if(k==='r')newGame(false);
       return;
@@ -598,8 +601,10 @@
       ? (g.L.leg?g.L.label+' erreicht.':'Treffer. Wieder am Start.')
       : r.home?'Im Feld gelandet. Das X bleibt frei.'
       : r.markerHit?'Treffer. Landefeld verfehlt.':'Außerhalb des Feldes gelandet.');
+    const separation=distance(Math.abs(r.x));
+    const offsetNote=separation===distance(g.distance)?'':separation+' vom Start　·　';
     const freeReport='<p class="lead">'+distance(g.distance)+' geflogen</p>'+
-      '<p class="facts">'+distance(Math.abs(r.x))+' vom Start　·　'+metres(g.st.balloon.maxAltitude)+' Gipfelhöhe</p>'+
+      '<p class="facts">'+offsetNote+metres(g.st.balloon.maxAltitude)+' Gipfelhöhe</p>'+
       '<p>'+(r.soft?'Sanft':'Hart')+' aufgesetzt mit '+metres(r.speed)+'/s</p>';
     const onward=nextLeg();
     const variation=route==='box'?'<button id="b-wind-day"><kbd>N</kbd>Neuer Wind</button>':'';
@@ -663,6 +668,9 @@
       else if(S.needsMarker(g))note=aim?.hit?'Abwurfkreis auf dem X':'Marker aufs X';
       else note=S.hit(g)?'Treffer · Zwischen den Windsäcken landen':'Zwischen den Windsäcken landen';
     }
+    // Die laufende Distanz nicht bei jedem Meter vom Screenreader vorlesen lassen.
+    const live=L.free && g.phase==='fly' && !observation && !messageTime?'off':'polite';
+    if($('caption').getAttribute('aria-live')!==live)$('caption').setAttribute('aria-live',live);
     if($('caption').textContent!==note)$('caption').textContent=note;
   }
 

@@ -91,7 +91,7 @@
     camera: {
       pixelRatio: 2, shortHeight: 430, ground: 0.243, floor: 92, shortFloor: 75,
       width: 666, height: 399, aspect: 0.72, mapLaunch: 0.658,
-      verticalFollow:.205, fixedFloor:9, floorEase:21, look: 10, lookMax: 55, lookFraction: 0.11, follow: 3.65, hold:3.2, takeoff: 9.4, headroom: 44,
+      verticalFollow:.205, fixedFloor:9, floorEase:21, look: 10, lookMax: 55, lookFraction: 0.11, follow: 3.65, hold:3.2, takeoff: 9.4, headroom: 108, compactWidth: 905, compactHeadroom: 144,
       reveal: 0.72, pullback: 3.1, mapPad: 0.145, reportHeight: 0.45, reportLift: 0.246,
       maxEndScale: 0.78, shake: 2.45, decay: 2.5,
     },

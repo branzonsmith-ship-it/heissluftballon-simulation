@@ -43,7 +43,7 @@ fs.mkdirSync(out, { recursive: true });
     const snap = async name => {
       const buf = await page.screenshot({path: out + '/' + name + '.jpg', quality: 73});
       console.log(name, await page.locator('body').innerText());
-      if (process.env.PRINT_FRAMES==='journey' && /^(opening|selection|finale|free-flight|distance|distance-done|mobile|ticket|liftDone|flight-menu|menu-portrait|roam-choice|phone-start|phone-climb|pause)$/.test(name) || process.env.PRINT_FRAMES==='1' && /^(opening|scouting|spark|heat|coast|quiet|ridge|mobile|selection|study-record|field-.+|lens-.+|aim|mark|ticket|inbound|home|return)$/.test(name)) {
+      if (process.env.PRINT_FRAMES==='journey' && /^(opening|selection|finale|free-flight|distance|distance-done|mobile|ticket|liftDone|flight-menu|menu-portrait|roam-choice|phone-start|phone-climb|field-paused)$/.test(name) || process.env.PRINT_FRAMES==='1' && /^(opening|scouting|spark|heat|coast|quiet|ridge|mobile|selection|study-record|field-.+|lens-.+|aim|mark|ticket|inbound|home|return)$/.test(name)) {
         for (const data of buf.toString('base64').match(/.{1,4096}/g)) console.log('frame-' + name + ' ' + data);
       }
     };
@@ -53,8 +53,13 @@ fs.mkdirSync(out, { recursive: true });
     if(!await page.evaluate(()=>!flight.L.lesson && !document.querySelector('.cue') && !document.getElementById('scout').hidden))throw Error('Kein direkter Einstieg');
     if(!await page.evaluate(()=>document.body.innerText.includes('Lande wieder beim Wagen.')))throw Error('Auftrag fehlt');
     await snap('opening');
-    await page.setViewportSize({width:390,height:844});await advance(80);await snap('phone-start');
-    await page.setViewportSize({width:960,height:540});await advance(80);
+    const resizeAndDraw=async(width,height)=>{
+      await page.setViewportSize({width,height});
+      await page.waitForFunction(()=>document.getElementById('cv').width===innerWidth && document.getElementById('cv').height===innerHeight,null,{polling:50});
+      await advance(80);
+    };
+    await resizeAndDraw(390,844);await snap('phone-start');
+    await resizeAndDraw(960,540);
     await k.press('n');await advance(1900);await snap('field-traffic');
     await k.press('k');await advance(350);await snap('field-airspace');
     await k.press('Escape');await k.press('Space');
@@ -514,8 +519,8 @@ fs.mkdirSync(out, { recursive: true });
     if(await page.locator('input[type=file],#mix,#files,#studio').count())throw Error('Werkstatt im Spiel');
     await tap('training');await snap('flight-menu');await tap('variants');await k.press('Escape');
     await tap('journey');
-    await page.setViewportSize({width:390,height:844});await snap('menu-portrait');
-    await page.setViewportSize({width:960,height:540});
+    await resizeAndDraw(390,844);await snap('menu-portrait');
+    await resizeAndDraw(960,540);
     await k.press('Escape');
     const meteo=await page.evaluate(()=>{
       const sample={hourly:{time:['2026-03-03T07:00'],wind_speed_10m:[4],wind_direction_10m:[270]},hourly_units:{wind_speed_10m:'m/s'}};

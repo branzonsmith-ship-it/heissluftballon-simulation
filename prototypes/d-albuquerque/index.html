@@ -34,8 +34,11 @@
     #reset {font-size:1.28em}
     #suspend svg {width:13px;height:13px;fill:currentColor;vertical-align:middle}
     body.suspended :is(#pad,#exercise,#caption,.corner) {visibility:hidden}
-    #resume {position:fixed;bottom:2vh;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff4d8}
-    #resume::before {content:"";position:absolute;z-index:-1;inset:-8vh -50vw -7vh;background:linear-gradient(transparent,#071320a8 65%,#071320cf)}
+    body.suspended #menu {visibility:visible}
+    body.suspended::before {content:"";position:fixed;z-index:1;inset:0;background:#061635a6}
+    #resume {position:fixed;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;
+      color:#fffcf2;font-size:clamp(23px,3vw,42px);letter-spacing:-.025em}
+    #resume kbd {font-size:.58em;vertical-align:middle}
     #sound svg {width:17px; height:17px; stroke:currentColor; stroke-width:1.6; fill:none; vertical-align:middle}
     #sound[aria-pressed=false] .mute,#sound[aria-pressed=true] .wave {display:none}
     #caption {position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--top) + 10px);
@@ -65,6 +68,7 @@
     #result {position:fixed;inset:0;pointer-events:none;display:grid;place-items:center;
       text-align:center;background:linear-gradient(180deg,#07152d7a,#0a1427cf 42%,#0a1427ba 63%,#0b182c75)}
     #result button {pointer-events:auto}
+    #result .report {padding-bottom:5vh}
     .report {max-width:min(91vw,760px);text-wrap:balance;line-height:1.45;font-size:clamp(17px,1.42vw,25px);
       color:#fffcf2;letter-spacing:-.012em;text-shadow:0 1px 8px #08152d}
     .report p {margin:0}

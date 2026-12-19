@@ -77,9 +77,10 @@ Für die Entwicklung im Hauptverzeichnis `python3 -m http.server 8765 --bind 127
 | Taste | Wirkung |
 | --- | --- |
 | Esc | Im Flug anhalten und fortsetzen. Beim Fensterwechsel bleibt die Fahrt bis zur Rückkehr und Bestätigung stehen. |
-| F | Flugwahl, eigene Tonaufnahmen und Freiflug. Die Uhr steht währenddessen still. |
+| F | Flüge öffnen oder schließen. Die laufende Fahrt pausiert in der Auswahl. |
 | 1, 2, 3 | Auftrieb, Windwechsel oder Ballast ausprobieren. |
 | 4, 5, 6 | Albuquerque, Kalifornien oder Kappadokien wählen. |
+| 7 | Direkt zum Freiflug in Albuquerque. Die Ortswahl liegt unter Flüge → Reise → Freiflug. |
 | ↵ | Nach einer gelungenen Etappe zum nächsten Startplatz. |
 | K | Windkarte in der Höhenhilfe öffnen oder verwerfen. |
 | N | In Albuquerque am Boden den nächsten Morgen laden. Auch in der Flugwahl. |
@@ -125,9 +126,13 @@ In Albuquerque steigt die Sonne in geraffter Zeit. Die dünnen Wolkenbänke lieg
 
 Das Hüllenmodell umfasst zwanzig Stoffbahnen. Die Querschnitte sind auf das Volumen des Flugmodells skaliert. Ein Software-Rasterizer berechnet Beleuchtung, Drehlage und Glühen aus dem Netz. Die Aufhängung übernimmt die Querbeschleunigung aus der Physik. Ihr Pendeln, die leichte Dehnung im Brennerlicht und die Vergrößerung für kleine Bildschirme sind rein visuell. Für Auftrieb, Masse und Bahn bleibt das gemeinsame Physikmodul maßgeblich.
 
-## Freiflug und Ton
+## Freiflug
 
-Mit F eine der drei Kulissen wählen. Albuquerque, die kalifornische Küste und Kappadokien verwenden die handgebauten Windprofile im Repository. Alle drei Orte sind künstlerische Ansichten. Der Boden des Flugmodells bleibt eben. Die Fahrt des Heißluftballons verwendet die horizontale Windkomponente. Die drei Etappen verwenden immer ihre eigenen Profile. Der Freiflug bleibt ohne Aufgaben, auch beim Import eines anderen Windes.
+Mit F eine der drei Kulissen wählen. Albuquerque, die kalifornische Küste und Kappadokien verwenden die handgebauten Windprofile im Repository. Alle drei Orte sind künstlerische Ansichten. Der Boden des Flugmodells bleibt eben. Die Fahrt des Heißluftballons verwendet die horizontale Windkomponente. Die drei Etappen verwenden immer ihre eigenen Profile. Nach Kappadokien führt ↵ zum letzten Startplatz in Albuquerque. Im Freiflug gibt es weder eine Zeitvorgabe noch ein Zielfeld. Der Flug endet mit der Landung. Die angezeigte Strecke summiert alle horizontalen Wege über Grund, auch bei einer Umkehr. Bei der Landung erscheint der Abstand zum Start zusätzlich, wenn er davon abweicht.
+
+## Werkstatt für Bild und Ton
+
+Mit `node prototypes/d-albuquerque/tools/bundle.js --studio` entsteht eine separate Datei in `dist/studio.html`. Erst dort enthält das Flugmenü die Werkstatt. Die Spielfassung hat keine Dateiauswahl und enthält keine Musikaufnahme.
 
 - **Windprofil** liest ein lokales JSON nach dem Schema des Windmoduls oder einen stündlichen Open-Meteo-Export für einen Tag mit Windgeschwindigkeiten in m/s und Richtungen in Grad. Im Wetterexport zeigt rechts nach Osten, im Rundflug nach Norden. Es gibt keinen Abruf vom Wetterdienst.
 - **Panorama** ersetzt den Hintergrund durch ein eigenes JPEG, WebP oder PNG im Querformat. Der Vordergrund bewegt sich separat. Für einen weiteren festen Ort ein Profil unter `wind/profiles/` und in `tuning.js` einen Eintrag unter `regions.places` ergänzen. Die Kennung entspricht dem Dateinamen ohne Endung. Die Ortsauswahl in `index.html` erhält eine weitere Option. Die beiden Bauprogramme nehmen das Profil automatisch auf.
@@ -152,7 +157,7 @@ Mit F eine der drei Kulissen wählen. Albuquerque, die kalifornische Küste und 
 | `game/daylight.js`, `game/flock.js` | Lichtverlauf und Kranichzug anhand der Flugzeit |
 | `game/envelope.js` | Geometrie, Tiefenpuffer, Beleuchtung der Hülle |
 | `game/projection.js` | Gemeinsame Fluchtlinie und Abstand der Weltebenen |
-| `game/scene.js`, `game/paper.js` | Projektion der Ebenen, Bäume, Ufer, Schatten und Texturen. Das frühere Motiv in `game/ridge.webp` dient noch dem Importtest. |
+| `game/scene.js`, `game/paper.js` | Projektion der Ebenen, Bäume, Ufer, Schatten und Texturen. Die Flanke mit der Schattenseite und die fernen Mesas stammen aus der ersten Aufnahme. |
 | `game/view.js`, `game/hud.js` | Kamera, Ballon, Pickup, Flugspur, Windleiter und Messwerte |
 | `game/replay.js` | Zeitlich abgetastete Flugzustände und Sprungmarken. Beim Sichten bleibt die Simulation stehen. |
 | `game/audio.js`, `game/app.js` | Web Audio, Eingaben, Hinweise und Spielschleife |
