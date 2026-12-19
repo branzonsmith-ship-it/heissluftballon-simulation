@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Albuquerque · Regieprobe 08</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--sheet:#f8f6f0;--ink:#172038;--dye:#ac391d;--rule:#cbc9bf;--soft:#595e6a}
+body{margin:0 auto;background:var(--sheet);color:var(--ink);font:15px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.012em}
+main{width:min(94vw,1440px,151vh);margin:0 auto;padding:20px 0 42px}
+button,input,select{background:none;font:inherit;color:inherit;cursor:pointer;accent-color:var(--dye)}
+button,select{border:none;padding:7px 5px}
+button:hover,a:hover{color:var(--dye)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #185e8b;outline-offset:3px}
+a{color:inherit;text-underline-offset:3px}
+header,nav,.line,.transport,.switch,.detail,footer{display:flex;align-items:center}
+header{margin-bottom:14px;gap:12px}
+header div{font-weight:550;letter-spacing:-.045em;font-size:21px}
+small,.meta,time{font-size:12px;line-height:1.55;letter-spacing:.025em;font-variant-numeric:tabular-nums}
+header small{color:var(--dye);font-weight:500;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+nav{margin-left:auto;gap:clamp(7px,2.1vw,36px);font-size:15px}
+nav button{display:inline-flex;align-items:baseline;gap:6px;border-bottom:1px solid transparent;padding:8px 0}
+nav button[aria-pressed=true]{border-color:var(--dye);color:var(--dye)}
+nav span{font-size:10px;font-weight:450;opacity:.76;letter-spacing:.08em}
+[hidden]{display:none!important}
+.frame{position:relative;background:#142348;display:flex}
+canvas{display:block;width:100%;height:auto;aspect-ratio:1600/690;cursor:pointer}
+.transport{gap:17px;border-bottom:1px solid var(--rule);min-height:54px}
+#play{padding-left:0;min-width:91px;text-align:left;font-weight:500}
+#play span{display:inline-block;width:25px;font-size:13px;color:var(--dye)}
+input[type=range]{--pos:0%;flex:1;min-width:50px;margin:0;padding:0;appearance:none;height:28px;background:linear-gradient(to right,var(--dye) var(--pos),var(--rule) var(--pos)) center / 100% 2px no-repeat}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:11px;height:11px;background:var(--dye);border-radius:50%}
+input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;background:var(--dye);border-radius:50%}
+time{font-size:13px;letter-spacing:.02em;min-width:82px}
+#mute{min-width:66px;text-align:left}
+#mute[aria-pressed=true],[aria-pressed=true]{color:var(--dye)}
+#marks{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:15px;margin-top:12px}
+#marks button{padding:7px 0 10px;border-bottom:1px solid var(--rule);text-align:left;font-size:15px;line-height:1.25}
+#marks button[aria-pressed=true]{border-color:var(--dye);box-shadow:0 1px var(--dye)}
+#marks small{margin-right:8px;font-size:11px;opacity:.78}
+.detail{margin:19px 0 10px;justify-content:space-between;align-items:flex-start;gap:32px}
+h1{font-size:clamp(23px,2.1vw,33px);font-weight:470;letter-spacing:-.04em;margin:0;line-height:1.14;max-width:18em;text-wrap:balance}
+p{margin:0;line-height:1.5;max-width:64ch;text-wrap:pretty}
+#desc{font-size:16px;flex:0 1 56%}
+#topic{font-size:11px;line-height:1.5;letter-spacing:.13em;color:var(--dye);text-transform:uppercase;margin-bottom:6px}
+#reason{color:var(--soft)}
+.switch{gap:6px;flex-wrap:wrap}
+.switch button{padding:5px 9px;border:1px solid var(--rule);font-size:14px}
+.switch button[aria-pressed=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.line{flex-wrap:wrap;gap:10px 24px;margin-top:14px}
+.line label,.switch>span{display:flex;align-items:center;gap:6px;font-size:14px}
+.line select{border:1px solid var(--rule)}
+.line label input{margin:0}
+#reading{font-size:15px;font-variant-numeric:tabular-nums;margin-left:auto}
+footer{flex-wrap:wrap;gap:12px;font-size:13px;color:var(--soft);border-top:1px solid var(--rule);margin-top:23px;padding-top:12px}
+footer button{padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+footer .push{margin-left:auto}
+details{border-top:1px solid var(--rule);margin-top:14px;padding-top:12px}
+summary{cursor:pointer;font-size:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 "Helvetica Neue",sans-serif;max-width:88ch}
+textarea{width:100%;height:155px;border:1px solid var(--rule);padding:12px;background:#fff;color:var(--ink);line-height:1.5;font-size:14px}
+#choices{padding:12px 0;color:var(--soft)}
+#studio[data-plain=yes]{width:min(100vw,231vh);padding:0}
+#studio[data-plain=yes]>*:not(.frame){display:none}
+body:has(main[data-plain=yes]){background:#121313;display:grid;place-items:center;min-height:100vh}
+#restore{position:absolute;right:9px;bottom:9px;opacity:.35;color:white;background:#101528;padding:6px 12px}
+#restore:hover{opacity:1}
+@media(max-width:900px){main{width:94vw}header{flex-wrap:wrap;margin-bottom:12px}nav{width:100%;justify-content:space-between}#marks button{font-size:13px}#marks small{display:block}.detail{gap:16px}.transport{gap:11px}#reading{margin:0;width:100%}}
+@media(max-width:650px){main{padding-top:10px}header{gap:4px 12px}nav{font-size:14px}nav span{display:none}.transport{gap:7px;min-height:46px;font-size:13px}#play{min-width:56px}#play span{width:15px}#mute{min-width:auto}time{font-size:11px;min-width:auto}#plain{font-size:0}#plain:before{content:'⛶';font-size:20px}#marks{grid-template-columns:repeat(3,1fr);gap:4px 10px}#marks small{display:inline}#marks button{padding:6px 0;font-size:12px}.detail{display:block;margin-top:18px}#desc{font-size:15px;margin-top:9px}.switch button{font-size:13px}.line{gap:8px 14px}footer{gap:8px 12px}footer .push{margin-left:0}#reading{font-size:14px}}
+</style>
+</head>
+<body>
+<main id="studio">
+<header><div>Albuquerque</div><small>Studie 08</small>
+<nav aria-label="Sitzungen" id="tabs"></nav></header>
+<div class="frame"><canvas width="1600" height="690" id="picture" aria-label="Albuquerque bei Sonnenaufgang"></canvas><button id="restore" hidden>Zurück</button></div>
+<div class="transport">
+<button id="play" disabled><span>▶</span>Start</button><time id="clock">00,0 / 30 s</time>
+<input type="range" min="0" max="30" step="0.01" value="0" id="seek" aria-label="Zeit im Bild">
+<button id="mute" aria-pressed="false">Ton aus</button><button id="plain" title="Nur Bild (H)" aria-label="Nur Bild">Nur Bild</button>
+</div>
+<div id="marks" aria-label="Einsätze"></div>
+<div id="liftInputs" hidden class="line">
+<div id="loads" class="switch"><span>Ballast</span></div>
+<label>Heizen <select id="pulse"><option value="0">aus</option><option value="1.5">1,5 s</option><option value="3">3 s</option></select></label>
+<div id="scale"></div></div>
+<div id="windInputs" hidden class="line"><label><input type="checkbox" id="second" checked>Festes Band als Vergleich</label></div>
+<div id="soundInputs" hidden class="line"><label>Eigene Aufnahme <input type="file" id="track" accept="audio/*"></label><button id="original" hidden>Zurück zur Skizze</button><span id="audioNote" role="status"></span></div>
+<div class="line">
+<div id="ab" class="switch"><span>Motiv</span><button aria-pressed="true" data-id="A">A　Flanke</button><button aria-pressed="false" data-id="B">B　Sandia</button></div>
+<div id="reading"></div></div>
+<section class="detail"><div><div id="topic"></div><h1 id="question">Die erste Handbreit</h1></div>
+<div id="desc"><p id="action">Die Aufnahme wird vorbereitet.</p><p id="reason"></p></div></section>
+<details id="review"><summary>Bildauswahl vormerken</summary>
+<div class="line" id="votes"></div>
+<p id="choices">Die Vorschau ändert keine Auswahl. Deine Notizen bleiben auf diesem Gerät. Nur eine ausdrückliche Bestätigung im Gespräch gibt ein Motiv zur Weiterarbeit frei.</p></details>
+<details id="handoff"><summary id="briefTitle">Weiterarbeiten</summary><pre id="brief"></pre></details>
+<footer><span id="status">Bilder offen · Vorproduktion</span><button id="note">Notiz zur Einstellung</button>
+<a class="push" id="source" href="#" target="_blank" rel="noopener">Sitzungsblatt</a><button id="copy">Briefing kopieren</button></footer>
+<div id="notes" hidden><label for="feedback">Was soll sich verändern?</label><textarea id="feedback"></textarea></div>
+<div id="fallback" hidden><p>Briefing zum Kopieren</p><textarea id="text" readonly></textarea></div>
+</main>
+<!--SCRIPTS-->
+</body></html>
