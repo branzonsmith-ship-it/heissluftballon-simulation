@@ -186,7 +186,9 @@
   function sight(c,g,W,H,V,aim) {
     const [x,y]=V.toScreen(aim.x,0,W,H);
     if(y>H-T.camera.shortFloor || x<0 || x>W)return;
-    c.save();c.lineWidth=1.1;c.lineCap='round';c.setLineDash([1,4]);c.shadowBlur=2;
+    const opacity=aim.hit?1:clamp((g.st.balloon.altitude-C.sightFrom)/C.sightFade,0,1);
+    if(!opacity)return;
+    c.save();c.globalAlpha=opacity;c.lineWidth=1.1;c.lineCap='round';c.setLineDash([1,4]);c.shadowBlur=2;
     c.strokeStyle=white;c.shadowColor=ink;
     c.beginPath();for(const p of aim.track)c.lineTo(...V.toScreen(p.x,p.alt,W,H));c.stroke();
     c.setLineDash([]);c.lineWidth=1.6;c.strokeStyle=ink;c.shadowBlur=0;

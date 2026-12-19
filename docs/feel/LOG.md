@@ -580,3 +580,9 @@ F öffnet die drei Etappen und die drei Übungen. Die Aufgaben stehen beim Ort. 
 Wer außerhalb landet, sieht die verfehlte Seite und die Entfernung bis zum nahen Feldrand. Ein Treffer und eine Heimkehr werden einzeln gewertet. Erst ein vollständig erledigter Auftrag löst das Erfolgssignal aus. Im Bericht erscheinen die gemessene Drift des Markers oder der Weg bis zur Wende beziehungsweise bis zum Aufsetzen.
 
 In Kalifornien lag der Rückwind über der bisherigen Höchststufe der Höhenhilfe. Hier reicht die Sonde nun bis 500 m und die Höhenwahl bis 450 m. Ein Test überfährt das X bewusst, kehrt oben um, trifft auf dem zweiten Anflug und landet im Feld. Der zusätzliche Umweg dauert länger als die direkte Etappe. Auf den übrigen Strecken bleibt die Höhenwahl unverändert.
+
+## Abnahme · dieselben Eingaben in beiden Dateien
+
+Auf den ersten Metern zeigte das Bild zeitgleich die Sondenspur, eine lange Kurve ohne eigenen Höheneingriff und den Abwurfkreis direkt unter dem Korb. Die Sonde bleibt sichtbar. Die lange Vorschau setzt mit der ersten eigenen Höhenänderung oder dem ersten Sack ein. Der Abwurf bleibt jederzeit in der Luft möglich. Der Kreis blendet von 8 bis 15 m Höhe ein und ist bei einem erreichbaren Treffer auch tiefer zu sehen.
+
+Mit Playwright und Chromium stellt `node prototypes/d-albuquerque/tools/contrast.cjs Albuquerque.html vorher.html` beide Dateien mit derselben Tastenfolge gegenüber. Die frühere Zufallsquelle für den Flugverkehr erhält den festen Startwert 10000. Der Test verändert weder Ballonzustand noch Wind. Die Aufnahmen liegen nach dem Lauf in `prototypes/d-albuquerque/dist/vergleich`.

@@ -313,6 +313,9 @@
   }
   function ignite() {
     S.launch(g);g.elapsed=0;
+    // Beim Abheben gehört die erste Spur der Sonde. Erst ein eigener Eingriff
+    // zeichnet die nächste Schätzung ein.
+    g.lastRequest=trim?.target;g.lastDrop=g.drops.length;
     if(g.scan)g.scan.age=Math.max(g.scan.age,T.survey.hold-T.survey.fade);
     $('assist').hidden = true;
     messageTime=0;
@@ -714,7 +717,7 @@
         g.peekUntil=g.phaseT+T.plan.peek;
         g.lastRequest=trim.target;g.lastDrop=g.drops.length;
       }
-      g.lookAhead=trim.target<=0 || g.phaseT<g.peekUntil?{trim,ignition}:null;
+      g.lookAhead=(trim.target<=0 || g.phaseT<g.peekUntil)?{trim,ignition}:null;
     }
     V.respond(g,real);
     V.updateCamera(g,W,H,real);
