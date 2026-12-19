@@ -8,7 +8,9 @@ Wirf den Marker aufs rote Kreuz. Lande wieder zwischen den Windsäcken beim tür
 
 ## Spielen
 
-Das Archiv **Albuquerque-07.zip** entpacken und **Albuquerque-07.html** im Browser öffnen. Wer das Spiel selbst baut, öffnet **d-albuquerque.html**. Auf den ersten Metern zieht die Sonde einen Faden durch den Himmel. Nach knapp sieben Sekunden kennt sie die Luft bis 375 m. Du kannst direkt mit ↑ starten oder mit K erst einen Kurs entwerfen.
+**Albuquerque.html** im Browser öffnen. Wer das Spiel selbst baut, öffnet **d-albuquerque.html**. Auf den ersten Metern zieht die Sonde einen Faden durch den Himmel. Nach knapp sieben Sekunden kennt sie die Luft bis 375 m. Du kannst direkt mit ↑ starten oder mit K erst einen Kurs entwerfen.
+
+Die beiden Windsäcke am Feld zeigen die Luftbewegung über Grund. Das kurze Band am Korb kann trotz schneller Fahrt schlaff hängen. Es zeigt, wie schnell die Luft am Korb vorbeiströmt. Das Auge blendet die Bänder und die Instrumente aus.
 
 ### Windkarte
 
@@ -50,7 +52,7 @@ Nach einem gelungenen Flug öffnet ↵ den nächsten Ort. R wiederholt die Etapp
 
 | Ort | Was der Wind macht | Aufgabe |
 | --- | --- | --- |
-| Albuquerque | Drei Morgen, verschiedene Schichthöhen | X treffen und zum Ausgangsfeld zurückkehren. |
+| Albuquerque | Drei entworfene Morgen und zwei historische Windprofile | X treffen und zum Ausgangsfeld zurückkehren. |
 | Kalifornische Küste | Der Seewind weht landeinwärts. Nahe der Front wird er schwächer. | Im Seewind nach rechts fahren. Den Marker vor dem X loslassen. Weiter rechts beim Wagen landen. |
 | Kappadokien | Über der kalten Talluft trägt der Wind nach rechts. Tief am Hang strömt die Luft ins Tal zurück. | In den Höhenwind steigen. Über den Wagen hinausfahren, sinken und mit dem Talwind ins Landefeld fahren. Es gibt keinen Abwurf. |
 
@@ -64,7 +66,7 @@ Zum Erzeugen der Einzeldatei im Hauptverzeichnis ausführen.
 node prototypes/d-albuquerque/tools/bundle.js
 ```
 
-Die Datei liegt danach in `prototypes/d-albuquerque/dist/`. Sie enthält alle drei Windprofile, die Parallaxe und das Bildmaterial. Für den Flug sind weder ein Server noch weitere Dateien nötig.
+Die Datei liegt danach in `prototypes/d-albuquerque/dist/`. Sie enthält die Windprofile, die Parallaxe und das Bildmaterial. Für den Flug sind weder ein Server noch weitere Dateien nötig.
 
 Für die Entwicklung im Hauptverzeichnis `python3 -m http.server 8765 --bind 127.0.0.1` starten und [den Prototyp öffnen](http://127.0.0.1:8765/prototypes/d-albuquerque/). Ein Doppelklick auf die **unverpackte** `index.html` verwendet eine lokale Projektion und vereinfachten Schichtwind. Die Ballonphysik bleibt dieselbe. `node prototypes/d-albuquerque/tools/site.js` erzeugt die Website in `dist/site/`.
 
@@ -171,3 +173,11 @@ node prototypes/d-albuquerque/test/feel.test.mjs
 Der letzte Test prüft die Trägheit, die sofortige Massenänderung, die beiden Vorhersagen, die Wiederholung und 16 komplette Flüge mit verschiedenen Beladungen, mit und ohne Sandsack im Anflug. Der Etappentest umfasst 16 weitere Flüge über der Küste und dem Tal. Die Reaktionszeiten sind vorgegeben. Ein Test mit Erstspielern steht aus.
 
 Für die Browserprüfung den lokalen Server starten und mit installiertem Playwright samt Chromium `node prototypes/d-albuquerque/tools/feel.cjs` aufrufen. Optional gibt `CHROME` den Pfad zum Browser an. Aufnahmen und Tonprobe liegen in `dist/feel/`. Der Test treibt die Spieluhr schrittweise voran, fliegt einen Entwurf nach festen Eingabezeiten, misst die gezeichneten Fußpunkte und Seitenverhältnisse, wechselt während eines Flugs das Format und prüft Sonne, freie Sicht, Massenbilanz sowie den Wechsel zwischen den drei Etappen, Neustart, Touch-Eingaben, Wiederholung, Windprofile, Panorama, Tonimport und die Einzeldatei ohne weitere Netzabrufe. Das Spiel selbst braucht kein npm-Paket.
+
+### Windarchiv
+
+Unter **F → Windarchiv** liegen die Morgen vom 17. Oktober 2023 und 13. Oktober 2024. Die Aufgabe bleibt gleich. **N** durchläuft alle fünf Morgen, **R** wiederholt denselben, **4** öffnet die ursprüngliche Box.
+
+Für beide Tage verwenden wir die [NOAA-HRRR-Modellanalysen der Atmosphärenstudie](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/tree/57d4c56b90195fb7cb2a1b08b80673c35edd6cf5/docs/feel/opening/air/weather) um 13 UTC am Gitterpunkt des Balloon Fiesta Park. Es sind historische Modellfelder. Der Spielwind bleibt über den Platz und die Zeit der Fahrt konstant bei gleichem Abstand zum Boden. Die Starttemperatur ist durch den tiefsten Modellwert in etwa zehn Metern Höhe angenähert. Für die weitere Temperaturentwicklung gilt das bestehende Atmosphärenmodell. Die Sonnenbahn bleibt künstlerisch gesetzt.
+
+Für den Datenabgleich im Verzeichnis von Prototyp D mit einer separaten Kopie der verlinkten Studie `node tools/archive.mjs /pfad/zur/studie/weather --check` ausführen. Der Importer dreht die Gitterwinde in geografische Koordinaten. Die Seitensicht behält nur die Nordkomponente. Die vertikale Interpolation erfolgt in 20-m-Schritten mit weichen Übergängen und der üblichen Bodenreibung des Windmoduls. Unterhalb des ersten und oberhalb des letzten Stützwerts gilt der jeweilige Randwert. Die Karte bekommt ausschließlich Sondenwerte.

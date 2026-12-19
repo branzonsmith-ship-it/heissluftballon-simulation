@@ -39,10 +39,26 @@
     const label=(photo?'Panorama':place.name)+'    ·    '+(weather?'Importierter Wind':'Modellwind');
     return {...level, free:true, id, label, scene, windProfile, lines:[], world:{x0:-K.range,x1:K.range}};
   }
-  // Zwei weitere, bewusst modellierte Verläufe. Der Pilot erfährt die
-  // Strömungen ausschließlich über den Aufstieg der Sonde und den Flug.
+  // Ein zeitlich fester Schnitt durch den Wind am Startplatz. Lineare
+  // Zwischenwerte an den Mittelpunkten gleich dicker Schichten. Ihre Übergänge
+  // und die Bodenreibung übernimmt das gemeinsame Windmodul wie beim Grundkurs.
+  function archiveProfile(knots) {
+    const {step,hour}=T.archive,layers=[];
+    let i=1;
+    for(let z=0;z<=knots.at(-1)[0];z+=step) {
+      while(i<knots.length-1 && z>knots[i][0])i++;
+      const [a,u]=knots[i-1],[b,v]=knots[i];
+      const speed=u+(v-u)*Math.max(0,(z-a)/(b-a));
+      layers.push({from:z-step/2,to:z+step/2,speed});
+    }
+    layers.at(-1).to=null;
+    return {layers,blend:step,t0:hour,axisDeg:0};
+  }
+  // Der Pilot erfährt die Strömungen über die Sonde und den Flug.
   function morning(index) {
     const m=T.mornings[index],level=HB.abq.level;
+    if(m?.north)return {...level,morning:index,groundTemp:m.temp,seed:Number(m.date.replaceAll('-','')),
+      windProfile:archiveProfile(m.north),analysis:m.date};
     if(!m?.bands)return level;
     const layers=m.bands.map(([to,speed,gust],i)=>({
       id:'band-'+i,from:i?m.bands[i-1][0]:-100,to,speed,gust,

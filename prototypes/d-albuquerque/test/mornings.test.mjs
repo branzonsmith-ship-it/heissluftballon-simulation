@@ -9,15 +9,15 @@ const {sim:S,trim:R,tune:T}=HB.abq;
 const {morning}=HB.abq.regions;
 const standard=JSON.parse(fs.readFileSync(new URL('../../../wind/profiles/albuquerque.json',import.meta.url),'utf8'));
 HB.abq.createWindField=p=>{const field=createWindField(p===HB.abq.level.windProfile?standard:p);return {wind:(x,h,t)=>field.wind(x,h,T.wind.hour*3600+t)}};
-function trial(index,up,fps) {
- const L=morning(index),g=S.create(L,7),r=R.create(),b=g.st.balloon;
+function trial(index,up,fps,descent) {
+ const L=morning(index),g=S.create(L,L.seed??7),r=R.create(),b=g.st.balloon;
  for(let i=0;i<fps*7;i++)S.frame(g,1/fps);
- const desc=169, land=107;
+ const desc=descent??169, land=107;
  S.launch(g);
  for(let i=0;i<fps*104&&!g.result;i++) {
    if(!g.marker && !b.onGround && b.x<-176 && S.impact(g).x<L.target.x+3){S.dropMarker(g);}
-   if(g.marker?.landed && r.target===55){R.set(r,up,g.phaseT);}
-   if(b.x>desc && b.vx>0 && r.target===up){R.set(r,18,g.phaseT);}
+   if((L.analysis?g.marker:g.marker?.landed) && r.target===55){R.set(r,up,g.phaseT);}
+   if(b.x>desc && b.vx>0 && r.target===up && g.returning){R.set(r,L.analysis?-4:18,g.phaseT);}
    if(r.target===18 && b.x<land && b.vx<0){R.set(r,-4,g.phaseT);}
    if(r.target===-4 && b.vy<-.95 && g.sandbags===3){S.dropSandbag(g);}
    Object.assign(g.ctl,R.control(r,b.altitude,b.vy,g.phaseT,L.timeScale));
@@ -25,6 +25,31 @@ function trial(index,up,fps) {
    S.frame(g,1/fps);g.events.length=0;
  }
  return {result:g.result,seconds:g.simT/L.timeScale,x:b.x};
+}
+// Im Archiv unterscheiden sich zwei Aufstiege über demselben X.
+// Beide Versuche verwenden nur die verfügbaren Höhenstufen und einen Sack.
+for(const [date,high,descent,lo,hi] of [
+  ['2023-10-17',265,-105,180,200],['2024-10-13',335,0,240,270],
+]) {
+ const i=T.mornings.findIndex(m=>m.date===date);
+ const L=morning(i),g=S.create(L,L.seed);
+ assert.equal(L.analysis,date);
+ assert.equal(L.target,HB.abq.level.target);
+ assert.equal(L.field,HB.abq.level.field);
+ assert.equal(L.windProfile.t0,7);
+ assert.equal(g.st.params.groundTemp,T.mornings[i].temp);
+ assert.equal(S.reversal(g),null);
+ assert(S.windAt(g,0,lo)<0 && S.windAt(g,0,hi)>0);
+ for(let n=0;n<60*8;n++)S.frame(g,1/60);
+ const turn=S.reversal(g);
+ assert(turn && turn.below.u<0 && turn.above.u>0);
+ assert(turn.below.to<=hi && turn.above.from>=lo);
+ for(const fps of [25,30,60,120]) {
+   const {result,seconds,x}=trial(i,high,fps,descent);
+   console.log(date,high+' m',fps+' Hz',seconds.toFixed(1)+' s',x.toFixed(1)+' m',result?.success);
+   assert(result?.success && result.markerHit && seconds>=60 && seconds<=90);
+ }
+ assert(!trial(i,196,25,descent).result?.success);
 }
 // Gleiches Timing im Anflug. Nur die gewählte Rückfahrhöhe unterscheidet sich.
 for(const [i,h] of [[0,196],[1,265],[2,125]])for(const fps of [25,60]) {

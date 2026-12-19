@@ -41,12 +41,21 @@
     ? journeys[journeys.indexOf(route)+1] : null;
   let freeLevel=null,sceneDef=null,day=0;
   const recordKey=()=>route==='box'?route+'-'+day:route;
-  function changeWind() {
+  function chooseMorning(index) {
     if(menu)showMenu(false);
-    day=(day+1)%T.mornings.length;
+    day=index;
     route='box';cv.focus();newGame(false);
   }
+  const changeWind=()=>chooseMorning((day+1)%T.mornings.length);
   $('go-wind-day').onclick=changeWind;
+  T.mornings.forEach((m,index)=>{
+    if(!m.date)return;
+    const button=document.createElement('button');
+    button.textContent=m.label;
+    button.dataset.morning=m.date;
+    button.onclick=()=>chooseMorning(index);
+    $('archive').append(button);
+  });
   HB.abq.regions.bind(level=>{ freeLevel=level; select('free'); });
   let exercise=null, route=Lessons.entry(), menu=false;
   function showMenu(open) {
@@ -123,7 +132,7 @@
     $('info').hidden = false;
     const level=route==='free'?freeLevel:T.itinerary[route]?HB.abq.regions.leg(route):route==='box'?HB.abq.regions.morning(day):HB.abq.level;
     exercise=level.free || level.leg || route==='box'?null:Lessons.create(route,level);
-    g=exercise?.g || S.create(level, (Math.random() * 1e9) | 0);
+    g=exercise?.g || S.create(level, level.seed??((Math.random()*1e9)|0));
     if(!exercise && !auto) {
       S.setLoad(g,load);
       if(!g.L.free)g.previous=previousFlights.get(recordKey());

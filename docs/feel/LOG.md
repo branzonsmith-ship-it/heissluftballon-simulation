@@ -501,3 +501,11 @@ Die Einzeldatei aus dem aktuellen D-Verzeichnis ist bytegleich mit Albuquerque-0
 ### 1 · Boden und Korb
 
 [Start in 07](field/start-vor.webp) · Vier Bilder aus dem [Referenzlauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50497152938). Im ersten Versuch verschwanden der dunkle Ballon vor der Bergflanke und die ersten Meter im nahezu gleichförmigen Boden. Die beiden Feldmasten stehen jetzt in derselben Entfernungsebene wie der Korb. An ihnen ist der Höhengewinn sichtbar. Ihre Windsäcke folgen der örtlichen Strömung. Das Band am Korb zeigt den Fahrtwind, also Wind über Grund abzüglich der Korbgeschwindigkeit. Das Auge blendet alle drei Bänder aus. Der Schatten nutzt den Querschnitt der 3D-Hülle aus der Lichtstudie. Das Bodenlicht am Korb löst sich beim Abheben. Brenner, Höhenhilfe und Flugdauer blieben gleich.
+
+[Start nach dem Umbau](field/start-nach.webp) · [Prüflauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50497633323). Das vorgegebene Flugmanöver traf vor und nach dem Umbau mit 11,61 m Abweichung. Landepunkt in beiden Fällen 0,58 m neben der Mitte.
+
+### 2 · Archivwind auf derselben Strecke
+
+[Auswahl und Wind vor dem Umbau](field/wind-vor.webp) · Drei entworfene Morgen bleiben erhalten. Zwei weitere stammen aus den 80 Morgen der [Atmosphärenstudie](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/tree/57d4c56b90195fb7cb2a1b08b80673c35edd6cf5/docs/feel/opening/air/weather). Beim 17.10.2023 liegt die Umkehr zwischen 180 und 200 m, beim 13.10.2024 zwischen 240 und 270 m. Die Windkarte muss sie jeweils neu aus der Drift erschließen. Für manche anderen Tage lag die Umkehr über den erreichbaren Höhenstufen.
+
+Im Test mit 25, 30, 60 und 120 Bildern pro Sekunde treffen zwei mit der Höhenhilfe geflogene Manöver dasselbe Kreuz und das ursprüngliche Landefeld. 73 bis 75 Sekunden auf dem ersten Profil, 80 bis 82 auf dem zweiten. Die alte Rückkehr auf 196 m scheitert in beiden Versuchen. Das sind reproduzierbare Testflüge. Wie schnell jemand ohne Vorkenntnisse die Strömungen erkennt, bleibt zu prüfen.

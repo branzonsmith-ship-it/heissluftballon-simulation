@@ -499,6 +499,43 @@ fs.mkdirSync(out, { recursive: true });
       await k.press('Space');await advance(2900);await k.press('r');await advance(180);
       if(!await page.evaluate(day=>flight.L.morning===day && !flight.plan,day))throw Error('Wetter nach Neustart');
     }
+    // Zwei zeitlich feste Analysen. Dieselbe Strecke, dieselben Eingaben wie in der Box.
+    for(const [date,steps,descent] of [['2023-10-17',3,-105],['2024-10-13',4,0]]) {
+      await k.press('f');await advance(120);
+      const rect=await page.locator('[data-morning="'+date+'"]').boundingBox();
+      await page.touchscreen.tap(rect.x+rect.width/2,rect.y+rect.height/2);
+      await advance(7000);
+      if(!await page.evaluate(d=>flight.L.analysis===d && !!HB.abq.sim.reversal(flight) &&
+         !flight.previous && flight.wind.real,date))throw Error('Windarchiv '+date);
+      await snap('field-'+date);
+      await k.press('ArrowUp');
+      await page.evaluate(()=>{
+        for(let i=0;i<1000;i++){
+          if(flight.st.balloon.x<-176 && HB.abq.sim.impact(flight).x<flight.L.target.x+3)return;
+          window.advance(40,false);
+        }
+        throw Error('Archiv · X fehlt');
+      });
+      await k.press('m');
+      for(let j=0;j<steps;j++)await k.press('ArrowUp');
+      await page.evaluate(x=>{
+        for(let i=0;i<2000;i++){
+          if(flight.returning && flight.st.balloon.x>x && flight.st.balloon.vx>0)return;
+          window.advance(40,false);
+        }
+        throw Error('Archiv · keine Rückkehr '+JSON.stringify(flight.result));
+      },descent);
+      for(let j=0;j<steps+2;j++)await k.press('ArrowDown');
+      await follow('bag','s',40,'bag-'+date);
+      await until('landing','land-'+date);
+      const result=await page.evaluate(()=>flight.result);
+      console.log('RESULT HRRR',date,JSON.stringify(result));
+      if(!result?.success)throw Error('Archiv · Landefeld verfehlt');
+      await k.press('r');await advance(100);
+      if(!await page.evaluate(d=>flight.L.analysis===d && flight.phase==='scout',date))throw Error('Archiv nach Neustart');
+    }
+    await k.press('n');await advance(100);
+    if(!await page.evaluate(()=>flight.L.windProfile===HB.abq.level.windProfile))throw Error('Rückkehr zur Box');
     // Von Hand gezeichneter Kurs mit festgehaltenen Eingabezeiten.
     // Keine Abfrage der jeweils optimalen Position und kein Zugriff auf den Wind.
     await k.press('4');await advance(7000);await k.press('k');await advance(100);
