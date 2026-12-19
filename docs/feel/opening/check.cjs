@@ -48,11 +48,11 @@ const {pathToFileURL}=require('node:url');
    await get('#note').click();await get('#feedback').fill('Tonprobe');
    await tab(2);await tab(4);assert.equal(await get('#feedback').inputValue(),'Tonprobe');
    await get('#copy').click();assert.match(await get('#text').inputValue(),/Tonprobe/);
-   await page.reload();await get('#play:enabled').waitFor();await tab(1);
+   await page.reload();await get('#play:enabled').waitFor();assert.equal(await get('#tabs button').nth(4).getAttribute('aria-pressed'),'true');await tab(1);
    assert.match(await get('#votes select').first().inputValue(),/Flanke/);
    assert.deepEqual(errors,[]);assert.deepEqual(net,[]);
    console.log(w,'px · fünf Sitzungen, Bildvergleich, Ton, Notiz, Freigabe und Offlinebetrieb geprüft');
-   await page.close();
+   for(const session of ['direction','art','lift','wind','sound']){await page.goto(file+'#'+session);await page.waitForFunction(s=>document.querySelector('#source').href.endsWith('/'+s+'/SESSION.md'),session);} assert.deepEqual(errors,[]);await page.close();
  }
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1;});

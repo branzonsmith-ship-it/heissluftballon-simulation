@@ -124,13 +124,14 @@ function switchTo(j){
  stop();positions[idx]=t;
  const wasFilm=idx===0||idx===1;
  idx=j;mode=names[j];active=-1;
+ if((location.hash||j>0)&&location.hash!=='#'+mode){try{history.replaceState(null,'','#'+mode)}catch{}}
  end=j===2?K.weightRun:j===3?K.windRun:K.run;
  if(!(wasFilm&&j<2)) t=positions[j];
  $('seek').max=end; $('fallback').hidden=true;$('notes').hidden=true;
  $('feedback').value=notes[mode]||'';
  $('source').href=address+mode+'/SESSION.md';
  $('briefTitle').textContent='Arbeitsblatt öffnen · '+titles[j];
- $('brief').textContent=briefs[j].replace(/^#.*\n/gm,'').replace(/\*\*/g,'').trim();
+ $('brief').textContent=briefs[j].replace(/^# .*\n/,'').replace(/^## /gm,'').replace(/\*\*|`/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/^\|[ |:-]+\|\n/gm,'').replace(/^\| | \|$/gm,'').replace(/ \| /g,'   ·   ').trim();
  $('handoff').open=false;$('review').open=false;
  $('review').hidden=idx!==1;
  $('liftInputs').hidden=j!==2;$('windInputs').hidden=j!==3;$('soundInputs').hidden=j!==4;
@@ -168,6 +169,7 @@ function brief(){
    repo+'   codex/balloon-opening',
    'Lies CLAUDE.md, docs/feel/opening/README.md und '+folder+'SESSION.md.',
    'Nur '+folder+' bearbeiten. Eigener Zweig von codex/balloon-opening. Jeden sinnvollen Schritt mit Prüfergebnis committen und pushen. Die Hauptsitzung verbindet die Teile.',
+   'Für deine Probe erzeugst du mit node docs/feel/opening/build.cjs deine eigene Offline-Datei. Nutze den direkten Einstieg über #'+mode+'.',
    'Referenz 07, Spielcode und andere Prototypen bleiben unverändert. Kein verstecktes Steuern. Keine Bildgenerierung, Hochskalierung oder Übernahme ohne Schnacks ausdrückliche Freigabe.',
    'Aktuelle Probe bei '+n(t,2)+' s · Motiv '+variant+' · '+marks[active][1]+
     (mode==='lift'?' · '+bags+' Säcke · Brenndauer '+n(burn)+' s':mode==='wind'?(' · Vergleichsband '+($('second').checked?'an':'aus')):''),
@@ -221,5 +223,6 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 addEventListener('pagehide',stop);addEventListener('resize',adjustView);
 shots();sample();switchTo(Math.max(0,names.indexOf(location.hash.slice(1))));adjustView();
+addEventListener('hashchange',()=>switchTo(Math.max(0,names.indexOf(location.hash.slice(1)))));
 $('play').disabled=false;
 }
