@@ -7,3 +7,19 @@ globalThis.BoardSettings={
   pulse:3, timeScale:2, stills:[3.7,9.3,15.2,20.55,23.9,29.8],
   listening:[.15,5.55,9.8,15.8,20.6,23.85]
 };
+
+// Auftakt 09. Ein Druck löst einen vergleichbaren Heizstoß aus.
+// Masse in kg, Zeit in s, alle Kamerawerte betreffen nur die Abbildung.
+globalThis.TakeSettings = {
+  width:1600,height:800, maxPixels:3200, seed:918, grain:.073,
+  startTemp:56, standardTanks:2, tankKg:25, burnSeconds:3, rate:3,
+  endHeight:3.4, endDrift:35, maxFrame:.08,
+  loadCut:.51, strapPull:17, settle:2.4, driveFrom:2.15, driveTail:.48, driveSpeed:1,
+  camera:{span:94,stop:.75,launch:.611,ground:.785,horizon:.642,pan:.57,skyRate:.035,
+    mountain:1.04, longShadow:1.93, light:1, yaw:-.24, diagonal:.065},
+  glass:{positions:[375,1225],mounts:[672,928],base:584,seated:471,height:298,
+    radius:79, basket:[498,157,1102,550],snap:.15, drag:5, lift:12, lean:.035},
+  sound:{level:.33,grain:1.5,bolt:.23,seat:.126,fire:.19,tick:.055,tail:.07,
+    clickHz:1370,bodyHz:138,burnHz:239,attack:.009, motor:.05, idle:43},
+  glow:.69, falloff:.18, flame:.09,
+};
