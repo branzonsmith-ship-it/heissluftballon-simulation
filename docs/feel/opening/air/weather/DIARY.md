@@ -8,7 +8,7 @@ Times in UTC.
 
 **11:10** HRRR native-level files allow byte-range reads. Height, temperature, humidity and wind of one level are contiguous, so one request of 7 MB per level is enough. One morning takes 3 to 6 s. 100 columns fetched, no failures.
 
-**11:19 Surprise: hydrostatic residuals.** Adjacent HRRR levels disagree with the hypsometric equation by up to 3 m per layer, alternating in sign, 0.25 % in total over 2.5 km. Hypothesis, not verified: heights and pressures are staggered differently in the post-processor. Density is computed from pressure and temperature directly, so results are unaffected. The test suite bounds the residual.
+**11:19 Surprise: hydrostatic residuals.** Adjacent HRRR levels disagree with the hypsometric equation by up to 3.3 m per layer (median 1.0 m), alternating in sign, at most 0.26 % in total over 2.5 km. Hypothesis, not verified: heights and pressures are staggered differently in the post-processor. Density is computed from pressure and temperature directly, so results are unaffected. The test suite bounds the residual.
 
 **11:20 Failed: first gust model.** A hard cut at Richardson number 0.25 gave gusts of 0.86 m/s in a 1.2 m/s flow at 40 m. Replaced by a long-tailed stability function and a cap of 0.6 m/s. Still a procedural approximation with no turbulence measurement behind it.
 

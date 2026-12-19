@@ -6,8 +6,8 @@ Subject: `src/physics/constants.js`, `atmosphere.js`, `balloon.js` and `docs/phy
 
 - **Open envelope.** Inner density uses outside pressure and inner temperature. Buoyancy, inertia and heating all use the current inner air mass. The heating rate P/(m·cp) is exact for an ideal gas in a rigid, open envelope at constant pressure.
 - **Added mass** of half the displaced air is the potential-flow value for a sphere.
-- **Vent as extra cooling.** 0.035 /s equals an exchange of about 98 m³/s of hot for cold air, a plausible flow for a partly opened parachute valve.
-- **Climb rates.** 50 kg of excess lift gives 2.8 m/s with the model's drag coefficient of 0.5 and 3.6 m/s with 0.3. Both are in the range real balloons fly.
+- **Vent as extra cooling.** 0.035 /s equals an exchange of about 98 m³/s of hot for cold air, by my own estimate a plausible flow for a partly opened parachute valve.
+- **Climb rates.** 50 kg of excess lift gives 2.8 m/s with the model's drag coefficient of 0.5 and 3.6 m/s with 0.3. Both match the climb rates I know for real balloons (not re-checked).
 
 ## What changes a player's decisions, ranked
 
@@ -17,7 +17,7 @@ Subject: `src/physics/constants.js`, `atmosphere.js`, `balloon.js` and `docs/phy
 | 2 | Temperature always falls by 6.5 K per km | Real mornings: the median gradient between 50 and 300 m is a **rise** of 4.8 K per km, the strongest a rise of 24 K per km. Each kelvin of warmer outside air costs 10 kg of lift. | every climb through the inversion |
 | 3 | Consequence of 2 for stability | Lift lost per 100 m of climb: 0.5 kg in the model's own atmosphere (neutral), 12 kg on the median real morning, 32 kg in the strongest inversion. In a dry-adiabatic layer the model gains 2.9 kg per 100 m, a runaway. | holding a height, flying low, how forgiving a level feels |
 | 4 | Inner air keeps its temperature while the balloon climbs | Real inner air cools by expansion, 1.23 K per 100 m of climb. With that term the balloon loses 8.4 kg per 100 m in a standard atmosphere and stays stable even in a dry-adiabatic layer (5.0 kg per 100 m). | sign of the stability in well-mixed daytime air |
-| 5 | Heat loss is linear, 0.0016 /s | 270 kW at hover, a burner duty of 9 % and 21 kg of propane per hour. Real loss is mostly radiation and convection from the fabric and grows faster than linearly with temperature. Published fuel use for balloons of this size is higher, so the model probably loses heat too slowly, perhaps by a factor of up to two. This could not be settled without measured fuel flow. | how often the player must burn, sun and shade |
+| 5 | Heat loss is linear, 0.0016 /s | 270 kW at hover, a burner duty of 9 % and 21 kg of propane per hour. Real loss is mostly radiation and convection from the fabric and grows faster than linearly with temperature. Fuel-use figures I recall for balloons of this size are higher (not re-checked), so the model may lose heat too slowly, perhaps by a factor of up to two. This cannot be settled without a measured fuel flow. | how often the player must burn, sun and shade |
 | 6 | No fuel mass | 21 kg or more leaves the balloon per hour. Negligible in a ten minute level, a full passenger over a three hour journey. | long flights only |
 | 7 | Dry air | Humidity removes 8.9 kg of lift on the median morning. | nothing a player would notice |
 | 8 | Drag coefficient 0.5 | A value of 0.3 raises climb and sink rates by 29 %. The true value for a real envelope is uncertain. | anticipation distance |
