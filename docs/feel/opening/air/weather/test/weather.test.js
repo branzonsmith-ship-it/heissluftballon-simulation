@@ -7,7 +7,8 @@ import { createColumn } from '../lib/column.js';
 import { rotateGridWind } from '../lib/hrrr.js';
 import { createWindField } from '../lib/windfield.js';
 import { flyPibal, inferWinds, observe } from '../lib/pibal.js';
-import { profileFor, listHrrr, readIsd } from '../lib/load.js';
+import { profileFor, listHrrr, readIsd, readIgra } from '../lib/load.js';
+import { parseHeader, parseLevel, columnFromIgra } from '../lib/igra.js';
 
 const near = (a, b, e, msg) => assert(Math.abs(a - b) <= e, `${msg ?? ''} ${a} / ${b}`);
 // Kleine künstliche Säule NUR zur Prüfung der Rechenwege. Keine Beobachtung.
@@ -146,4 +147,41 @@ test('Vergleich mit der bestehenden Standardatmosphäre (../column.js): gleiche 
   require('../../column.js');
   const a = globalThis.Column.air(1632);
   near(th.RD, globalThis.Column.R, 1e-12); near(th.density(a.p, a.T, 0), a.rho, 1e-9);
+});
+
+test('IGRA: Kopf- und Datenzeile nach Formatbeschreibung, Rohwerte bleiben erhalten', () => {
+  const raw = readIgra();
+  assert.equal(raw.kind, 'measured'); assert.match(raw.station.list_record, /^USM00072365  35\.0378 -106\.6219 1619\.0/);
+  const s = raw.soundings.find((x) => x.header.startsWith('#USM00072365 2023 10 06 12'));
+  const h = parseHeader(s.header);
+  assert.deepEqual([h.id, h.year, h.month, h.day, h.hour, h.release.hour, h.release.minute, h.numLevels], ['USM00072365', 2023, 10, 6, 12, 11, 2, 196]);
+  near(h.lat, 35.0378, 1e-9); near(h.lon, -106.6219, 1e-9); assert.equal(s.levels.length, 196);
+  const l = parseLevel('21     0  84406B 1619   135B  480   108   348    26 ');
+  assert.equal(l.surface, true); assert.equal(l.p, 84406); assert.equal(l.pFlag, 'B'); assert.equal(l.gph, 1619); assert.equal(l.zFlag, '');
+  near(l.T, 286.65, 1e-9); near(l.rh, 48, 1e-9); near(l.dewpointDepression, 10.8, 1e-9); assert.equal(l.windDir, 348); near(l.windSpeed, 2.6, 1e-9); assert.equal(l.etime, 0);
+  assert.equal(parseLevel('20   105  80915  1975B  156B  410   132   355    33 ').etime, 65); // 1 min 05 s
+  const miss = parseLevel('20 -9999  82900 -9999 -9999 -9999 -9999   215    26 '); // echte Zeile vom 2022-10-01: nur Druck und Wind
+  assert.equal(miss.p, 82900); assert.equal(miss.gph, null); assert.equal(miss.T, null); assert.equal(miss.rh, null); assert.equal(miss.etime, null); assert.equal(miss.windDir, 215); near(miss.windSpeed, 2.6, 1e-9);
+});
+
+test('IGRA: Säule ist gemessen, hydrostatisch stimmig, Morgenaufstieg unter Stunde 11 wird gefunden', () => {
+  const raw = readIgra();
+  assert(raw.soundings.length >= 79);
+  const odd = raw.soundings.find((x) => x.header.startsWith('#USM00072365 2021 10 04 11'));
+  assert(odd, 'Aufstieg vom 2021-10-04 trägt die nominelle Stunde 11');
+  let worst = 0, gts = 0, windOnly = 0;
+  for (const s of raw.soundings) {
+    const rec = columnFromIgra(s, { stationElevation: 1619 }), col = createColumn(rec);
+    assert.equal(rec.kind, 'radiosonde'); near(rec.site.elevation_gpm, 1619, 1e-9); near(rec.levels[0].h, 1619, 1e-9);
+    const a = col.sampleGeopotential(rec.levels[0].h);
+    if (a.kind.T === 'missing') { windOnly++; continue; } // 2023-10-08 meldet unter 700 hPa nur Wind
+    assert.equal(a.kind.T, 'measured'); assert.equal(a.kind.rho, 'modelled');
+    assert(['measured', 'missing'].includes(a.kind.u), a.kind.u); // manche Bodenmeldung trägt keinen Wind
+    assert(['modelled', 'missing'].includes(a.kind.q), a.kind.q);
+    assert.equal(col.sampleGeopotential(rec.levels[0].h + 20).kind.T, 'interpolated');
+    assert(rec.levels.filter((l) => l.h < 3200 && l.u != null).length >= 5, 'Wind in den untersten 1,5 km');
+    if (rec.modelledHeights > 0) gts++;
+    for (const d of rec.heightCheck) if (rec.modelledHeights > 0) worst = Math.max(worst, Math.abs(d)); // berechnete gegen gemeldete Höhe an Hauptdruckflächen
+  }
+  assert(windOnly <= 1, `${windOnly} Aufstiege ohne Bodentemperatur`); assert(gts >= 20, `${gts} Aufstiege mit berechneten Höhen`); assert(worst < 40, `größte Höhenabweichung ${worst} m`);
 });

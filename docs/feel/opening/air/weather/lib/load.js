@@ -30,3 +30,6 @@ export function profileFor(date, hoursUtc = [13], o = {}) {
   };
 }
 export function readIsd() { return JSON.parse(readFileSync(DATA + 'isd/kabq_october_mornings.json', 'utf8')); }
+
+/** IGRA-Morgenaufstiege (Rohzeilen) der Station Albuquerque, nominell 11 oder 12 UTC. */
+export function readIgra() { return JSON.parse(readFileSync(DATA + 'igra/USM00072365_october_mornings.json', 'utf8')); }

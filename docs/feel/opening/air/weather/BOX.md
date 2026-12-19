@@ -1,6 +1,6 @@
 # The Albuquerque Box in real data
 
-All winds below come from HRRR analyses (model output, not measurement) at the grid point nearest Balloon Fiesta Park, 13 UTC = 07:00 MDT, about sunrise. Sign: plus is toward the north (up the valley), minus is toward the south. Heights are above ground. Surface observations at KABQ are measured. Tables: `results/box.md`, `results/replay.md`.
+All winds below come from HRRR analyses (model output, not measurement) at the grid point nearest Balloon Fiesta Park, 13 UTC = 07:00 MDT, about sunrise. Sign: plus is toward the north (up the valley), minus is toward the south. Heights are above ground. Surface observations at KABQ are measured. Tables: `results/box.md`, `results/replay.md`. The section "Radiosonde check" compares the analyses with measured soundings (`results/igra.md`).
 
 ## Mechanism
 
@@ -17,6 +17,7 @@ What the 80 mornings show:
 | Reversed box | 6 | 8 % |
 
 - By year: 6, 8, 5 and 6 box mornings out of 20.
+- Measured, for comparison: the radiosonde at the Sunport, two hours earlier, shows a box on 20 of 79 mornings (25 %). Of the 25 box mornings in the analysis at the field, 12 also show a box in the sonde.
 - On box mornings the median low-level flow is 3.1 m/s southward. The wind turns at a median height of 360 m (range 200 to 880 m). The return flow peaks at a median of 4.0 m/s near 820 m.
 - The inversion is the engine. Median surface inversion on box mornings: 4.6 K. On other mornings: 1.7 K.
 - After sunrise (four days with hourly data): on 2021-10-04 the 2 m temperature rises from 283.0 K at 07:00 to 290.4 K at 10:00 MDT while the air at 300 m stays near 288.5 K. The inversion is gone by 10:00.
@@ -82,11 +83,44 @@ A small balloon rising at 2.5 m/s reaches 1200 m in 8 minutes. The observer read
 - There is a best window. Short windows are noisy, long windows smear the turning height.
 - The two mornings of pair 2 separate after 100 s, when the pilot balloon is at 250 m and the tracks are 36 m apart (three times the reading error).
 - Return task (land within 400 m of the field after 40 min, open-loop plan): possible with perfect knowledge on 47 of 80 mornings. With a plan made from one pilot balloon it succeeds on 26 mornings in the median case and on 2 mornings in the unlucky tenth. With the ground wind alone: 3. The main limit is the assumed 15 % uncertainty of the rise rate, which shifts every height. A pilot who corrects during the flight will do better. That closed-loop case is not modelled.
-- The reading goes stale. Between two analyses one hour apart the wind changes by 1.1 m/s RMS below 500 m and 0.8 m/s above (four days, 20 intervals). Two columns 17 km apart differ by 1.5 to 1.7 m/s RMS. Both are much larger than the 0.15 m/s reading error, so the worth of a pilot balloon is limited by when and where it flew, not by how well it was read.
+- The reading goes stale. Two analyses one hour apart differ by 1.6 to 1.8 m/s RMS (80 mornings, 172 intervals between 05:00 and 10:00 MDT). Part of that is error of the analysis itself, which is about 2 m/s against the sonde, so the true change is smaller. Two columns 17 km apart differ by 1.5 to 1.7 m/s RMS. All of this is much larger than the 0.15 m/s reading error, so the worth of a pilot balloon is limited by when and where it flew, not by how well it was read.
+
+## Radiosonde check
+
+Measured data. 79 morning soundings from the Sunport (NOAA IGRA, station USM00072365, released between 10:59 and 12:24 UTC, median 11:05) were compared with the analysis column at the same place at 11 UTC. One morning, 2024-10-14, has no sounding. Run `node tools/igra_compare.js`.
+
+**Pair 1 holds in the measurements.** Northward wind in m/s at the Sunport:
+
+| Height | 2021-10-04 sonde | 2021-10-04 analysis | 2023-10-06 sonde | 2023-10-06 analysis |
+|---|---|---|---|---|
+| 50 m | −3.6 | −2.2 | −4.7 | −3.5 |
+| 200 m | −2.3 | −1.8 | −4.8 | −5.0 |
+| 400 m | −1.4 | −0.6 | −2.3 | −0.8 |
+| 600 m | −0.9 | 0.5 | 1.1 | 3.6 |
+| 800 m | −0.9 | 0.6 | 4.3 | 3.5 |
+| 1000 m | −0.5 | 0.1 | 1.8 | 1.2 |
+
+On 2021-10-04 the sonde measured southward wind at every level up to 1000 m. On 2023-10-06 it measured the turn at 550 m and 4.5 m/s northward at 780 m. Air temperature at the ground at release: 286.3 K and 286.6 K. The ground wind at release differed more than the later airport report suggests: 4.6 m/s from 029° against 2.6 m/s from 348°.
+
+**Pair 2 holds in direction, with a correction.** Measured turning height: 160 m on 2021-10-17 and 350 m on 2023-10-14. The return flow is confirmed on both mornings (8.6 m/s at 960 m and 6.6 m/s at 1100 m). But on 2021-10-17 the sonde found only 0.5 to 1.3 m/s southward in the lowest 100 m, where the analysis has 2.5 to 3.3 m/s.
+
+**The analysis in general** (79 mornings, same place and hour):
+
+| | 50 to 150 m | 150 to 500 m | 500 to 1200 m |
+|---|---|---|---|
+| Northward wind, mean difference | −0.04 m/s | −0.07 m/s | 0.04 m/s |
+| Northward wind, RMS difference | 2.0 m/s | 2.2 m/s | 2.2 m/s |
+| Temperature, RMS difference | 1.1 K | 1.1 K | 1.0 K |
+
+- The analysis has no bias. On a single morning it is off by about 2 m/s at a given height, which is as large as many of the flows themselves.
+- The pattern type agrees on 48 of 79 mornings. Sonde and analysis each show a box on 20 mornings and agree on 13 of them.
+- Where both show a turn (44 mornings), the turning heights differ by 150 m in the median and 352 m RMS. Where both show a box (13 mornings): 130 m in the median, 520 m at worst.
+- Consequence for the game: a morning taken from the analysis alone should not be presented as real. A morning confirmed by the sonde, like both mornings of pair 1, can be.
+- HRRR assimilates this sounding. Agreement shows that the analysis represents the measurement. It does not show forecast skill.
 
 ## Limits
 
-- No radiosonde has checked these analyses yet (IGRA host blocked). The turning height could be off by one model layer, which is 100 to 250 m at these heights.
+- The radiosonde flies at the Sunport, on the mesa 17 km south of the launch field, two hours before launch. It checks the analysis there. Nothing measures the air above the launch field itself.
 - At KABQ the analysed 10 m wind is on average 1.4 m/s weaker than the measurement and differs by 2.4 m/s RMS as a vector (79 mornings). Analysed temperature agrees within 0.8 K RMS. Surface wind in the analysis is the least trustworthy quantity used here.
 - The plan search moves the balloon with the mean wind and ignores inertia. The replay through the game model confirms the result within 250 m.
 - Simulated plans show that decisions diverge. They say nothing about whether a human player enjoys finding that out.

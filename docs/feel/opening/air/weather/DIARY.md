@@ -20,21 +20,32 @@ Times in UTC.
 
 **11:31 Surprise: the same inputs reach twice the height.** The burner record that peaks at 611 m on 2021-10-04 peaks at 1253 m on 2023-10-06, with 0.4 K difference at the ground. The audit explains it: the game balloon is almost neutrally stable in its own atmosphere (0.5 kg per 100 m) and strongly stable in real morning air (12 kg per 100 m). Height bought by a burn depends on the air above.
 
-**11:33** Validation and audit numbers written. Documents written.
+**11:33** Validation and audit numbers written. Documents written. First report sent at 11:40.
+
+**11:41 Access to the radiosonde archive granted.** Downloaded the station file for USM00072365 (90 MB) and read the official format description before writing the parser.
+
+**11:44 Surprise: the missing sounding was filed under another hour.** Selecting hour 12 dropped 2021-10-04, one half of the main pair. Its morning sounding carries the nominal hour 11 (released 10:59). The format description warns that this hour is set by the provider. The selection now takes hour 11 or 12. One morning, 2024-10-14, has no sounding at all.
+
+**11:45 Failed: heights.** 20 of 79 soundings (GTS source) report height only on mandatory pressure levels. The first parser dropped all other levels and silently put the ground at the 700 hPa level. Heights are now computed hypsometrically from the station elevation and re-anchored at every reported height. Computed and reported heights agree within 25 m. One sounding (2023-10-08) reports only wind below 700 hPa.
+
+**11:48 Result: pair 1 confirmed by measurement.** Southward wind at every level up to 1000 m on 2021-10-04. Turn at 550 m and 4.5 m/s northward at 780 m on 2023-10-06. Pair 2 confirmed in direction, with a weaker drainage flow than analysed on 2021-10-17.
+
+**11:49 Correction: staleness.** With 11, 12 and 13 UTC for all 80 mornings, analyses one hour apart differ by 1.6 to 1.8 m/s, not 1.1 m/s as the four-day sample said. Part of it is analysis error.
 
 ## Hypotheses that did not survive
 
 - "The box is the normal October morning." It appeared on 31 % of mornings under these criteria. Southward flow at every level was almost as common.
 - "A finer pilot balloon reading is always better." No. See 11:21.
-- "The pilot balloon is limited by reading accuracy." No. Staleness (1.1 m/s per hour) and distance (1.5 m/s over 17 km) dominate.
+- "The pilot balloon is limited by reading accuracy." No. Staleness (up to 1.7 m/s per hour) and distance (1.5 m/s over 17 km) dominate.
+- "The analysis can stand in for a measurement on any single morning." No. Against the sonde it is unbiased but 2 m/s off, and it agrees on the pattern on 48 of 79 mornings.
 
 ## The strongest reason the main result might disappear
 
-Pair 1 rests on a northward flow of 4 m/s near 800 m that is present on one morning and absent on the other. It is consistent across six hourly analyses on both days. But it is model output, and the model's levels are 100 to 250 m apart at that height. The 12 UTC radiosonde of each day is the independent check, and it has not been made.
+Pair 1 rests on a northward flow of 4 m/s near 800 m that is present on one morning and absent on the other. It is consistent across six hourly analyses on both days. The morning radiosondes of both days have since confirmed it at the Sunport. What remains: the sonde flies 17 km from the launch field and two hours before launch, and nothing measures the air above the field itself.
 
 ## Open questions
 
-1. Do IGRA soundings confirm the turning heights? Station USM00072365, 12 UTC.
+1. Answered for the two pairs (see BOX.md). Open: a pair search restricted to mornings where sonde and analysis agree.
 2. What is the true field elevation and how should model ground (1575.5 gpm) be reconciled with it?
 3. How wrong is the linear heat loss? Needs a measured fuel flow for a balloon of this size.
 4. How much better is a pilot who corrects in flight than the open-loop plan?

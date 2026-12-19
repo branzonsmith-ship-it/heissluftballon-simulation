@@ -32,7 +32,7 @@ for (const d of days) {
 // 4) Wie schnell veraltet eine Sondierung? Änderung von Stunde zu Stunde an den vier Szenariotagen (11–16 UTC)
 const byDate = {}; for (const d of all) (byDate[d.date] ||= []).push(d.hourUtc);
 const hourly = bands.map(() => []), twoHour = bands.map(() => []);
-const multi = Object.entries(byDate).filter(([, h]) => h.length >= 5);
+const multi = Object.entries(byDate).filter(([, h]) => h.length >= 3); // alle Tage mit mindestens 11, 12 und 13 UTC
 for (const [date, hours] of multi) {
   const f = hours.sort((a, b) => a - b).map((h) => createWindField(profileFor(date, [h], off)));
   for (let i = 1; i < f.length; i++) bands.forEach((bd, k) => hourly[k].push(bandMean(f[i], f[i].profile.t0, bd) - bandMean(f[i - 1], f[i - 1].profile.t0, bd)));

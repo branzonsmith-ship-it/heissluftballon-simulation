@@ -13,21 +13,23 @@ Everything here is reproducible from public NOAA data with the commands below.
 | `lib/thermo.js` | moist-air thermodynamics, geopotential and geometric height, wind vectors |
 | `lib/column.js` | `createColumn(record)`: one air column; original levels stay anchors, every value is tagged `measured`, `analysis`, `interpolated`, `modelled` or `missing` |
 | `lib/hrrr.js` | HRRR column file to column record, rotates grid winds to true north |
+| `lib/igra.js` | NOAA IGRA radiosonde records to column record (`kind: 'radiosonde'`, values tagged `measured`) |
 | `lib/windfield.js` | `createWindField(profile)` with the existing interface plus `sample()` |
 | `lib/pibal.js` | pilot balloon track, noisy observation, wind estimate with uncertainty |
 | `lib/aircraft.js` | Node only: loads the unmodified `src/physics/balloon.js` and feeds it real weather |
 | `lib/load.js` | Node only: reads the bundled data |
-| `tools/` | `fetch_hrrr.py`, `extract_isd.py` (data), `box_analysis.js`, `replay.js`, `validate.js`, `audit.js` |
-| `data/` | 100 HRRR analysis columns and 665 KABQ surface observations, with provenance |
-| `results/` | generated tables: `box.md`, `box.json`, `replay.md`, `replay/*.json`, `validation.json`, `audit.json` |
+| `tools/` | `fetch_hrrr.py`, `extract_isd.py`, `extract_igra.py` (data), `box_analysis.js`, `replay.js`, `igra_compare.js`, `validate.js`, `audit.js` |
+| `data/` | 79 measured radiosonde soundings, 665 measured KABQ surface observations, 252 HRRR analysis columns, with provenance |
+| `results/` | generated tables: `box.md`, `box.json`, `replay.md`, `replay/*.json`, `igra.md`, `igra.json`, `validation.json`, `audit.json` |
 
 ## Commands (Node 22, from the repository root)
 
 ```sh
-node --test docs/feel/opening/air/weather/test/weather.test.js   # 13 tests
+node --test docs/feel/opening/air/weather/test/weather.test.js   # 15 tests
 node docs/feel/opening/air/weather/tools/box_analysis.js         # 80 mornings, pair search, pilot balloon study
 node docs/feel/opening/air/weather/tools/replay.js               # both pairs through src/physics/balloon.js
 node docs/feel/opening/air/weather/tools/replay.js --check       # recompute and compare with stored replay files
+node docs/feel/opening/air/weather/tools/igra_compare.js         # radiosonde (measured) against analysis
 node docs/feel/opening/air/weather/tools/validate.js             # analysis against KABQ measurements, staleness, benchmark
 node docs/feel/opening/air/weather/tools/audit.js                # numbers behind AUDIT.md
 ```
@@ -56,7 +58,8 @@ field.sample(x, h, t);      // { u, w, mean: {along, cross}, gust, sigma, T, p, 
 - The gust part is a procedural approximation. Its strength follows the shear and stability of the column, its shape is seeded noise. It is divergence free in the picture plane, so air never appears or vanishes.
 - Below the lowest analysis level (about 10 m) the wind follows a logarithmic wall law and reaches zero at the ground. That part is modelled.
 - For the real temperature and pressure in the flight model, `lib/aircraft.js` shows the pattern: replace `HB.physics.atmosphere.outsideTemp` and `.pressure` before `balloon.js` loads, as `air/site.js` already does. Nothing in `src/` needs to change.
-- Recommended first scene: the pair 2021-10-04 and 2023-10-06 in [BOX.md](BOX.md).
+- Recommended first scene: the pair 2021-10-04 and 2023-10-06 in [BOX.md](BOX.md). Both mornings are confirmed by radiosonde.
+- A measured sounding works the same way: `columnFromIgra(sounding, { stationElevation: 1619 })` from `lib/igra.js` gives a record for `columns`. Note that the sonde flies at the airport, 17 km from the launch field.
 
 ## Architecture for the long run
 
