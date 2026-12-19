@@ -1,0 +1,161 @@
+{
+ "type": "ring",
+ "n": 6,
+ "seed0": 1,
+ "seconds": 3.1,
+ "rows": [
+  {
+   "id": "ring-1",
+   "seed": 1,
+   "type": "C",
+   "insight": "coast",
+   "family": "burn1",
+   "events": 1,
+   "area": 0.0026086956521739132,
+   "islands": 3,
+   "sizes": [
+    1,
+    1,
+    1
+   ],
+   "tolerance": 0.25,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    6,
+    8.5
+   ],
+   "bits": 8.58,
+   "p200": {
+    "1": 0.375,
+    "3": 0.25,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0,
+    "expert": 0.041666666666666664
+   },
+   "quality": 0.009
+  },
+  {
+   "id": "ring-2",
+   "seed": 2,
+   "type": "C",
+   "insight": "coast",
+   "family": "burn1",
+   "events": 1,
+   "area": 0.0034782608695652175,
+   "islands": 4,
+   "sizes": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "tolerance": 0.25,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    4,
+    8
+   ],
+   "bits": 8.17,
+   "p200": {
+    "1": 0.25,
+    "3": 0.041666666666666664,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0.041666666666666664,
+    "expert": 0.041666666666666664
+   },
+   "quality": 0
+  },
+  {
+   "id": "ring-3",
+   "seed": 3,
+   "type": "C",
+   "insight": "coast",
+   "family": "burn1",
+   "events": 1,
+   "area": 0,
+   "islands": 0,
+   "sizes": [],
+   "tolerance": 0,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "ring-4",
+   "seed": 4,
+   "type": "C",
+   "insight": "coast",
+   "family": "burn1",
+   "events": 1,
+   "area": 0,
+   "islands": 0,
+   "sizes": [],
+   "tolerance": 0,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "ring-5",
+   "seed": 5,
+   "type": "C",
+   "insight": "coast",
+   "family": "burn1",
+   "events": 1,
+   "area": 0,
+   "islands": 0,
+   "sizes": [],
+   "tolerance": 0,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "ring-6",
+   "seed": 6,
+   "type": "C",
+   "insight": "coast",
+   "family": "burn1",
+   "events": 1,
+   "area": 0.0017391304347826088,
+   "islands": 2,
+   "sizes": [
+    1,
+    1
+   ],
+   "tolerance": 0.25,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    16,
+    6.5
+   ],
+   "bits": 9.17,
+   "p200": {
+    "1": 0.2916666666666667,
+    "3": 0,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.041666666666666664,
+    "regular": 0.08333333333333333,
+    "expert": 0.20833333333333334
+   },
+   "quality": 0
+  }
+ ]
+}

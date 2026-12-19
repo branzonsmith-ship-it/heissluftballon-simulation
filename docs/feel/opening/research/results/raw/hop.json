@@ -1,0 +1,139 @@
+{
+ "type": "hop",
+ "n": 6,
+ "seed0": 1,
+ "seconds": 2.9,
+ "rows": [
+  {
+   "id": "hop-1",
+   "seed": 1,
+   "type": "C",
+   "insight": "delay",
+   "family": "burn1",
+   "events": 1,
+   "area": 0,
+   "islands": 0,
+   "sizes": [],
+   "tolerance": 0,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "hop-2",
+   "seed": 2,
+   "type": "C",
+   "insight": "delay",
+   "family": "burn1",
+   "events": 1,
+   "area": 0,
+   "islands": 0,
+   "sizes": [],
+   "tolerance": 0,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "hop-3",
+   "seed": 3,
+   "type": "C",
+   "insight": "delay",
+   "family": "burn1",
+   "events": 1,
+   "area": 0,
+   "islands": 0,
+   "sizes": [],
+   "tolerance": 0,
+   "solvable": false,
+   "idle": false,
+   "proof": "proven-impossible"
+  },
+  {
+   "id": "hop-4",
+   "seed": 4,
+   "type": "C",
+   "insight": "delay",
+   "family": "burn1",
+   "events": 1,
+   "area": 0.004347826086956522,
+   "islands": 4,
+   "sizes": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "tolerance": 0.25,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    4,
+    10
+   ],
+   "bits": 7.85,
+   "p200": {
+    "1": 0.5833333333333334,
+    "3": 0.25,
+    "8.5": 0.08333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0,
+    "expert": 0.125
+   },
+   "quality": 0.009
+  },
+  {
+   "id": "hop-5",
+   "seed": 5,
+   "type": "C",
+   "insight": "delay",
+   "family": "burn1",
+   "events": 1,
+   "area": 0.0008695652173913044,
+   "islands": 1,
+   "sizes": [
+    1
+   ],
+   "tolerance": 0.25,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    4,
+    9.5
+   ],
+   "bits": 10.17,
+   "p200": {
+    "1": 0.20833333333333334,
+    "3": 0.08333333333333333,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0,
+    "expert": 0
+   },
+   "quality": 0
+  },
+  {
+   "id": "hop-6",
+   "seed": 6,
+   "type": "C",
+   "insight": "delay",
+   "family": "burn1",
+   "events": 1,
+   "area": 0,
+   "islands": 0,
+   "sizes": [],
+   "tolerance": 0,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  }
+ ]
+}

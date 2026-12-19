@@ -1,0 +1,124 @@
+{
+ "type": "band",
+ "n": 6,
+ "seed0": 1,
+ "seconds": 2,
+ "rows": [
+  {
+   "id": "band-1",
+   "seed": 1,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    16.55,
+    4.51,
+    76.35,
+    5.6
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.16666666666666666,
+    "3": 0.041666666666666664,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.041666666666666664,
+    "regular": 0.041666666666666664,
+    "expert": 0.08333333333333333
+   },
+   "quality": 0
+  },
+  {
+   "id": "band-2",
+   "seed": 2,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-3",
+   "seed": 3,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-4",
+   "seed": 4,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-5",
+   "seed": 5,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.012,
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    29.23,
+    5.1,
+    51.02,
+    3.74
+   ],
+   "bits": 6.38,
+   "p200": {
+    "1": 0.4583333333333333,
+    "3": 0.2916666666666667,
+    "8.5": 0.08333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.125,
+    "regular": 0.25,
+    "expert": 0.5833333333333334
+   },
+   "quality": 0.014
+  },
+  {
+   "id": "band-6",
+   "seed": 6,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  }
+ ]
+}
