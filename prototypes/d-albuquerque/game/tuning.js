@@ -176,7 +176,7 @@
       layers: [],
       horizon:.561, far:.938,
       mesas:{art:'mesas',depth:.965,x:0,width:30500,fade:[.73,.91],foot:'#bc9294'},
-      crest:{art:'flanke',depth:.832,x:-360,portraitX:155,width:5100,slope:-.94},
+      crest:{art:'flanke',landmark:true,depth:.832,x:-360,portraitX:155,width:5100,apron:{span:.26,drop:.69,curve:.38}},
       dawn:['#102d73','#3058a2','#788fc3','#f7be96','#f29958'],
       lakePeriod:1680,grain:.035,
       salt:{seed:82341,span:1890,count:2540,near:-.82,far:.73,mark:13.6,grain:.52,

@@ -113,6 +113,21 @@
       const key=layer.art+':'+side;
       if(margins.has(key))return margins.get(key);
       const M=def.margin, n=M.samples, span=layer.edge ? M.coastSpan : M.span;
+      // Die Felsschichten am linken Rand laufen unter die Uferkante.
+      // Wir nehmen dafür einen ganzen Ausschnitt, keinen gedehnten Randpixel.
+      if(layer.apron) {
+        const {span,drop,curve}=layer.apron,w=Math.round(iw*span);
+        const edge=plate(w,source,ctx=>{
+          if(side>0)return;
+          for(let i=0;i<w;i++){
+            const t=i/w;
+            const fall=source*t*(drop+curve*t);
+            ctx.drawImage(img,i,0,1,source,i,fall,1,source);
+          }
+        });
+        const info={edge,span};
+        margins.set(key,info);return info;
+      }
       const slope=layer.slope??-.24, rise=Math.max(0,slope*iw*span);
       const h=Math.ceil(source+rise), rand=P.rng(img.width*side);
       const edge=plate(n,h,(ctx,w,h)=>{
@@ -144,13 +159,16 @@
       const info={edge,span};
       margins.set(key,info);return info;
     }
-    // Nur den Himmel des hinteren Fotos ausblenden. Die Vorderflanke
-    // einschließlich ihres Schattens bleibt ein einziges, unbeschnittenes Bild.
-    // Auf langen Fahrten tauchen die Rücken an festen Weltpositionen
-    // wieder auf. Keine Spiegelung der Lichtseite und kein Sprung der Kamera.
+    // Nur die fernen Hügel fortsetzen. Der Gipfel mit seinem Schatten
+    // bleibt ein einziger Ort, auch bei der Rückschau auf den ganzen Flug.
     const ranges=new Map();
     function openRange(img,layer,iw,source,left,y,width,height) {
       const K=HB.abq.tune.regions.open;
+      if(layer.fade) {
+        for(let x=left-Math.ceil(left/width)*width;x<W;x+=width)
+          c.drawImage(img,x,y-height,width+.35,height);
+        return;
+      }
       if(!ranges.has(layer.art)) {
         const tile=plate(iw,Math.ceil(source),(ctx,w,h)=>{
           ctx.drawImage(img,0,0,w,source,0,0,w,h);
@@ -175,13 +193,27 @@
       let img=HB.abq.images[layer.art];
       if(!img?.ready)return;
       if(layer.fade) {
-        distant??=plate(img.width,img.height,(ctx,w,h)=>{
-          ctx.drawImage(img,0,0);
+        const join=def.roam?Math.round(img.width*HB.abq.tune.regions.open.feather):0;
+        distant??=plate(img.width-join,img.height,(ctx,w,h)=>{
+          ctx.drawImage(img,-join,0);
+          // Erst die Farbränder überblenden, dann den Himmel genau einmal
+          // ausblenden. So verdoppelt sich die Deckkraft an der Naht nicht.
+          if(join) {
+            const end=plate(join,h,(dest,n)=>{
+              dest.drawImage(img,0,0);
+              dest.globalCompositeOperation='destination-in';
+              const fade=dest.createLinearGradient(0,0,n,0);
+              fade.addColorStop(0,'transparent');fade.addColorStop(1,'#000');
+              dest.fillStyle=fade;dest.fillRect(0,0,n,h);
+            });
+            ctx.drawImage(end,w-join,0);
+          }
           ctx.globalCompositeOperation='destination-in';
           const [a,b]=layer.fade;
           ctx.fillStyle=gradient(ctx,a*h,(b-a)*h,'transparent','#000');
           ctx.fillRect(0,0,w,h);
         });
+        if(join)layer={...layer,width:layer.width*distant.width/img.width};
         img=distant;
       }
       if(layer.portraitX!=null && W<H)layer={...layer,x:layer.portraitX};
@@ -190,7 +222,7 @@
       if(width<=0 || (y-height>H && !layer.edge))return;
       c.save();c.globalAlpha=layer.opacity??1;
       if(layer.foot) {c.fillStyle=layer.foot;c.fillRect(0,y-.45,W,H);}
-      if(def.roam) {
+      if(def.roam && !layer.landmark) {
         openRange(img,layer,iw,source,left,y,width,height);
         c.restore();return;
       }
