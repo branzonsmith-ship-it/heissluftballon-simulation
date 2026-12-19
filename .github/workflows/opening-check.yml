@@ -22,3 +22,9 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.56.1
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules" CHROME="$(which google-chrome)"
           PRINT_FRAMES=1 node rise.test.cjs Abheben-10.html
+          # Die privaten JPGs werden lokal gegen die Originale geprüft.
+          # Die Auswahl der zwölf IDs läuft im CI mit einer neutralen Bilddatei.
+          mkdir "$RUNNER_TEMP/cards"
+          for id in {A,C,D}{1..4}; do cp art/mesas.webp "$RUNNER_TEMP/cards/$id.webp"; done
+          node select/sheet.cjs Auswahl-10.html "$RUNNER_TEMP/cards" --available
+          node select/check.cjs Auswahl-10.html 12
