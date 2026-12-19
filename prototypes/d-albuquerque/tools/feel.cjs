@@ -43,7 +43,7 @@ fs.mkdirSync(out, { recursive: true });
     const snap = async name => {
       const buf = await page.screenshot({path: out + '/' + name + '.jpg', quality: 73});
       console.log(name, await page.locator('body').innerText());
-      if (process.env.PRINT_FRAMES && /^(opening|scouting|drift|spark|aim|mark|ridge|return|home|flare|last|replay|coast-(start|aim|land)|cappadocia-(start|high|sink)|mobile|chart.*|weather.*|plan.*|study.*|flight-sun|quiet|load.*|bag|lens.*|eye.*)$/.test(name)) {
+      if (process.env.PRINT_FRAMES && /^(opening|scouting|liftWarm|spark|heat|coast|quiet|ridge|eye-scout|standalone|chart|mobile|selection|coast-start|cappadocia-high|study-record|weather[0-9]+|field-.+)$/.test(name)) {
         for (const data of buf.toString('base64').match(/.{1,4096}/g)) console.log('frame-' + name + ' ' + data);
       }
     };

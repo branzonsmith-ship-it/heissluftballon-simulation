@@ -493,3 +493,7 @@ Der [Browsertest](https://github.com/branzonsmith-ship-it/heissluftballon-simula
 | Nachsehen | [Ende des Versuchs](11/aufgesetzt.jpg) | [Nach 21,1 s steigt der Korb bei 63,7 °C noch](12/rueckblick.jpg) |
 
 Alle Bilder der Bedienoberfläche stammen aus Playwright in Chromium ohne Verbindung nach außen. Der [abschließende Prüflauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50494410165) protokolliert die Prüfsumme der exportierten HTML-Datei. Offen für den nächsten Test mit Erstspielenden bleibt, ob sie beim zweiten Versuch den Zeitpunkt des Eingriffs von selbst vorverlegen. Dafür genügen die jetzigen Tasten und dieselbe Landschaft.
+
+## Feldflug · Die Reise aus 07
+
+Die Einzeldatei aus dem aktuellen D-Verzeichnis ist bytegleich mit Albuquerque-07.html. Der Prüflauf öffnet diese Datei direkt vom Datenträger und spielt die Übungen und die drei Etappen. Er bleibt auf dem Arbeitszweig. Das gemeinsame Flugmodell und die Steuerung aus 07 sind die Referenz.
