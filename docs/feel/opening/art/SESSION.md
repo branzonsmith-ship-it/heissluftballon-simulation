@@ -1,6 +1,10 @@
 # Bildgestaltung · Erster Morgen
 
-## 10 · Aktuelle Fassung
+## 11 · Tiefflug
+
+A3, C3 und D1 sind ausgewählt. Sie bleiben für den Aufbau reserviert. Auf der Ebene stehen nur die Windbänder. Höhe und Richtung des roten Stoffs haben je eine Messfunktion. Die erste Flanke und ihr Schatten bleiben ein Bild. Die feste Brennweite für die ganze Strecke steht in pass/view.js.
+
+## Archiv 10 · Steigversuch
 
 Gipfel und dreieckige Schattenseite bleiben als unteilbare Originalaufnahme in flanke.webp. Nur mesas.webp dahinter und die Salzfläche bewegen sich in anderer Tiefe. Keine Menschen, keine Autofahrt. Keine Midjourney-Probe vor Freigabe ins Bild einsetzen. Beim nächsten Schnitt art/range.test.cjs ausführen.
 

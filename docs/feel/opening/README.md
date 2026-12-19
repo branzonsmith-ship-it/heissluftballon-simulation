@@ -1,4 +1,30 @@
-# Abheben und Messfahrt · 10
+# Tiefflug · 11
+
+Das erste Ziel ist eine Strecke von 50 m. Der Korb muss in der Luft und unter den roten Bändern bleiben. Wer die erste Zielfahne erreicht, kann bis 200 m weiterfahren. Der Start bleibt im selben physikalischen Zustand, wenn die Kamera von der Hülle auf die Ebene schneidet.
+
+```sh
+node docs/feel/opening/pass/build.cjs Tiefflug-11.html
+```
+
+Die Datei öffnet sich per Doppelklick ohne Netz. ↑ oder die Leertaste startet und gibt danach je einen kurzen Heizstoß. ↓ öffnet das Ventil kurz. Ein Druck löst einen Impuls aus. Der nächste ist nach Erlöschen der Flamme oder nach Schließen des Ventils möglich. Die Schaltflächen reagieren auch auf Berührung. R wiederholt sofort in der Außenansicht, H blendet alle Anzeigen bis auf das Auge aus, M schaltet stumm.
+
+Die Höhe neben dem Korb bezieht sich auf den Boden. Der feine Pfeil zeigt, wohin sich der Korb in fünf Modellsekunden bewegen würde, wenn man den laufenden Stoß ausklingen lässt. Die gemeinsame Physik berechnet die Vorschau auf einem separaten Zustand. Der Wind ist das handgebaute Albuquerque-Profil. Der Versuchsaufbau nutzt nur dessen waagerechte Komponente. Die Flaggen hängen in einer zweiten Reihe knapp hinter der Flugbahn.
+
+## Prüfen
+
+Im Projektstamm mit Node 24 ausführen. Für die letzte Zeile sind Playwright und Chromium nötig.
+
+```sh
+node docs/feel/opening/pass/flight.test.cjs
+node docs/feel/opening/pass/view.test.cjs
+node docs/feel/opening/pass/play.test.cjs Tiefflug-11.html
+```
+
+Der [Prüflauf](../../../.github/workflows/opening-check.yml) testet die erzeugte Datei auf dem Arbeitszweig und hinterlegt sie für sieben Tage. Er veröffentlicht keine Website. Ein Testlauf belegt die Steuerbarkeit. Die Verständlichkeit für Neulinge muss im Spielversuch geprüft werden.
+
+Das Spiel 07 und die Aufnahmen 08 bis 10 bleiben eigenständige Fassungen. Die Forschung zu Puzzles, Wetter und Veröffentlichung ist getrennt von dieser Spielprobe.
+
+## Archiv 10 · Abheben und Messfahrt
 
 Im Projektstamm mit Node 22 oder neuer ausführen.
 

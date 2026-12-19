@@ -18,7 +18,7 @@ jobs:
           node-version: 24
       - name: Flug, Bildausschnitt und gemeinsame Module
         run: |
-          node tests/physics.test.js
+          for test in tests/*.test.js prototypes/d-albuquerque/test/*.test.*; do node "$test"; done
           node docs/feel/opening/air/column.test.cjs
           node docs/feel/opening/art/range.test.cjs
           node docs/feel/opening/pass/flight.test.cjs
@@ -28,7 +28,7 @@ jobs:
           node docs/feel/opening/pass/build.cjs Tiefflug-11.html
           npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.56.1
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules" CHROME="$(which google-chrome)"
-          PRINT_FRAMES=1 node docs/feel/opening/pass/play.test.cjs Tiefflug-11.html
+          node docs/feel/opening/pass/play.test.cjs Tiefflug-11.html
       - uses: actions/upload-artifact@v4
         with:
           name: Tiefflug-11

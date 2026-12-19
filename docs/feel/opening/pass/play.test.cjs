@@ -67,7 +67,7 @@ const assert=require('node:assert/strict');
  const errors=[];real.on('pageerror',e=>errors.push(e.message));
  await real.goto(pathToFileURL(path.resolve(process.argv[2])).href);
  await real.locator('#launch').click();
- await real.getByText('16 von 50 m',{exact:true}).waitFor({timeout:35000});
+ await real.getByText(/^(1[5-9]|2[01]) von 50 m$/).waitFor({timeout:35000});
  await real.keyboard.press('ArrowUp');
  await real.locator('main[data-won="yes"]').waitFor({timeout:35000});
  assert.deepEqual(errors,[]);

@@ -1,6 +1,10 @@
 # Wind · Zwei Richtungswechsel
 
-## 10 · Aktuelle Fassung
+## 11 · Tiefflug
+
+Die Windfahnen lesen das Albuquerque-Profil am eigenen Ort auf fünf Metern Höhe. Der Ballon erhält die horizontale Komponente an seinem tatsächlichen Ort und zu seiner Modellzeit. Innerhalb dieser kurzen Fahrt geht es um die verzögerte Höhenreaktion. Keine Schichtwahl und keine Behauptung über heutiges Wetter.
+
+## Archiv 10 · Steigversuch
 
 Beim Start wirkt das handgebaute Albuquerque-Profil. Der isolierte Höhenversuch vergleicht nur die Vertikalbewegung. Die nächste Wettersitzung soll mit dokumentierten Messungen arbeiten. Siehe ../air/Fable-10.md.
 

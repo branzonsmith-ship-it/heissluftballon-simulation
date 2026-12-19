@@ -1,6 +1,10 @@
 # Auftrieb · Was trägt der Boden noch?
 
-## 10 · Aktuelle Fassung
+## 11 · Tiefflug
+
+Die erste Betätigung wärmt die Hülle ausgehend von 63,2 °C für 2,3 Modellsekunden. Danach geben Heizstoß und Ventil jeweils einen bemessenen Impuls. Die Vorschau schätzt anhand derselben Physik den Höhenweg für fünf Modellsekunden. Test und Gegenprobe liegen in pass/flight.test.cjs.
+
+## Archiv 10 · Steigversuch
 
 Der Start verwendet das gemeinsame Modell, eine Flasche und 520 kg Gesamtlast. KABQ liegt auf rund 1.632 m. Die Vorwärmung beträgt 63,2 °C. Der Versuch mit Helium ist ein eigenes geschlossenes System in air/sonde.js.
 
