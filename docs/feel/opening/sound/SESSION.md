@@ -1,6 +1,10 @@
 # Ton · Abheben in der Stille
 
-## 09 · Kleine Geräusche
+## 10 · Aktuelle Fassung
+
+Der neue Export verwendet nur den kurzen Zündkontakt und das Brennerrauschen. Der Schnitt erfolgt im Geräusch. Der erste deutlich sichtbare Luftspalt unter dem Korb folgt in der Stille.
+
+## Archiv 09 · Kleine Geräusche
 
 `foley.js` erzeugt einen kurzen Metallschlag, einen tieferen Aufsetzton und gefiltertes Rauschen für Fahrt und Brenner. Kein Ton vor dem ersten Handgriff. M schaltet stumm. Nach der Flamme hört man das Steigen nicht. Beim nächsten Hörvergleich nur den Verschluss durch eine echte Nahaufnahme ersetzen und bei gleicher Lautstärke vergleichen.
 

@@ -1,6 +1,10 @@
 # Wind · Zwei Richtungswechsel
 
-## 09 · Band am Wagen
+## 10 · Aktuelle Fassung
+
+Beim Start wirkt das handgebaute Albuquerque-Profil. Der isolierte Höhenversuch vergleicht nur die Vertikalbewegung. Die nächste Wettersitzung soll mit dokumentierten Messungen arbeiten. Siehe ../air/Fable-10.md.
+
+## Archiv 09 · Band am Wagen
 
 In der spielbaren Probe zeigt nur das Band am Wagen die relative Luftbewegung. Die Kamera ändert die Größe des Wagens erst nach dem Halt durch einen Schnitt. Für die Strecke bis zum Halt und die Radwinkel gilt weiterhin `WindStudy.at`. Der Brenner und das Abheben nutzen dieselbe Wettervorlage. Die weitergehende Messung mit der Sonde bleibt im Schnittplatz von 08.
 

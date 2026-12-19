@@ -1,6 +1,10 @@
 # Regie · Die erste Handbreit
 
-## 09 · Vom Detail in die Totale
+## 10 · Aktuelle Fassung
+
+Ein Kameralauf durch die Bahnen, Schnitt während der Flamme, kurze Totale. Keine Menschen, kein Auto. Der direkte Start in rise.cjs hat Vorrang. Die Aufbaufassung bleibt im Archiv.
+
+## Archiv 09 · Vom Detail in die Totale
 
 **Festgelegt.** Erster Gipfel, keine Menschen in den beiden Nahaufnahmen. Nur das Gurtende bewegt sich beim Verriegeln. Der Blick geht auf die offene Ladefläche. Mindestens eine Flasche muss mit, die zweite bleibt eine Entscheidung. Einen Fehlgriff zurückgehen lassen. Während der ganzen Fahrt behält der Wagen seine Größe. Ein Schnitt führt vom Stillstand zur vorbereiteten Hülle. Im weiten Bild stehen zwei Helfer beim Wagen und zwei Mitfahrende im Korb. Es gibt keinen gehenden oder schrumpfenden Menschen. Der Boden bleibt Bezugspunkt.
 

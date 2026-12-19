@@ -1,4 +1,40 @@
-# Die erste Handbreit · Spielbarer Auftakt 09
+# Abheben und Messfahrt · 10
+
+Im Projektstamm mit Node 22 oder neuer ausführen.
+
+```sh
+node docs/feel/opening/rise.cjs Abheben-10.html
+```
+
+Die fertige Datei öffnet sich per Doppelklick ohne Netz. Auf **Abheben** heizt ein Klick das Innere der Hülle. Der Schnitt auf die Ebene erfolgt noch während der Brenner läuft. Die Flamme erlischt und der Korb steigt weiter. Nach etwa sieben Sekunden endet die Aufnahme. Keine Fahrt, keine sichtbaren Menschen. Der frühe Gipfel und sein Eigenschatten liegen zusammen auf einer einzigen Platte.
+
+**Sonde** stellt eine einzelne Aufgabe. Eine Messung auf 33 km über Meer muss vor dem Hüllenriss und vor Ablauf der Batterie eintreffen. Der Startdurchmesser lässt sich in Zentimeterschritten verändern. Unter **i** bleibt das beobachtete Luftvolumen konstant, während die Sonde wächst. Die [Modellannahmen](air/README.md) und der [Arbeitsauftrag für die nächste Wettersitzung](air/Fable-10.md) stehen getrennt von der Inszenierung.
+
+**Berg** öffnet die Ebenenprobe. Ziehen oder die Pfeiltasten bewegen die Kamera seitlich. H blendet die Bedienung aus und ein. M schaltet den Ton um. R setzt nur den offenen Versuch zurück.
+
+Das Spiel 07 und die geteilten Module bleiben unverändert. In 10 nutzt der Export das bestehende Ballonmodell mit einem lokalen Höhenprofil vor dem Laden von balloon.js. Die Platzhöhe verschiebt ausschließlich den Bezug zur Atmosphäre. Boden, Wind und Physikzustand verwenden weiterhin Höhe über Gelände.
+
+### Prüfen
+
+```sh
+node docs/feel/opening/art/range.test.cjs
+node docs/feel/opening/air/column.test.cjs
+node docs/feel/opening/air/sweep.cjs
+node docs/feel/opening/rise.test.cjs Abheben-10.html
+```
+
+Nur der letzte Test braucht Playwright und Chromium. Die beiden fertigen WebP-Platten sind versioniert. Für das erneute Freistellen verlangt art/split.cjs die zwei unkomprimierten Ausgangsbilder. Die Fahrreserve beträgt 14 m je Richtung. Der Berg hat eine endliche Quellauflösung. Oberhalb von etwa 1.880 Bildpunkten Ansichtsbreite interpoliert die Darstellung.
+
+### Bildauswahl
+
+Die Midjourney-Serie B ist in der Ablage vermerkt. Beim Abruf lieferte der Link kein Bild. Die Kennungen bleiben unverändert. Die Bilder werden nur in die lokale Sichtung eingebettet. Den Ordner mit A1.jpeg bis A4.jpeg, C1.jpeg bis C4.jpeg und D1.jpeg bis D4.jpeg angeben.
+
+```sh
+node docs/feel/opening/select/sheet.cjs Auswahl-10.html ./bilder --available
+node docs/feel/opening/select/check.cjs Auswahl-10.html 12
+```
+
+## Archiv 09 · Die erste Handbreit
 
 Mit Node 22 oder neuer im Projektstamm `node docs/feel/opening/start.cjs Start-09.html` ausführen. Die fertige Datei lässt sich per Doppelklick ohne Netz öffnen. Zum Spielen ist nur die HTML-Datei erforderlich.
 

@@ -1,6 +1,10 @@
 # Bildgestaltung · Erster Morgen
 
-## 09 · Stücke zur Sichtung
+## 10 · Aktuelle Fassung
+
+Gipfel und dreieckige Schattenseite bleiben als unteilbare Originalaufnahme in flanke.webp. Nur mesas.webp dahinter und die Salzfläche bewegen sich in anderer Tiefe. Keine Menschen, keine Autofahrt. Keine Midjourney-Probe vor Freigabe ins Bild einsetzen. Beim nächsten Schnitt art/range.test.cjs ausführen.
+
+## Archiv 09 · Stücke zur Sichtung
 
 Die Flanke bleibt unverändert. Drei neue Motive aus Midjourney V9 liegen außerhalb des Exports. Vor Freistellung, Hochskalierung und Übernahme entscheidet Schnack einzeln. Auf der Ladefläche sind derzeit gezeichnete Stellvertreter. Kein Austausch des Wagens in der Seitenansicht.
 

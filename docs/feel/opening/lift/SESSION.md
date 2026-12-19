@@ -1,6 +1,10 @@
 # Auftrieb · Was trägt der Boden noch?
 
-## 09 · Eine Variable am Heck
+## 10 · Aktuelle Fassung
+
+Der Start verwendet das gemeinsame Modell, eine Flasche und 520 kg Gesamtlast. KABQ liegt auf rund 1.632 m. Die Vorwärmung beträgt 63,2 °C. Der Versuch mit Helium ist ein eigenes geschlossenes System in air/sonde.js.
+
+## Archiv 09 · Eine Variable am Heck
 
 Die voll beladene Konfiguration besteht aus 340 kg einschließlich Gas, zwei Personen zu je 80 kg und drei Säcken zu je 15 kg. Als Annahme der Szene stecken schon zwei Flaschen zu je 25 kg in den 340 kg. Ohne Reserve bleiben 520 kg. Die Flaschen modellieren in dieser kurzen Probe nur Last. Gasverbrauch und Reichweite gehören zum späteren Flug.
 
