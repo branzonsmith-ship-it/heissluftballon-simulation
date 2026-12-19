@@ -4,7 +4,7 @@
 // Zustand führt, der weder schon besucht wurde noch vom ersten Bildschirm aus direkt erreichbar ist.
 // »Noch einmal dasselbe« zählt nicht als Fortsetzung. Bewusste Enden werden in tests/qa/features.json eingetragen.
 const { launch } = require('../../tools/qa/lib/harness.cjs');
-const { play } = require('../../tools/qa/lib/walk.cjs');
+const { play, perform } = require('../../tools/qa/lib/walk.cjs');
 const { suite } = require('../../tools/qa/lib/checks.cjs');
 (async () => {
   const c = suite('journey'), browser = await launch();
@@ -44,10 +44,32 @@ const { suite } = require('../../tools/qa/lib/checks.cjs');
       const after = (await s.page.evaluate(adapters.flight.state)).bags; await s.close();
       c.check('flight-07.strg-taste-ohne-wirkung', 'Strg+S (Seite speichern) löst keine Spielhandlung aus', after === before, 'Ballast ' + before + ' → ' + after + ' Säcke');
     })();
-    for (const [name, trace] of [['am-boden', ['wait:500']], ['im-flug', ['key:Space', 'wait:4000']], ['in-der-karte', ['key:KeyK', 'wait:300']], ['im-hangar', ['key:KeyG', 'wait:300']], ['in-der-flugwahl', ['key:KeyF', 'wait:300']], ['in-einer-uebung', ['key:Digit1', 'wait:800']]]) {
+    for (const [name, trace] of [['am-boden', ['wait:500']], ['im-flug', ['key:Space', 'wait:4000']], ['in-der-karte', ['key:KeyK', 'wait:300']], ['im-hangar', ['key:KeyG', 'wait:300']], ['in-der-flugwahl', ['key:KeyF', 'wait:300']], ['in-einer-uebung', ['key:Digit1', 'wait:800']],
+      // Ganzer Flug: die eingebaute Vorführung (A) landet nach rund 80 s Spielzeit, danach steht die Auswertung.
+      ['nach-der-landung', ['key:KeyA', 'wait:110000']], ['in-der-wiederholung', ['key:KeyA', 'wait:110000', 'key:KeyL', 'wait:1000']]]) {
       const r = await play(browser, { ...f, trace, recover: ['Escape', 'Escape', 'KeyR'], recovered: s => s && s.phase === 'scout' && !s.menu && !s.hangar && !s.chart && !s.playback });
       c.check('flight-07.neustart-' + name, 'Esc, Esc, R führt ' + name.replaceAll('-', ' ') + ' zurück an den Start', !r.findings.length, JSON.stringify(r.findings));
     }
+    // ---- Flug 07 bis zum Ende. Die Vorführung fliegt, die Prüfung fragt am Ende dasselbe wie beim Auftakt: Geht es weiter? ----
+    await (async () => {
+      const { open, adapters, advance, qa } = require('../../tools/qa/lib/harness.cjs');
+      const s = await open(browser, f.entry, { seed: 7 }); await adapters.flight.ready(s.page);
+      const state = () => s.page.evaluate(adapters.flight.state), sig = async () => adapters.flight.signature(await state());
+      await advance(s.page, 1000); const first = await sig();
+      await s.page.keyboard.press('KeyA');
+      let st, n = 0; do { await advance(s.page, 2000, 50); st = await state(); } while (++n < 150 && !(st.phase === 'done' && st.resultShown));
+      const end = adapters.flight.signature(st), errors = (await qa(s.page)).errors;
+      c.check('flight-07.vorfuehrung-bis-auswertung', 'Die Vorführung (A) fliegt einen ganzen Flug bis zur Auswertung', st.phase === 'done' && st.resultShown && st.result === 'landed' && !errors.length,
+        'nach ' + n * 2 + ' s Spielzeit: ' + end + ' · Ausgang ' + st.result + ' · ' + JSON.stringify(errors));
+      const offers = [];
+      await perform(s.page, 'click:b-replay', false, 1000 / 60); await advance(s.page, 1500, 50); offers.push({ a: 'Wiederholung', to: await sig() });
+      await s.page.keyboard.press('KeyL'); await advance(s.page, 1500, 50); const back = await sig();
+      c.check('flight-07.wiederholung-endet', 'L beendet die Wiederholung und zeigt wieder die Auswertung', offers[0].to !== end && back === end, 'Wiederholung ' + offers[0].to + ' · danach ' + back + ' · erwartet ' + end);
+      await perform(s.page, 'click:b-wind-day', false, 1000 / 60); await advance(s.page, 1500, 50); offers.push({ a: 'Neuer Wind', to: await sig() });
+      await s.close();
+      c.check('flight-07.weiter-nach-landung', 'Nach der Landung gibt es eine Handlung, die weiterführt', offers.some(x => x.to !== first && x.to !== end),
+        'Endzustand ' + end + ' · ' + offers.map(x => x.a + '→' + x.to).join(', '));
+    })();
   } finally { await browser.close(); }
   c.done();
 })().catch(e => { console.error(e); process.exitCode = 2; });
