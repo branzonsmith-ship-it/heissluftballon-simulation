@@ -36,6 +36,9 @@ kbd svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.65;str
 #heat[aria-pressed=true],#vent[aria-pressed=true]{color:var(--hot)}
 :is(#heat,#vent)[aria-pressed=true] kbd{background:var(--hot);color:white;border-color:var(--hot)}
 [data-view=inside] footer{color:#fff9ed}
+[data-view=inside][data-phase=flying] footer{visibility:hidden}
+[data-view=field][data-phase=flying] h1{font-size:clamp(23px,min(3.1vw,5.6vh),49px);letter-spacing:-.037em}
+[data-view=field][data-phase=flying] #note{margin-top:7px}
 [data-view=inside] #launch kbd{color:#49171a;background:#fff9ed;border-color:#fff9ed}
 [data-view=inside] #world{cursor:pointer}
 [data-clear=true] :is(header,footer,#again,#mute){visibility:hidden}

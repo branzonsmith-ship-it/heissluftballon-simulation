@@ -103,7 +103,7 @@ globalThis.passView=function(canvas,imgs,field){
    line(ink,1.7,x-8,y,x+10,y);
    c.font='500 '+size+'px "Helvetica Neue",Arial,sans-serif';
    c.textBaseline='middle';c.fillStyle=ink;
-   const label=f.h.toFixed(1).replace('.',',')+' m';
+   const label=f.h>0&&f.h<.05?'< 0,1 m':f.h.toFixed(1).replace('.',',')+' m';
    c.strokeStyle='#ffebcccd';c.lineWidth=2.6;c.lineJoin='round';
    c.strokeText(label,x+14,y);c.fillText(label,x+14,y);
    c.restore();
@@ -118,7 +118,7 @@ globalThis.passView=function(canvas,imgs,field){
    if(!wide&&t<K.cut&&f.phase!=='landed'){
      const z=Math.max(w/R.width,h/R.height),a=reduce?0:Math.min(1,t/K.cut);
      c.setTransform(pixel*z,0,0,pixel*z,(w-R.width*z)*pixel/2,(h-R.height*z)*pixel/2);
-     inside(a*a*(3-2*a),glow);grain();
+     inside(a*a*(3-2*a),glow,w<h?K.portrait:undefined);grain();
    }else{
      c.setTransform(pixel,0,0,canvas.height/h,0,0);
      exterior(f,glow,reduce);grain(V.grain);

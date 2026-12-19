@@ -55,12 +55,23 @@ const assert=require('node:assert/strict');
      await key('r');await run(8000);await key('Space');await run(1000);await key('ArrowDown');
      assert.equal(await get('#vent').getAttribute('aria-pressed'),'true');
      await run(14500);await phase('landed');assert.equal(await attr('won'),'yes');
-     await key('r');await run(3200);await click('#again');assert.equal(await title(),'Noch 50 m');
+     await key('r');await run(3200);await click('#again');assert.equal(await title(),'0 von 50 m');
      await click('#mute');assert.equal(await get('#mute').getAttribute('aria-pressed'),'true');
      await page.setViewportSize({width:320,height:568});await layout();
    }
    assert.deepEqual(errors,[]);assert.deepEqual(net,[]);
    console.log('OK',w,h,{reduced});await page.close();
  }
+ // Zusätzliche Fahrt mit der echten Browseruhr und nativem Bildtakt.
+ const real=await browser.newPage({offline:true,viewport:{width:1024,height:640}});
+ const errors=[];real.on('pageerror',e=>errors.push(e.message));
+ await real.goto(pathToFileURL(path.resolve(process.argv[2])).href);
+ await real.locator('#launch').click();
+ await real.getByText('16 von 50 m',{exact:true}).waitFor({timeout:35000});
+ await real.keyboard.press('ArrowUp');
+ await real.locator('main[data-won="yes"]').waitFor({timeout:35000});
+ assert.deepEqual(errors,[]);
+ console.log('OK, Echtzeit im Browser bis zur 50-m-Marke.');
+ await real.close();
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

@@ -25,18 +25,17 @@ async function playPass(createWindField){
  }
  function explain(f){
    const last=f.commands.at(-1),start=last.tick*HB.abq.tune.clock.step/K.rate;
-   const elapsed=f.time/K.rate-start;
    if(f.phase==='complete')return 'Die ganze Strecke unter '+K.limit+' m.';
    if(f.phase==='high'){
      if(last.action==='vent')return 'Das Ventil war schon offen. Der Korb stieg noch '+asMetres(f.h-last.h)+'.';
      const at=f.history.find(p=>p.t>=start*K.rate+K[last.action]);
      return at?'Nach dem Heizstoß stieg der Korb noch '+asMetres(f.h-at.h)+'.':'Der Korb stieg beim Heizen über die Grenze.';
    }
-   if(last.action==='start')return 'Der erste Heizstoß trug dich bis auf '+asMetres(Math.max(...f.history.map(p=>p.h)))+'.';
+   if(last.action==='start')return 'Nach dem Erlöschen der Flamme stieg der Korb noch bis auf '+asMetres(Math.max(...f.history.map(p=>p.h)))+'.';
    if(last.action==='vent')return 'Beim Öffnen des Ventils war der Korb '+asMetres(last.h)+' hoch.';
-   if(elapsed<K.remember||!f.history.some(p=>p.t>start*K.rate&&p.h>last.h))
-     return 'Letzter Heizstoß bei '+asMetres(last.h)+'. Der Korb sank weiter.';
-   return 'Seit dem letzten Heizstoß vergingen '+Math.round(elapsed)+' Sekunden.';
+   const peak=Math.max(last.h,...f.history.filter(p=>p.t>start*K.rate).map(p=>p.h));
+   if(peak-last.h<.05)return 'Letzter Heizstoß bei '+asMetres(last.h)+'. Der Korb sank weiter.';
+   return 'Nach dem letzten Heizstoß stieg der Korb noch um '+asMetres(peak-last.h)+'.';
  }
  function draw(){
    const f=sim.read(),ready=f.phase==='ready',live=f.phase==='flying',end=!live&&!ready;
@@ -50,10 +49,10 @@ async function playPass(createWindField){
      if(end){
        clear(false);audio.stop();
        if(f.phase==='landed')audio.sound('touch');
-       const result=f.phase==='complete'?'Angekommen':f.phase==='high'?'Über '+K.limit+' m':'Aufgesetzt';
+       const result=f.phase==='complete'?'Angekommen':f.phase==='high'?'Zu hoch':'Aufgesetzt';
        set($('title'),f.phase==='complete'?K.finish+' m geschafft':asMetres(-f.x));
        const note=f.wonAt!==null?(f.phase==='complete'?result:result+'. '+K.goal+' m geschafft.'):
-         result+'. Noch '+asMetres(K.goal+f.x)+' bis zum Ziel.';
+         result+'. Zum Ziel fehlten '+asMetres(K.goal+f.x)+'.';
        set($('note'),note);set($('reason'),explain(f));
        announce($('title').textContent+'. '+note+' Noch einmal mit der Leertaste.');
      }else{
@@ -61,13 +60,13 @@ async function playPass(createWindField){
        if(live)announce('Heizstoß mit Pfeil hoch. Ventil mit Pfeil runter.');
      }
    }
-   if(ready)set($('title'),K.goal+' m im Tiefflug');
-   if(live){
+   if(ready||inside)set($('title'),K.goal+' m im Tiefflug');
+   if(live&&!inside){
      if(!won&&f.wonAt!==null){
        won=true;stage.dataset.won='yes';announce(K.goal+' Meter geschafft. Weiterflug bis '+K.finish+' Meter.');
-       set($('note'),K.goal+' m geschafft. Weiter bis '+K.finish+' m.');
+       set($('note'),K.goal+' m geschafft. Bleib unter '+K.limit+' m.');
      }
-     set($('title'),won?Math.floor(-f.x)+' m':'Noch '+Math.ceil(K.goal+f.x)+' m');
+     set($('title'),Math.floor(-f.x)+' von '+(won?K.finish:K.goal)+' m');
    }
    pressed($('heat'),f.burning);pressed($('vent'),f.venting);
    render(f,reduced,clean,width,height,!inside);

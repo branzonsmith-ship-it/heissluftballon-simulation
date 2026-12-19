@@ -25,7 +25,7 @@ globalThis.domeView=function(c){
  const crown=arr(D.gores,j=>edge[j][I.crown]);
  const palette=arr(D.gores,j=>D.colors[D.panels[j]]);
  const order=arr(D.gores,j=>j);
- function shot(path,glow){
+ function shot(path,glow,frame={zoom:1,x:0,y:0}){
    const [ex,ey,ez]=key(I.start,I.finish,path);
    const roll=I.roll+I.twist*path,tilt=I.tilt+I.pitch*path,yaw=I.turn+I.lateral*path;
    const cr=Math.cos(roll),sr=Math.sin(roll),ct=Math.cos(tilt),st=Math.sin(tilt);
@@ -34,8 +34,8 @@ globalThis.domeView=function(c){
    function project([x,h,z]){
      const a=x*pressure-ex,b=h-ey,d=z*pressure-ez;
      const right=a*cy-b*sy,dep=a*sy+b*cy,up=d*ct-dep*st;
-     const f=I.focal/Math.max(.22,dep*ct+d*st);
-     return [W/2+(right*cr-up*sr)*f,H/2+(right*sr+up*cr)*f];
+     const f=I.focal*frame.zoom/Math.max(.22,dep*ct+d*st);
+     return [W/2+frame.x+(right*cr-up*sr)*f,H/2+frame.y+(right*sr+up*cr)*f];
    }
    const first=E.rings.findIndex(v=>v.h>ey+.05);
    const mid=project([0,top,0]);
