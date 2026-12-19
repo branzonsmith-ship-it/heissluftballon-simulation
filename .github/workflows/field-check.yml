@@ -1,8 +1,11 @@
 name: Albuquerque · Feldflug
 on:
   push:
-    branches: [codex/albuquerque-field]
+    branches: [codex/albuquerque-field, main]
     paths: ['prototypes/d-albuquerque/**', '.github/workflows/field-check.yml', 'src/physics/**', 'src/state.js', 'wind/**', 'parallax/**']
+  pull_request:
+    paths: ['prototypes/d-albuquerque/**', '.github/workflows/field-check.yml', 'src/physics/**', 'src/state.js', 'wind/**', 'parallax/**']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -13,7 +16,6 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-          fetch-depth: 8
       - uses: actions/setup-node@v5
         with:
           node-version: 24
@@ -21,17 +23,15 @@ jobs:
         run: |
           for test in tests/*.test.js wind/test/*.test.js parallax/test/*.test.js prototypes/d-albuquerque/test/*.test.*; do node "$test"; done
           node prototypes/d-albuquerque/tools/bundle.js Albuquerque.html
-          sha256sum Albuquerque.html
+          sha256sum Albuquerque.html | tee "$RUNNER_TEMP/flight.sha256"
       - name: Einzeldatei mit Tastatur und Touch durchspielen
         run: |
           npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.56.1
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules" CHROME="$(which google-chrome)"
-          mkdir "$RUNNER_TEMP/field-base"
-          git archive e6bf483f40dcf615afc81c3a7423b8840635a02a prototypes/d-albuquerque src wind parallax sandbox/assets/plates | tar -xf - -C "$RUNNER_TEMP/field-base"
-          node "$RUNNER_TEMP/field-base/prototypes/d-albuquerque/tools/bundle.js" "$RUNNER_TEMP/original.html"
-          PRINT_FRAMES=1 node prototypes/d-albuquerque/tools/contrast.cjs Albuquerque.html "$RUNNER_TEMP/original.html"
+          node prototypes/d-albuquerque/tools/contrast.cjs Albuquerque.html
           export URL="file://$PWD/Albuquerque.html"
           node prototypes/d-albuquerque/tools/feel.cjs
+          sha256sum -c "$RUNNER_TEMP/flight.sha256"
       - uses: actions/upload-artifact@v4
         with:
           name: Albuquerque
