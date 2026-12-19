@@ -13,13 +13,19 @@ Stand `codex/balloon-opening` 9ae4acc, geprüft am 19.12.2026 mit Chromium (Play
 | D-006 | **Tastenkürzel des Browsers lösen Spielhandlungen aus.** `game/app.js` prüft Strg, Alt und Cmd nicht. Strg+S (Seite speichern) wirft einen Sandsack: Ballast 3 → 2 Säcke. Dasselbe gilt für Strg+R und Strg+P. | Flug starten, Strg+S drücken. | `journey.test.cjs` → `flight-07.strg-taste-ohne-wirkung` | nein |
 | D-008 | **Lehrtafeln auf schmalen Telefonen.** Bei 320 px Breite ragt die Tafelleiste beidseitig aus dem Bild, die Knöpfe I und X sind abgeschnitten, die Leiste liegt über Fig. 2. Der Ton-Knopf ist auf Touch-Geräten 23 px hoch, einen Bildpunkt unter der Grenze von 24. Die Lehrtafeln sind die einzige Fassung, die heute veröffentlicht wird. | `index.html` bei 320 × 568 öffnen. | `layout.test.cjs` → `layout.lessons.telefon*`, `.tablet` | nein |
 
+## Offen, noch nicht bestätigt
+
+- **Firefox: Tonquellen enden nicht.** Im GitHub-Lauf zu 0062191 wuchs die Zahl laufender Tonquellen in Firefox über 40 Neustarts von 38 auf 318, also um sieben je Neustart. In Chromium bleibt sie bei 10 → 11. Erzeugt werden in beiden Browsern gleich viele Knoten (117 → 957). Zwei Erklärungen sind möglich: Das Spiel beendet Quellen auf eine Art, die Firefox nicht als Ende meldet, oder die Tonuhr steht im Prüfbrowser ohne Ausgabegerät still, sodass nichts enden kann. Dass schon nach fünf Neustarts 38 Quellen laufen, also keine einzige endet, spricht für die zweite Erklärung. Geprüft ist das nicht, lokal gibt es nur Chromium. Der Firefox-Lauf bleibt an dieser Stelle rot, bis ein Mensch den Befund beurteilt hat.
+
 ## Geprüft und in Ordnung
 
 - **Bildraten.** Derselbe Handflug mit festen Eingaben über 120,7 s Simulationszeit endet bei 20, 30, 60 und 144 Bildern/s am selben Ort: −135,31 bis −135,33 m, Höhe jeweils 213,85 m.
 - **Neustarts.** 40 Neustarts mit Abheben und Sandsack: Listener 43 → 43, DOM-Knoten 539 → 539, Speicher 3,47 → 3,71 MiB, eine einzige Bildschleife, laufende Tonquellen 10 → 11.
-- **Neustart aus jedem Abschnitt.** Esc, Esc, R führt vom Boden, aus dem Flug, der Karte, dem Hangar, der Flugwahl und einer Übung an den Anfang zurück.
+- **Neustart aus jedem Abschnitt.** Esc, Esc, R führt vom Boden, aus dem Flug, der Karte, dem Hangar, der Flugwahl, einer Übung, nach der Landung, aus der Wiederholung und nach dem Abtreiben aus der Karte an den Anfang zurück.
+- **Ende eines ganzen Flugs.** Die eingebaute Vorführung (Taste A) landet nach 78 s Spielzeit, die Auswertung erscheint und bietet Nochmal, Wiederholung und Neuer Wind an. Wiederholung und Neuer Wind führen weiter, L kehrt aus der Wiederholung zur Auswertung zurück. Flug 07 besteht damit genau die Regel, an der Auftakt 10 scheitert (D-001). Ein Heizstoß ohne weitere Eingabe endet nach 332 s Simulationszeit mit »weg«, auch dort erscheint die Auswertung.
+- **Dieser Zweig hat kein Bild verändert.** Der GitHub-Lauf nahm 50 Ansichten aller Fassungen auf (keine unruhig) und fand alle bildpunktgleich mit 9ae4acc.
 - **Flug 07 ist gegenüber `codex/box-paper-flight` unverändert.** 24 Ansichten (zwölf Momente, zwei Formate) sind bildpunktgleich. Das bestätigt die Aussage im Flugbuch, der Auftakt habe das Spiel nicht berührt.
-- **Zufallsbedienung.** Acht Läufe mit je 100 bis 110 Schritten auf Flug 07, Auftakt 10 und Auftakt 09 ohne Fehler im Spiel. Das ist wenig Laufzeit und keine Stabilitätsaussage.
+- **Zufallsbedienung.** Lokal elf Läufe mit je 100 bis 120 Schritten auf Flug 07, Auftakt 10 und Auftakt 09, auf GitHub je zwölf Läufe mit 120 Schritten in Chromium und Firefox, alle ohne Fehler im Spiel. WebKit lief bei Redaktionsschluss noch. Das ist wenig Laufzeit und keine Stabilitätsaussage.
 - **Flug 07 in sechs Fenstergrößen** von 320 × 568 bis 2560 × 1080 und sechs Zuständen: nichts abgeschnitten, verdeckt oder überlappend.
 
 ## Drei Fehlalarme meines eigenen Werkzeugs

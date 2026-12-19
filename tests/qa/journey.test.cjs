@@ -46,7 +46,9 @@ const { suite } = require('../../tools/qa/lib/checks.cjs');
     })();
     for (const [name, trace] of [['am-boden', ['wait:500']], ['im-flug', ['key:Space', 'wait:4000']], ['in-der-karte', ['key:KeyK', 'wait:300']], ['im-hangar', ['key:KeyG', 'wait:300']], ['in-der-flugwahl', ['key:KeyF', 'wait:300']], ['in-einer-uebung', ['key:Digit1', 'wait:800']],
       // Ganzer Flug: die eingebaute Vorführung (A) landet nach rund 80 s Spielzeit, danach steht die Auswertung.
-      ['nach-der-landung', ['key:KeyA', 'wait:110000']], ['in-der-wiederholung', ['key:KeyA', 'wait:110000', 'key:KeyL', 'wait:1000']]]) {
+      ['nach-der-landung', ['key:KeyA', 'wait:110000']],
+      // Ein Heizstoß, dann nichts mehr: der Ballon treibt links aus der Karte, das Spiel endet mit »weg« und zeigt die Auswertung.
+      ['nach-dem-abtreiben', ['key:Space', 'wait:150000']], ['in-der-wiederholung', ['key:KeyA', 'wait:110000', 'key:KeyL', 'wait:1000']]]) {
       const r = await play(browser, { ...f, trace, recover: ['Escape', 'Escape', 'KeyR'], recovered: s => s && s.phase === 'scout' && !s.menu && !s.hangar && !s.chart && !s.playback });
       c.check('flight-07.neustart-' + name, 'Esc, Esc, R führt ' + name.replaceAll('-', ' ') + ' zurück an den Start', !r.findings.length, JSON.stringify(r.findings));
     }
