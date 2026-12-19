@@ -602,3 +602,9 @@ Dieselbe Fahrt in drei Bildern. Flanke und dreieckige Schattenseite bestehen aus
 Bisher stand der Freiflug nur neben den Importen. Jetzt führt nach Kappadokien eine eigene Aktion zum Startplatz in Albuquerque. Dort bleibt der Korb am Boden, bis der Spieler selbst startet. Eine neue Fahrt im Freiflug kann auch direkt an jedem der drei Orte beginnen. Keine Zielfläche, kein Marker, keine Grenze nach sechs Kilometern. Die Messung addiert den zurückgelegten Weg über Grund. Der Abstand vom Start ist eine zweite, davon unabhängige Größe.
 
 [Prüflauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50507458832) mit Planung, freiem Flug über die frühere Grenze und Landung nach 8,37 km. Beim Rückzug waren zwei identische Gipfel zu sehen. Für die Schlussansicht bleibt das noch zu beheben.
+
+## Auswahl · Reise und Übungen
+
+[Vorher](field/auswahl-vor.webp) · [Nachher](field/auswahl-nach.webp) · [Prüflauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50507780893)
+
+F hält die laufende Fahrt an und öffnet die Auswahl. Die Reise führt von Albuquerque über Kalifornien und Kappadokien in den Freiflug. Die Übungen stellen drei Fragen zum Ballon. Jeder Eintrag bleibt direkt spielbar. Die vormals sichtbaren Dateiimporte liegen in einer getrennten Werkstatt, die nur mit `node prototypes/d-albuquerque/tools/bundle.js --studio` gebaut wird. Der Spielerexport hat kein einziges Dateifeld.

@@ -43,7 +43,7 @@ fs.mkdirSync(out, { recursive: true });
     const snap = async name => {
       const buf = await page.screenshot({path: out + '/' + name + '.jpg', quality: 73});
       console.log(name, await page.locator('body').innerText());
-      if (process.env.PRINT_FRAMES==='journey' && /^(opening|selection|finale|free-flight|distance|distance-done|mobile|ticket|liftDone|flight-menu|menu-portrait|roam-choice|pause)$/.test(name) || process.env.PRINT_FRAMES==='1' && /^(opening|scouting|spark|heat|coast|quiet|ridge|mobile|selection|study-record|field-.+|lens-.+|aim|mark|ticket|inbound|home|return)$/.test(name)) {
+      if (process.env.PRINT_FRAMES==='journey' && /^(opening|selection|finale|free-flight|distance|distance-done|mobile|ticket|liftDone|flight-menu|menu-portrait|roam-choice|phone-start|phone-climb|pause)$/.test(name) || process.env.PRINT_FRAMES==='1' && /^(opening|scouting|spark|heat|coast|quiet|ridge|mobile|selection|study-record|field-.+|lens-.+|aim|mark|ticket|inbound|home|return)$/.test(name)) {
         for (const data of buf.toString('base64').match(/.{1,4096}/g)) console.log('frame-' + name + ' ' + data);
       }
     };
@@ -51,8 +51,10 @@ fs.mkdirSync(out, { recursive: true });
     await page.waitForLoadState('networkidle');
     await advance(80);
     if(!await page.evaluate(()=>!flight.L.lesson && !document.querySelector('.cue') && !document.getElementById('scout').hidden))throw Error('Kein direkter Einstieg');
-    if(!await page.evaluate(()=>document.body.innerText.includes('Zurück zum Wagen.')))throw Error('Auftrag fehlt');
+    if(!await page.evaluate(()=>document.body.innerText.includes('Lande wieder beim Wagen.')))throw Error('Auftrag fehlt');
     await snap('opening');
+    await page.setViewportSize({width:390,height:844});await advance(80);await snap('phone-start');
+    await page.setViewportSize({width:960,height:540});await advance(80);
     await k.press('n');await advance(1900);await snap('field-traffic');
     await k.press('k');await advance(350);await snap('field-airspace');
     await k.press('Escape');await k.press('Space');
@@ -418,7 +420,7 @@ fs.mkdirSync(out, { recursive: true });
         await k.press('Enter');await advance(1300);
       } else if(!await page.locator('#result').innerText().then(x=>x.includes('Alle drei Etappen geschafft.')))throw Error('Reise fehlt');
     }
-    if(!await page.locator('#b-log').isVisible())throw Error('Flugbuch am Reiseende fehlt');
+    if(!await page.locator('#menu').isVisible())throw Error('Flugbuch am Reiseende fehlt');
     await snap('finale');
     await tap('b-forward');await advance(160);
     if(!await page.evaluate(()=>flight.L.free && !flight.L.target && flight.phase==='scout'))throw Error('Freiflug nach Kappadokien fehlt');
@@ -711,7 +713,7 @@ fs.mkdirSync(out, { recursive: true });
     await page.locator('#panorama').setInputFiles(__dirname+'/../game/ridge.webp');
     await page.waitForFunction(()=>document.getElementById('photo-name').textContent==='ridge.webp',null,{polling:50,timeout:3000});
     await tap('studio-free');await advance(1600);
-    if(!await page.evaluate(()=>HB.abq.images && document.getElementById('caption').textContent.includes('Panorama')))throw Error('Dateiimport');
+    if(!await page.evaluate(()=>HB.abq.images && document.getElementById('caption').dataset.place==='Panorama'))throw Error('Dateiimport');
     await k.press('4');await k.press('f');await lab();
     await page.evaluate(()=>{
       const begin=AudioBufferSourceNode.prototype.start;

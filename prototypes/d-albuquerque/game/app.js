@@ -155,6 +155,7 @@
     $('exercise-key').textContent=p.finished?'↵':p.id==='weight'?'S':'↑';
     if($('exercise-label').textContent!==action)$('exercise-label').textContent=action;
     if($('caption').textContent!==caption)$('caption').textContent=caption;
+    $('caption').toggleAttribute('data-still',p.finished);
     V.respond(g,dt);
     V.updateCamera(g,W,H,dt);
     V.draw(ctx,g,W,H,dt,true);
@@ -216,6 +217,11 @@
     ap = auto ? HB.abq.autopilot.create() : null;
     $('result').hidden = true; $('scout').hidden = false; $('pad').hidden = true; $('reset').hidden = true;
     $('caption').textContent = '';
+    $('caption').removeAttribute('data-still');
+    delete $('caption').dataset.place;
+    const label=level.free || level.leg ? level.label : 'Albuquerque';
+    if(!exercise && !auto)$('caption').dataset.place=label+(day && route==='box'?' · '+T.mornings[day].label:'');
+    cv.setAttribute('aria-label',exercise?Lessons.prompt(exercise):briefing(g).replace('\n',' '));
     $('b-pibal').disabled = false;
     $('exercise').hidden=!exercise;
     $('menu').hidden=false;
@@ -346,7 +352,7 @@
     $('vent-label').textContent=trim?'Tiefer':'Ventil';
   }
   function ignite() {
-    S.launch(g);g.elapsed=0;
+    S.launch(g);g.elapsed=0;delete $('caption').dataset.place;
     // Beim Abheben gehört die erste Spur der Sonde. Erst ein eigener Eingriff
     // zeichnet die nächste Schätzung ein.
     g.lastRequest=trim?.target;g.lastDrop=g.drops.length;
@@ -598,20 +604,20 @@
     const onward=nextLeg();
     const variation=route==='box'?'<button id="b-wind-day"><kbd>N</kbd>Neuer Wind</button>':'';
     const forward=onward?'<button id="b-forward"><kbd>↵</kbd>'+(onward==='free'?'Freiflug':T.itinerary[onward].label)+' →</button>':'';
-    const last=forward+((!onward || onward==='free') && !variation?'<button id="b-log">Flüge</button>':'');
+
     el.innerHTML = `<div class="report">${g.L.free ? freeReport : `
         <p class="lead">${status}</p>
+        <p class="insight">${observation(r)}</p>
         <p class="facts">${g.L.target?marker+'　·　':''}${landing}${touchdown}</p>
         <p class="facts">${reserve}${comparison}</p>
-        <p>${observation(r)}</p>`}
+`}
       </div>
-      <div class="tools"><button id="b-again"><kbd>R</kbd>Nochmal</button><button id="b-replay"><kbd>L</kbd>Wiederholung</button>${variation}${last}</div>`;
+      <div class="tools"><button id="b-again"><kbd>R</kbd>Nochmal</button><button id="b-replay"><kbd>L</kbd>Wiederholung</button>${variation}${forward}</div>`;
     el.hidden = false; $('reset').hidden = true;
     $('b-again').onclick = () => newGame(false);
     $('b-replay').onclick = startReplay;
     if(variation)$('b-wind-day').onclick=changeWind;
     if(onward)$('b-forward').onclick=()=>select(onward);
-    if($('b-log'))$('b-log').onclick = () => showMenu(true);
   }
 
   // Derselbe Bezug wie in der Windleiter. Wenn die Luft schon anders zieht,
@@ -630,6 +636,12 @@
     return '';
   }
 
+  function briefing(g) {
+    if(g.L.free)return 'Freiflug\nLande, wo du willst.';
+    if(g.L.leg)return g.L.task;
+    if(g.plane)return 'Marker aufs X. Zurück zum Wagen.\nFlugzeug auf '+g.plane.alt+' m.';
+    return 'Wirf den Marker aufs X.\nLande wieder beim Wagen.';
+  }
   // Auftrag und Beobachtungen.
   function cues(g,b,dt) {
     const L=g.L;
@@ -645,9 +657,8 @@
       else if(g.plane?.warning)note='Flugzeug von rechts · '+g.plane.alt+' m';
       else if(messageTime>0)note=message;
       else if(observation)note=observation;
-      else if(L.free)note=g.phase==='scout'?'Freiflug · '+L.label+' · Lande, wo du willst.':distance(g.distance)+' geflogen';
-      else if(g.phase==='scout' && g.plane)note='Marker aufs X. Zurück zum Wagen. Flugzeug auf '+g.plane.alt+' m.';
-      else if(g.phase==='scout')note=L.leg?L.label+'    ·    '+L.task:(day?T.mornings[day].label+'   ·   ':'')+'Marker aufs X. Zurück zum Wagen.';
+      else if(g.phase==='scout')note=briefing(g);
+      else if(L.free)note=distance(g.distance)+' geflogen';
       else if(g.marker && !g.marker.landed)note='Marker unterwegs';
       else if(S.needsMarker(g))note=aim?.hit?'Abwurfkreis auf dem X':'Marker aufs X';
       else note=S.hit(g)?'Treffer · Zwischen den Windsäcken landen':'Zwischen den Windsäcken landen';
@@ -698,7 +709,14 @@
   let last = performance.now();
   function loop(now) {
     const real = Math.min(T.clock.maxFrame, Math.max(0,(now-last)/1000));last=now;
-    if (menu) { requestAnimationFrame(loop); return; }
+    if (menu) {
+      if(redraw) {
+        V.updateCamera(g,W,H,0);
+        V.draw(ctx,g,W,H,0,true,true);
+        redraw=false;
+      }
+      requestAnimationFrame(loop);return;
+    }
     if (paused) {
       if(redraw) {
         V.updateCamera(g,W,H,0);

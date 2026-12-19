@@ -24,7 +24,11 @@
       background:linear-gradient(transparent,#071320a8 65%,#071320cf)}
     #b-marker.over, button[aria-pressed=true]:is(#b-burn,#b-vent), button:active {color:#ffd27c}
     @media (hover:hover) {button:hover:enabled {color:#ffd27c}}
-    .corner {top:var(--top); right:calc(var(--edge) - 10px); font-size:.88em}
+    .corner {top:var(--top);inset-inline:calc(var(--edge) - 10px);z-index:2;
+      font-size:clamp(14px,1vw,18px);pointer-events:none}
+    .corner button {pointer-events:auto}
+    #sound {margin-right:auto}
+    #b-go,#exercise-act {color:#ffdc94;font-weight:500}
     #assist[aria-pressed=true]::after, #info[aria-pressed=true]::after {content:""; display:inline-block;
       width:5px; height:5px; margin:0 0 .2em .5em; border-radius:50%; background:#ffd27c}
     #reset {font-size:1.28em}
@@ -34,9 +38,20 @@
     #resume::before {content:"";position:absolute;z-index:-1;inset:-8vh -50vw -7vh;background:linear-gradient(transparent,#071320a8 65%,#071320cf)}
     #sound svg {width:17px; height:17px; stroke:currentColor; stroke-width:1.6; fill:none; vertical-align:middle}
     #sound[aria-pressed=false] .mute,#sound[aria-pressed=true] .wave {display:none}
-    #caption,.report {position:fixed; left:var(--edge); top:calc(var(--top) + 13px); max-width:55vw;
-      text-shadow:0 1px 6px #05111db0; pointer-events:none}
-    #caption {letter-spacing:.01em}
+    #caption {position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--top) + 10px);
+      width:min(45vw,46ch);text-align:center;pointer-events:none;white-space:pre-line;text-wrap:balance;
+      color:#fffcf2;font-size:clamp(17px,1.42vw,26px);font-weight:400;line-height:1.28;
+      letter-spacing:-.012em;text-shadow:0 1px 5px #081635,0 1px 19px #06183b}
+    #caption:empty {display:none}
+    #caption[data-place],body:has(#exercise:not([hidden])) #caption {
+      top:max(62px,13vh);width:min(88vw,34ch);font-size:clamp(23px,min(3vw,4.6vh),48px);letter-spacing:-.024em}
+    #caption[data-place]::before {content:attr(data-place);display:block;text-transform:uppercase;
+      font-size:clamp(13px,1.1vw,19px);font-weight:500;letter-spacing:.15em;margin-bottom:.85em}
+    #caption[data-place]::after, body:has(#exercise:not([hidden])) #caption::after {
+      content:"";position:absolute;z-index:-1;inset:-12vh -20%;background:radial-gradient(ellipse,#09193968,transparent 71%)}
+    body:has(#exercise:not([hidden])) #caption {top:max(60px,12vh);width:min(86vw,32ch)}
+    body:has(#exercise:not([hidden])) #caption[data-still] {top:44%;transform:translate(-50%,-50%);font-size:clamp(24px,3vw,48px)}
+    body:has(#exercise:not([hidden])) #caption[data-still]::after {position:fixed;inset:-100vh -100vw;background:#09172cbf}
     #eye {padding-inline:10px}
     #eye svg {width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.55;
       stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;filter:drop-shadow(0 1px 3px #07142288)}
@@ -46,13 +61,41 @@
     body.quiet #eye:focus-visible {opacity:.85}
     @media (hover:hover) {body.quiet #eye:hover {opacity:.85}}
     body.quiet #cv {cursor:default}
-    #result {position:fixed; inset:0; pointer-events:none}
+    #exercise {z-index:1}
+    #result {position:fixed;inset:0;pointer-events:none;display:grid;place-items:center;
+      text-align:center;background:linear-gradient(180deg,#07152d7a,#0a1427cf 42%,#0a1427ba 63%,#0b182c75)}
     #result button {pointer-events:auto}
-    #b-forward {color:#ffd27c}
-    .report {max-width:90vw}
-    .report p {margin:0 0 .5em}
-    .report .facts {font-size:.92em; color:#dde5f1}
-    .report .lead {font-size:1.25em; font-weight:500; letter-spacing:-.02em}
+    .report {max-width:min(91vw,760px);text-wrap:balance;line-height:1.45;font-size:clamp(17px,1.42vw,25px);
+      color:#fffcf2;letter-spacing:-.012em;text-shadow:0 1px 8px #08152d}
+    .report p {margin:0}
+    .report .facts {font-size:clamp(15px,1.17vw,20px);color:#e1e7ef;line-height:1.6}
+    .report .lead {font-size:clamp(28px,min(4.15vw,6.6vh),64px);line-height:1.13;
+      font-weight:400;letter-spacing:-.033em;margin-bottom:.65em}
+    .report .insight {margin:0 auto 1.25em;max-width:40ch}
+    .report p:empty {display:none}
+    #result .tools {bottom:max(4vh,env(safe-area-inset-bottom));gap:clamp(12px,3.8vw,60px);font-size:clamp(15px,1.35vw,22px)}
+    #result .tools::before {display:none}
+    #result .tools button {padding:0 3px}
+    #b-forward,#result .tools:not(:has(#b-forward)) #b-again {color:#ffda8b;font-weight:500}
+    @media(max-width:1099px) {.corner kbd {display:none}}
+    @media(max-width:905px) {
+      #caption {top:max(53px,8vh);width:min(83vw,38ch)}
+      #result .tools {gap:clamp(8px,2.1vw,16px)}
+    }
+    @media(orientation:portrait) {
+      #caption[data-place],body:has(#exercise:not([hidden])) #caption {top:22vh;font-size:clamp(23px,6.25vw,40px)}
+      .report .facts {max-width:31ch;margin:auto}
+      #result .tools {flex-wrap:wrap;bottom:max(5vh,env(safe-area-inset-bottom))}
+      #result .tools #b-forward {flex-basis:100%;order:-1;font-size:1.23em}
+    }
+    @media(max-height:460px) {
+      #caption[data-place],body:has(#exercise:not([hidden])) #caption {top:46px;font-size:20px;line-height:1.14}
+      #caption[data-place]::before {font-size:12px;margin-bottom:.45em}
+      .report .lead {font-size:25px;margin-bottom:.33em}
+      .report .insight {margin-bottom:.55em}
+      .report,.report .facts {font-size:15px}
+      #result .tools {bottom:2px}
+    }
     @media(max-width:620px) {
       body {font-size:14px}
       .tools {gap:0}
@@ -60,13 +103,10 @@
       .tools kbd {display:block; margin:0 auto 5px}
       .corner kbd {display:none}
       .corner {font-size:12px}
-      #caption {max-width:53vw; font-size:13px}
-      .report .facts {font-size:12px}
     }
     @media(max-width:825px) {
       .corner {top:2px}
       .corner kbd {display:none}
-      #caption, .report {top:48px}
       .tools {gap:0}
       .tools button {padding:0 6px}
       #pad button {font-size:clamp(11px,3.55vw,14px)}
@@ -152,9 +192,9 @@
   <canvas id="cv" tabindex="-1" aria-description="Klicken oder ziehen, um eine Höhe zu wählen." aria-label="Wirf den Marker aufs X und lande wieder beim Wagen."></canvas>
   <div id="scout" class="tools">
     <button id="b-pibal"><kbd>P</kbd>Windsonde</button>
-    <button id="b-chart" title="Mit den Messungen der Sonde eine Route entwerfen"><kbd>K</kbd>Windkarte</button>
-    <button id="b-go"><kbd>↑</kbd>Abheben</button>
+    <button id="b-chart" title="Mit den Messungen der Sonde eine Route entwerfen"><kbd>K</kbd>Flug planen</button>
     <button id="b-load" aria-haspopup="dialog" aria-controls="hangar" title="Im Hangar die Startmasse wählen (G)"><kbd>G</kbd><span id="load">Ballast</span></button>
+    <button id="b-go"><kbd>↑</kbd>Abheben</button>
   </div>
   <div id="map-controls" class="tools" hidden>
     <button id="map-close"><kbd>Esc</kbd>Zurück</button>
@@ -229,7 +269,7 @@
     </div>
   </div>
   <div class="corner">
-    <button id="menu" aria-controls="flights" aria-expanded="false" title="Flug wählen (F)"><kbd>F</kbd>Flüge</button>
+    <button id="menu" aria-controls="flights" aria-expanded="false" aria-haspopup="dialog" title="Flug wählen (F)"><kbd>F</kbd>Flüge</button>
     <button id="sound" aria-label="Stummschalten" aria-pressed="false" title="Ton (Q)">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/>
       <path class="wave" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="mute" d="m15 9 6 6m-6 0 6-6"/></svg>
