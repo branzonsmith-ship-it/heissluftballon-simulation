@@ -480,3 +480,14 @@ Der Speicher umfasst höchstens 2400 Messpunkte pro Aufzeichnung. Anfänglich ko
 ### Pause und zweites Abheben
 
 Der [Browsertest](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50494166901) hat die Prognose auf dem Desktop und in beiden Telefonausrichtungen geprüft, ebenso den Rückblick am Desktop. Beim Vergleich fiel auf, dass das Ausblenden der Instrumente auch eine gesetzte Pause löste. Nun bleibt die Uhr beim Wechsel zur freien Sicht angehalten. Vorher begann die Zählung nach jedem erfolglosen Aufwärmen erneut. Die zweite Fahrt zählt nun auch die Brennerzeit, die der abgekühlte Korb am Boden braucht. Der [Messversuch](opening/pass/flight.test.cjs) vergleicht Ort und Temperatur beim ersten Bodenkontakt und beim nächsten Brennerdruck.
+
+### Bildvergleich aus der lokalen Spieldatei
+
+| Situation | Vorher | Jetzt |
+| --- | --- | --- |
+| Erster Handgriff | [11](11/schnitt-vor.jpg) | [12](12/auftakt.jpg) |
+| Höhe und nächster Eingriff | [Streckenziel](11/flug-nach.jpg) | [Einen Zeitpunkt vergleichen](12/vergleich.jpg) · [Hochformat](12/hochformat.jpg) |
+| Bodenkontakt | [Zwischenstand ohne Verlauf](12/boden-vor.jpg) | [Ergebnis derselben Fahrt](12/boden-nach.jpg) |
+| Nachsehen | [Ende des Versuchs](11/aufgesetzt.jpg) | [Nach 21,1 s steigt der Korb bei 63,7 °C noch](12/rueckblick.jpg) |
+
+Alle Bilder der Bedienoberfläche stammen aus Playwright in Chromium ohne Verbindung nach außen. Der [abschließende Prüflauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50494410165) protokolliert die Prüfsumme der exportierten HTML-Datei. Offen für den nächsten Test mit Erstspielenden bleibt, ob sie beim zweiten Versuch den Zeitpunkt des Eingriffs von selbst vorverlegen. Dafür genügen die jetzigen Tasten und dieselbe Landschaft.
