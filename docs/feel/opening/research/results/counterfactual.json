@@ -1,0 +1,140 @@
+[
+ {
+  "case": "hop-2 · Heizstoß zu kurz",
+  "optimum": [
+   2,
+   8
+  ],
+  "flown": [
+   2,
+   6.5
+  ],
+  "failed": "missed-field",
+  "already": false,
+  "found": true,
+  "reason": "missed-field",
+  "edit": {
+   "kind": "burn",
+   "op": "stretch",
+   "index": 0,
+   "delta": 0.45937500000000003
+  },
+  "sentence": "Derselbe Flug, nur: Heizstoß 1 dauert 0.5 s länger.",
+  "why": "Bis 8.5 s sind beide Flüge gleich. Sichtbar (über 0.5 m) trennen sich die Bahnen erst 12.2 s später. Zum Zeitpunkt des Scheiterns (137.6 s) ist der geänderte Flug 33.6 m höher, seine Hülle 0.4 K wärmer (3 kg mehr Tragkraft).",
+  "compare": {
+   "failed": {
+    "ok": false,
+    "reason": "missed-field",
+    "tEnd": 137.65
+   },
+   "fixed": {
+    "ok": true,
+    "reason": "ok",
+    "tEnd": 153.78333333333333
+   },
+   "controlsDifferAt": 8.5,
+   "pathsDivergeAt": 20.7,
+   "lag": 12.2,
+   "atFailure": {
+    "t": 137.6,
+    "dh": 33.60669270888946,
+    "dvy": 0.27540587822117457,
+    "dT": 0.37168596961544154,
+    "liftKg": 3.43584378794568
+   },
+   "maxDh": 33.60669270888946,
+   "startMass": 545
+  }
+ },
+ {
+  "case": "hop-2 · Heizstoß zu lang",
+  "optimum": [
+   2,
+   8
+  ],
+  "flown": [
+   2,
+   9.5
+  ],
+  "failed": "missed-field",
+  "already": false,
+  "found": true,
+  "reason": "missed-field",
+  "edit": {
+   "kind": "burn",
+   "op": "stretch",
+   "index": 0,
+   "delta": -0.35859375000000004
+  },
+  "sentence": "Derselbe Flug, nur: Heizstoß 1 dauert 0.4 s kürzer.",
+  "why": "Bis 11.2 s sind beide Flüge gleich. Sichtbar (über 0.5 m) trennen sich die Bahnen erst 13.2 s später. Zum Zeitpunkt des Scheiterns (213.0 s) ist der geänderte Flug 27.6 m tiefer, seine Hülle 0.2 K kälter (2 kg weniger Tragkraft).",
+  "compare": {
+   "failed": {
+    "ok": false,
+    "reason": "missed-field",
+    "tEnd": 221.86666666666667
+   },
+   "fixed": {
+    "ok": true,
+    "reason": "ok",
+    "tEnd": 213.03333333333333
+   },
+   "controlsDifferAt": 11.2,
+   "pathsDivergeAt": 24.4,
+   "lag": 13.2,
+   "atFailure": {
+    "t": 213,
+    "dh": -27.587025129539356,
+    "dvy": -0.07019381635821942,
+    "dT": -0.24960846292538008,
+    "liftKg": -2.3444932643683063
+   },
+   "maxDh": 27.587025129539356,
+   "startMass": 545
+  }
+ },
+ {
+  "case": "Tiefflug Anfänger, Seed 2",
+  "failed": "touch",
+  "at": 218,
+  "lastChance": {
+   "lastPossible": 212.5,
+   "firstImpossible": 212.6
+  },
+  "already": false,
+  "found": true,
+  "reason": "touch",
+  "edit": {
+   "kind": "burn",
+   "op": "stretch",
+   "index": 0,
+   "delta": 0.05859375
+  },
+  "sentence": "Derselbe Flug, nur: Heizstoß 1 dauert 0.1 s länger.",
+  "why": "Bis 25.5 s sind beide Flüge gleich. Sichtbar (über 0.5 m) trennen sich die Bahnen erst 34.9 s später. Zum Zeitpunkt des Scheiterns (217.9 s) ist der geänderte Flug 4.9 m höher, seine Hülle 0.1 K wärmer (1 kg mehr Tragkraft).",
+  "compare": {
+   "failed": {
+    "ok": false,
+    "reason": "touch",
+    "tEnd": 218
+   },
+   "fixed": {
+    "ok": true,
+    "reason": "ok",
+    "tEnd": 300
+   },
+   "controlsDifferAt": 25.5,
+   "pathsDivergeAt": 60.4,
+   "lag": 34.9,
+   "atFailure": {
+    "t": 217.9,
+    "dh": 4.943022038627018,
+    "dvy": 0.01738057285902528,
+    "dT": 0.05966117105219837,
+    "liftKg": 0.5050222281324362
+   },
+   "maxDh": 4.943022038627018,
+   "startMass": 545
+  }
+ }
+]

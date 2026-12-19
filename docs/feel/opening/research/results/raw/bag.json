@@ -1,8 +1,8 @@
 {
  "type": "bag",
- "n": 6,
+ "n": 40,
  "seed0": 1,
- "seconds": 0.7,
+ "seconds": 10.8,
  "rows": [
   {
    "id": "bag-1",
@@ -15,6 +15,9 @@
    "islands": 0,
    "sizes": [],
    "tolerance": 0,
+   "reasons": {
+    "missed-field": 201
+   },
    "solvable": false,
    "idle": false,
    "proof": "not-found"
@@ -30,6 +33,9 @@
    "islands": 0,
    "sizes": [],
    "tolerance": 0,
+   "reasons": {
+    "missed-field": 201
+   },
    "solvable": false,
    "idle": false,
    "proof": "not-found"
@@ -41,13 +47,36 @@
    "insight": "mass",
    "family": "drop1",
    "events": 1,
-   "area": 0,
-   "islands": 0,
-   "sizes": [],
-   "tolerance": 0,
-   "solvable": false,
+   "area": 0.05970149253731343,
+   "islands": 1,
+   "sizes": [
+    12
+   ],
+   "tolerance": 2.75,
+   "reasons": {
+    "ok": 12,
+    "missed-field": 185,
+    "timeout": 4
+   },
+   "solvable": true,
    "idle": false,
-   "proof": "not-found"
+   "proof": "witness",
+   "best": [
+    2.5
+   ],
+   "bits": 4.07,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
   },
   {
    "id": "bag-4",
@@ -60,6 +89,9 @@
    "islands": 0,
    "sizes": [],
    "tolerance": 0,
+   "reasons": {
+    "missed-field": 201
+   },
    "solvable": false,
    "idle": false,
    "proof": "not-found"
@@ -71,13 +103,35 @@
    "insight": "mass",
    "family": "drop1",
    "events": 1,
-   "area": 0,
-   "islands": 0,
-   "sizes": [],
-   "tolerance": 0,
-   "solvable": false,
+   "area": 0.04975124378109453,
+   "islands": 1,
+   "sizes": [
+    10
+   ],
+   "tolerance": 2.25,
+   "reasons": {
+    "ok": 10,
+    "missed-field": 191
+   },
+   "solvable": true,
    "idle": false,
-   "proof": "not-found"
+   "proof": "witness",
+   "best": [
+    2
+   ],
+   "bits": 4.33,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
   },
   {
    "id": "bag-6",
@@ -86,10 +140,1123 @@
    "insight": "mass",
    "family": "drop1",
    "events": 1,
+   "area": 0.1044776119402985,
+   "islands": 1,
+   "sizes": [
+    21
+   ],
+   "tolerance": 5.25,
+   "reasons": {
+    "ok": 21,
+    "missed-field": 180
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    5
+   ],
+   "bits": 3.26,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-7",
+   "seed": 7,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.08955223880597014,
+   "islands": 1,
+   "sizes": [
+    18
+   ],
+   "tolerance": 4.25,
+   "reasons": {
+    "timeout": 22,
+    "ok": 18,
+    "missed-field": 161
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    15
+   ],
+   "bits": 3.48,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-8",
+   "seed": 8,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.09950248756218906,
+   "islands": 1,
+   "sizes": [
+    20
+   ],
+   "tolerance": 4.75,
+   "reasons": {
+    "ok": 20,
+    "missed-field": 181
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    4.5
+   ],
+   "bits": 3.33,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-9",
+   "seed": 9,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
    "area": 0,
    "islands": 0,
    "sizes": [],
    "tolerance": 0,
+   "reasons": {
+    "missed-field": 201
+   },
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "bag-10",
+   "seed": 10,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.01990049751243781,
+   "islands": 1,
+   "sizes": [
+    4
+   ],
+   "tolerance": 0.75,
+   "reasons": {
+    "missed-field": 192,
+    "ok": 4,
+    "timeout": 5
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    4.5
+   ],
+   "bits": 5.65,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.7916666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.75,
+    "regular": 0.875,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-11",
+   "seed": 11,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.05472636815920398,
+   "islands": 1,
+   "sizes": [
+    11
+   ],
+   "tolerance": 2.75,
+   "reasons": {
+    "missed-field": 190,
+    "ok": 11
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    24
+   ],
+   "bits": 4.19,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-12",
+   "seed": 12,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.16417910447761194,
+   "islands": 1,
+   "sizes": [
+    33
+   ],
+   "tolerance": 6.25,
+   "reasons": {
+    "ok": 33,
+    "missed-field": 168
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    6
+   ],
+   "bits": 2.61,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-13",
+   "seed": 13,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0,
+   "islands": 0,
+   "sizes": [],
+   "tolerance": 0,
+   "reasons": {
+    "missed-field": 201
+   },
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "bag-14",
+   "seed": 14,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.12437810945273632,
+   "islands": 1,
+   "sizes": [
+    25
+   ],
+   "tolerance": 6.25,
+   "reasons": {
+    "missed-field": 176,
+    "ok": 25
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    24.5
+   ],
+   "bits": 3.01,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-15",
+   "seed": 15,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.07462686567164178,
+   "islands": 1,
+   "sizes": [
+    15
+   ],
+   "tolerance": 3.75,
+   "reasons": {
+    "ok": 15,
+    "missed-field": 186
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    3.5
+   ],
+   "bits": 3.74,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-16",
+   "seed": 16,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.04477611940298507,
+   "islands": 1,
+   "sizes": [
+    9
+   ],
+   "tolerance": 2.25,
+   "reasons": {
+    "missed-field": 192,
+    "ok": 9
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    24
+   ],
+   "bits": 4.48,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-17",
+   "seed": 17,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0,
+   "islands": 0,
+   "sizes": [],
+   "tolerance": 0,
+   "reasons": {
+    "missed-field": 201
+   },
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "bag-18",
+   "seed": 18,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.004975124378109453,
+   "islands": 1,
+   "sizes": [
+    1
+   ],
+   "tolerance": 0.25,
+   "reasons": {
+    "missed-field": 196,
+    "ok": 1,
+    "timeout": 4
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    14.5
+   ],
+   "bits": 7.65,
+   "p200": {
+    "1": 0.5416666666666666,
+    "3": 0.16666666666666666,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.125,
+    "regular": 0.20833333333333334,
+    "expert": 0.2916666666666667
+   },
+   "quality": 0.001
+  },
+  {
+   "id": "bag-19",
+   "seed": 19,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.15920398009950248,
+   "islands": 1,
+   "sizes": [
+    32
+   ],
+   "tolerance": 6.25,
+   "reasons": {
+    "missed-field": 161,
+    "ok": 32,
+    "timeout": 8
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    19
+   ],
+   "bits": 2.65,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-20",
+   "seed": 20,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.06467661691542288,
+   "islands": 1,
+   "sizes": [
+    13
+   ],
+   "tolerance": 3.25,
+   "reasons": {
+    "missed-field": 188,
+    "ok": 13
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    21.5
+   ],
+   "bits": 3.95,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-21",
+   "seed": 21,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.014925373134328358,
+   "islands": 1,
+   "sizes": [
+    3
+   ],
+   "tolerance": 0.75,
+   "reasons": {
+    "ok": 3,
+    "missed-field": 198
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    0.5
+   ],
+   "bits": 6.07,
+   "p200": {
+    "1": 1,
+    "3": 0.9583333333333334,
+    "8.5": 0.5833333333333334
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.8333333333333334,
+    "regular": 0.9166666666666666,
+    "expert": 0.9166666666666666
+   },
+   "quality": 0.569
+  },
+  {
+   "id": "bag-22",
+   "seed": 22,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0,
+   "islands": 0,
+   "sizes": [],
+   "tolerance": 0,
+   "reasons": {
+    "missed-field": 201
+   },
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "bag-23",
+   "seed": 23,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.13432835820895522,
+   "islands": 1,
+   "sizes": [
+    27
+   ],
+   "tolerance": 6.25,
+   "reasons": {
+    "ok": 27,
+    "missed-field": 174
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    6
+   ],
+   "bits": 2.9,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-24",
+   "seed": 24,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.7213930348258707,
+   "islands": 1,
+   "sizes": [
+    145
+   ],
+   "tolerance": 6.25,
+   "reasons": {
+    "missed-field": 56,
+    "ok": 145
+   },
+   "solvable": true,
+   "idle": true,
+   "proof": "witness",
+   "best": [
+    34
+   ],
+   "bits": 0.47,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0.4166666666666667,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0
+  },
+  {
+   "id": "bag-25",
+   "seed": 25,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.03482587064676617,
+   "islands": 1,
+   "sizes": [
+    7
+   ],
+   "tolerance": 1.75,
+   "reasons": {
+    "missed-field": 194,
+    "ok": 7
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    33.5
+   ],
+   "bits": 4.84,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.9166666666666666,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-26",
+   "seed": 26,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.13432835820895522,
+   "islands": 1,
+   "sizes": [
+    27
+   ],
+   "tolerance": 6.25,
+   "reasons": {
+    "missed-field": 174,
+    "ok": 27
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    31.5
+   ],
+   "bits": 2.9,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-27",
+   "seed": 27,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0,
+   "islands": 0,
+   "sizes": [],
+   "tolerance": 0,
+   "reasons": {
+    "missed-field": 201
+   },
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "bag-28",
+   "seed": 28,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.0845771144278607,
+   "islands": 1,
+   "sizes": [
+    17
+   ],
+   "tolerance": 4.25,
+   "reasons": {
+    "missed-field": 184,
+    "ok": 17
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    16.5
+   ],
+   "bits": 3.56,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-29",
+   "seed": 29,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0,
+   "islands": 0,
+   "sizes": [],
+   "tolerance": 0,
+   "reasons": {
+    "missed-field": 201
+   },
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "bag-30",
+   "seed": 30,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.208955223880597,
+   "islands": 1,
+   "sizes": [
+    42
+   ],
+   "tolerance": 6.25,
+   "reasons": {
+    "missed-field": 159,
+    "ok": 42
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    24.5
+   ],
+   "bits": 2.26,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-31",
+   "seed": 31,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.03980099502487562,
+   "islands": 1,
+   "sizes": [
+    8
+   ],
+   "tolerance": 1.75,
+   "reasons": {
+    "missed-field": 193,
+    "ok": 8
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    43.5
+   ],
+   "bits": 4.65,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.9583333333333334,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-32",
+   "seed": 32,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.05472636815920398,
+   "islands": 1,
+   "sizes": [
+    11
+   ],
+   "tolerance": 2.75,
+   "reasons": {
+    "missed-field": 190,
+    "ok": 11
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    10.5
+   ],
+   "bits": 4.19,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-33",
+   "seed": 33,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.05472636815920398,
+   "islands": 1,
+   "sizes": [
+    11
+   ],
+   "tolerance": 2.75,
+   "reasons": {
+    "missed-field": 190,
+    "ok": 11
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    29
+   ],
+   "bits": 4.19,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-34",
+   "seed": 34,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0,
+   "islands": 0,
+   "sizes": [],
+   "tolerance": 0,
+   "reasons": {
+    "missed-field": 201
+   },
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "bag-35",
+   "seed": 35,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.07960199004975124,
+   "islands": 1,
+   "sizes": [
+    16
+   ],
+   "tolerance": 3.75,
+   "reasons": {
+    "missed-field": 185,
+    "ok": 16
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    20.5
+   ],
+   "bits": 3.65,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-36",
+   "seed": 36,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.12935323383084577,
+   "islands": 1,
+   "sizes": [
+    26
+   ],
+   "tolerance": 6.25,
+   "reasons": {
+    "missed-field": 175,
+    "ok": 26
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    16.5
+   ],
+   "bits": 2.95,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-37",
+   "seed": 37,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0,
+   "islands": 0,
+   "sizes": [],
+   "tolerance": 0,
+   "reasons": {
+    "missed-field": 201
+   },
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "bag-38",
+   "seed": 38,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.04975124378109453,
+   "islands": 1,
+   "sizes": [
+    10
+   ],
+   "tolerance": 2.25,
+   "reasons": {
+    "ok": 10,
+    "missed-field": 191
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    2
+   ],
+   "bits": 4.33,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-39",
+   "seed": 39,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.06965174129353234,
+   "islands": 1,
+   "sizes": [
+    14
+   ],
+   "tolerance": 3.25,
+   "reasons": {
+    "missed-field": 187,
+    "ok": 14
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    14.5
+   ],
+   "bits": 3.84,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "bag-40",
+   "seed": 40,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0,
+   "islands": 0,
+   "sizes": [],
+   "tolerance": 0,
+   "reasons": {
+    "missed-field": 201
+   },
    "solvable": false,
    "idle": false,
    "proof": "not-found"

@@ -22,14 +22,14 @@ const GENERATORS = {
   // C · Ein einziger Heizstoß trägt über einen Rücken auf die Wiese dahinter.
   hop(r) {
     const dir = r() < 0.5 ? -1 : 1, u = dir * round(pick(r, 2, 5), 0.5), xr = dir * round(pick(r, 150, 380), 10), h = round(pick(r, 12, 45)), w = round(pick(r, 50, 110), 10);
-    const xf = xr + dir * round(pick(r, 180, 420), 10), half = round(pick(r, 30, 80), 5);
+    const xf = xr + dir * round(pick(r, 180, 420), 10), half = round(pick(r, 40, 140), 5);
     return { type: 'C', insight: 'delay', family: 'burn1', axes: [[0, 90, 46], [0.5, 12.5, 25]],
       sc: { wind: one(u), terrain: ridge(xr, w, h), horizon: 240, start: { agl: round(pick(r, 25, 60)), vy: -round(pick(r, 0.4, 2.4), 0.1), dT: -round(pick(r, 0, 6)) },
-        goal: { land: { x0: xf - half, x1: xf + half, soft: K.soft } } } };
+        goal: { land: { x0: xf - half, x1: xf + half, soft: K.firm } } } };
   },
   // C · Ein Heizstoß durch ein Höhenfenster: zu früh aufhören oder zu spät, beides verfehlt.
   ring(r) {
-    const u = round(pick(r, 2, 5), 0.5), agl = round(pick(r, 20, 60)), up = round(pick(r, 15, 90)), width = round(pick(r, 8, 24)), xg = round(pick(r, 200, 520), 10);
+    const u = round(pick(r, 2, 5), 0.5), agl = round(pick(r, 20, 60)), up = round(pick(r, 15, 90)), width = round(pick(r, 10, 70)), xg = round(pick(r, 200, 520), 10);
     return { type: 'C', insight: 'coast', family: 'burn1', axes: [[0, 90, 46], [0.5, 12.5, 25]],
       sc: { wind: one(u), horizon: 200, start: { agl, vy: -round(pick(r, 0, 1.5), 0.1), dT: -round(pick(r, 0, 4)) },
         goal: { noTouch: true, corridors: [{ x0: xg, x1: xg + round(pick(r, 20, 80), 10), lo: agl + up, hi: agl + up + width }] } } };
@@ -44,11 +44,11 @@ const GENERATORS = {
   },
   // F · Der Brenner ist aus. Ein einziger Sack, eine einzige Entscheidung: wann?
   bag(r) {
-    const dir = r() < 0.5 ? -1 : 1, u = dir * round(pick(r, 2, 5), 0.5), kg = round(pick(r, 20, 70), 5), xr = dir * round(pick(r, 120, 320), 10), h = round(pick(r, 0, 35));
+    const dir = r() < 0.5 ? -1 : 1, u = dir * round(pick(r, 2, 5), 0.5), kg = round(pick(r, 30, 80), 5), xr = dir * round(pick(r, 120, 320), 10), h = round(pick(r, 0, 35));
     const xf = xr + dir * round(pick(r, 150, 380), 10), half = round(pick(r, 30, 80), 5);
     return { type: 'F', insight: 'mass', family: 'drop1', axes: [[0, 100, 201]],
       sc: { wind: one(u), terrain: h > 4 ? ridge(xr, round(pick(r, 50, 100), 10), h) : null, fuel: 0, ballast: { count: 1, kg }, horizon: 240,
-        start: { agl: round(pick(r, 50, 140)), vy: -round(pick(r, 0.5, 2.5), 0.1), dT: -round(pick(r, 1, 8)) }, goal: { land: { x0: xf - half, x1: xf + half, soft: K.soft } } } };
+        start: { agl: round(pick(r, 40, 110)), vy: -round(pick(r, 0.2, 1.5), 0.1), dT: -round(pick(r, 0, 3)) }, goal: { land: { x0: xf - half, x1: xf + half, soft: K.firm } } } };
   },
   // B · Einen Abschnitt in einem schmalen Höhenband durchqueren.
   band(r) {
@@ -83,13 +83,21 @@ function evaluate(pz, seed = 1) {
   let mash = 0; for (let i = 0; i < 12; i++) mash += S.run(sc, P.masher(seed * 100 + i)).ok ? 1 : 0;
   m.masher = mash / 12;
   m.human = {}; for (const who of ['novice', 'regular', 'expert']) { const r = S.rng(seed + 31); let ok = 0; for (let i = 0; i < 24; i++) ok += S.fly(sc, P.noisyPlan(plan, K.players[who], r, 3)).ok ? 1 : 0; m.human[who] = ok / 24; }
+  const cor = sc.goal.corridors && sc.goal.corridors[0];
+  if (cor) { // mit Rückkopplung: Reglerpilot hält die Mitte des Fensters
+    m.closed = {};
+    for (const [who, ts] of [['expert', 3], ['regular', 3], ['regular', 8.5]]) { const q = S.scenario({ ...pz.sc, timeScale: ts }); let ok = 0; for (let i = 1; i <= 6; i++) ok += S.run(q, P.pilot(q, () => ({ target: (cor.lo + cor.hi) / 2, vent: true }), K.players[who], seed + i)).ok ? 1 : 0; m.closed[who + '@' + ts] = +(ok / 6).toFixed(2); }
+  }
   m.quality = quality(m);
   return m;
 }
 // Auswahlmaß: lösbar, nicht geschenkt, für Menschen bei Zeitraffer 3 gut machbar, gern mehrere Wege.
 function quality(m) {
   if (!m.solvable || m.idle) return 0;
-  const p = m.p200[3], bell = Math.exp(-Math.pow((p - 0.8) / 0.25, 2));
+  // Gitterfamilien: robuster Radius in realen Sekunden bei Zeitraffer 3, am besten um 0,5 s (0,18 s … 1,4 s).
+  // Stichprobenfamilien: Erfolgsanteil bei ±200 ms (offen) oder mit Reglerpilot (geschlossen), am besten um 0,8.
+  const p = Math.max(m.p200[3], m.closed ? m.closed['regular@3'] : 0);
+  const bell = m.tolerance != null && !m.closed ? Math.exp(-Math.pow(Math.log2(m.tolerance / 3 / 0.5) / 1.5, 2)) : Math.exp(-Math.pow((p - 0.8) / 0.25, 2));
   return +((1 - m.masher) * bell * (0.7 + 0.15 * Math.min(m.islands || 1, 3))).toFixed(3);
 }
 // Rettungschance: Der erste Heizstoß geht daneben (Beginn und Dauer um 3·Toleranz versetzt). Gibt es einen zweiten, der es noch rettet?

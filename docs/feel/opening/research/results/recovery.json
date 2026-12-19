@@ -1,0 +1,187 @@
+{
+ "rows": [
+  {
+   "vy": -1,
+   "dT": -10,
+   "minAglRecoverable": 14.5,
+   "provenImpossibleBelow": 14.4,
+   "unknownGap": 0.07,
+   "minAglWithoutBallast": 29,
+   "ballastWorthM": 14.5
+  },
+  {
+   "vy": -1,
+   "dT": -5,
+   "minAglRecoverable": 7,
+   "provenImpossibleBelow": 7,
+   "unknownGap": 0.02,
+   "minAglWithoutBallast": 14.4,
+   "ballastWorthM": 7.3
+  },
+  {
+   "vy": -1,
+   "dT": 0,
+   "minAglRecoverable": 3.9,
+   "provenImpossibleBelow": 3.9,
+   "unknownGap": 0,
+   "minAglWithoutBallast": 7,
+   "ballastWorthM": 3.2
+  },
+  {
+   "vy": -2,
+   "dT": -10,
+   "minAglRecoverable": 27.6,
+   "provenImpossibleBelow": 27.5,
+   "unknownGap": 0.07,
+   "minAglWithoutBallast": 43.4,
+   "ballastWorthM": 15.9
+  },
+  {
+   "vy": -2,
+   "dT": -5,
+   "minAglRecoverable": 17.4,
+   "provenImpossibleBelow": 17.3,
+   "unknownGap": 0.02,
+   "minAglWithoutBallast": 27.5,
+   "ballastWorthM": 10.1
+  },
+  {
+   "vy": -2,
+   "dT": 0,
+   "minAglRecoverable": 11.6,
+   "provenImpossibleBelow": 11.6,
+   "unknownGap": 0,
+   "minAglWithoutBallast": 17.5,
+   "ballastWorthM": 5.9
+  },
+  {
+   "vy": -3,
+   "dT": -10,
+   "minAglRecoverable": 39.4,
+   "provenImpossibleBelow": 39.3,
+   "unknownGap": 0.1,
+   "minAglWithoutBallast": 55.7,
+   "ballastWorthM": 16.4
+  },
+  {
+   "vy": -3,
+   "dT": -5,
+   "minAglRecoverable": 27.9,
+   "provenImpossibleBelow": 27.8,
+   "unknownGap": 0.05,
+   "minAglWithoutBallast": 39.3,
+   "ballastWorthM": 11.5
+  },
+  {
+   "vy": -3,
+   "dT": 0,
+   "minAglRecoverable": 20.4,
+   "provenImpossibleBelow": 20.4,
+   "unknownGap": 0.02,
+   "minAglWithoutBallast": 28,
+   "ballastWorthM": 7.6
+  },
+  {
+   "vy": -4,
+   "dT": -10,
+   "minAglRecoverable": 49.9,
+   "provenImpossibleBelow": 49.8,
+   "unknownGap": 0.12,
+   "minAglWithoutBallast": 66.4,
+   "ballastWorthM": 16.5
+  },
+  {
+   "vy": -4,
+   "dT": -5,
+   "minAglRecoverable": 37.7,
+   "provenImpossibleBelow": 37.6,
+   "unknownGap": 0.05,
+   "minAglWithoutBallast": 49.9,
+   "ballastWorthM": 12.2
+  },
+  {
+   "vy": -4,
+   "dT": 0,
+   "minAglRecoverable": 29.2,
+   "provenImpossibleBelow": 29.2,
+   "unknownGap": 0.02,
+   "minAglWithoutBallast": 37.9,
+   "ballastWorthM": 8.7
+  },
+  {
+   "vy": -5,
+   "dT": -10,
+   "minAglRecoverable": 59.2,
+   "provenImpossibleBelow": 59.1,
+   "unknownGap": 0.12,
+   "minAglWithoutBallast": 75.7,
+   "ballastWorthM": 16.5
+  },
+  {
+   "vy": -5,
+   "dT": -5,
+   "minAglRecoverable": 46.6,
+   "provenImpossibleBelow": 46.6,
+   "unknownGap": 0.07,
+   "minAglWithoutBallast": 59.2,
+   "ballastWorthM": 12.6
+  },
+  {
+   "vy": -5,
+   "dT": 0,
+   "minAglRecoverable": 37.5,
+   "provenImpossibleBelow": 37.5,
+   "unknownGap": 0.05,
+   "minAglWithoutBallast": 46.9,
+   "ballastWorthM": 9.4
+  },
+  {
+   "vy": -6,
+   "dT": -10,
+   "minAglRecoverable": 67.5,
+   "provenImpossibleBelow": 67.4,
+   "unknownGap": 0.15,
+   "minAglWithoutBallast": 83.9,
+   "ballastWorthM": 16.4
+  },
+  {
+   "vy": -6,
+   "dT": -5,
+   "minAglRecoverable": 54.8,
+   "provenImpossibleBelow": 54.7,
+   "unknownGap": 0.1,
+   "minAglWithoutBallast": 67.6,
+   "ballastWorthM": 12.8
+  },
+  {
+   "vy": -6,
+   "dT": 0,
+   "minAglRecoverable": 45.3,
+   "provenImpossibleBelow": 45.2,
+   "unknownGap": 0.05,
+   "minAglWithoutBallast": 55.1,
+   "ballastWorthM": 9.8
+  }
+ ],
+ "pointOfNoReturn": {
+  "note": "Schweben in 60 m, keine Eingabe: wann ist der Boden nicht mehr zu vermeiden?",
+  "withBallast": {
+   "lastPossible": 61.8,
+   "firstImpossible": 61.9
+  },
+  "touchdown": {
+   "t": 69.75,
+   "x": 0,
+   "speed": 2.0916575921962943
+  },
+  "burnerOnly": {
+   "lastPossible": 57.8,
+   "firstImpossible": 57.9
+  }
+ },
+ "verdictTally": {
+  "possible": 1804,
+  "impossible": 196,
+  "unknown": 0
+ }
+}

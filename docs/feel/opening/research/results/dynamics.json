@@ -1,0 +1,562 @@
+{
+ "equilibriumC": [
+  {
+   "mass": 500,
+   "byAltitude": [
+    {
+     "h": 0,
+     "tempC": 54.62
+    },
+    {
+     "h": 100,
+     "tempC": 54.4
+    },
+    {
+     "h": 300,
+     "tempC": 53.98
+    },
+    {
+     "h": 1000,
+     "tempC": 52.7
+    },
+    {
+     "h": 2000,
+     "tempC": 51.48
+    }
+   ]
+  },
+  {
+   "mass": 545,
+   "byAltitude": [
+    {
+     "h": 0,
+     "tempC": 59.58
+    },
+    {
+     "h": 100,
+     "tempC": 59.42
+    },
+    {
+     "h": 300,
+     "tempC": 59.11
+    },
+    {
+     "h": 1000,
+     "tempC": 58.26
+    },
+    {
+     "h": 2000,
+     "tempC": 57.76
+    }
+   ]
+  },
+  {
+   "mass": 600,
+   "byAltitude": [
+    {
+     "h": 0,
+     "tempC": 65.86
+    },
+    {
+     "h": 100,
+     "tempC": 65.77
+    },
+    {
+     "h": 300,
+     "tempC": 65.61
+    },
+    {
+     "h": 1000,
+     "tempC": 65.32
+    },
+    {
+     "h": 2000,
+     "tempC": 65.76
+    }
+   ]
+  }
+ ],
+ "scales": {
+  "hoverTempC": 59.26,
+  "heatRateKps": 1.029,
+  "coolRateKps": 0.0841,
+  "ventRateKps": 1.924,
+  "hoverDuty": 0.0817,
+  "liftKgPerK": 8.73,
+  "inertiaKg": 5170,
+  "payloadKg": 545,
+  "inertiaRatio": 9.49,
+  "jerkBurn": 0.017,
+  "jerkCoast": -0.00139,
+  "jerkVent": -0.0319,
+  "coolingTimeConstant": 625,
+  "maxLiftKgAtGround": 1001
+ },
+ "terminal": [
+  {
+   "excessKg": 5,
+   "vTerminal": 0.81,
+   "tau": 42.9
+  },
+  {
+   "excessKg": 10,
+   "vTerminal": 1.15,
+   "tau": 30.4
+  },
+  {
+   "excessKg": 20,
+   "vTerminal": 1.63,
+   "tau": 21.5
+  },
+  {
+   "excessKg": 40,
+   "vTerminal": 2.3,
+   "tau": 15.2
+  },
+  {
+   "excessKg": 80,
+   "vTerminal": 3.26,
+   "tau": 10.7
+  }
+ ],
+ "burnPulse": [
+  {
+   "burn": 0.5,
+   "tempRiseK": 0.47,
+   "tPlus1m": null,
+   "riseAtBurnEnd": 0,
+   "vyAtBurnEnd": 0,
+   "vMax": 0.02,
+   "tVMax": 6.1,
+   "apexGain": 0.2,
+   "gainAfterBurnEnd": 0.2,
+   "tApex": 11.9,
+   "tBackAtStart": 17.9
+  },
+  {
+   "burn": 1,
+   "tempRiseK": 0.95,
+   "tPlus1m": 15.1,
+   "riseAtBurnEnd": 0,
+   "vyAtBurnEnd": 0.01,
+   "vMax": 0.09,
+   "tVMax": 12.1,
+   "apexGain": 1.5,
+   "gainAfterBurnEnd": 1.5,
+   "tApex": 23.8,
+   "tBackAtStart": 35.5
+  },
+  {
+   "burn": 2,
+   "tempRiseK": 1.89,
+   "tPlus1m": 9.4,
+   "riseAtBurnEnd": 0.02,
+   "vyAtBurnEnd": 0.03,
+   "vMax": 0.35,
+   "tVMax": 22.9,
+   "apexGain": 10.7,
+   "gainAfterBurnEnd": 10.7,
+   "tApex": 46.2,
+   "tBackAtStart": 69.7
+  },
+  {
+   "burn": 3,
+   "tempRiseK": 2.84,
+   "tPlus1m": 8.1,
+   "riseAtBurnEnd": 0.07,
+   "vyAtBurnEnd": 0.07,
+   "vMax": 0.71,
+   "tVMax": 31,
+   "apexGain": 30.3,
+   "gainAfterBurnEnd": 30.2,
+   "tApex": 65.8,
+   "tBackAtStart": 101
+  },
+  {
+   "burn": 4,
+   "tempRiseK": 3.79,
+   "tPlus1m": 7.6,
+   "riseAtBurnEnd": 0.17,
+   "vyAtBurnEnd": 0.12,
+   "vMax": 1.08,
+   "tVMax": 36.1,
+   "apexGain": 57.2,
+   "gainAfterBurnEnd": 57.1,
+   "tApex": 82.1,
+   "tBackAtStart": 129
+  },
+  {
+   "burn": 6,
+   "tempRiseK": 5.69,
+   "tPlus1m": 7.3,
+   "riseAtBurnEnd": 0.56,
+   "vyAtBurnEnd": 0.28,
+   "vMax": 1.73,
+   "tVMax": 40.9,
+   "apexGain": 120.6,
+   "gainAfterBurnEnd": 120,
+   "tApex": 108.8,
+   "tBackAtStart": 178.2
+  },
+  {
+   "burn": 8,
+   "tempRiseK": 7.6,
+   "tPlus1m": 7.3,
+   "riseAtBurnEnd": 1.33,
+   "vyAtBurnEnd": 0.49,
+   "vMax": 2.26,
+   "tVMax": 42.5,
+   "apexGain": 189.4,
+   "gainAfterBurnEnd": 188,
+   "tApex": 132.3,
+   "tBackAtStart": 223.1
+  },
+  {
+   "burn": 12,
+   "tempRiseK": 11.44,
+   "tPlus1m": 7.3,
+   "riseAtBurnEnd": 4.41,
+   "vyAtBurnEnd": 1.08,
+   "vMax": 3.08,
+   "tVMax": 43.5,
+   "apexGain": 338.6,
+   "gainAfterBurnEnd": 334.2,
+   "tApex": 175.7,
+   "tBackAtStart": 307.3
+  }
+ ],
+ "idle": {
+  "note": "Schweben in 200 m, dann keine Eingabe",
+  "lose1m": 16.4,
+  "lose10m": 35.7,
+  "lose50m": 64.6,
+  "ground": 121,
+  "vyAt": [
+   {
+    "t": 30,
+    "vy": -0.59
+   },
+   {
+    "t": 60,
+    "vy": -1.78
+   },
+   {
+    "t": 90,
+    "vy": -2.64
+   },
+   {
+    "t": 120,
+    "vy": -3.19
+   }
+  ]
+ },
+ "ventPulse": [
+  {
+   "vent": 1,
+   "tempDropK": 1.89,
+   "tMinus1m": 8.2,
+   "vyAt20s": -0.8,
+   "lossAt30s": 17.7,
+   "ground": 103.6
+  },
+  {
+   "vent": 2,
+   "tempDropK": 3.71,
+   "tMinus1m": 6.7,
+   "vyAt20s": -1.25,
+   "lossAt30s": 27.2,
+   "ground": 91.9
+  },
+  {
+   "vent": 4,
+   "tempDropK": 7.16,
+   "tMinus1m": 5.9,
+   "vyAt20s": -1.96,
+   "lossAt30s": 42.1,
+   "ground": 77.3
+  },
+  {
+   "vent": 8,
+   "tempDropK": 13.34,
+   "tMinus1m": 5.9,
+   "vyAt20s": -2.95,
+   "lossAt30s": 61,
+   "ground": 63
+  }
+ ],
+ "ballastDrop": [
+  {
+   "kg": 15,
+   "vyAt5s": 0.12,
+   "vyAt20s": 0.28,
+   "apexGain": 7.7,
+   "equalsKelvin": 1.72
+  },
+  {
+   "kg": 45,
+   "vyAt5s": 0.41,
+   "vyAt20s": 1.26,
+   "apexGain": 105.8,
+   "equalsKelvin": 5.15
+  }
+ ],
+ "sensitivity": {
+  "vyPlus0_1": [
+   {
+    "t": 60,
+    "dh": 5.348
+   },
+   {
+    "t": 120,
+    "dh": 8.283
+   },
+   {
+    "t": 240,
+    "dh": 0
+   }
+  ],
+  "hPlus1": [
+   {
+    "t": 60,
+    "dh": 1.002
+   },
+   {
+    "t": 120,
+    "dh": 1.005
+   },
+   {
+    "t": 240,
+    "dh": 0
+   }
+  ],
+  "tempPlus0_1K": [
+   {
+    "t": 60,
+    "dh": 2.529
+   },
+   {
+    "t": 120,
+    "dh": 7.699
+   },
+   {
+    "t": 240,
+    "dh": 0
+   }
+  ]
+ },
+ "numerics": [
+  {
+   "dt": 0.06667,
+   "maxH": 288.4269,
+   "touchT": 211.2,
+   "touchSpeed": 4.5831
+  },
+  {
+   "dt": 0.03333,
+   "maxH": 288.431,
+   "touchT": 211.2,
+   "touchSpeed": 4.5824
+  },
+  {
+   "dt": 0.01667,
+   "maxH": 288.433,
+   "touchT": 211.217,
+   "touchSpeed": 4.5822
+  },
+  {
+   "dt": 0.00833,
+   "maxH": 288.4341,
+   "touchT": 211.208,
+   "touchSpeed": 4.5819
+  },
+  {
+   "dt": 0.00167,
+   "maxH": 288.4349,
+   "touchT": 211.213,
+   "touchSpeed": 4.5819
+  }
+ ],
+ "anticipation": {
+  "note": "loss: Höhenverlust (m) und Dauer (s) trotz sofortigem Dauerbrenner; gain: Höhengewinn (m) nach Brennerschluss",
+  "dT": [
+   -10,
+   -5,
+   0,
+   5,
+   10
+  ],
+  "loss": [
+   {
+    "vy": -0.5,
+    "m": [
+     20.5,
+     7.7,
+     2.6,
+     1.2,
+     0.7
+    ],
+    "s": [
+     23,
+     15,
+     8,
+     4,
+     3
+    ]
+   },
+   {
+    "vy": -1,
+    "m": [
+     28.6,
+     14.4,
+     7,
+     3.9,
+     2.5
+    ],
+    "s": [
+     24,
+     17,
+     11,
+     7,
+     5
+    ]
+   },
+   {
+    "vy": -2,
+    "m": [
+     43.1,
+     27.4,
+     17.4,
+     11.7,
+     8.5
+    ],
+    "s": [
+     26,
+     20,
+     15,
+     11,
+     8
+    ]
+   },
+   {
+    "vy": -3,
+    "m": [
+     55.4,
+     39.2,
+     27.9,
+     20.7,
+     15.9
+    ],
+    "s": [
+     27,
+     21,
+     17,
+     13,
+     10
+    ]
+   },
+   {
+    "vy": -4,
+    "m": [
+     66.1,
+     49.8,
+     37.8,
+     29.5,
+     23.7
+    ],
+    "s": [
+     28,
+     23,
+     18,
+     15,
+     12
+    ]
+   },
+   {
+    "vy": -5,
+    "m": [
+     75.4,
+     59.1,
+     46.8,
+     37.9,
+     31.3
+    ],
+    "s": [
+     28,
+     23,
+     19,
+     16,
+     13
+    ]
+   },
+   {
+    "vy": -6,
+    "m": [
+     83.7,
+     67.5,
+     54.9,
+     45.7,
+     38.6
+    ],
+    "s": [
+     29,
+     24,
+     20,
+     17,
+     14
+    ]
+   }
+  ],
+  "gain": [
+   {
+    "vy": 0.5,
+    "m": [
+     0.7,
+     1.5,
+     8.2,
+     106.8,
+     274.1
+    ]
+   },
+   {
+    "vy": 1,
+    "m": [
+     2.8,
+     5.4,
+     20.1,
+     119.9,
+     283.2
+    ]
+   },
+   {
+    "vy": 2,
+    "m": [
+     10,
+     17.3,
+     42.7,
+     140.5,
+     298.4
+    ]
+   },
+   {
+    "vy": 3,
+    "m": [
+     19.4,
+     30.6,
+     61.2,
+     156.4,
+     310.9
+    ]
+   },
+   {
+    "vy": 4,
+    "m": [
+     29.4,
+     43.2,
+     76.3,
+     169.4,
+     321.5
+    ]
+   }
+  ]
+ }
+}

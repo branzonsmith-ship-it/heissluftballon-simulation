@@ -82,7 +82,7 @@ function skim() {
 
 function puzzles() {
   const type = flag('type', 'hop'), n = +flag('n', 200), seed0 = +flag('seed', 1), rows = [], t0 = Date.now();
-  for (let i = 0; i < n; i++) { const pz = Z.generate(type, seed0 + i), m = Z.evaluate(pz, seed0 + i); delete m.reasons; rows.push({ id: pz.id, seed: seed0 + i, ...m }); }
+  for (let i = 0; i < n; i++) { const pz = Z.generate(type, seed0 + i), m = Z.evaluate(pz, seed0 + i); rows.push({ id: pz.id, seed: seed0 + i, ...m }); }
   save('raw/' + type + '.json', { type, n, seed0, seconds: f((Date.now() - t0) / 1000, 1), rows });
 }
 function select() {
@@ -119,9 +119,10 @@ function counterfactual() {
   const out = [];
   // 1 · Sprung über den Rücken, Heizstoß zu spät
   const pz = Z.generate('hop', +flag('seed', 12)), m = Z.evaluate(pz, 1), sc = S.scenario(pz.sc);
-  if (m.best) for (const late of [3 * (m.tolerance || 1) + 1, -(3 * (m.tolerance || 1) + 1)]) {
-    const bad = S.fly(sc, { burns: [[Math.max(0, m.best[0] + late), m.best[1]]] });
-    if (!bad.ok) { const e = CF.explain(sc, bad.mask); out.push({ case: pz.id + (late > 0 ? ' · Heizstoß zu spät' : ' · Heizstoß zu früh'), optimum: m.best, flown: [Math.max(0, m.best[0] + late), m.best[1]], failed: bad.reason, ...strip(e) }); }
+  const e0 = 3 * (m.tolerance || 1) + 1;
+  if (m.best) for (const [dt0, dd, label] of [[e0, 0, 'Heizstoß zu spät'], [-e0, 0, 'Heizstoß zu früh'], [0, -1.5, 'Heizstoß zu kurz'], [0, 1.5, 'Heizstoß zu lang']]) {
+    const flown = [Math.max(0, m.best[0] + dt0), Math.max(0.3, m.best[1] + dd)], bad = S.fly(sc, { burns: [flown] });
+    if (!bad.ok) { const e = CF.explain(sc, bad.mask); out.push({ case: pz.id + ' · ' + label, optimum: m.best, flown, failed: bad.reason, ...strip(e) }); }
   }
   // 2 · Tiefflug eines Anfängers bei Zeitraffer 8,5, bis er aufsetzt
   const sk = S.scenario({ horizon: 300, timeScale: 8.5, start: { agl: 40, vy: -1 }, goal: { noTouch: true, survive: true } });
