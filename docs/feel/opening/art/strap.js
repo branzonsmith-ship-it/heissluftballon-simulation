@@ -2,7 +2,7 @@
 globalThis.openingStrap=function(c,state){
  const {rect,round,paint,ellipse,line,poly,grad,local,rand,dents,metal}=openingTools(c);
  const K=TakeSettings,t=state.shot==='click'?state.time:0;
- const set=state.quietMotion?0:1-Math.exp(-t*14)*Math.cos(30*t);
+ const set=state.quietMotion?0:1-Math.exp(-t*K.buckleRate)*Math.cos(K.buckleFrequency*t);
  const y=set*K.settle,x=K.strapPull*set;
  rect(grad(0,0,1100,680,'#090d1e','#431421','#ea3b0a','#ff9524'),0,0,1600,800);
  // Die Falten treffen unter dem Gurt zusammen.

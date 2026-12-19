@@ -47,7 +47,7 @@ globalThis.openingArt = function({c,imgs,K,W,H,cl,pi,mix,ramp}){
    }
    stroke('#762716',.16,...p);stroke('#fa5124',.105,...p);
  }
- function truck(x,y,k,t,car,loaded=true){
+ function truck(x,y,k,t,car,loaded=t<6.1){
    const s=K.car/602;
    c.save();c.translate(x,y);c.scale(k,k);
    poly(shadow,-2.62,.02,2.52,0,-1.14,-.4,-5.7,-.4);
@@ -56,7 +56,7 @@ globalThis.openingArt = function({c,imgs,K,W,H,cl,pi,mix,ramp}){
    stroke(ink,.042,1.58,-1.05,1.58,-3.02+wobble);
    ribbon(1.58,-3.02+wobble,car.relative,t,K.ribbon);
    c.save();c.scale(-s,s);c.translate(-301,-270);
-   if(loaded && t<6.1)c.drawImage(imgs.freight,0,wobble/s,602,280);
+   if(loaded)c.drawImage(imgs.freight,0,wobble/s,602,280);
    c.drawImage(imgs.truck,0,wobble/s,602,280);
    for(const [id,cx,cy,r] of HB.abq.tune.car.wheels){
      c.save();c.translate(cx,cy);c.rotate(-car.x/(s*r));c.drawImage(imgs[id],-r,-r,r*2,r*2);c.restore();

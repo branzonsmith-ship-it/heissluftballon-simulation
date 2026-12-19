@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Albuquerque · Startversuch 09</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:normal 16px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:#080b11}
+body{display:grid;place-items:center;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+main{width:min(100vw,200vh);width:min(100vw,200dvh);aspect-ratio:2;position:relative;isolation:isolate;color:#fff4dc;touch-action:none}
+main[data-shot=field],main[data-shot=drive]{color:#241b2a}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+button{color:inherit;background:transparent;padding:0;border:0;cursor:pointer;font:inherit;letter-spacing:inherit;min-height:44px}
+button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+#controls{position:absolute;inset:auto 4.5% 1.9%;height:9%;display:flex;justify-content:space-between;align-items:center;gap:2%;pointer-events:none}
+#controls button{pointer-events:auto}
+#label,#meter{font-size:clamp(14px,1.25vw,23px);font-size:clamp(14px,min(1.25vw,2.5dvh),23px);font-weight:450;letter-spacing:.002em;font-variant-numeric:tabular-nums}
+#meter{display:flex;gap:1.55em;align-items:center}
+#meter div{display:flex;align-items:baseline;gap:.45em}
+#meter span,#label em{font-size:.8em;font-weight:400;font-style:normal;opacity:.81;letter-spacing:.02em}
+strong{font-weight:500;white-space:nowrap}
+#label{white-space:nowrap}
+#label em{margin-left:1.3em}
+#action{font-size:clamp(16px,min(1.4vw,2.8dvh),25px);white-space:nowrap;letter-spacing:-.012em;font-weight:500}
+#action span,#again span{border-bottom:1px solid currentColor;padding-bottom:.22em}
+#action:hover span,#again:hover span{border-bottom-width:2px}
+#action:disabled span{opacity:.68;border:none}
+#again{font-size:clamp(13px,min(1.14vw,2.28dvh),20px);white-space:nowrap}
+#again:not([hidden]){margin-left:auto}
+[data-shot=strap] #controls{bottom:9%;left:6.25%;height:10%}
+[data-shot=strap] #action{font-size:clamp(21px,min(2.12vw,4.24dvh),38px);letter-spacing:-.025em}
+[data-shot=bed] #controls{bottom:1.1%}
+[data-shot=field] #controls{bottom:2.1%;gap:3.2%}
+[data-shot=drive] #controls{justify-content:flex-end}
+[data-shot=drive] #action{font-size:clamp(12px,1.02vw,17px)}
+#b0,#b1{position:absolute;pointer-events:none;border:0;min-height:0}
+.error{position:absolute;inset:30% auto auto 6%;max-width:80%}
+@media (max-width:860px){
+ #meter{gap:1em;font-size:13px}#meter div{display:grid;gap:0}#label{font-size:13px}#label em{margin-left:1em}
+ [data-shot=bed] #controls{bottom:1.8%}#controls{inset-inline:3.7%}
+}
+@media (max-width:660px){
+ main{margin-bottom:40px}
+ #controls,[data-shot=field] #controls,[data-shot=bed] #controls,[data-shot=drive] #controls{inset:100% 4% auto;min-height:66px;color:#fff0d6}
+ #label{white-space:normal;max-width:65%}#label em{display:block;margin-left:0;font-size:12px}
+ #meter{gap:1em;font-size:14px}#meter div{gap:0}
+ [data-shot=field] #controls{flex-wrap:wrap;row-gap:0;padding:8px 0}
+ [data-shot=field] #meter{width:100%;justify-content:space-between}
+ #again:not([hidden]){margin:0}
+ [data-shot=strap] #controls{inset:100% 5% auto}
+ #action{font-size:16px}
+}
+@media (max-height:335px) and (max-width:660px){
+ main{width:min(100vw,150dvh);margin-bottom:66px}
+ #meter{font-size:11px!important}#meter div{display:flex;gap:.2em}
+ #controls,[data-shot=field] #controls{padding-top:2px;min-height:40px}
+}
+</style>
+</head>
+<body>
+<main id="stage" data-shot="loading" aria-label="Ballon beladen und abheben">
+ <canvas id="view" width="1600" height="800" aria-label="Auf der Salzebene"></canvas>
+ <button id="b0" hidden></button><button id="b1" hidden></button>
+ <div id="controls">
+   <div id="label" aria-live="polite" hidden></div>
+   <div id="meter" hidden>
+    <div><span>Hülle</span><strong id="degrees"></strong></div>
+    <div><span>Tragkraft</span><strong id="capacity"></strong></div>
+    <div><span>Last</span><strong id="weight"></strong></div>
+   </div>
+   <button id="again" hidden><span>Umladen</span></button>
+   <button id="action" disabled><span id="verb">Laden …</span></button>
+ </div>
+ <div class="error" role="alert" hidden></div>
+</main>
+<!--SCRIPTS-->
+</body>
+</html>
