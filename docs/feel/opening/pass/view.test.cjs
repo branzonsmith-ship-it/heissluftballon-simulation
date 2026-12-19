@@ -2,19 +2,26 @@ const assert=require('node:assert/strict');
 require('../tuning.js');require('./view.js');
 const K=PassSettings,V=K.lens;
 for(const [w,h] of [[320,568],[390,844],[768,1024],[844,390],[1440,900],[2560,1080]]){
- let prev=null,scale;
- for(let d=0;d<=K.finish;d++){
-   const m=passFrame(w,h,{x:-d,vx:d?-2:0});
-   scale??=m.k;assert.equal(m.k,scale);
-   assert(m.farLeft<=0&&m.farLeft+m.farWidth>=w);
-   assert(m.slopeLeft<0&&m.sky-m.farWidth*699/2172<=0);
-   assert(m.floor-(K.limit+24)*scale>0&&m.floor<h);
-   assert(Math.abs(m.ground(-d)-m.u)<1e-8);
-   if(prev){
-     assert(m.slopeLeft-prev.slopeLeft>m.farLeft-prev.farLeft);
-     assert(m.farLeft>=prev.farLeft);
+ const start=passFrame(w,h,{x:0,vx:0,h:0});
+ for(const altitude of [0,.5,2.4,6,25,170,700,4000]){
+   for(const x of [-5000,-150,-15,0,300,8000]){
+     const f={x,h:altitude,vx:Math.sign(x)*3},m=passFrame(w,h,f);
+     assert.equal(m.k,start.k);
+     assert.equal(m.farY,m.slopeY);
+     assert(m.farY-m.farWidth*699/2172<=0);
+     assert(m.floor-(altitude+24)*m.k>0&&m.floor-altitude*m.k<=start.floor);
+     assert(Math.abs(m.ground(x)-m.u)<1e-8);
+     assert(Math.abs(m.level(1)-m.floor)<1e-8);
+     assert.equal(passFrame(w,h,f,true).u,m.seat);
+     const next=passFrame(w,h,{...f,x:x-1});
+     const slope=next.slopeLeft-m.slopeLeft,far=next.farLeft-m.farLeft;
+     assert(next.ground(0)-m.ground(0)>slope&&slope>far&&far>0);
+     for(const left of [m.farLeft,m.slopeLeft]){
+       const width=left===m.farLeft?m.farWidth:m.slopeWidth;
+       const first=Math.floor(-left/width);
+       assert(left+first*width<=0&&left+(first+1)*width>=0);
+     }
    }
-   prev=m;
  }
 }
-console.log('6 Bildformate über die ganze Strecke geprüft. Keine Zoomfahrt, keine offenen Plattenränder.');
+console.log('Sechs Bildformate, Aufstieg und Windwechsel. Feste Brennweite, geschlossene Bergkante, gestaffelte Bewegung.');

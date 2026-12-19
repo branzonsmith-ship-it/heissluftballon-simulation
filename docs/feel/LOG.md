@@ -450,3 +450,9 @@ Ausgangsstand ist [11](11/flug-nach.jpg). Die [erste Fahrt ohne zweite Eingabe](
 [Vorher](12/vorher.csv) und [vier Flugkurven](12/flugkurven.csv). Ein Impuls öffnet den Brenner für 1,1 s. Ein erneuter Druck zählt die Zeit vom letzten Druck an, das Gegenventil übernimmt sofort. Die gemeinsame Physik und das Windfeld laufen mit 60 Schritten pro Sekunde. Die Luft ist anfangs knapp unter der Schwebetemperatur. In Echtzeit hebt der Korb nach rund drei Sekunden ab und erreicht nach rund 27 Sekunden seinen Scheitel. Aufsetzen beendet den Versuch an Ort und Stelle. Bis zum nächsten Handgriff ruht die Modelluhr.
 
 Die Vorschau kopiert den Zustand einschließlich Restlaufzeit und rechnet bis zu 50 s voraus. Die [Testflüge](opening/pass/flight.test.cjs) vergleichen jeden Punkt der Kurve mit der tatsächlichen späteren Position. Die zweite Kurve verändert ausschließlich den Zeitpunkt eines weiteren Heizstoßes.
+
+### Abstand zum Boden
+
+[Vorher](11/abheben.webp) · [Nachher](12/abheben.webp). Im Bildvergleich ohne Bedienleiste läuft die neue Innenansicht in Echtzeit. Ab dem Schnitt sind je zwei Flugsekunden auf 0,2 s verkürzt. Ein einziger Heizstoß. Korb und Schatten entfernen sich voneinander. Die Kamera lässt den Korb im Bild steigen und folgt erst mit zunehmender Höhe. Die Flanke bleibt mit ihrem Schatten verbunden. Für beide Bergplatten ist die Unterkante identisch, auch bei hoher Fahrt.
+
+Statt einer Höhenbegrenzung zeigen die Bänder zwei Bezugssysteme. Das Band am Mast reagiert auf die horizontale Luftbewegung am Mast. In der Luft reagiert das Band am Korb auf den Unterschied zwischen Wind und eigener Fahrt. Boden, Flanke und Ferne ziehen unterschiedlich schnell vorbei. [Projektionstest](opening/pass/view.test.cjs) über sechs Formate, auch oberhalb der bisherigen 5 m.
