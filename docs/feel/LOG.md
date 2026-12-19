@@ -370,3 +370,9 @@ Für die Abschnitte 36 bis 38 stammen die Bildfolgen aus den lokalen Canvas-Kont
 Eine frühere Auswertung schrieb dem Flug mit einem Sack bei 59 °C eine Gipfelhöhe von 13,76 m zu. Das war die Höhe nach 30 Modellsekunden. Nach 60 s steigt der Korb bei 28,90 m noch immer. Mit zwei Säcken liegt das Maximum bei 2,18 m nach rund 27 s. Mit drei Säcken bleibt der Korb ohne Brenner am Boden.
 
 [Prüfung der fünf Sitzungen](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50469679994) · Die Bildauswahl ist offen. Stand 07 bleibt unverändert spielbar.
+
+## 09 · Vor dem Start
+
+Der erste Gipfel ist entschieden. Das Motiv bleibt auch nach einem Wechsel der Sitzung erhalten. Die Freigabe gilt nicht für neue Einzelteile.
+
+1. [Fahrt vor und nach der Korrektur](09/01-fahrt.webp) · Zwei Durchläufe zu je vier Bildern aus der Regieprobe bei 0, 2, 3,8 und 5,5 s. Das erste Objektiv wechselte während der Fahrt von 276 auf 88 m Bildbreite. Nun fährt die Kamera bei 88 m parallel. Der Pickup bleibt im 1.600-Pixel-Bild 104,55 Pixel breit. Die Ladung stammt wieder aus der eigenen Vorlage. Beide Exporte wurden lokal aus denselben Zeitpunkten gerendert.

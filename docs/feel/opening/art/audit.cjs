@@ -67,7 +67,6 @@ for (const [w,h] of [[2648,1900],[3840,2160]]) {
   check('Flug 07 · Sandia', current, mountain.width);
   check('Flug 07 · Wagen', truck, k*car.width);
   check('Entwurf A · Flanke', first, boardWidth);
-  check('Entwurf B · Sandia', current, boardWidth);
   check('Entwurf · Wagen bei 15 % Bildbreite', truck, w*0.15);
 }
 console.log('\n'+warnings+' Vergrößerungen. Entwurfsmaße sind Sollwerte.');

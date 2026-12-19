@@ -2,13 +2,13 @@
 
 Eine Einstellung auf der Salzebene. Dreißig Sekunden als Entwurf für den Schnittplatz. Die sechs Einsätze in [beats.js](beats.js) beschreiben den Blick der Zuschauer. Im Spiel bestimmt der eigene Handgriff, wann es weitergeht.
 
-## Entscheidung für A
+## Festgelegt · erster Gipfel
 
 **A · Der einzelne Gipfel.** [Der frühe Berghang](../../../../prototypes/d-albuquerque/game/ridge.webp) lässt rechts vom Gipfel eine große freie Fläche. Dorthin wächst die Hülle. Der Schattenkeil links nimmt erst am Ende die Flugrichtung auf. Die Augen können bei der Gondel bleiben.
 
-**B · Die lange Wand.** [Der Sandia-Grat](../../../../prototypes/d-albuquerque/game/art/sandia.webp) liefert einen präziseren Ortsbezug. Seine hellen Risse liegen beim Aufrichten dicht hinter dem orangefarbenen Stoff. Als Gegenprobe dieselbe Fahrt mit gleicher Brennweite, Zeit und Belichtung zeigen. Für den Auftakt empfehle ich A. Beide Vorlagen bleiben bis zur Bildfreigabe Studien.
+Der erste Gipfel ist entschieden. Der Blick wechselt im neuen Auftakt durch Schnitte. Die folgende 30-Sekunden-Studie dient als Archiv für die Messfahrten.
 
-## Eine Einstellung
+## Archiv 08 · Eine Einstellung
 
 - **0–6 s.** Gipfel im linken Viertel. Morgenlicht von rechts. Der Wagen fährt von rechts ins Bild und bremst bei etwa 70 Prozent der Bildbreite. Während er die Luft überholt, weht das Dachband nach rechts. Beim Abbremsen hängt es kurz durch. Noch vor dem Halt schlägt es nach links. Die Kamera lässt diese kleine Bewegung allein stehen.
 - **6–10 s.** Korb links vom Wagen ablegen, ungefähr bei 56 Prozent. Die erste Figur zieht den Stoff aus. Die zweite setzt zum Helfen an, doch der Wind rollt ihr das letzte Stück vor den Füßen aus. Sie hält die leeren Hände noch eine halbe Sekunde hin. Kein Gegenschnitt.

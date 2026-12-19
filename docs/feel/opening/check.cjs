@@ -31,8 +31,8 @@ const {pathToFileURL}=require('node:url');
    await shot('start'+w);await mark(3);await width();await shot('flanke'+w);
    const old=await get('#clock').textContent();
    const stage=()=>get('canvas').evaluate(el=>el.toDataURL('image/jpeg',.25));
-   const a=await stage();await tab(1);await get('[data-id="B"]').click();
-   assert.equal(await get('#clock').textContent(),old);assert.notEqual(await stage(),a);
+   const a=await stage();await tab(1);assert.equal(await get('#clock').textContent(),old);assert.equal(await stage(),a);
+   assert.equal(await get('[data-id=B]').count(),0);
    await get('[data-id="A"]').click();assert.equal(await stage(),a);
    await get('#review summary').click();await get('#votes select').first().selectOption({index:1});
    await width();await tab(2);await mark(3);assert.match(await read(),/Höhe 0,00/);
@@ -49,9 +49,9 @@ const {pathToFileURL}=require('node:url');
    await tab(2);await tab(4);assert.equal(await get('#feedback').inputValue(),'Tonprobe');
    await get('#copy').click();assert.match(await get('#text').inputValue(),/Tonprobe/);
    await page.reload();await get('#play:enabled').waitFor();assert.equal(await get('#tabs button').nth(4).getAttribute('aria-pressed'),'true');await tab(1);
-   assert.match(await get('#votes select').first().inputValue(),/Flanke/);
+   assert.match(await get('#votes select').first().inputValue(),/Behalten/);
    assert.deepEqual(errors,[]);assert.deepEqual(net,[]);
-   console.log(w,'px · fünf Sitzungen, Bildvergleich, Ton, Notiz, Freigabe und Offlinebetrieb geprüft');
+   console.log(w,'px · fünf Sitzungen, Flanke, Ton, Notiz, Freigabe und Offlinebetrieb geprüft');
    for(const session of ['direction','art','lift','wind','sound']){await page.goto(file+'#'+session);await page.waitForFunction(s=>document.querySelector('#source').href.endsWith('/'+s+'/SESSION.md'),session);} assert.deepEqual(errors,[]);await page.close();
  }
  }finally{await browser.close()}

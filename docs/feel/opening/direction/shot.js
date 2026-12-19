@@ -3,11 +3,11 @@
 globalThis.openingShot = function({c,K,W,H,pi,wind,ramp,mix,position,art}){
  const {ground,truck,shade,person,rig,stroke,oval,poly,ink,shadow,ribbon}=art;
  function arrival(t,variant,compare=false){
-   const b=position(t),drive=wind.at(t),near=ramp(0,5.4,t),drift=ramp(24,30,t);
-   // Der schmale Ausschnitt macht den Lichtspalt sichtbar. Erst danach mitfahren.
-   const k=W/mix(K.openingWidth,K.fieldWidth,near),y=H*K.floor;
-   const follow=-(b.x-K.basketX)*drift*.51,zero=W*K.carX+k*follow;
-   ground(t,variant,.022*drift-.018*(1-near));
+   const b=position(t),drive=wind.at(t),drift=ramp(24,30,t);
+   // Parallele Fahrt auf gleicher Höhe. Die Brennweite bleibt fest.
+   const k=W/K.fieldWidth,y=H*K.floor;
+   const follow=-K.travelPan*drive.x-(b.x-K.basketX)*drift*.51,zero=W*K.carX+k*follow;
+   ground(t,variant,.022*drift-K.farPan*drive.x);
    if(compare){
      let pole=zero-16*k;
      stroke(ink,1.3,pole,y,pole,y-3*k);

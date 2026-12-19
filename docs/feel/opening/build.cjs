@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../../..');
 const read=f=>fs.readFileSync(path.resolve(__dirname,f),'utf8');
 const game='../../../prototypes/d-albuquerque/game/';
-const files={ridge:'ridge',sandia:'art/sandia',truck:'art/truck',wheel:'art/wheel',front:'art/front'};
+const files={ridge:'ridge',freight:'art/freight',truck:'art/truck',wheel:'art/wheel',front:'art/front'};
 const pictures=Object.fromEntries(Object.entries(files).map(([id,f])=>[id,'data:image/webp;base64,'+
   fs.readFileSync(path.resolve(__dirname,game+f+'.webp'),'base64')]));
 const names=['direction','art','lift','wind','sound'];

@@ -5,7 +5,7 @@ Fünf getrennte Sitzungen untersuchen eine einzige Einstellung. Der [Flug 07](ht
 | Sitzung | Eigener Ordner | Erste Entscheidung | Woran wir sie prüfen |
 | --- | --- | --- | --- |
 | 01 Regie | [direction](direction/SESSION.md) | Wann übernimmt die Hand? | Die erste sichtbare Lücke unter dem Korb wird ohne Text erkannt. |
-| 02 Bild | [art](art/SESSION.md) | Einzelgipfel oder Sandia? | Derselbe Zeitpunkt, dieselbe Größe. Der Stoff hebt sich klar vom Berg ab. |
+| 02 Bild | [art](art/SESSION.md) | Bleibt die Lücke unter dem Korb sichtbar? | Derselbe Zeitpunkt, dieselbe Größe. Der Stoff hebt sich klar vom Berg ab. |
 | 03 Auftrieb | [lift](lift/SESSION.md) | Was kann die Last verständlich machen? | Bei gleicher Temperatur ändert ein Sack die Vorhersage. |
 | 04 Wind | [wind](wind/SESSION.md) | Reichen Band und eine Sonde? | Jemand deutet vor dem Start auf die richtige Rückströmung. |
 | 05 Ton | [sound](sound/SESSION.md) | Wie lange hört man nach dem letzten Heizstoß nichts? | Die Steigbewegung wird auch nach dem Verstummen erwartet. |
@@ -14,7 +14,7 @@ Fünf getrennte Sitzungen untersuchen eine einzige Einstellung. Der [Flug 07](ht
 
 Ein Bezugspunkt bleibt der Wagen. Er fährt von rechts ins Bild. Die Sonne bleibt außerhalb des Bildes rechts, die Schatten fallen nach links. Das Band am Wagen folgt der relativen Luftbewegung. Der Wind legt den Stoff aus. Kaltluft füllt ihn, Wärme richtet ihn auf. Die gemeinsame Flugphysik setzt eine volle Hülle voraus. Die ersten Handgriffe sind inszeniert. Die Auftriebsprobe führt direkt ins Modell, ohne automatische Höhenkorrektur. Das letzte Bild muss den Heimweg erkennen lassen.
 
-**Bildfreigabe offen.** Schnack entscheidet über Motiv, Wagen, Hülle und Gesamtbild. Nur vorhandenes Material für Vergleichsproben. Vor neuen Midjourney-Aufträgen erst die Richtung abstimmen. Vor Hochskalierung und Übernahme die Auswahl ausdrücklich festhalten. Kein stiller Austausch. Die Wiedergabe einer Variante ist keine Freigabe.
+**Festgelegt ist der erste Gipfel** aus `game/ridge.webp`. Schnack entscheidet über neues Material für Wagen, Korb und Hülle. Nur vorhandenes Material für Vergleichsproben. Vor neuen Midjourney-Aufträgen erst die Richtung abstimmen. Vor Hochskalierung und Übernahme die Auswahl ausdrücklich festhalten. Kein stiller Austausch. Die Wiedergabe einer Variante ist keine Freigabe.
 
 ## Fortsetzen
 
@@ -24,7 +24,7 @@ Die Hauptsitzung hält Zeitachse, Oberfläche, Zusammenführung und Freigaben zu
 
 ## Am Schnittplatz
 
-Mit Node 22 oder neuer im Projektstamm `node docs/feel/opening/build.cjs Regie-08.html` ausführen und die Datei im Browser öffnen. Keine Installation für den Bau oder zum Ansehen. Die Quelldatei `studio.html` ist die Vorlage für den Export. In parallelen Arbeitskopien je einen eigenen Ausgabeort wählen. Ein Klick ins Bild startet oder pausiert. A und B wechseln die Bergvorlage bei gleicher Kamera, H zeigt nur das Bild. Pfeiltasten bewegen die Zeit um ein Zehntel, mit Umschalt um eine Sekunde.
+Mit Node 22 oder neuer im Projektstamm `node docs/feel/opening/build.cjs Regie-08.html` ausführen und die Datei im Browser öffnen. Keine Installation für den Bau oder zum Ansehen. Die Quelldatei `studio.html` ist die Vorlage für den Export. In parallelen Arbeitskopien je einen eigenen Ausgabeort wählen. Ein Klick ins Bild startet oder pausiert. H zeigt nur das Bild. Pfeiltasten bewegen die Zeit um ein Zehntel, mit Umschalt um eine Sekunde.
 
 **Notiz zur Einstellung** speichert eine eigene Notiz pro Sitzung im Browser, sofern dieser lokalen Speicher erlaubt. **Briefing kopieren** enthält Arbeitsauftrag, Sitzungsblatt, Motiv, Einsatz, Messparameter, Vormerkungen und die eigene Notiz. Einfügen in eine neue Unterhaltung startet eine unabhängige Bearbeitung mit genau diesem Stand. Die Datei versendet nichts. Beim Wechsel zwischen Geräten die Notiz mit dem Briefing übernehmen. Eine eigene Tondatei bleibt lokal und muss nach einem Neustart neu zugewiesen werden.
 

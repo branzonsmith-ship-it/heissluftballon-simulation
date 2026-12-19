@@ -5,14 +5,14 @@ const $=id=>document.getElementById(id);
 const {names,pictures,briefs,profile}=studioData,K=BoardSettings,cv=$('picture');
 const titles=['Regie','Bild','Auftrieb','Wind','Ton'], prompts=[
  'Versteht man ohne Erklärung, warum die kalte Hülle liegen bleibt?',
- 'Welcher Hang lässt dem Ballon Raum?',
+ 'Bleibt die erste Lücke unter dem Korb sichtbar?',
  'Wie viel trägt der Boden noch?',
  'Hat sich der Wind gedreht?',
  'Wann endet der Brenner, wann beginnt der Flug?'
 ];
 const lines=[
  ['Die Einstellung läuft von der Ankunft bis zur Abdrift.','Regieprobe ohne Spielsteuerung.'],
- ['Wechsle A und B an derselben Stelle. A hält die Senke frei. B stellt den Korb vor den Sandia-Grat.','Beides sind vorhandene Vorlagen. Die Hülle ist eine Formstudie.'],
+ ['Der einzelne Gipfel steht fest. Achte beim Abheben auf die helle Linie zwischen Korb und Schatten.','Wagen und Hülle sind weiterhin Studien.'],
  ['59 °C in der Hülle, 8 °C draußen. Nimm einen Sack heraus und wiederhole denselben Versuch.','Die Waage misst, was der Boden noch trägt. Die Zeit läuft sechsfach, die Höhenhilfe ist aus.'],
  ['Das Band am Wagen reagiert auf die Luft, die am Wagen vorbeiströmt. Die Sonde zeigt, wie es darüber aussieht.','Am Boden läuft die Fahrt in Echtzeit. Ab dem Halt steigt die Sonde im 8,5-fachen Tempo.'],
  ['Am Ende des Heizstoßes fallen alle Geräusche weg. Der Korb steigt in der Stille.','Synthetische Hörprobe. Eine eigene Tondatei spielt ab Filmsekunde null und bleibt auf diesem Gerät.']
@@ -77,11 +77,7 @@ function setTime(v,halt=false){
  t=Math.max(0,Math.min(end,v));stamp=performance.now()-t*1000;
  paint();updatePlay();if(running)playTrack();
 }
-function setArt(a){
- variant=a;
- for(const b of $('ab').querySelectorAll('button'))pressed(b,b.dataset.id===a);
- paint();
-}
+
 function sample(){
  study={...LiftStudy.run({bags,burn}),burn};
  for(const [j,b] of [...$('loads').querySelectorAll('button')].entries())pressed(b,j+1===bags);
@@ -115,7 +111,7 @@ function paint(){
    const arrow=x=>Math.abs(x)<.04?'–':x>0?'→':'←';
    read.textContent=t<=6?'Luft '+arrow(m.wind)+'   ·   Band '+arrow(m.relative):'Sonde '+n(m.h,0)+' m   ·   Wind '+arrow(m.wind)+'   ·   '+n(Math.abs(m.x),0)+' m '+(m.x<0?'links':'rechts')+' vom Halt';
  }else if(mode==='art'){
-   const width=Math.ceil(cv.width*K.reserve),img=variant==='A'?imgs.ridge:imgs.sandia;
+   const width=Math.ceil(cv.width*K.reserve),img=imgs.ridge;
    read.textContent=img.width+' px Vorlage   ·   '+width+' px im Bild mit Reserve   ·   '+n(width/img.width,2)+'×';
  }else if(mode==='direction')read.textContent=t<K.stand?'Szenische Skizze':'Flugmodell   ·   doppelte Zeit';
  else read.textContent=track?'Eigene Aufnahme':t>=21&&t<24?'Stille':'Tonentwurf';
@@ -152,7 +148,7 @@ function clean(){
  quiet=!quiet;$('studio').dataset.plain=quiet?'yes':'no';$('restore').hidden=!quiet;adjustView();
 }
 function shots(){
- const choices={'Landschaft':['Offen','A · Flanke','B · Sandia','Neu denken'],'Wagen':['Offen','Behalten','Überarbeiten'],'Hülle':['Offen','Behalten','Überarbeiten'],'Gesamtbild':['Offen','Behalten','Überarbeiten']};
+ const choices={'Wagen':['Offen','Behalten','Überarbeiten'],'Hülle':['Offen','Behalten','Überarbeiten'],'Gesamtbild':['Offen','Behalten','Überarbeiten']};
  for(const [name,opts] of Object.entries(choices)){
    const wrap=document.createElement('label'),select=document.createElement('select');
    wrap.textContent=name;wrap.append(select);
@@ -164,14 +160,14 @@ function shots(){
 }
 function brief(){
  const folder='docs/feel/opening/'+mode+'/';
- const choices=['Landschaft','Wagen','Hülle','Gesamtbild'].map(k=>k+' – '+(notes[k]||'offen')).join('\n');
+ const choices=['Wagen','Hülle','Gesamtbild'].map(k=>k+' – '+(notes[k]||'offen')).join('\n');
  return ['Schnack · Heißluftballon · '+titles[idx]+' · Studie 08',
    repo+'   codex/balloon-opening',
    'Lies CLAUDE.md, docs/feel/opening/README.md und '+folder+'SESSION.md.',
    'Nur '+folder+' bearbeiten. Eigener Zweig von codex/balloon-opening. Jeden sinnvollen Schritt mit Prüfergebnis committen und pushen. Die Hauptsitzung verbindet die Teile.',
    'Für deine Probe erzeugst du mit node docs/feel/opening/build.cjs deine eigene Offline-Datei. Nutze den direkten Einstieg über #'+mode+'.',
    'Referenz 07, Spielcode und andere Prototypen bleiben unverändert. Kein verstecktes Steuern. Keine Bildgenerierung, Hochskalierung oder Übernahme ohne Schnacks ausdrückliche Freigabe.',
-   'Aktuelle Probe bei '+n(t,2)+' s · Motiv '+variant+' · '+marks[active][1]+
+   'Aktuelle Probe bei '+n(t,2)+' s · Flanke festgelegt · '+marks[active][1]+
     (mode==='lift'?' · '+bags+' Säcke · Brenndauer '+n(burn)+' s':mode==='wind'?(' · Vergleichsband '+($('second').checked?'an':'aus')):''),
    'Vormerkungen, keine Freigaben',choices,notes[mode]?'Regienotiz\n'+notes[mode]:'Nächster Versuch\n'+next[idx],
    'Zeig beim nächsten Vergleich den gleichen Einsatz mit nur einer Änderung. Notiere Wirkung, Prüfweg und nächste Entscheidung im Sitzungsblatt.',
@@ -191,7 +187,6 @@ $('play').onclick=cv.onclick=play;
 $('mute').onclick=toggleSound;
 $('seek').oninput=e=>setTime(+e.target.value,true);
 $('plain').onclick=$('restore').onclick=clean;
-for(const b of $('ab').querySelectorAll('button'))b.onclick=()=>setArt(b.dataset.id);
 $('note').onclick=()=>{$('notes').hidden=!$('notes').hidden;if(!$('notes').hidden)$('feedback').focus()};
 $('feedback').oninput=()=>{notes[mode]=$('feedback').value;save()};
 $('copy').onclick=async()=>{
@@ -216,7 +211,6 @@ document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey||e.target.matches('input,textarea,select'))return;
  const k=e.key.toLowerCase();
  if(k==='h'||(quiet&&k==='escape'))clean();
- else if(k==='a'||k==='b')setArt(k.toUpperCase());
  else if(k===' '&&!e.repeat&&!e.target.matches('button')){e.preventDefault();play()}
  else if(k==='arrowleft'||k==='arrowright'){e.preventDefault();setTime(t+(k==='arrowleft'?-1:1)*(e.shiftKey?1:.1),true)}
 });

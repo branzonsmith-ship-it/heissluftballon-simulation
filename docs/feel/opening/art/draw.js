@@ -18,13 +18,9 @@ globalThis.openingArt = function({c,imgs,K,W,H,cl,pi,mix,ramp}){
  const ink='#241e2a',shadow='#302332';
  function ground(t,variant,move,low=false){
    const y=K.horizon*H,wide=W*K.reserve,left=-W*.042+move*W;
-   if(variant==='A'){
+   {
      const img=imgs.ridge,h=wide*700/img.width;
      c.drawImage(img,0,0,img.width,700,left,y-h,wide,h+.7);
-   }else{
-     fill(fade(0,0,0,y,'#0e327d','#2758ae','#8098cb','#fcdbb7'),0,0,W,y);
-     const img=imgs.sandia,h=wide*237/img.width;
-     c.drawImage(img,0,0,img.width,237,left,y-h,wide,h+.7);
    }
    fill(fade(0,y,0,H,'#f1cbad','#fff0d3','#ffe8c7','#f4c593'),0,y,W,H-y);
    fill('#ffffe680',0,y,W,1.3);
@@ -60,12 +56,7 @@ globalThis.openingArt = function({c,imgs,K,W,H,cl,pi,mix,ramp}){
    stroke(ink,.042,1.58,-1.05,1.58,-3.02+wobble);
    ribbon(1.58,-3.02+wobble,car.relative,t,K.ribbon);
    c.save();c.scale(-s,s);c.translate(-301,-270);
-   if(loaded && t<7.3){
-     c.save();c.translate(167,162);c.scale(1,1-ramp(6.1,7.3,t));
-     oval('#42232a',0,-2,111,58);oval('#b54a23',5,-20,98,33);
-     for(const a of [-64,54])fill('#2e2228',a,-46,8,66);
-     c.restore();
-   }
+   if(loaded && t<6.1)c.drawImage(imgs.freight,0,wobble/s,602,280);
    c.drawImage(imgs.truck,0,wobble/s,602,280);
    for(const [id,cx,cy,r] of HB.abq.tune.car.wheels){
      c.save();c.translate(cx,cy);c.rotate(-car.x/(s*r));c.drawImage(imgs[id],-r,-r,r*2,r*2);c.restore();
