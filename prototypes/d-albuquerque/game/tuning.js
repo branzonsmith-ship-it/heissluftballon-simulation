@@ -165,7 +165,7 @@
       hz:.81, lag:.49, sweep:.235, bob:.054, opacity:.58, ink:'#19243a',stroke:.146,minimum:.58,
     },
     localPlates: {
-      sandia:'game/art/sandia.webp',tuff:'game/art/tuff.webp',
+      flanke:'game/art/flanke.webp',mesas:'game/art/mesas.webp',tuff:'game/art/tuff.webp',
       sur:'game/art/sur.webp',cape:'game/art/cape.webp',promontory:'game/art/promontory.webp',
       truck:'game/art/truck.webp',freight:'game/art/freight.webp',wheel:'game/art/wheel.webp',front:'game/art/front.webp'},
     landscape: {
@@ -175,7 +175,8 @@
       },
       layers: [],
       horizon:.561, far:.938,
-      crest:{art:'sandia',depth:.938,x:90,width:13150,crop:.76,slope:-1.22,foot:'#152f5c'},
+      mesas:{art:'mesas',depth:.965,x:0,width:30500,fade:[.73,.91],foot:'#bc9294'},
+      crest:{art:'flanke',depth:.832,x:-360,portraitX:155,width:5100,slope:-.94},
       dawn:['#102d73','#3058a2','#788fc3','#f7be96','#f29958'],
       lakePeriod:1680,grain:.035,
       salt:{seed:82341,span:1890,count:2540,near:-.82,far:.73,mark:13.6,grain:.52,

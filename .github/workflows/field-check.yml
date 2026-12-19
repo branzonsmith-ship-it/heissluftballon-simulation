@@ -28,7 +28,7 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.56.1
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules" CHROME="$(which google-chrome)"
-          node prototypes/d-albuquerque/tools/contrast.cjs Albuquerque.html
+          PRINT_FRAMES=1 node prototypes/d-albuquerque/tools/contrast.cjs Albuquerque.html
           export URL="file://$PWD/Albuquerque.html"
           node prototypes/d-albuquerque/tools/feel.cjs
           sha256sum -c "$RUNNER_TEMP/flight.sha256"

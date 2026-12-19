@@ -144,9 +144,23 @@
       const info={edge,span};
       margins.set(key,info);return info;
     }
+    // Nur den Himmel des hinteren Fotos ausblenden. Die Vorderflanke
+    // einschließlich ihres Schattens bleibt ein einziges, unbeschnittenes Bild.
+    let distant;
     function profile(layer) {
-      const img=HB.abq.images[layer.art];
+      let img=HB.abq.images[layer.art];
       if(!img?.ready)return;
+      if(layer.fade) {
+        distant??=plate(img.width,img.height,(ctx,w,h)=>{
+          ctx.drawImage(img,0,0);
+          ctx.globalCompositeOperation='destination-in';
+          const [a,b]=layer.fade;
+          ctx.fillStyle=gradient(ctx,a*h,(b-a)*h,'transparent','#000');
+          ctx.fillRect(0,0,w,h);
+        });
+        img=distant;
+      }
+      if(layer.portraitX!=null && W<H)layer={...layer,x:layer.portraitX};
       const iw=Math.round(img.width*(layer.part??1));
       const {left,y,width,height,source}=HB.abq.projection.place(project,layer,{width:iw,height:img.height});
       if(width<=0 || (y-height>H && !layer.edge))return;
@@ -173,6 +187,7 @@
       cirrus();
       light.sunrise(c,sun,project);
       HB.abq.flock.draw(c,project,sun.t,W);
+      profile(def.mesas);
       profile(def.crest);
     }
     // Cirrus in weiter Entfernung. Zwei verschieden dichte Bänder haben

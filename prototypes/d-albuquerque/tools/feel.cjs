@@ -126,11 +126,12 @@ fs.mkdirSync(out, { recursive: true });
             if(rgb[0]<231 || rgb[1]<225 || rgb[2]<194)throw Error('Sonnenscheibe verdeckt '+rgb);
           }
           for(const row of rows){
+            const origin=w<h ? row.portraitX??row.x : row.x;
             const dy=1-row.depth, s=dy/(dy+row.depth*k);
             const y=h*cfg.horizon+(h*.5+a*ppm-h*cfg.horizon)*s;
             const img=A.images[row.art],height=row.width*(row.crop??1)*img.height/Math.round(img.width*(row.part??1));
-            if(y-height*s*ppm>h || w/2+(row.x-x-row.width/2)*s*ppm>=w || w/2+(row.x-x+row.width/2)*s*ppm<=0)continue;
-            const width=row.width*ppm*s, left=w*.5+(row.x-x)*ppm*s-width*.5;
+            if(y-height*s*ppm>h || w/2+(origin-x-row.width/2)*s*ppm>=w || w/2+(origin-x+row.width/2)*s*ppm<=0)continue;
+            const width=row.width*ppm*s, left=w*.5+(origin-x)*ppm*s-width*.5;
             const seen=poses.filter(p=>p.layer===row);
             if(!seen.length)throw Error('Bild fehlt '+row.art);
             for(const q of seen) {
