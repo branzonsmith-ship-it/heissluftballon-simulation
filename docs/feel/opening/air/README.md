@@ -16,3 +16,5 @@ Die Spielaufgabe ist eine Messung bei 33 km über Meer. Eine Eingabe verändert 
 - [NASA/TM-2005-213659, Anhang A, Tabelle A1](https://ntrs.nasa.gov/api/citations/20050207438/downloads/20050207438.pdf#page=39)
 - [NWS, Radiosonde Observations](https://www.weather.gov/upperair/factsheet) beschreibt die Expansion und typische Maße. Das Versuchsgerät ist fiktiv.
 - [NWS, TAF Sites, KABQ, 5.354,9 Fuß](https://www.weather.gov/media/aviation/NWS%20TAF%20Sites.pdf#page=5)
+
+Die Zusatzansicht nimmt an jeder Höhe ein gleich großes Probenvolumen von (20 nm)³. Der Schätzwert N = pV/(kT) verwendet die [Boltzmann-Konstante von NIST](https://physics.nist.gov/cuu/Constants/Value/k.html). Die Punkte geben den gerundeten Mittelwert an. Sie verfolgen keine Moleküle. Im idealen Grenzfall mit T innen = T außen und p innen = p außen kürzt sich der Faktor p/T aus der verdrängten Masse der Heliumsonde. Die Heißlufthülle hat dagegen ein begrenztes Volumen.

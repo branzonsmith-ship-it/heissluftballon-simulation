@@ -26,5 +26,7 @@
    const kinetic=t*(1-1e-6*(ppm[j]+(ppm[j+1]-ppm[j])*(u-j)));
    return {z,h,p,T:kinetic,rho:p/(R*t),g:g0*(re/(re+z))**2,layer:i};
  }
- globalThis.Column={air,Z,H,R};
+ // Mittlere Teilchenzahl, ideales Gas. Die Kantenlänge kommt in Metern.
+ function particles(a,edge){return a.p*edge**3/(1.380649e-23*a.T)}
+ globalThis.Column={air,Z,H,R,particles};
 })();

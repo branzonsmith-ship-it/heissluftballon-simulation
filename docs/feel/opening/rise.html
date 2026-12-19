@@ -31,6 +31,10 @@ output{white-space:nowrap}
 #again{font-size:14px;color:#d9d8d0}
 #height{letter-spacing:.07em;text-transform:uppercase;font-size:.78em}
 #info{margin:15px 3% 3%;max-width:62em;font-size:14px;color:#d4d7df}
+#sample{display:flex;align-items:center;gap:14px;padding:2px 0 14px;min-height:84px;font-variant-numeric:tabular-nums}
+#sample canvas{width:64px;height:64px;flex-shrink:0}
+#sample b{font-weight:500;color:#ffdc95}
+#info summary{cursor:pointer;margin-bottom:10px}
 #info p{margin:0 0 .6em}
 [data-mode=lift] canvas{cursor:pointer}
 [data-mode=ridge] canvas{cursor:ew-resize}
@@ -76,10 +80,15 @@ output{white-space:nowrap}
 <button id="again" hidden>Zurück</button><button id="verb" disabled>Laden …</button>
 </footer>
 <aside id="info" hidden>
+<div id="sample" hidden><canvas id="cube" width="160" height="160" aria-label="Mittlere Teilchenzahl im Luftwürfel"></canvas>
+<div><b id="population"></b><br><span id="airMass"></span></div></div>
+<details id="physics"><summary>Zum Modell</summary>
 <p>Der Brenner erwärmt die Luft, der Korb folgt mit Verzögerung. Ein Stoß dauert vier Modellsekunden. Die Hülle ist vorgewärmt. 2.800 m³, 520 kg Last. Bei durchgehend 120 °C läge der statische Gleichgewichtspunkt in diesem Modell bei <span id="ceiling"></span> km über Meer.</p>
 <p>Für die Messung auf 33 km zählt die Heliumfüllung beim Start. Der Wetterballon kann sich ausdehnen. Er reißt bei 7 m Durchmesser, die Batterie hält zwei Stunden. Die erste Messung im Ziel bleibt erhalten. Hülle und Messgerät wiegen hier zusammen 920 g. Die weiße Marke zeigt den letzten Versuch.</p>
 <p>Alle Höhen über Meer. US-Standardatmosphäre 1976 ab der Platzhöhe von KABQ. Ideales Helium auf Außentemperatur, gleichmäßiger Druck, konstante Widerstandsbeiwerte, kein Aufwind. Vereinfachte Messfahrt, kein aktuelles Wetter. Die Landschaft ist eine Bildkomposition.</p>
 <p>Leertaste für Start und Wiederholung · S für die Sonde · P für den Berg · H für freies Bild · M für Ton · R für Rückkehr zum Anfang des Versuchs.</p>
+<p>Die Punkte stellen die gerundete mittlere Anzahl der Luftteilchen in einem Würfel mit 20 nm Kantenlänge dar. Gleiche Anzahl bei gleicher Temperatur und gleichem Druck. Die einzelnen Flugbahnen der Teilchen werden nicht berechnet.</p>
+</details>
 </aside>
 </main>
 <!--SCRIPTS-->

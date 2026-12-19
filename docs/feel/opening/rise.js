@@ -18,6 +18,22 @@ async function launchTen(createWindField){
  let mode='',b,playing=false,previous=null,burst=0,pan=0,mouse=null,clean=false,request=0,last=null;
  Object.assign(helium,{min:A.min,max:A.max,step:A.increment,value:A.initial});
  set($('ceiling'),fmt(Sonde.ceiling(Launch.mass(K.tanks),HB.abq.level.volume,HB.physics.constants.MAX_INNER_TEMP),2));
+ // Anzahl nach pV = NkT. Die Punktpositionen sind Zeichenhilfen.
+ const cube=$('cube').getContext('2d'),rand=openingTools(cube).rand;
+ const dots=Array.from({length:200},(_,i)=>[i%14,Math.floor(i/14)]);
+ for(let i=dots.length-1;i>0;i--){
+   const j=Math.floor(rand()*(i+1));[dots[i],dots[j]]=[dots[j],dots[i]];
+ }
+ function sample(f){
+   const n=Column.particles(f.a,20e-9);
+   cube.fillStyle='#192b4d';cube.fillRect(0,0,160,160);
+   cube.fillStyle='#fff0c4';
+   for(const [x,y] of dots.slice(0,Math.round(n))){
+     cube.beginPath();cube.arc(12+x*10.4,11+y*9.8,3.05,0,2*Math.PI);cube.fill();
+   }
+   set($('population'),fmt(n,1)+' Luftteilchen im Mittel · 20 nm Kantenlänge');
+   set($('airMass'),fmt(f.V,1)+' m³ Helium verdrängen '+fmt(f.V*f.a.rho,2)+' kg Luft.');
+ }
  function state(name){
    if(stage.dataset.shot!==name)stage.dataset.shot=name;
  }
@@ -31,6 +47,7 @@ async function launchTen(createWindField){
    if(probe){
      state(f.result|| (playing?'ascent':'fill'));
      diagram(f,burst,previous,clean);
+     if(!$('info').hidden)sample(f);
      set($('diameter'),fmt(+helium.value,2)+' m');
      const zone=f.a.h<11000?'Troposphäre':'Stratosphäre';
      set($('height'),playing||f.result?zone+'   /   '+Math.floor(f.t/60)+' min':'Messziel   /   33 km in 120 min');
@@ -69,6 +86,7 @@ async function launchTen(createWindField){
  }
  function select(id){
    mode=id;stage.dataset.mode=mode;fresh();
+   $('sample').hidden=id!=='sonde';$('physics').open=id!=='sonde';
    for(const el of tabs)el.setAttribute('aria-pressed',String(el.dataset.tab===mode));
    cv.setAttribute('aria-label',mode==='ridge'?'Kamerafahrt über die Salzebene':
      mode==='sonde'?'Messfahrt eines Wetterballons':'Ein Heizstoß im Inneren der Hülle');
@@ -103,7 +121,9 @@ async function launchTen(createWindField){
  $('about').onclick=()=>{
    $('info').hidden=!$('info').hidden;
    $('about').setAttribute('aria-expanded',String(!$('info').hidden));
-   if(!$('info').hidden)$('info').scrollIntoView({block:'nearest'});
+   if(!$('info').hidden){
+     draw();(mode==='sonde'?$('sample'):$('info')).scrollIntoView({block:'nearest'});
+   }
  };
  cv.addEventListener('pointerdown',e=>{
    if(mode==='ridge'){mouse={start:e.clientX,pan,id:e.pointerId};cv.setPointerCapture(e.pointerId)}

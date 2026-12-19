@@ -34,7 +34,8 @@ const assert=require('node:assert/strict');
    await key('r');await wait('inside');await key('p');await wait('ridge');
    await key('ArrowRight');await key('h');assert(await get('header').isHidden());await key('h');
    await click('[data-tab=sonde]');await wait('fill');await layout();await shot('ready');
-   await get('#helium').focus();await key('Home');await click('#verb');await wait('ground');await layout();
+   await click('#about');assert.match(await get('#population').textContent(),/173,7/);
+   await click('#about');await get('#helium').focus();await key('Home');await click('#verb');await wait('ground');await layout();
    await click('#verb');await wait('fill');
    for(let i=0;i<35;i++)await key('ArrowRight');
    assert.equal(await get('#helium').inputValue(),'1.5');
@@ -44,6 +45,8 @@ const assert=require('node:assert/strict');
      await shot('aloft');await wait('burst');
      await get('#verb').waitFor();
      assert.match(await get('#note').textContent(),/33 km gemessen/);await layout();
+     await click('#about');assert.match(await get('#population').textContent(),/1,7 /);
+     await shot('sample');await click('#about');
      await click('#verb');await wait('fill');
    }else{await click('#again');await wait('fill')}
    await key('s');await wait('inside');assert.deepEqual(errors,[]);assert.deepEqual(net,[]);

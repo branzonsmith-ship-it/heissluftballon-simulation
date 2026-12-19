@@ -37,6 +37,11 @@ for(const d of [1.31,1.42,1.50,1.56,1.9]){
  for(let i=0;i<7200;i++)c.tick(1);
  near(c.read().z,a.z,.0001);
 }
+const sea=Sonde.forces(K.site,0,ok.gas);
+near(Column.particles(sea.a,20e-9),173.695,.001);
+near(Column.particles(ok.a,20e-9),1.709,.001);
+// Solange Innen- und Außentemperatur übereinstimmen, bleibt die verdrängte Masse gleich.
+near(ok.V*ok.a.rho,sea.V*sea.a.rho,1e-10);
 const ceiling=Sonde.ceiling(520,2800,393.15);
 near(ceiling,9542.73,.02);near(Sonde.margin(ceiling,520,2800,393.15),0,1e-7);
 assert(Sonde.ceiling(545,2800,393.15)<ceiling);
