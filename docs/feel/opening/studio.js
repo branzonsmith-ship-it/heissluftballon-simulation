@@ -161,11 +161,11 @@ function shots(){
 function brief(){
  const folder='docs/feel/opening/'+mode+'/';
  const choices=['Wagen','Hülle','Gesamtbild'].map(k=>k+' – '+(notes[k]||'offen')).join('\n');
- return ['Schnack · Heißluftballon · '+titles[idx]+' · Studie 08',
+ return ['Schnack · Heißluftballon · '+titles[idx]+' · Studie 08 und Auftakt 09',
    repo+'   codex/balloon-opening',
    'Lies CLAUDE.md, docs/feel/opening/README.md und '+folder+'SESSION.md.',
    'Nur '+folder+' bearbeiten. Eigener Zweig von codex/balloon-opening. Jeden sinnvollen Schritt mit Prüfergebnis committen und pushen. Die Hauptsitzung verbindet die Teile.',
-   'Für deine Probe erzeugst du mit node docs/feel/opening/build.cjs deine eigene Offline-Datei. Nutze den direkten Einstieg über #'+mode+'.',
+   'Der spielbare Auftakt liegt in node docs/feel/opening/start.cjs. Den Schnittplatz baust du mit node docs/feel/opening/build.cjs. Nutze dort #'+mode+'.',
    'Referenz 07, Spielcode und andere Prototypen bleiben unverändert. Kein verstecktes Steuern. Keine Bildgenerierung, Hochskalierung oder Übernahme ohne Schnacks ausdrückliche Freigabe.',
    'Aktuelle Probe bei '+n(t,2)+' s · Flanke festgelegt · '+marks[active][1]+
     (mode==='lift'?' · '+bags+' Säcke · Brenndauer '+n(burn)+' s':mode==='wind'?(' · Vergleichsband '+($('second').checked?'an':'aus')):''),

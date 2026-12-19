@@ -5,6 +5,14 @@ globalThis.openingField=function(c,imgs){
  const ink='#161528',shade='#21192f',light='#ffbd60';
  const art=openingArt({c,imgs,K:BoardSettings,W,H,cl:u=>Math.min(1,Math.max(0,u))});
  const sun={side:1,run:C.longShadow,warmth:C.light};
+ // Schatten aus genau den Querschnitten der räumlichen Hülle.
+ const mesh=HB.abq.envelope.geometry(HB.abq.level.volume);
+ const outline=[];
+ for(const a of [-1,1]){
+   const rings=a<0?mesh.rings:[...mesh.rings].reverse();
+   for(const ring of rings)outline.push(-C.longShadow*ring.h,a*ring.r*mesh.factor*C.foreshortening);
+ }
+ let plate;
  function desert(offset){
    const y=C.horizon*H,w=C.mountain*W,h=w*700/imgs.ridge.width;
    c.drawImage(imgs.ridge,0,0,imgs.ridge.width,700,(W-w)*.5-offset*C.skyRate,y-h,w,h+.7);
@@ -47,8 +55,9 @@ globalThis.openingField=function(c,imgs){
    local(x,floor,0,()=>{
      c.scale(k,k);
      c.save();c.translate(-alt*C.longShadow,-alt*C.diagonal);c.rotate(Math.atan2(C.diagonal,C.longShadow));
-     ellipse(shade,-C.longShadow*D.middle,0,C.longShadow*8.6,1.05);
-     poly(shade,-C.longShadow*throat,.14,-C.longShadow*13,1.03,-C.longShadow*13,-1.03,-C.longShadow*throat,-.13);
+     poly(shade,...outline);
+     for(const a of [-1,1])line(shade,.033,-1.7,a*.076,-2.14*C.longShadow,a*.093,-throat*C.longShadow,a*.12);
+     line(ink,.132,-2.14*C.longShadow,-.103,-2.14*C.longShadow,.103);
      poly(ink,-.97,.055,1,.05,-1.21,-.12,-3.1,-.125);c.restore();
    });
    local(x,floor-alt*k,0,()=>{
@@ -77,7 +86,13 @@ globalThis.openingField=function(c,imgs){
  return function wide(s){
    const road=s.shot==='drive',k=W/(road?C.road:C.span),floor=H*C.ground;
    const offset=road?s.car.x*C.pan*k:0;
-   desert(offset);
+   if(road)desert(offset);
+   else if(!plate||plate.width!==c.canvas.width){
+     desert(0);
+     plate=document.createElement('canvas');
+     plate.width=c.canvas.width;plate.height=c.canvas.height;
+     plate.getContext('2d').drawImage(c.canvas,0,0);
+   }else c.drawImage(plate,0,0,W,H);
    const truckX=W*(road?C.roadStop:C.stop)+s.car.x*k-offset;
    // Mitfahrt und Abheben teilen das Licht. Radwinkel folgen der Weltstrecke.
    const t=road?s.clock:windTime(s);

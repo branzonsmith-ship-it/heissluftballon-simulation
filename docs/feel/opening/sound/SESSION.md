@@ -1,5 +1,11 @@
 # Ton · Abheben in der Stille
 
+## 09 · Kleine Geräusche
+
+`foley.js` erzeugt einen kurzen Metallschlag, einen tieferen Aufsetzton und gefiltertes Rauschen für Fahrt und Brenner. Kein Ton vor dem ersten Handgriff. M schaltet stumm. Nach der Flamme hört man das Steigen nicht. Beim nächsten Hörvergleich nur den Verschluss durch eine echte Nahaufnahme ersetzen und bei gleicher Lautstärke vergleichen.
+
+## Hintergrund · 08
+
 **Hörprobe.** Erst die Luft in der Hülle hören, dann den Brenner. Wenn sich der Korb vom Boden löst, ist das Feuer schon aus. Die Pause gibt dem Blick Zeit, den Spalt unter dem Korb zu entdecken.
 
 | Zeit im Film | Aufnahme | Schnitt |

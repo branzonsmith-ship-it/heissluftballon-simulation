@@ -66,7 +66,7 @@ async function launchOpening(createWindField){
    const s=scene.read();
    const running=s.shot==='click'||s.shot==='drive'||s.settling||
     (s.shot==='field'&&!s.flight.done&&(!reduced||s.flight.strokes>0));
-   draw(s);controls(s)
+   draw(s);controls(s);
    if(running)request=requestAnimationFrame(frame);
    else last=0;
  }

@@ -23,7 +23,7 @@ globalThis.openingCamera=function(canvas,imgs){
      for(const b of s.bottles)if(b.seat<0&&!b.front)openingBottle(c,b);
      for(const b of s.bottles)if(b.front)openingBottle(c,b);
    }else{cache=null;wide(s)}
-   finish(s.shot==='field'||s.shot==='drive'?.58:1);
+   finish((s.shot==='field'||s.shot==='drive') ? .58 : 1);
    c.restore();
  };
 };

@@ -1,5 +1,11 @@
 # Wind · Zwei Richtungswechsel
 
+## 09 · Band am Wagen
+
+In der spielbaren Probe zeigt nur das Band am Wagen die relative Luftbewegung. Die Kamera ändert die Größe des Wagens erst nach dem Halt durch einen Schnitt. Für die Strecke bis zum Halt und die Radwinkel gilt weiterhin `WindStudy.at`. Der Brenner und das Abheben nutzen dieselbe Wettervorlage. Die weitergehende Messung mit der Sonde bleibt im Schnittplatz von 08.
+
+## Hintergrund · 08
+
 Ein Band sitzt am Wagen. Ein zweites, weit entfernt am Boden, bleibt die ganze Zeit nach links gespannt. Am fahrenden Wagen weht das Band nach rechts. Beim Bremsen hängt es kurz durch. Erst im Stand zeigen beide in dieselbe Richtung. Sekunden später driftet die Sonde über den Wagen zurück, obwohl beide Bänder weiter nach links zeigen.
 
 ## Arbeit an der Einstellung

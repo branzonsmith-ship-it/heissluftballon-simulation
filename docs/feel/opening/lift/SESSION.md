@@ -1,5 +1,15 @@
 # Auftrieb · Was trägt der Boden noch?
 
+## 09 · Eine Variable am Heck
+
+Die voll beladene Konfiguration besteht aus 340 kg einschließlich Gas, zwei Personen zu je 80 kg und drei Säcken zu je 15 kg. Als Annahme der Szene stecken schon zwei Flaschen zu je 25 kg in den 340 kg. Ohne Reserve bleiben 520 kg. Die Flaschen modellieren in dieser kurzen Probe nur Last. Gasverbrauch und Reichweite gehören zum späteren Flug.
+
+`launch.js` startet bei 56 °C in der bereits aufgerichteten Hülle und 8 °C außen. Erst der erste Heizstoß setzt die Simulationsuhr in Gang. Jeder Tastendruck heizt genau drei Modellsekunden. Bei dreifachem Zeitmaß dauert das Feuer eine echte Sekunde. Nach 12 Modellsekunden liegt die Korbhöhe mit einer Flasche bei rund 1,49 m, mit beiden bei 0 m. Die Last ändert die Gewichtskraft. Ein Heizstoß ändert die Temperatur der Luft. Die berechnete Tragkraft ist die Differenz der Luftmassen bei gleichem Volumen, noch vor Abzug der Last.
+
+Die Probe endet mit einem Standbild beim Erreichen der Bildgrenze, 3,4 m Höhe oder beim Aufsetzen. Wer nachheizt, setzt mit der vorhandenen Temperatur und Geschwindigkeit fort. Der Vergleich startet mit »Umladen« wieder bei derselben Temperatur.
+
+## Hintergrund · 08
+
 Hier weiterarbeiten, wenn sich die Frage um Beladung, Brenndauer oder die Waage dreht. Nur diesen Ordner bearbeiten. Das Spiel, die gemeinsame Physik und die Bildgestaltung bleiben unverändert.
 
 Der Versuch beginnt draußen mit vollständig gefüllter, aufgerichteter Hülle. Volumen, Besatzung und 8 °C Außenluft stammen aus dem Modell von Prototyp D. Bei 59 °C Starttemperatur trägt die Hülle rund 540 kg. Mit drei Säcken muss sie 545 kg heben. Die Waage unter dem Korb zeigt zunächst nur 5,2 kg an. Den Rest trägt bereits die Luft.

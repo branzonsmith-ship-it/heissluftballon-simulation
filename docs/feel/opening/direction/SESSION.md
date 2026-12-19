@@ -1,5 +1,15 @@
 # Regie · Die erste Handbreit
 
+## 09 · Vom Detail in die Totale
+
+**Festgelegt.** Erster Gipfel, keine Menschen in den beiden Nahaufnahmen. Nur das Gurtende bewegt sich beim Verriegeln. Der Blick geht auf die offene Ladefläche. Mindestens eine Flasche muss mit, die zweite bleibt eine Entscheidung. Einen Fehlgriff zurückgehen lassen. Während der ganzen Fahrt behält der Wagen seine Größe. Ein Schnitt führt vom Stillstand zur vorbereiteten Hülle. Im weiten Bild stehen zwei Helfer beim Wagen und zwei Mitfahrende im Korb. Es gibt keinen gehenden oder schrumpfenden Menschen. Der Boden bleibt Bezugspunkt.
+
+In `cuts.js` liegen die Übergänge, in `render.js` die Zeichenreihenfolge. Die Zentraldatei `tuning.js` enthält Brennweiten und Zeitabstände. Bei 1.600 Pixel Breite misst der Wagen während der Fahrt 235,9 Pixel und nach dem Schnitt in die Totale 97,9 Pixel. Bei der Wiederholung bleibt das Gewicht wählbar und die Fahrt entfällt.
+
+**Nächste Probe.** Mit einer Flasche starten, einmal heizen. Am Heck die Reserve dazunehmen. Vor dem zweiten Versuch nur die Frage stellen, ob derselbe Heizstoß diesmal reicht. Noch ausstehend ist ein Test mit neuen Spielern.
+
+## Hintergrund · 08
+
 Eine Einstellung auf der Salzebene. Dreißig Sekunden als Entwurf für den Schnittplatz. Die sechs Einsätze in [beats.js](beats.js) beschreiben den Blick der Zuschauer. Im Spiel bestimmt der eigene Handgriff, wann es weitergeht.
 
 ## Festgelegt · erster Gipfel

@@ -1,5 +1,21 @@
 # Bildgestaltung · Erster Morgen
 
+## 09 · Stücke zur Sichtung
+
+Die Flanke bleibt unverändert. Drei neue Motive aus Midjourney V9 liegen außerhalb des Exports. Vor Freistellung, Hochskalierung und Übernahme entscheidet Schnack einzeln. Auf der Ladefläche sind derzeit gezeichnete Stellvertreter. Kein Austausch des Wagens in der Seitenansicht.
+
+| Teil | Vorschlag | Prüfen |
+| --- | --- | --- |
+| [Heck 4](https://www.midjourney.com/jobs/a80f4438-f3e1-4356-9e20-166a6e3919c7?index=3) | Große dunkle Diagonale im offenen Laderaum | Der Horizont und die Wüste gehören zum Spiel. Nur das Blech freistellen. |
+| [Korb 1](https://www.midjourney.com/jobs/48ab1227-0368-4bb9-814b-05c52540e147?index=0) | Lichtkante rechts, schwarzer Rand links | Den Lederrand in Vorder- und Rückseite teilen. Dazwischen verschwinden die Flaschen. |
+| [Flasche 4](https://www.midjourney.com/jobs/57ad3307-8333-440a-b7a1-ede29c6a0c57?index=3) | Breiter Fuß und ein Bügel, der auch klein zu sehen ist | Den fotografierten Schlagschatten getrennt halten. Er muss beim Hochnehmen am Blech bleiben und verblassen. |
+
+Die [gepolsterte Variante](https://www.midjourney.com/jobs/0d944c47-733f-44c0-be73-578dfd72575c?index=0) kann mit einem Sandsack verwechselt werden. Für die Anmutung ist sie interessant, für die Lesbarkeit schwächer.
+
+Die Zeichnungen in `strap.js`, `bed.js` und `cylinder.js` haben getrennte Anker. Die Totale in `field.js` verwendet dieselbe Bergvorlage wie die Rückansicht und den vorhandenen dreidimensionalen Stoff. Die Kamera braucht 104 % der Bildbreite für den Berg. Die Druckvorlage hat 2.172 Pixel, die maximale Rasterbreite des Exports beträgt 3.200 Pixel. Oberhalb von 2.088 Pixel Bildbreite wird die Vorlage vergrößert. Die vergrößerte Darstellung enthält keine neuen Felsdetails.
+
+## Hintergrund · 08
+
 **Festgelegt · erster Gipfel.** Der Korb muss sich im ersten Augenblick des Abhebens vom eigenen Schatten lösen. Ob man den Spalt erkennt, entscheidet über die Bildkomposition.
 
 ## Landschaft
