@@ -108,14 +108,14 @@ globalThis.passView=function(canvas,imgs,field){
    c.strokeText(label,x+14,y);c.fillText(label,x+14,y);
    c.restore();
  }
- return function render(f,reduce=false,clean=false,cssWidth=canvas.width,cssHeight=canvas.height){
+ return function render(f,reduce=false,clean=false,cssWidth=canvas.width,cssHeight=canvas.height,wide=false){
    w=cssWidth;h=cssHeight;pixel=canvas.width/w;
    const t=f.time/K.rate;
    const cmd=f.commands.at(-1),elapsed=cmd?(f.time-cmd.tick*HB.abq.tune.clock.step)/K.rate:0;
    const glow=cmd&&cmd.action!=='vent'?L.heat*(1-Math.exp(-elapsed/L.attack))*
      Math.exp(-Math.max(0,elapsed-K[cmd.action]/K.rate)/L.release):0;
    c.save();
-   if(t<K.cut&&f.phase!=='landed'){
+   if(!wide&&t<K.cut&&f.phase!=='landed'){
      const z=Math.max(w/R.width,h/R.height),a=reduce?0:Math.min(1,t/K.cut);
      c.setTransform(pixel*z,0,0,pixel*z,(w-R.width*z)*pixel/2,(h-R.height*z)*pixel/2);
      inside(a*a*(3-2*a),glow);grain();

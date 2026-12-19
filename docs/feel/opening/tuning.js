@@ -66,4 +66,6 @@ globalThis.PassSettings={
     grain:.62, backRow:.092},
   silk:{red:'#d33517',dark:'#8c1813',lit:'#ff6a30',width:3.3,band:.68,folds:28,flutter:3.25},
   dial:{offset:3.6,minGap:24,inks:['#16203a','#ac3116']},
+  audio:{ventHz:1450,hiss:.062,impact:.27,felt:.23},
+  remember:2.5,
 };

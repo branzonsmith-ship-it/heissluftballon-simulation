@@ -32,7 +32,7 @@ globalThis.openingFoley=function(){
    amp.connect(bus);source.onended=()=>{active.delete(source);amp.disconnect()};
    source.start(t);source.stop(t+len);active.add(source);
  }
- function sound(kind){
+ function sound(kind,seconds=K.burnSeconds/K.rate){
    if(muted||!ctx||!bus)return;
    if(kind==='click'||kind==='seat'||kind==='lift'){
      const latch=kind==='click',lift=kind==='lift';
@@ -43,8 +43,12 @@ globalThis.openingFoley=function(){
      }
    }else if(kind==='fire'){
      voice(A.clickHz,A.seat,A.tick,0,1);
-     voice(A.burnHz,A.fire,K.burnSeconds/K.rate,0,3.8);
-     voice(A.burnHz*4,A.fire*.28,K.burnSeconds/K.rate,0,.8);
+     voice(A.burnHz,A.fire,seconds,0,3.8);
+     voice(A.burnHz*4,A.fire*.28,seconds,0,.8);
+   }else if(kind==='vent'){
+     voice(A.ventHz,A.hiss,seconds,0,.7);
+   }else if(kind==='touch'){
+     voice(A.bodyHz,A.impact,A.felt,0,.8);
    }else if(kind==='motor'){
      voice(A.idle*3,A.motor,(6-K.driveFrom)/K.driveSpeed,0,5);
    }
