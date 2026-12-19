@@ -1,0 +1,85 @@
+name: QA
+# Baut alle Fassungen und prüft die gebauten Dateien. Veröffentlicht nichts.
+on:
+  pull_request:
+  push:
+    branches: [main, 'codex/**', 'fable/**', 'claude/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.build.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: build
+        name: Alle Fassungen bauen (zweimal, bytegleich)
+        run: |
+          node tools/qa/build.cjs --verify
+          echo "version=$(node -p "require('./dist/qa/build/manifest.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Vorhandene Prüfdateien aller Teams
+        run: node tools/qa/existing.cjs
+      - name: Statische Prüfungen und Merkmalsverzeichnis
+        run: node tests/qa/static.test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-${{ steps.build.outputs.version }}
+          path: dist/qa/build
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bericht-statisch
+          path: dist/qa/report
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: build-${{ needs.build.outputs.version }}
+          path: dist/qa/build
+      - name: Playwright und Browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.49
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Spielwege auf den gebauten Dateien
+        env:
+          QA_BROWSER: ${{ matrix.engine }}
+        run: node tests/qa/journey.test.cjs
+      - name: Zufallsbedienung mit festen Startwerten
+        env:
+          QA_BROWSER: ${{ matrix.engine }}
+        run: node tests/qa/fuzz.test.cjs --seeds 4 --steps 120
+      - name: Browserprüfungen der Teams (nur Chromium)
+        if: matrix.engine == 'chromium'
+        run: node tools/qa/existing.cjs --browser
+      - name: Bericht
+        if: always()
+        run: node tools/qa/report.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bericht-${{ matrix.engine }}
+          path: dist/qa/report

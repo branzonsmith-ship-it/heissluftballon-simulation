@@ -1,0 +1,67 @@
+name: Freigabekandidat
+# Baut einen Kandidaten aus genau einem Commit, prüft die gebauten Dateien streng und legt sie zum Herunterladen ab.
+# Dieser Workflow veröffentlicht nichts. Die Veröffentlichung ist ein eigener, von Hand ausgelöster Schritt
+# (docs/qa/ROLLBACK.md, Abschnitt »Veröffentlichen«) und nimmt genau die hier geprüften Dateien.
+on:
+  workflow_dispatch:
+    inputs:
+      against:
+        description: Vergleichsstand für das Merkmalsverzeichnis (Tag oder Commit der letzten Freigabe)
+        required: false
+        default: ''
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    env:
+      QA_RELEASE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: build
+        name: Bauen, zweimal, bytegleich
+        run: |
+          node tools/qa/build.cjs --verify
+          echo "version=$(node -p "require('./dist/qa/build/manifest.json').version")" >> "$GITHUB_OUTPUT"
+          test "$(node -p "require('./dist/qa/build/manifest.json').dirty")" = "false"
+      - name: Playwright und alle drei Browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.49
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Vorhandene Prüfdateien einschließlich Browser
+        run: node tools/qa/existing.cjs --browser
+      - name: Statische Prüfungen (bekannte Blocker lassen den Kandidaten scheitern)
+        if: always()
+        run: node tests/qa/static.test.cjs
+      - name: Spielwege in Chromium, Firefox und WebKit
+        if: always()
+        run: |
+          status=0
+          for engine in chromium firefox webkit; do QA_BROWSER=$engine node tests/qa/journey.test.cjs || status=1; done
+          exit $status
+      - name: Zufallsbedienung
+        if: always()
+        run: node tests/qa/fuzz.test.cjs --seeds 8 --steps 200
+      - name: Bericht und Merkmalsvergleich
+        if: always()
+        run: node tools/qa/report.cjs ${{ inputs.against && format('--against {0}', inputs.against) || '' }}
+      - name: Prüfsummen
+        if: always()
+        run: cd dist/qa/build && find . -type f ! -name SHA256SUMS | sort | xargs sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kandidat-${{ steps.build.outputs.version }}
+          path: dist/qa/build
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bericht-${{ steps.build.outputs.version }}
+          path: dist/qa/report
+          retention-days: 90

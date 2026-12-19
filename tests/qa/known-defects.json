@@ -1,0 +1,11 @@
+{
+  "about": "Bekannte, reproduzierbare Mängel. Beschreibung und Belege: docs/qa/DEFECTS.md. Eintrag erst entfernen, wenn die genannten Prüfungen bestehen.",
+  "defects": [
+    { "id": "D-001", "title": "Auftakt 10 endet nach dem Abheben in einer Schleife ohne Fortsetzung", "checks": ["opening-10.weiter-nach-abheben"], "blocks_release": true },
+    { "id": "D-002", "title": "Pages-Veröffentlichung lässt Flug 07 und alle Auftakte weg", "checks": ["pages.enthaelt-flight-07", "pages.enthaelt-opening-10"], "blocks_release": true },
+    { "id": "D-003", "title": "Allgemeine CI führt nur 3 von 22 vorhandenen Prüfdateien aus", "checks": ["ci.alle-pruefdateien"], "blocks_release": false },
+    { "id": "D-004", "title": "Spiel und Auftakt sind getrennte Dateien ohne Übergang", "checks": ["integration.auftakt-fuehrt-ins-spiel"], "blocks_release": true },
+    { "id": "D-005", "title": "Browserprüfungen aus dem Flugbuch sind im Zweig nicht mehr vorhanden", "checks": ["ci.browserlaeufe-im-zweig"], "blocks_release": false },
+    { "id": "D-006", "title": "Tastenkürzel des Browsers lösen Spielhandlungen aus (Strg+S wirft Sandsack)", "checks": ["flight-07.strg-taste-ohne-wirkung"], "blocks_release": false }
+  ]
+}
