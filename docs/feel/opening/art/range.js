@@ -19,12 +19,14 @@ globalThis.ridgeView=function(c,imgs){
    const floor=H*R.ground+k*h*(1+R.tilt);
    return {k,sky,floor,layers,offset:pos*k};
  }
- function draw(x,h=0,flat=false){
+ function draw(x,h=0,flat=false,upper=0){
    const shot=at(x,h,flat),{sky,floor,layers,offset}=shot;
    c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
-   c.save();c.beginPath();c.rect(0,0,W,H);c.clip();
+   c.save();c.beginPath();c.rect(0,upper,W,H-upper);c.clip();
    // Kleine Überlappung unter den Felskanten für Bruchteile eines Pixels.
    rect(plane,0,sky-3,W,H-sky+3);
+   const far=layers[0];
+   if(far.top>upper)c.drawImage(imgs.mesas,0,0,imgs.mesas.width,1,far.left,upper,far.width,far.top-upper+1);
    for(const p of layers)c.drawImage(imgs[p.id],p.left,p.top,p.width,p.height);
    // Perspektivische Körnung. Jedes Korn hat seine eigene Tiefe und liegt fest im Gelände.
    c.globalAlpha=R.salt.contrast;

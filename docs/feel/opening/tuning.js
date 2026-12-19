@@ -42,3 +42,14 @@ globalThis.SoundingSettings={
   initial:1.70,increment:.01,speedup:580,tapeHeight:38000,frameLimit:.09,
   burstSeconds:.68,grain:.038,projection:54,
 };
+// 10 · Vom Scheitel zum ersten freien Meter. Die Modellzeit bleibt von den Schnitten unabhängig.
+globalThis.RiseSettings={
+  tanks:1,startTemp:63.2,burnSeconds:4,rate:3,endHeight:7.7,endDrift:22,maxFrame:.085,
+  cut:.96,opening:.845,grain:.077,maxPixels:2880,
+  light:{attack:.038,release:.24,heat:.84,yaw:-.39,heading:.009,
+    pitch:-.092,lower:.0035,shadow:1.93,angle:.058,flatten:.122,frequency:39,flicker:.054},
+  eye:{start:[-.52,4.83,-.25],finish:[1.01,9.3,.76],focal:1030,
+    roll:-.23,twist:.157,turn:-.10,lateral:.191,tilt:.072,pitch:-.116,
+    crown:31,cables:10,lines:480,wrinkle:.13},
+  sound:{level:.35,fire:.24,burnHz:178,seat:.07,tail:.11},
+};

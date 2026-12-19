@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Albuquerque · Höhenversuch</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:16px/1.35 "Helvetica Neue",Arial,sans-serif;background:#0a0c12;color:#f5f2e7;font-variant-numeric:tabular-nums}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center}
+[hidden]{display:none!important}
+main{width:min(100%,calc((100dvh - 86px)*2));margin:auto}
+#picture{position:relative;width:100%;aspect-ratio:2}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+header,footer{display:flex;align-items:center;gap:clamp(12px,2.4vw,36px);padding:0 2.2%}
+header{height:40px}
+footer{height:46px}
+header small{margin-right:auto;letter-spacing:.065em;font-size:11px;color:#c7c6c4}
+button {border:0;font:inherit;background:transparent;color:inherit;cursor:pointer;padding:0;min-height:40px;touch-action:manipulation;white-space:nowrap}
+header button{color:#abaeb7;font-size:13px}
+button[aria-pressed=true],button:hover{color:white;text-decoration:underline;text-underline-offset:5px}
+button:focus-visible,input:focus-visible{outline:2px solid #ffc06e}
+#verb{font-size:16px;letter-spacing:.005em;color:#ffdc95;margin-left:auto}
+#note{font-size:14px;color:#efeee8}
+#stats{position:absolute;left:4%;top:6%;color:#fffce9;pointer-events:none;text-shadow:0 1px 5px #0e133b73;font-size:clamp(11px,1.08vw,17px)}
+#stats strong{font-size:clamp(24px,3.8vw,61px);display:block;font-weight:400;line-height:1.26;letter-spacing:-.05em}
+#stats small{font-size:inherit;color:#fff4d9}
+#label{display:flex;align-items:center;gap:12px;font-size:14px}
+#helium{width:clamp(110px,19vw,390px);accent-color:#ffd58b;cursor:pointer}
+output{white-space:nowrap}
+#again{font-size:14px;color:#d9d8d0}
+#height{letter-spacing:.07em;text-transform:uppercase;font-size:.78em}
+#info{margin:15px 3% 3%;max-width:62em;font-size:14px;color:#d4d7df}
+#info p{margin:0 0 .6em}
+[data-mode=lift] canvas{cursor:pointer}
+[data-mode=ridge] canvas{cursor:ew-resize}
+.clean main{width:min(100%,200dvh)}
+.clean :is(header,footer,#info,#stats){display:none}
+@media(min-width:761px){#note{max-width:60%}}
+@media(max-width:760px){
+ main{width:min(100%,calc((100dvh - 116px)*2))}
+ header{height:40px;gap:20px}
+ header small{font-size:10px;letter-spacing:0}
+ footer{height:auto;min-height:54px;gap:5px 12px;flex-wrap:wrap}
+ #note{font-size:12px;flex:1}
+ #label{font-size:12px;gap:6px}
+ #verb{font-size:14px}
+ #stats{font-size:11px}
+}
+@media(max-width:620px) and (orientation:portrait){
+ header,footer{padding:0 16px}
+ header{height:52px;gap:16px}
+ header small{font-size:0}
+ header small::after{content:"KABQ";font-size:11px}
+ [data-mode=sonde] #picture{aspect-ratio:4/5}
+ #label{flex:1 0 100%;height:35px}
+ #helium{flex:1}
+ #stats{left:6%;top:5%}
+ #stats strong{font-size:30px}
+ #note{min-width:50%}
+}
+</style>
+</head>
+<body>
+<main data-mode="lift" id="stage" data-shot="loading">
+<header><small>ALBUQUERQUE &nbsp; / &nbsp; 1 632 m</small>
+<button data-tab="lift">Abheben</button><button data-tab="sonde">Sonde</button>
+<button data-tab="ridge">Berg</button><button id="about" aria-label="Versuchsaufbau" aria-expanded="false">i</button></header>
+<div id="picture">
+<canvas id="view" width="1600" height="800" aria-label="Start im Morgenlicht"></canvas>
+<div id="stats" hidden><span id="height"></span><strong id="alt"></strong><small id="data"></small></div>
+</div>
+<footer>
+<label id="label" hidden>Startdurchmesser <input type="range" id="helium"><output id="diameter" for="helium"></output></label>
+<span id="note" role="status"></span>
+<button id="again" hidden>Zurück</button><button id="verb" disabled>Laden …</button>
+</footer>
+<aside id="info" hidden>
+<p>Der Brenner erwärmt die Luft, der Korb folgt mit Verzögerung. Ein Stoß dauert vier Modellsekunden. Die Hülle ist vorgewärmt. 2.800 m³, 520 kg Last. Bei durchgehend 120 °C läge der statische Gleichgewichtspunkt in diesem Modell bei <span id="ceiling"></span> km über Meer.</p>
+<p>Für die Messung auf 33 km zählt die Heliumfüllung beim Start. Der Wetterballon kann sich ausdehnen. Er reißt bei 7 m Durchmesser, die Batterie hält zwei Stunden. Die erste Messung im Ziel bleibt erhalten. Hülle und Messgerät wiegen hier zusammen 920 g. Die weiße Marke zeigt den letzten Versuch.</p>
+<p>Alle Höhen über Meer. US-Standardatmosphäre 1976 ab der Platzhöhe von KABQ. Ideales Helium auf Außentemperatur, gleichmäßiger Druck, konstante Widerstandsbeiwerte, kein Aufwind. Vereinfachte Messfahrt, kein aktuelles Wetter. Die Landschaft ist eine Bildkomposition.</p>
+<p>Leertaste für Start und Wiederholung · S für die Sonde · P für den Berg · H für freies Bild · M für Ton · R für Rückkehr zum Anfang des Versuchs.</p>
+</aside>
+</main>
+<!--SCRIPTS-->
+</body>
+</html>

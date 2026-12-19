@@ -1,12 +1,12 @@
-name: Bildprobe 10
+name: Steigversuch 10
 on:
   push:
     branches: [codex/balloon-opening]
-    paths: ['docs/feel/opening/select/**','.github/workflows/opening-check.yml']
+    paths: ['docs/feel/opening/**','.github/workflows/opening-check.yml']
 permissions:
   contents: read
 jobs:
-  review:
+  film:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -14,7 +14,11 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          node docs/feel/opening/select/sheet.cjs Auswahl-10.html
+          cd docs/feel/opening
+          node art/range.test.cjs
+          node air/column.test.cjs
+          node direction/cuts.test.mjs
+          node rise.cjs Abheben-10.html
           npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.56.1
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules" CHROME="$(which google-chrome)"
-          node docs/feel/opening/select/check.cjs Auswahl-10.html --source
+          PRINT_FRAMES=1 node rise.test.cjs Abheben-10.html
