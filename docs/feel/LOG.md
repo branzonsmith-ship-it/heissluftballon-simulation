@@ -590,3 +590,9 @@ Mit Playwright und Chromium stellt `node prototypes/d-albuquerque/tools/contrast
 [Sechs Bildpaare mit identischen Eingaben](field/README.md#abnahme-des-feldflugs--19-dezember-2026) · [Prüflauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50505851852) · SHA-256 der ausgelieferten Datei `b2fb8a03e6def8255496f1c5b7f0ffc45446ee63c80e65c006976ca88b33509b`.
 
 Die Eingabe, die vorher zur Kollision führte, lässt im Grundflug den Korb weiterfahren. In einem zweiten Vergleich erreicht die alte Höhenhilfe nach zwölf Sekunden gehaltener Taste und drei Sekunden Auslauf 679,9 m. Der neue Lauf erreicht 56,5 m bei einer gewählten Höhe von 55 m. Die laufende Prüfung erstellt das Spiel neu, prüft Physik, Wind, Projektion und Bedienung und prüft vor der Übergabe den Hash erneut. Die Hauptseite bleibt unverändert. Ob neue Spieler die Aufgabe ohne Hilfe in zehn Sekunden erfassen und in zwei Anläufen lösen, ist mit Menschen noch offen.
+
+## Albuquerque · Erster Gipfel
+
+[Vorher](field/gipfel-vor.webp) · [Nachher](field/gipfel-nach.webp) · [Prüflauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50507153387)
+
+Dieselbe Fahrt in drei Bildern. Flanke und dreieckige Schattenseite bestehen aus dem unveränderten Freisteller der ersten Aufnahme. Nur die Mesas dahinter haben eine zweite Entfernung. Der Bergfuß liegt auf der Tiefe der Uferkante. Im Hochformat wandert der Ausschnitt zum Gipfel.

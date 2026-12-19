@@ -49,7 +49,7 @@
     try {localStorage.setItem(logKey,JSON.stringify([...completed]));} catch {}
   }
   const nextLeg=()=>!ap && g.result?.success && journeys.includes(route) && HB.abq.profiles
-    ? journeys[journeys.indexOf(route)+1] : null;
+    ? journeys[journeys.indexOf(route)+1] ?? 'free' : null;
   let freeLevel=null,sceneDef=null,day=0;
   const recordKey=()=>route==='box'?route+'-'+day:route;
   function chooseMorning(index) {
@@ -67,7 +67,7 @@
     button.onclick=()=>chooseMorning(index);
     $('archive').append(button);
   });
-  HB.abq.regions.bind(level=>{ freeLevel=level; select('free'); });
+  HB.abq.regions.bind(level=>select('free',level));
   let exercise=null, route=Lessons.entry(), menu=false;
   function showMenu(open) {
     menu=open;
@@ -89,8 +89,9 @@
     $('go-'+id).onclick=()=>select(id);
     if(T.itinerary[id] && !HB.abq.profiles && location.protocol==='file:' && !globalThis.HB_PACKAGE)$('go-'+id).hidden=true;
   }
-  function select(id) {
-    if(T.itinerary[id] && !HB.abq.profiles)return;
+  function select(id,level) {
+    if((T.itinerary[id] || id==='free') && !HB.abq.profiles)return;
+    if(id==='free')freeLevel=level??HB.abq.regions.roam('albuquerque',HB.abq.level,null,null);
     if(menu)showMenu(false);
     $('cv').focus();
     route=id;
@@ -490,6 +491,9 @@
   }
 
   const metres = n => Math.abs(n).toFixed(1).replace('.', ',') + ' m';
+  function distance(n) {
+    return n<1000 ? Math.floor(n)+' m' : (n/1000).toFixed(2).replace('.',',')+' km';
+  }
   function finish(reason) {
     const b = g.st.balloon;
     if(!g.L.free && !ap) {
@@ -503,7 +507,8 @@
       V.burst(b.x, b.altitude + T.world.envelope / 2, 'spark', E.sparks);
     } else if (reason === 'river') {
       AU.blip('splash'); V.burst(b.x, 0, 'splash', E.splash);
-    } else AU.blip(g.result.success ? 'win' : reason==='landed' && !g.result.soft ? 'tumble' : 'miss');
+    } else if(reason==='landed' && !g.result.soft)AU.blip('tumble');
+    else if(!g.L.free)AU.blip(g.result.success ? 'win' : 'miss');
   }
 
   function observation(r) {
@@ -542,13 +547,13 @@
       ? (g.L.leg?g.L.label+' erreicht.':'Treffer. Wieder am Start.')
       : r.home?'Im Feld gelandet. Das X bleibt frei.'
       : r.markerHit?'Treffer. Landefeld verfehlt.':'Außerhalb des Feldes gelandet.');
-    const freeReport='<p class="lead">'+(r.reason==='landed'?'Landung':'Ende der Strecke')+'</p>'+
-      '<p class="facts">'+metres(r.x)+' vom Start　·　'+metres(g.st.balloon.maxAltitude)+' Gipfelhöhe'+touchdown+'</p>';
+    const freeReport='<p class="lead">'+distance(g.distance)+' geflogen</p>'+
+      '<p class="facts">'+distance(Math.abs(r.x))+' vom Start　·　'+metres(g.st.balloon.maxAltitude)+' Gipfelhöhe</p>'+
+      '<p>'+(r.soft?'Sanft':'Hart')+' aufgesetzt mit '+metres(r.speed)+'/s</p>';
     const onward=nextLeg();
     const variation=route==='box'?'<button id="b-wind-day"><kbd>N</kbd>Neuer Wind</button>':'';
-    const last=onward
-      ? '<button id="b-forward"><kbd>↵</kbd>'+T.itinerary[onward].label+' →</button>'
-      : variation?'':'<button id="b-log">Flüge</button>';
+    const forward=onward?'<button id="b-forward"><kbd>↵</kbd>'+(onward==='free'?'Freiflug':T.itinerary[onward].label)+' →</button>':'';
+    const last=forward+((!onward || onward==='free') && !variation?'<button id="b-log">Flüge</button>':'');
     el.innerHTML = `<div class="report">${g.L.free ? freeReport : `
         <p class="lead">${status}</p>
         <p class="facts">${g.L.target?marker+'　·　':''}${landing}${touchdown}</p>
@@ -561,7 +566,7 @@
     $('b-replay').onclick = startReplay;
     if(variation)$('b-wind-day').onclick=changeWind;
     if(onward)$('b-forward').onclick=()=>select(onward);
-    else if(!variation)$('b-log').onclick = () => showMenu(true);
+    if($('b-log'))$('b-log').onclick = () => showMenu(true);
   }
 
   // Derselbe Bezug wie in der Windleiter. Wenn die Luft schon anders zieht,
@@ -570,7 +575,7 @@
     if(g.phase!=='fly' || !g.tookOff || b.onGround)return '';
     const L=g.L,air=S.windAt(g,b.x,b.altitude);
     const arrow=v=>v<0?'←':'→';
-    const far=b.vx>0?L.world.x1-b.x:b.x-L.world.x0;
+    const far=!L.world?Infinity:b.vx>0?L.world.x1-b.x:b.x-L.world.x0;
     if(Math.abs(b.vx)>E.edgeSpeed && far<Math.abs(b.vx)*L.timeScale*E.edgeLead)
       return 'Rand des Fluggebiets '+arrow(b.vx)+' · noch '+Math.max(0,Math.round(far))+' m';
     if(Math.abs(b.vx)>L.returnSpeed && Math.abs(air)>T.wind.calm && air*b.vx<0)
@@ -595,7 +600,7 @@
       else if(g.plane?.warning)note='Flugzeug von rechts · '+g.plane.alt+' m';
       else if(messageTime>0)note=message;
       else if(observation)note=observation;
-      else if(L.free)note=L.label;
+      else if(L.free)note=g.phase==='scout'?'Freiflug · '+L.label+' · Lande, wo du willst.':distance(g.distance)+' geflogen';
       else if(g.phase==='scout' && g.plane)note='Marker aufs X. Zurück zum Wagen. Flugzeug auf '+g.plane.alt+' m.';
       else if(g.phase==='scout')note=L.leg?L.label+'    ·    '+L.task:(day?T.mornings[day].label+'   ·   ':'')+'Marker aufs X. Zurück zum Wagen.';
       else if(g.marker && !g.marker.landed)note='Marker unterwegs';

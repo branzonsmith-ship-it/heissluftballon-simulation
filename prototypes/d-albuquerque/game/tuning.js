@@ -4,7 +4,7 @@
   'use strict';
   HB.abq.tune = {
     regions: {
-      range:6000, maxLayers:160, maxMB:24, axis:90, hour:9, photoWidth:6700,photoDepth:.89,
+      range:6000, open:{feather:.095,spacing:1.55}, maxLayers:160, maxMB:24, axis:90, hour:9, photoWidth:6700,photoDepth:.89,
       places:{
         albuquerque:{name:'Albuquerque',hour:7.2,scene:{}},
         coast:{name:'Kalifornische Küste',hour:14,scene:{

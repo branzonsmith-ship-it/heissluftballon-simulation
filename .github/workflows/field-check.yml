@@ -30,7 +30,7 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules" CHROME="$(which google-chrome)"
           PRINT_FRAMES=1 node prototypes/d-albuquerque/tools/contrast.cjs Albuquerque.html
           export URL="file://$PWD/Albuquerque.html"
-          node prototypes/d-albuquerque/tools/feel.cjs
+          PRINT_FRAMES=journey node prototypes/d-albuquerque/tools/feel.cjs
           sha256sum -c "$RUNNER_TEMP/flight.sha256"
       - uses: actions/upload-artifact@v4
         with:

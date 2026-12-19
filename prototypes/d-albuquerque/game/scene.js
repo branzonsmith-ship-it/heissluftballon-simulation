@@ -146,6 +146,30 @@
     }
     // Nur den Himmel des hinteren Fotos ausblenden. Die Vorderflanke
     // einschließlich ihres Schattens bleibt ein einziges, unbeschnittenes Bild.
+    // Auf langen Fahrten tauchen die Rücken an festen Weltpositionen
+    // wieder auf. Keine Spiegelung der Lichtseite und kein Sprung der Kamera.
+    const ranges=new Map();
+    function openRange(img,layer,iw,source,left,y,width,height) {
+      const K=HB.abq.tune.regions.open;
+      if(!ranges.has(layer.art)) {
+        const tile=plate(iw,Math.ceil(source),(ctx,w,h)=>{
+          ctx.drawImage(img,0,0,w,source,0,0,w,h);
+          ctx.globalCompositeOperation='destination-in';
+          const fade=ctx.createLinearGradient(0,0,w,0);
+          fade.addColorStop(0,'transparent');
+          fade.addColorStop(K.feather,'#000');
+          if(!layer.foot) {
+            fade.addColorStop(1-K.feather,'#000');
+            fade.addColorStop(1,'transparent');
+          }
+          ctx.fillStyle=fade;ctx.fillRect(0,0,w,h);
+        });
+        ranges.set(layer.art,tile);
+      }
+      const step=width*(layer.foot?1-K.feather:K.spacing);
+      const first=left-Math.floor((left+width)/step)*step;
+      for(let x=first;x<W;x+=step)c.drawImage(ranges.get(layer.art),x,y-height,width,height);
+    }
     let distant;
     function profile(layer) {
       let img=HB.abq.images[layer.art];
@@ -166,6 +190,10 @@
       if(width<=0 || (y-height>H && !layer.edge))return;
       c.save();c.globalAlpha=layer.opacity??1;
       if(layer.foot) {c.fillStyle=layer.foot;c.fillRect(0,y-.45,W,H);}
+      if(def.roam) {
+        openRange(img,layer,iw,source,left,y,width,height);
+        c.restore();return;
+      }
       for(const side of layer.edge?[1]:[-1,1]) {
         const x=side<0?left:left+width, reach=side<0?x:W-x;
         if(reach<=0)continue;

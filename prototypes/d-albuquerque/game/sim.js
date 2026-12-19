@@ -26,7 +26,7 @@
       pibals: [], known: {}, measurements:0, observations: [], track: [], drops: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
       plane: L.crossing ? { ...L.crossing, x:L.crossing.time*L.timeScale*L.crossing.speed } : null,
       swing: {angle:0,velocity:0},
-      result: null, tension: 0, trackT: 0,
+      result: null, tension: 0, trackT: 0, distance: 0,
     };
   }
 
@@ -218,7 +218,9 @@
     st.controls.burner = g.ctl.burner; st.controls.vent = g.ctl.vent;
     // Physik bleibt unverändert: sie bekommt den Wind am Ballonort als eine einzige Schicht
     st.params.windLayers[0].speed = windAt(g, b.x, b.altitude);
+    const oldX=b.x;
     PH.balloon.step(st, dt, 0);
+    if(L.free)g.distance+=Math.abs(b.x-oldX);
     if(b.altitude>=b.maxAltitude)g.lastDescent=b.x;
     // Gedämpftes Pendel der Aufhängung im beschleunigten Bezugssystem.
     // Es liest die Kräfte nur. Flugbahn und Fangpunkt bleiben die des gemeinsamen Moduls.
@@ -241,6 +243,7 @@
     if (g.tookOff && b.onGround && !g.ctl.burner) { g.groundT += dt; if (g.groundT > L.settle) return finish(g, 'landed'); }
     else g.groundT = 0;
 
+    if (L.free && !L.world)return;
     if (L.free || L.lesson || L.leg) {
       if (b.x>L.world.x1 || b.x<L.world.x0)finish(g,'weg');
       return;

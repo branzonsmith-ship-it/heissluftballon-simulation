@@ -106,8 +106,10 @@
     const ov = overviewCam(W, H);
     if(g.L.leg)ov.x=-ov.x;
     if (g.phase === 'done') {
-      const left = Math.min(g.L.free||g.L.leg?0:g.L.target.x, ...g.track.map(p => p.x));
-      const right = Math.max(g.L.free?0:g.L.field.x1+T.car.park, ...g.track.map(p => p.x));
+      // Auch bei einer langen Fahrt keine wachsende Argumentliste an Math.min übergeben.
+      let left=g.L.free||g.L.leg ? 0 : g.L.target.x;
+      let right=g.L.free ? 0 : g.L.field.x1+T.car.park;
+      for(const p of g.track) {left=Math.min(left,p.x);right=Math.max(right,p.x);}
       const max = Math.max(1, g.st.balloon.maxAltitude);
       const ppm = Math.min(ov.ppm*K.maxEndScale, W * (1 - 2 * K.mapPad) / Math.max(1,right - left), H * K.reportHeight / max);
       ov.x = (left + right) / 2;

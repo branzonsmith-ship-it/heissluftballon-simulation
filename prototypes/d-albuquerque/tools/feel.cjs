@@ -43,7 +43,7 @@ fs.mkdirSync(out, { recursive: true });
     const snap = async name => {
       const buf = await page.screenshot({path: out + '/' + name + '.jpg', quality: 73});
       console.log(name, await page.locator('body').innerText());
-      if (process.env.PRINT_FRAMES && /^(opening|scouting|spark|heat|coast|quiet|ridge|mobile|selection|study-record|field-.+|lens-.+|aim|mark|ticket|inbound|home|return)$/.test(name)) {
+      if (process.env.PRINT_FRAMES==='journey' && /^(opening|selection|finale|free-flight|distance|distance-done|mobile|ticket|liftDone|flight-menu|menu-portrait|roam-choice|pause)$/.test(name) || process.env.PRINT_FRAMES==='1' && /^(opening|scouting|spark|heat|coast|quiet|ridge|mobile|selection|study-record|field-.+|lens-.+|aim|mark|ticket|inbound|home|return)$/.test(name)) {
         for (const data of buf.toString('base64').match(/.{1,4096}/g)) console.log('frame-' + name + ' ' + data);
       }
     };
@@ -419,8 +419,20 @@ fs.mkdirSync(out, { recursive: true });
       } else if(!await page.locator('#result').innerText().then(x=>x.includes('Alle drei Etappen geschafft.')))throw Error('Reise fehlt');
     }
     if(!await page.locator('#b-log').isVisible())throw Error('Flugbuch am Reiseende fehlt');
-    await tap('b-again');
-    await advance(120);
+    await snap('finale');
+    await tap('b-forward');await advance(160);
+    if(!await page.evaluate(()=>flight.L.free && !flight.L.target && flight.phase==='scout'))throw Error('Freiflug nach Kappadokien fehlt');
+    await k.press('k');await advance(240);
+    if(!await page.locator('#map-controls').isVisible())throw Error('Flugplanung fehlt');
+    await k.press('Escape');await k.press('Space');await advance(24000);
+    await snap('free-flight');
+    await advance(200000);
+    if(!await page.evaluate(()=>flight.phase==='fly' && flight.distance>6000 && Math.abs(flight.st.balloon.x)>6000))throw Error('Streckenflug endet am alten Kartenrand');
+    await snap('distance');
+    await k.press('ArrowDown');await k.press('ArrowDown');await advance(33000);
+    if(!await page.evaluate(()=>flight.result?.reason==='landed'))throw Error('Freie Landung fehlt');
+    await snap('distance-done');
+    await k.press('6');await advance(120);
     if(!await page.evaluate(()=>flight.phase==='scout' && flight.L.id==='cappadocia' && !!flight.previous))throw Error('Falscher Neustart');
     await k.press('4');
     await advance(120);

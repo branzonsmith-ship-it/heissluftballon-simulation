@@ -36,7 +36,7 @@
       if(Number.isFinite(band?.density) && Number.isFinite(fog.x1))scene.mist={...scene.mist,x1:fog.x1,density:band.density};
     }
     if(photo)Object.assign(scene,{kind:'photo',photo,layers:[]});
-    const label=(photo?'Panorama':place.name)+'    ·    '+(weather?'Importierter Wind':'Modellwind');
+    const label=photo?'Panorama':place.name;
     return {...level, free:true, id, label, scene, windProfile, lines:[], world:{x0:-K.range,x1:K.range}};
   }
   // Ein zeitlich fester Schnitt durch den Wind am Startplatz. Lineare
@@ -67,6 +67,11 @@
       windProfile:{layers,seed:m.seed,blend:m.blend,t0:T.wind.hour},
       scene:{...T.landscape,dawn:m.dawn,offset:m.offset},
     };
+  }
+  // Ein Ausflug endet erst am Boden. Die Etappen behalten ihre Kursgrenzen.
+  function roam(id,level,weather=profile,photo=custom) {
+    const source=make(id,level,weather,photo);
+    return {...source,world:null,target:null,river:null,scene:{...source.scene,roam:true}};
   }
   function leg(id) {
     const level=make(id,HB.abq.level,null,null);
@@ -104,9 +109,9 @@
       status.textContent='';
     };
     $('free').onclick=()=>{
-      try {start(make($('place').value,HB.abq.level));}
+      try {start(roam($('place').value,HB.abq.level));}
       catch(e) {status.textContent=e.message;}
     };
   }
-  HB.abq.regions={bind,make,leg,imported,morning};
+  HB.abq.regions={bind,make,roam,leg,imported,morning};
 })(globalThis.HB);
