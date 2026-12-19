@@ -46,6 +46,7 @@ A player cannot connect that cause to that effect unaided. The replay sentence i
 
 **7. Exactly-one-burn puzzles are needles unless selected.** Of 360 generated ridge hops 284 are solvable, but the median one tolerates 0.08 real seconds at ×3.
 The best tolerate 0.43 s and survive ±200 ms slips every time. Solvability says almost nothing about playability; the generator plus the tolerance measure does.
+Height windows are worse: 290 of 360 are solvable with one burn, 19 are fit for people.
 
 **8. Feedback changes everything.** A fixed two-burn plan through a narrow band survives ±200 ms in 33 % of cases at ×3. The same task flown with corrections: 90 %.
 Open-loop robustness is the right measure only when the rules forbid correction.
@@ -69,14 +70,14 @@ In hop-81 a second, separate solution exists: wait, sink past the ridge and use 
 ## Why these methods
 
 Measured, not assumed. The envelope proof left no state undecided for ground avoidance, so a value-iteration grid over (height, speed, temperature) was not needed.
-One flight costs 0.2 to 1 ms, so a 1,150-cell grid over one burn takes half a second and is exhaustive at its resolution. Throughput was 1,820 candidates in about 3.7 minutes on four cores.
+One flight costs 0.2 to 1 ms, so a 1,150-cell grid over one burn takes half a second and is exhaustive at its resolution. In total 2,320 generated tasks and 12 box instances were evaluated, roughly 2.5 million simulated flights in about 17 processor minutes.
 Dynamic programming, shooting methods and sampling planners (RRT) were considered and not built in this hour; where they would pay is listed under open questions.
 
 ## Limits
 
 - **Player models are assumptions.** Reaction delay, attention interval, shortest press and misjudgement come from generic reaction-time ranges (`tuning.js`), not from playtests. They rank tasks and expose scale effects. They do not predict a person's success rate and say nothing about enjoyment.
 - Success rates rest on 6 to 24 simulated flights each; read them to about ±15 points.
-- Wind is the steady layered stand-in of 07. `S.realWind` loads the real module, but no experiment here used it; turbulence and time-varying wind are untested.
+- Wind is the steady layered stand-in of 07. The real module was checked once through `S.realWind('albuquerque')`: both engines still agree bit for bit and the pilot model flies the box under it (landing 40 m from launch after 495 s). No generator experiment used it; gusts and time-varying wind are untested.
 - The proofs hold for the discrete simulator at 1/60 s, ignore floating-point rounding (about 1e-12 m) and assume unlimited fuel, so fuel-limited impossibility is proven only loosely. Over terrain they use the lowest and highest ground.
 - One spatial dimension, one balloon, no vertical wind (the model ignores it).
 - The `quality` measure used for selection encodes a judgement (tolerable for humans at ×3, not winnable by accident). Change it and the shortlist changes.
