@@ -27,7 +27,7 @@ async function launchOpening(createWindField){
    $('action').hidden=bed&&!s.n;
    $('action').disabled=s.shot==='click'||!!f?.burning||s.dragging!==undefined;
    const text={strap:'Ballon verladen',click:'',bed:s.secondLook?'Zum Startplatz':'Losfahren',
-     drive:'Zum Startplatz',field:f?.done?'Wiederholen':f?.burning?'Heizt …':f?.strokes?'Noch ein Heizstoß':'Ein Heizstoß'};
+     drive:'Zum Startplatz',field:f?.done?'Wiederholen':f?.burning?'Heizt …':'Ein Heizstoß'};
    mark('verb',text[s.shot]);
    for(const b of s.bottles){
      const el=$('b'+b.id);el.hidden=!bed;
@@ -39,7 +39,7 @@ async function launchOpening(createWindField){
    }
    if(bed){
      const title=['Gasflasche in den Korb ziehen','Reserve mitnehmen?','Beide Flaschen an Bord'][s.n];
-     const info=s.n===1?s.mass+' kg  ·  Reserve +'+K.tankKg+' kg':'Last '+s.mass+' kg';
+     const info=s.n===1?'Last '+s.mass+' kg  ·  Reserve +'+K.tankKg+' kg':'Last '+s.mass+' kg';
      if($('label').textContent!==title+info){
        const small=document.createElement('em');small.textContent=info;
        $('label').replaceChildren(title,small);

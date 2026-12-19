@@ -27,7 +27,7 @@ const {pathToFileURL}=require('node:url');
        const b=e.getBoundingClientRect();return [e.id,b.x,b.y,b.right,b.bottom];
      }));
      for(const [id,x,y,right,bottom] of rects)assert(x>=-.5&&y>=-.5&&right<=w+.5&&bottom<=h+.5,'Außerhalb '+id+' '+JSON.stringify(rects));
-     const buttons=rects.slice(0,-1);
+     const buttons=rects.filter(([id])=>id!=='view');
      for(const [i,[id,x,y,r,b]] of buttons.entries())for(const [other,a,c,u,v] of buttons.slice(i+1)){
        assert(r<=a+1||u<=x+1||b<=c+1||v<=y+1,'Überlappung '+id+' '+other+' '+JSON.stringify(rects));
      }
@@ -55,7 +55,7 @@ const {pathToFileURL}=require('node:url');
    await key('h');await get('#controls').waitFor({state:'hidden'});await key('h');
    await get('#again').click();await wait('bed');await key('2');await phrase('#label','545 kg');
    await get('#action').click();await wait('field');assert.equal(await get('#weight').textContent(),'545 kg');
-   await key('Space');await phrase('#verb','Noch ein');await layout();
+   await key('Space');await phrase('#verb','Heizt');await phrase('#verb','Ein Heizstoß');await layout();
    assert.equal(await get('#view').getAttribute('aria-label'),'Der Korb ruht auf dem Boden.');
    await key('Space');await phrase('#verb','Wiederholen');
    await key('r');await wait('strap');await key('Space');await wait('bed');
