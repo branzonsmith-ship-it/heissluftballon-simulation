@@ -554,3 +554,9 @@ Fünf Beobachtungen aus dem bisherigen Spiel, nach Auswirkung geordnet.
 Im Grundflug und den Wetteranalysen gibt es keinen Flieger. Auf Morgen II ist eine einzelne Querung vor dem Start und in der Karte angekündigt. Die Uhr beginnt beim Start. Der Abstand zur Hülle wird gemessen, auch bei null Metern läuft die Fahrt weiter. Im Versuch mit 0, 7, 48 und 120 Sekunden Vorbereitung erscheint der Hinweis jeweils 7,88 Sekunden vorher. Die Fahrt bei 330 m trifft die Flugbahn bei 31,68 Sekunden.
 
 Systemkürzel, A und 1–6 beenden oder verändern den laufenden Flug nicht mehr. Die Flugwahl bleibt über F erreichbar. Leertaste und Eingabe überspringen die Landung nicht mehr. R bleibt der direkte Neustart.
+
+## Feldflug 43 · Ein Fehlwurf bleibt spielbar
+
+Der Kreis am Boden und der Abwurf werden mit demselben Bewegungsmodell bis zum Bodenkontakt berechnet. Über dem X wechseln Kreis und Abwurf gemeinsam zu Gold. Solange der Marker fällt, ist ein zweiter Wurf gesperrt. Nach einem Fehlwurf bleiben das X und die Abwurffunktion aktiv. Erst der Treffer wechselt den Auftrag zum Feld zwischen den Windsäcken. Die Zahl der Würfe erscheint bei einem weiteren Versuch im Bericht.
+
+In allen fünf Morgenprofilen bei 20, 30, 60 und 120 Bildern pro Sekunde kommt nach einem zu frühen Wurf ein zweiter ins Ziel. Der tatsächliche Aufschlag des zweiten Wurfs liegt jeweils weniger als 15 cm vom berechneten Punkt entfernt. Ein erneuter Druck auf M nach dem Treffer überschreibt ihn nicht.

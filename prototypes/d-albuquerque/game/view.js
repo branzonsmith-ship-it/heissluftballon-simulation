@@ -257,7 +257,7 @@
       for(const d of [-1,1])stroke(c,T.instruments.targetColor,Math.max(1.2,r*A.crossStroke),tx+d*r,y-h,tx-d*r,y+h);
     }
     const left=X(L.field.x0), right=X(L.field.x1);
-    if(!L.target || g.marker?.landed || g.result){
+    if(!L.target || S.hit(g) || g.result){
       c.fillStyle='#bcad58';c.fillRect(left,y-2,right-left,5);
       stroke(c,'#faf8dd',2,left,y,right,y);
     }

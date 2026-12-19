@@ -22,7 +22,7 @@
     return {
       L, st, wind: HB.abq.createWindField(L.windProfile), phase: 'scout', phaseT: 0, simT: 0,
       ctl: { burner: false, vent: false },
-      preparedTemp: st.balloon.innerTemp, capacity: L.sandbags, sandbags: L.sandbags, marker: null, returning: false, tookOff: false, groundT: 0,
+      preparedTemp: st.balloon.innerTemp, capacity: L.sandbags, sandbags: L.sandbags, marker: null, attempts: 0, returning: false, tookOff: false, groundT: 0,
       pibals: [], known: {}, measurements:0, observations: [], track: [], drops: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
       plane: L.crossing ? { ...L.crossing, x:L.crossing.time*L.timeScale*L.crossing.speed } : null,
       swing: {angle:0,velocity:0},
@@ -68,9 +68,16 @@
     g.events.push({ type: 'sandbag' });
     return true;
   }
+  function hit(g) {
+    return !!(g.L.target && g.marker?.landed && g.marker.dist<=g.L.target.r);
+  }
+  function needsMarker(g) {
+    return !!(g.L.target && !g.L.free && !g.L.lesson && (!g.marker || (g.marker.landed && !hit(g))));
+  }
   function dropMarker(g) {
     const b = g.st.balloon;
-    if (!g.L.target || g.L.free || g.L.lesson || g.phase !== 'fly' || g.marker || b.onGround) return false;
+    if (!needsMarker(g) || g.phase !== 'fly' || b.onGround) return false;
+    g.attempts++;
     g.marker = { releaseX:b.x, x: b.x, alt: b.altitude, vx: b.vx, vy: b.vy, landed: false, dist: null };
     g.events.push({ type: 'marker' });
     return true;
@@ -145,16 +152,19 @@
     const M = g.L.marker;
     m.vy += (-M.terminal - m.vy) * Math.min(1, dt / M.air);
     m.vx += (g.wind.wind(m.x, m.alt, t).u - m.vx) * Math.min(1, dt / M.drift);
-    m.alt += m.vy * dt; m.x += m.vx * dt;
+    // Bodenberührung innerhalb des letzten Zeitschritts, auch in der Vorschau.
+    const flight = m.vy<0 ? Math.min(dt,m.alt/-m.vy) : dt;
+    m.x += m.vx * flight;
+    m.alt = flight<dt ? 0 : Math.max(0,m.alt + m.vy * dt);
   }
   // Ein zweiter, rein rechnerischer Wurf. Das Fadenkreuz folgt dem Wind, keine Zielkorrektur.
   function impact(g) {
-    const b = g.st.balloon, dt = g.L.marker.predictionStep;
+    const b = g.st.balloon, stride=Math.max(1,Math.round(g.L.marker.predictionStep/DT));
     const m = { x: b.x, alt: b.altitude, vx: b.vx, vy: b.vy };
     const track=[{...m}];
-    for (let t = g.simT; m.alt > 0; t += dt) {
-      advanceMarker(m,g,t,dt);
-      track.push({x:m.x,alt:Math.max(0,m.alt)});
+    for (let i=0; m.alt>0; i++) {
+      advanceMarker(m,g,g.simT+i*DT,DT);
+      if(!m.alt || (i+1)%stride===0)track.push({x:m.x,alt:m.alt});
     }
     return { track, x: m.x, hit: Math.abs(m.x - g.L.target.x) <= g.L.target.r };
   }
@@ -185,7 +195,7 @@
     g.result = {
       reason,
       marker: g.marker && g.marker.landed ? g.marker.dist : null,
-      markerHit: !!(g.marker && g.marker.landed && g.marker.dist <= L.target.r),
+      markerHit: hit(g), attempts:g.attempts,
       home: reason === 'landed' && inField,
       soft: reason === 'landed' && (g.lastTouch || 0) < L.soft,
       sandbagsLeft: g.sandbags,
@@ -323,5 +333,5 @@
     return points;
   }
 
-  HB.abq.sim = { impact, forecast, recovery, create, frame, setLoad, releasePibal, launch, dropSandbag, dropMarker, windAt, reversal, DT, ENVELOPE_TOP, BAND, BANDS };
+  HB.abq.sim = { hit, needsMarker, impact, forecast, recovery, create, frame, setLoad, releasePibal, launch, dropSandbag, dropMarker, windAt, reversal, DT, ENVELOPE_TOP, BAND, BANDS };
 })(globalThis.HB = globalThis.HB || {});

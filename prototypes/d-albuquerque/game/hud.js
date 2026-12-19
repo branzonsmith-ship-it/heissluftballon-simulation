@@ -141,7 +141,7 @@
   function destination(c,g,W,H,V,aim) {
     const L=g.L,b=g.st.balloon;
     if(g.marker && !g.marker.landed)return;
-    const drop=L.target && !g.marker && !(L.leg && b.x>L.target.x+L.target.r);
+    const drop=S.needsMarker(g);
     const target=drop ? L.target : {x:(L.field.x0+L.field.x1)/2};
     const [x,y]=V.toScreen(target.x,target.h||0,W,H);
     const [bx,by]=V.toScreen(b.x,b.altitude,W,H);
@@ -186,7 +186,7 @@
     c.beginPath();for(const p of aim.track)c.lineTo(...V.toScreen(p.x,p.alt,W,H));c.stroke();
     c.setLineDash([]);c.lineWidth=1.6;c.strokeStyle=ink;c.shadowBlur=0;
     c.beginPath();c.ellipse(x,y,C.aimRadius,C.aimRadius*.52,0,0,Math.PI*2);
-    c.fillStyle='#fffcde99';c.fill();c.stroke();
+    c.fillStyle=aim.hit?amber:'#fffcde99';c.fill();c.stroke();
     c.restore();
   }
   function draw(c,g,W,H,V,aim,trim,details) {

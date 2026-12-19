@@ -56,7 +56,7 @@
     const start=p.pins.at(-1)?.state??p.start;
     p.preview=project(start,g.known,g.L.timeScale,p.target,p.seconds);
     p.drop=null;
-    if(g.L.target && !g.L.free && !g.marker && !p.preview.unknown && !p.preview.landed) {
+    if(HB.abq.sim.needsMarker(g) && !p.preview.unknown && !p.preview.landed) {
       const wind={wind:(_,h)=>({u:measured(g.known,h)??0})};
       p.drop=HB.abq.sim.impact({st:p.preview.state.st,L:g.L,wind,simT:g.simT});
     }

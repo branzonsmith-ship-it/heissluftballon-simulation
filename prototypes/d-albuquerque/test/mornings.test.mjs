@@ -93,3 +93,27 @@ for(const wait of [0,7,48,120]) {
   assert.equal(passed,reference);
   console.log('Querung nach',wait,'s Vorbereitung, Vorlauf',(passed-warned).toFixed(2),'s, Abstand',g.plane.gap.toFixed(2),'m');
 }
+
+// Einen Frühwurf korrigieren, ohne Flug oder Wind zu wechseln. Die letzte Zahl
+// prüft den Abstand zwischen der ringförmigen Vorschau und dem wirklichen Wurf.
+for(const fps of [20,30,60,120])for(const index of [0,1,2,3,4]) {
+  const g=S.create(morning(index)),b=g.st.balloon,r=R.create();
+  S.launch(g);
+  let miss=false,projected;
+  for(let n=0;n<fps*30 && !S.hit(g);n++) {
+    if(g.phaseT>4 && !g.marker) {
+      assert(S.dropMarker(g));assert(!S.dropMarker(g));assert(!S.needsMarker(g));
+    }
+    if(g.marker?.landed && S.needsMarker(g)) {
+      miss=true;
+      const aim=S.impact(g);
+      if(aim.hit) {projected=aim.x;assert(S.dropMarker(g));}
+    }
+    Object.assign(g.ctl,R.control(r,b.altitude,b.vy,g.phaseT,g.L.timeScale));
+    if(g.phaseT<T.start.impulse)g.ctl.burner=true;
+    S.frame(g,1/fps);
+  }
+  assert(miss && S.hit(g) && !S.dropMarker(g) && g.attempts===2);
+  assert(Math.abs(g.marker.x-projected)<.15);
+}
+console.log('Fehlwurf, zweiter Wurf und Treffer für alle fünf Morgen bei vier Bildraten');

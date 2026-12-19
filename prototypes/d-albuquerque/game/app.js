@@ -421,7 +421,8 @@
       case 'markerLanded':
         AU.blip(e.hit ? 'hit' : 'miss');
         V.burst(g.marker.x, 0, 'sand', E.dust);
-        notice((e.hit ? 'Treffer' : 'Daneben') + '    ·    ' + metres(e.dist) + ' vom Kreuz');
+        notice(e.hit?'Treffer · '+metres(e.dist)+' vom Mittelpunkt':
+          metres(e.dist)+' '+(g.marker.x<L.target.x?'links':'rechts')+' vom X · weiterer Abwurf möglich');
         break;
       case 'touchdown':
         if (e.speed > E.bump) {
@@ -464,7 +465,8 @@
 
   function showResult() {
     const r = g.result, el = $('result');
-    const marker = r.marker == null ? 'kein Abwurf' : metres(r.marker) + ' vom Kreuz';
+    const marker = r.marker == null ? (r.attempts?'Marker noch in der Luft':'Kein Abwurf') :
+      (r.attempts>1?r.attempts+'. Wurf · ':'')+metres(r.marker)+(r.markerHit?' vom Mittelpunkt':g.marker.x<g.L.target.x?' links vom X':' rechts vom X');
     const offset=r.x-(g.L.field.x0+g.L.field.x1)/2;
     const landing = r.reason === 'landed' ? metres(offset) + (g.L.leg?' von der Feldmitte':' vom Start') : 'außerhalb des Felds';
     const touchdown = r.speed == null ? '' : '　·　' + (r.soft ? 'sanft' : 'hart') + ' mit ' + r.speed.toFixed(2).replace('.', ',') + ' m/s';
@@ -509,7 +511,7 @@
     const L=g.L;
     aimTime-=dt;
     messageTime=Math.max(0,messageTime-dt);
-    if(g.phase==='fly' && L.target && !L.free && !g.marker && !b.onGround) {
+    if(g.phase==='fly' && S.needsMarker(g) && !b.onGround) {
       if(aimTime<=0 || !aim){aim=S.impact(g);aimTime=L.marker.every;}
     } else aim=null;
     let note='';
@@ -521,8 +523,8 @@
       else if(g.phase==='scout' && g.plane)note='Marker aufs X. Zurück zum Wagen. Flugzeug auf '+g.plane.alt+' m.';
       else if(g.phase==='scout')note=L.leg?L.label+'    ·    '+L.task:(day?T.mornings[day].label+'   ·   ':'')+'Marker aufs X. Zurück zum Wagen.';
       else if(g.marker && !g.marker.landed)note='Marker unterwegs';
-      else if(g.marker || !L.target)note='Landung beim Wagen';
-      else note='Marker aufs X';
+      else if(S.needsMarker(g))note=aim?.hit?'Abwurfkreis auf dem X':'Marker aufs X';
+      else note=S.hit(g)?'Treffer · Zwischen den Windsäcken landen':'Zwischen den Windsäcken landen';
     }
     if($('caption').textContent!==note)$('caption').textContent=note;
   }
@@ -609,8 +611,9 @@
     const bags = 'Ballast ' + g.sandbags*g.L.sandbagKg+' kg';
     if ($('bags').textContent !== bags) $('bags').textContent = bags;
     $('b-bag').disabled = g.sandbags === 0;
-    $('b-marker').disabled = !!g.marker || b.onGround;
-    $('b-marker').hidden = !g.L.target || !!g.marker || !!g.L.free;
+    $('b-marker').disabled = b.onGround || !S.needsMarker(g);
+    $('b-marker').hidden = !S.needsMarker(g);
+    $('b-marker').classList.toggle('over',!!aim?.hit);
 
     if(trim && g.phase==='fly') {
       if(g.lastRequest!==trim.target || g.drops.length!==g.lastDrop) {

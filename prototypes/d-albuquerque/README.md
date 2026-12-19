@@ -86,7 +86,7 @@ Für die Entwicklung im Hauptverzeichnis `python3 -m http.server 8765 --bind 127
 | G vor dem Start | Hangar öffnen oder schließen. Mit ← und → zwischen 15, 30 und 45 kg Ballast wählen. |
 | ↑ oder Leertaste | Abheben, danach eine höhere Stufe wählen. Halten heizt weiter. |
 | ↓ oder V | Eine tiefere Stufe wählen. Halten lässt heiße Luft ab. |
-| M | Einmalig den Marker werfen. Der Ring zeigt den berechneten Aufschlag. |
+| M | Marker werfen. Der Ring zeigt den berechneten Aufschlag. Nach einem Fehlwurf ist ein neuer Abwurf möglich. |
 | S | Einen der mitgeführten Sandsäcke abwerfen. Die Masse sinkt sofort um 15 kg. |
 | T vor dem Start | Zwischen Höhenhilfe und Handflug wechseln. |
 | I | Vor dem Abheben die Sondendrift lesen. Im Flug Temperatur der Innenluft, Wind, Steigrate und gegebenenfalls Sollhöhe einblenden. |

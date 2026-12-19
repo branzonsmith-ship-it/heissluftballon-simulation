@@ -22,7 +22,7 @@
     .tools {bottom:max(1.7vh,env(safe-area-inset-bottom)); inset-inline:0; gap:clamp(4px,2.4vw,48px)}
     .tools::before {content:""; pointer-events:none; position:absolute; inset:-8vh 0 -7vh;
       background:linear-gradient(transparent,#071320a8 65%,#071320cf)}
-    button[aria-pressed=true]:is(#b-burn,#b-vent), button:active {color:#ffd27c}
+    #b-marker.over, button[aria-pressed=true]:is(#b-burn,#b-vent), button:active {color:#ffd27c}
     @media (hover:hover) {button:hover:enabled {color:#ffd27c}}
     .corner {top:var(--top); right:calc(var(--edge) - 10px); font-size:.88em}
     #assist[aria-pressed=true]::after, #info[aria-pressed=true]::after {content:""; display:inline-block;

@@ -43,7 +43,7 @@ fs.mkdirSync(out, { recursive: true });
     const snap = async name => {
       const buf = await page.screenshot({path: out + '/' + name + '.jpg', quality: 73});
       console.log(name, await page.locator('body').innerText());
-      if (process.env.PRINT_FRAMES && /^(opening|scouting|spark|heat|coast|quiet|ridge|mobile|selection|study-record|field-.+|lens-.+)$/.test(name)) {
+      if (process.env.PRINT_FRAMES && /^(opening|scouting|spark|heat|coast|quiet|ridge|mobile|selection|study-record|field-.+|lens-.+|aim|mark|ticket|inbound|home|return)$/.test(name)) {
         for (const data of buf.toString('base64').match(/.{1,4096}/g)) console.log('frame-' + name + ' ' + data);
       }
     };
@@ -293,9 +293,16 @@ fs.mkdirSync(out, { recursive: true });
       await k.down(key);await advance(120);await k.up(key);await advance(120);
     };
     const lens = await page.evaluate(() => HB.abq.view.cam().ppm);
+    // Früh daneben, während des Falls gesperrt, danach im selben Flug erneut werfen.
+    await advance(4100);await k.press('m');await k.press('m');await advance(160);
+    if(!await page.evaluate(()=>flight.attempts===1 && !flight.marker.landed))throw Error('Doppelwurf');
+    await advance(1350);await snap('field-retry');
+    if(!await page.evaluate(()=>flight.marker.landed && HB.abq.sim.needsMarker(flight) && !document.getElementById('b-marker').hidden))throw Error('Fehlwurf beendet Auftrag');
     await until('approach', 'approach');
     await follow('marker', 'm', 880, 'aim');
     await until('mark', 'mark');
+    await k.press('m');
+    if(!await page.evaluate(()=>flight.attempts===2 && HB.abq.sim.hit(flight) && document.getElementById('b-marker').hidden))throw Error('Treffer nicht gesichert');
     await follow('burn', 'Space', 620);
     await advance(7600);await snap('ridge');
     // Der Zug quert den Himmel auf dem Heimweg, bevor die Landung ansteht.
