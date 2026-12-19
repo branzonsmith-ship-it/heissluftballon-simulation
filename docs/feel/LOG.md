@@ -1,5 +1,7 @@
 # Albuquerque · Flugbuch
 
+**[Einstieg für eine neue Sitzung](START-HERE.md)** · Stand 07 enthält die Reise. 08 bis 12 sind getrennte Versuche zum Auftakt. Die Übersicht trennt Spielbares, Entscheidungen und Vorschläge.
+
 Ausgangspunkt [6d9ff8e](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/commit/6d9ff8eb9a6ec5c603b62c5df44de2a3bbfed15f). [Playwright in Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50343881506), 960 × 540, echtes Windfeld und Parallaxe. P, 3,2 s warten, 1,84 s heizen, 2,3 s ausrollen, S, Ventil. Zweiter Versuch mit kurzem Startimpuls im lokalen Canvas. Screenshots zeigen einzelne Momente der Eingabefolge.
 
 ## Die fünf größten Hindernisse, nach Dringlichkeit
