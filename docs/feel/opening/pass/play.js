@@ -30,7 +30,7 @@ async function playPass(createWindField,music){
    const label=rest?(f.landings?'Aufgesetzt':'Am Boden'):inside?'Abheben':num(f.temp)+' °C';
    set($('title'),label);
    $('unit').hidden=rest||inside;
-   set($('unit'),'in der Hülle');
+   set($('unit'),rest||inside?'':' in der Hülle');
    let note;
    if(rest){
      note=num(f.temp)+' °C in der Hülle. Zum Schweben fehlen '+(deficit<.05?'< 0,1':num(deficit))+' °C.';

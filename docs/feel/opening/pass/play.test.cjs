@@ -15,7 +15,7 @@ const assert=require('node:assert/strict');
    page.setDefaultTimeout(7500);
    const get=s=>page.locator(s),key=k=>page.keyboard.press(k),click=s=>w===1280?get(s).click():get(s).tap();
    const attr=n=>get('main').getAttribute('data-'+n);
-   const title=()=>get('h1').textContent();
+   const title=()=>get('#title').textContent();
    const phase=async p=>assert.equal(await attr('phase'),p,await title()+' / '+(await get('#note').textContent()));
    async function shot(key){
      if(!process.env.PRINT_FRAMES||w!==1280&&key==='start')return;
