@@ -566,3 +566,9 @@ In allen fünf Morgenprofilen bei 20, 30, 60 und 120 Bildern pro Sekunde kommt n
 In der Höhenhilfe wählt ↑ eine höhere Stufe, ↓ eine tiefere. Vorher befeuerte ein langes Halten zusätzlich den Brenner oder öffnete das Ventil dauerhaft. Im Handflug bleibt die Dauer der Eingabe maßgeblich. Eine neue Ventileingabe beendet den Startstoß. Die Skala trennt Isthöhe und Wunsch, auch wenn sie fast aufeinanderfallen. Die letzte Stufe heißt „Landen“.
 
 Esc und der Schalter oben halten während der Fahrt an. Beim Fensterwechsel läuft der Ballon nicht ohne seinen Piloten weiter. Beim Fortsetzen gibt es keinen neuen Zündimpuls. Der Browserlauf vergleicht unter anderem einen einzelnen Tastendruck mit einer 8,2 Sekunden gehaltenen Taste und prüft während der Pause den vollständigen Physikzustand.
+
+## Feldflug 45 · Aufstieg, Drift und Ausschweben
+
+Der erste Tastendruck heizt sofort. Die Modelluhr beschleunigt während der ersten vier Sekunden gleichmäßig von 2,125 auf 8,5. Nach zwei Sekunden ist der Korb knapp vom Boden gelöst, nach drei Sekunden mehrere Meter hoch. Der Physikschritt, die Windstärken und die Brennerleistung bleiben gleich. Gegenüber der Karte dauert der Start 1,5 Sekunden länger. Die Wiederholung hält sich an die abgelaufene Spielzeit.
+
+Eine kurze Folge von Messpunkten bleibt hinter dem Korb zurück. Die Windleiter zeigt die Luft am Korb. Ziehen beide in entgegengesetzte Richtungen, nennt die Anzeige beide Richtungen. Bei schwacher Strömung und vor dem Rand des Fluggebiets erscheint die jeweilige Beobachtung. Bei gewählter Landung bleibt die aus der Sonde geschätzte Spur sichtbar und endet am voraussichtlichen Aufsetzpunkt. Jenseits der letzten Messung endet die Vorhersage.

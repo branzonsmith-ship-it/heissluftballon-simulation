@@ -9,7 +9,7 @@
 
   function record(tape,g) {
     if(g.phase==='scout' || tape.finished)return;
-    const t=g.simT/g.L.timeScale, b=g.st.balloon;
+    const t=g.elapsed??g.simT/g.L.timeScale, b=g.st.balloon;
     const u=S.windAt(g,b.x,b.altitude);
     const dir=Math.abs(u)>T.wind.calm ? Math.sign(u) : 0;
     const change=dir && tape.direction && dir!==tape.direction;
@@ -28,7 +28,7 @@
     }
     tape.next=t+tape.step;
     tape.frames.push({
-      t,label,simT:g.simT,phaseT:t,phase:'fly',replay:true,trackLength:g.track.length,
+      t,label,simT:g.simT,phaseT:g.simT/g.L.timeScale,phase:'fly',replay:true,trackLength:g.track.length,
       st:{balloon:{...b},derived:{outsideTemp:g.st.derived.outsideTemp}},
       swing:{...g.swing},ctl:{...g.ctl},trimming:g.trimming,sandbags:g.sandbags,returning:g.returning,returnAt:g.returnAt,
       marker:g.marker && {...g.marker},drops:g.drops.map(d=>({...d})),

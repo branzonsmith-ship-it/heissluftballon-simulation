@@ -13,6 +13,20 @@ const fallback = HB.abq.createWindField;
 const real = () => ({ wind: (x,h,t) => field.wind(x,h,T.wind.hour * 3600 + t) });
 const tick = (g, fps) => { S.frame(g, 1 / fps); g.events.length = 0; };
 
+// Drei- bis vierfache Zeitlupe am Anfang. Der Übergang verzögert den
+// Verlauf anschließend bei allen Bildraten um denselben konstanten Betrag.
+for(const fps of [20,30,60,120]) {
+  const g=S.create(L);S.launch(g);
+  for(let n=0;n<fps*5;n++) {
+    g.ctl.burner=g.phaseT<T.start.impulse;
+    S.frame(g,S.flightTime((n+1)/fps)-S.flightTime(n/fps));
+    if(n===0)assert(g.ctl.burner && !g.tookOff);
+    if(n+1===fps*2)assert(g.tookOff && g.st.balloon.altitude<1);
+    if(n+1===fps*3)assert(g.st.balloon.altitude>1 && g.st.balloon.altitude<7);
+  }
+  assert(Math.abs(g.phaseT-3.5)<1e-6);
+}
+
 function physics() {
   const g = S.create(L, 3), b = g.st.balloon;
   S.launch(g); g.ctl.burner = true;

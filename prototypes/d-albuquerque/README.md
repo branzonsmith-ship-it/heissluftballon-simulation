@@ -19,7 +19,7 @@ Die beiden Windsäcke am Feld zeigen die Luftbewegung über Grund. Das kurze Ban
 - Im Bild eine Höhe antippen oder ziehen. ↑ und ↓ blättern durch die Stufen. Die goldene Kurve schätzt, was bis dahin mit dem Korb passiert. Bei fehlenden Messungen endet sie. Die punktierte Bahn am Kurvenende gehört dem Marker.
 - Die untere Linie oder ← und → ändern die Dauer des Abschnitts in Spielsekunden. ↵ setzt einen Punkt. Der nächste Abschnitt beginnt mit der Temperatur und der Bewegung, die der Korb dort voraussichtlich hat. Mit der Rücktaste den letzten Punkt lösen.
 - Leertaste übernimmt den Entwurf und startet oder setzt den Flug fort. Die Höhenhilfe nimmt nur den ersten Höhenwunsch an. Alle weiteren Wenden fliegst du selbst. Die Ringe im Bild markieren die eigenen Punkte. K öffnet die Karte auch in der Luft und hält den Flug an. Esc oder K schließt sie ohne Änderung.
-- Eine Fahrt im Modell dauert typischerweise eine gute Minute. Die Profilzeit läuft um den Faktor 8,5 schneller. Die Schätzung verwendet die gemessenen Schichtmittel an Stelle des zukünftigen Windfelds. Böen, räumliche Änderungen und Eingriffe wie ein Ballastabwurf verschieben die wirkliche Spur.
+- Eine Fahrt im Modell dauert typischerweise eine gute Minute. Beim Abheben steigt der Zeitfaktor in vier Sekunden von 2,125 auf 8,5. Die Karte rechnet durchgehend mit 8,5. Am Start braucht die echte Fahrt daher 1,5 Sekunden länger als der Plan. Die Schätzung verwendet die gemessenen Schichtmittel an Stelle des zukünftigen Windfelds. Böen, räumliche Änderungen und Eingriffe wie ein Ballastabwurf verschieben die wirkliche Spur.
 - Nach dem Aufsetzen liegen Entwurf und geflogene Bahn übereinander. Die Messung im Rückblick zeigt zum Beispiel, wie weit der Korb nach dem Abwurf vor der Wende noch gefahren ist.
 
 ### Noch einmal
@@ -103,6 +103,7 @@ Die **Höhenhilfe** ist anfangs an. Der goldene Zeiger an der Skala zeigt den Wu
 
 ## Was man am Flug ablesen kann
 
+- Die verblassenden Punkte hinter dem Korb zeigen den tatsächlich zurückgelegten Weg. Die gestrichelte Vorschau vor ihm ist eine Schätzung. Beim Landen zeigt ein offener Ring den aus den Sondenwerten geschätzten Aufsetzpunkt.
 - Die Skala wächst mit den Messungen der Sonde. Der Pfeil neben der aktuellen Höhe zeigt den örtlichen Wind, die Nadel über der Hülle die Steigrate. Bei einer Umkehr kann der Korb noch in die alte Richtung fahren.
 - Nach einem Höhenwechsel oder Ballastabwurf schätzt die längere Vorschau die Bahn unter der Höhenhilfe aus der Sondenmessung. Im Handflug oder bei eingeschalteten Messwerten zeigt die kurze Pfeilspur sonst den Weiterflug mit geschlossenen Ventilen für 2,8 Spielsekunden. Die Temperatur steigt zuerst, die Geschwindigkeit folgt.
 - Ein abgeworfener Sack verringert die Gewichtskraft unmittelbar. Die Geschwindigkeit bleibt im Moment des Abwurfs stetig. Den Unterschied sieht man am Verlauf der Vorschau und an der Aufsetzgeschwindigkeit.

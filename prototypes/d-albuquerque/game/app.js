@@ -300,7 +300,7 @@
     $('vent-label').textContent=trim?'Tiefer':'Ventil';
   }
   function ignite() {
-    S.launch(g);
+    S.launch(g);g.elapsed=0;
     if(g.scan)g.scan.age=Math.max(g.scan.age,T.survey.hold-T.survey.fade);
     $('assist').hidden = true;
     messageTime=0;
@@ -546,7 +546,23 @@
     else if(!variation)$('b-demo').onclick = () => newGame(true);
   }
 
-  // Auftrag und Beobachtungen. Keine Auswertung künftiger Treffer.
+  // Derselbe Bezug wie in der Windleiter. Wenn die Luft schon anders zieht,
+  // kann sich der Korb über Grund noch in die alte Richtung bewegen.
+  function courseNote(g,b) {
+    if(g.phase!=='fly' || !g.tookOff || b.onGround)return '';
+    const L=g.L,air=S.windAt(g,b.x,b.altitude);
+    const arrow=v=>v<0?'←':'→';
+    const far=b.vx>0?L.world.x1-b.x:b.x-L.world.x0;
+    if(Math.abs(b.vx)>E.edgeSpeed && far<Math.abs(b.vx)*L.timeScale*E.edgeLead)
+      return 'Rand des Fluggebiets '+arrow(b.vx)+' · noch '+Math.max(0,Math.round(far))+' m';
+    if(Math.abs(b.vx)>L.returnSpeed && Math.abs(air)>T.wind.calm && air*b.vx<0)
+      return 'Wind '+arrow(air)+'    ·    Korb noch '+arrow(b.vx);
+    if(Math.abs(air)<T.wind.calm && Math.abs(b.vx)<L.returnSpeed && Math.abs(b.vy)<T.instruments.coast)
+      return 'Kaum Wind auf '+Math.round(b.altitude)+' m';
+    return '';
+  }
+
+  // Auftrag und Beobachtungen.
   function cues(g,b,dt) {
     const L=g.L;
     aimTime-=dt;
@@ -555,11 +571,13 @@
       if(aimTime<=0 || !aim){aim=S.impact(g);aimTime=L.marker.every;}
     } else aim=null;
     let note='';
+    const observation=courseNote(g,b);
     if(g.phase!=='done') {
       if(ap)note='Vorführung';
-      else if(L.free)note=L.label;
       else if(g.plane?.warning)note='Flugzeug von rechts · '+g.plane.alt+' m';
       else if(messageTime>0)note=message;
+      else if(observation)note=observation;
+      else if(L.free)note=L.label;
       else if(g.phase==='scout' && g.plane)note='Marker aufs X. Zurück zum Wagen. Flugzeug auf '+g.plane.alt+' m.';
       else if(g.phase==='scout')note=L.leg?L.label+'    ·    '+L.task:(day?T.mornings[day].label+'   ·   ':'')+'Marker aufs X. Zurück zum Wagen.';
       else if(g.marker && !g.marker.landed)note='Marker unterwegs';
@@ -611,7 +629,7 @@
   // ---------- Schleife ----------
   let last = performance.now();
   function loop(now) {
-    const dt = Math.min(T.clock.maxFrame, (now - last) / 1000); last = now;
+    const real = Math.min(T.clock.maxFrame, Math.max(0,(now-last)/1000));last=now;
     if (menu) { requestAnimationFrame(loop); return; }
     if (paused) {
       if(redraw) {
@@ -623,9 +641,15 @@
       requestAnimationFrame(loop);return;
     }
     if (weighing) { paintHall();requestAnimationFrame(loop);return; }
-    if (chart) { mapFrame(dt);requestAnimationFrame(loop);return; }
-    if (exercise) { lessonLoop(dt); requestAnimationFrame(loop); return; }
-    if (player) { playback(dt); requestAnimationFrame(loop); return; }
+    if (chart) { mapFrame(real);requestAnimationFrame(loop);return; }
+    if (exercise) { lessonLoop(real); requestAnimationFrame(loop); return; }
+    if (player) { playback(real); requestAnimationFrame(loop); return; }
+    let dt=real;
+    if(g.phase==='fly' && !ap) {
+      const t=g.elapsed;
+      g.elapsed=t+real;
+      if(t<T.start.ramp)dt=S.flightTime(g.elapsed)-S.flightTime(t);
+    }
     const b = g.st.balloon;
     if (ap) { HB.abq.autopilot.control(ap, g); g.trimming = true; }
     else {
@@ -648,7 +672,7 @@
     for (const e of g.events) handle(e);
     g.events.length = 0;
 
-    cues(g, b, dt);
+    cues(g,b,real);
     if (g.phase === 'done' && g.phaseT >= E.resultDelay && $('result').hidden) showResult();
     const planeNear = !g.plane ? 0 : Math.max(0, 1 - Math.abs(g.plane.x - b.x) / T.sound.plane.range);
     const flying = g.phase === 'fly';
@@ -675,11 +699,11 @@
         g.peekUntil=g.phaseT+T.plan.peek;
         g.lastRequest=trim.target;g.lastDrop=g.drops.length;
       }
-      g.lookAhead=g.phaseT<g.peekUntil?{trim,ignition}:null;
+      g.lookAhead=trim.target<=0 || g.phaseT<g.peekUntil?{trim,ignition}:null;
     }
-    V.respond(g, dt);
-    V.updateCamera(g, W, H, dt);
-    V.draw(ctx, g, W, H, dt, quiet, false, details);
+    V.respond(g,real);
+    V.updateCamera(g,W,H,real);
+    V.draw(ctx,g,W,H,real,quiet,false,details);
     if (!quiet) HB.abq.hud.draw(ctx, g, W, H, V, aim, trim, details);
     requestAnimationFrame(loop);
   }

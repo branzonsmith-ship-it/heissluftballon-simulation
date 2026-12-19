@@ -23,7 +23,8 @@
       const peek=g.lookAhead, plan=HB.abq.plan;
       if(peek && g.known[0]!=null) {
         const start=plan.origin(g,peek.trim,peek.ignition);
-        trajectory=plan.project(start,g.known,g.L.timeScale,peek.trim.target,T.plan.peekLength).points;
+        const span=peek.trim.target<=0?T.plan.max:T.plan.peekLength;
+        trajectory=plan.project(start,g.known,g.L.timeScale,peek.trim.target,span).points;
       } else trajectory=HB.abq.sim.forecast(g);
       refresh=T.forecast.refresh;
       lastBags = g.sandbags; lastBurn = burn; lastVent = vent;
@@ -42,10 +43,33 @@
     const line = [{x: b.x, alt: b.altitude}, ...trajectory];
     drawLine(c, line, W, H, { color: A.ink, width: cfg.width + 0.9, alpha: cfg.opacity * 0.6, dash: [1, 5] });
     drawLine(c, line, W, H, { color, width: cfg.width, alpha: cfg.opacity, dash: [1, 5] });
+    if(g.lookAhead?.trim.target<=0 && end.alt<=0) {
+      // Offener Ring am Boden, berechnet aus dem Wind der Sonde.
+      const r=T.instruments.aimRadius;
+      c.save();c.lineWidth=cfg.width;c.strokeStyle=A.ink;
+      c.beginPath();c.ellipse(x,y,r,r*.5,0,0,Math.PI*2);c.stroke();c.restore();
+      return;
+    }
     c.save(); c.translate(x, y); c.globalAlpha = cfg.opacity;
     c.rotate(Math.atan2(prev.alt - end.alt, end.x - prev.x));
     c.strokeStyle = color; c.lineWidth = cfg.width;
     c.beginPath(); c.moveTo(-6,-3.5); c.lineTo(0,0); c.lineTo(-6,3.5); c.stroke();
+    c.restore();
+  }
+
+  // Jeder Punkt ist eine gemessene frühere Korbposition. Der Abstand
+  // zeigt die Geschwindigkeit über Grund, auch bei mitfahrender Kamera.
+  function history(c,g,W,H) {
+    const k=T.trail,frame=g.L.timeScale/T.world.trackStep;
+    const count=Math.floor(k.seconds/k.interval);
+    c.save();c.strokeStyle=A.ink;c.fillStyle=A.rim;c.lineWidth=k.halo;
+    for(let i=1;i<=count;i++) {
+      const p=g.track[g.track.length-Math.round(i*k.interval*frame)];
+      if(!p)break;
+      c.globalAlpha=k.opacity*(1-i/(count+1));
+      c.beginPath();c.arc(sx(p.x,1,W),sy(p.alt,1,H),k.radius,0,2*Math.PI);
+      c.fill();c.stroke();
+    }
     c.restore();
   }
 
@@ -421,6 +445,7 @@
       drawLine(c,g.track,W,H,{...style,color:R.stroke});
     }
     if(!quiet) {
+      if(g.phase==='fly' && !g.L.lesson && !g.replay && !g.scan)history(c,g,W,H);
       if(details && !g.scan)HB.abq.survey.currents(c,g,W,H,V);
       HB.abq.survey.draw(c,g,W,H,V);
       if(details || g.lookAhead || g.requested==null)ghost(c,g,W,H);

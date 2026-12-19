@@ -79,7 +79,7 @@
       sandbags: 3, sandbagKg: 15, trialTurn: 219, trialLand: 88, trialBrake: 0.95,
       marker: { terminal: 7, air: 0.8, drift: 1.5, predictionStep: 0.1, sight: 150, every: 0.055 },
     },
-    start: { probeDelay: 0.45, probes: 3, probeSpeed: 7, probeLife: 185, trailStep: 1.5, trailOpacity: 0.78, trailFade: 1.15, impulse: 1.23, preheatGap: 3 },
+    start: { initialRate:.25, ramp:4, probeDelay: 0.45, probes: 3, probeSpeed: 7, probeLife: 185, trailStep: 1.5, trailOpacity: 0.78, trailFade: 1.15, impulse: 1.23, preheatGap: 3 },
     flow:{spacing:143, jitter:8, rate:1.55, tail:1.52, head:1.15, stroke:.92, near:.68, scout:.65, opacity:.34},
     survey: {
       hold:5.8, appear:.22, fade:1.2, spread:.92, step:136, minWidth:100, stagger:.618, stride:2, margin:74,
@@ -97,6 +97,7 @@
     },
     // Rückmeldung in Echtzeit. Nur die Auslöser beziehen sich auf Meter und m/s.
     feedback: {
+      edgeLead:13, edgeSpeed:.65,
       aircraft:{width:24,min:46,max:76},
       notice: 2.4, resultDelay: 1.45, fade: 0.15,
       bump: 1.18, fullBump: 4.2, squash: 0.21, spring: 22, settle: 5.2, flop: 0.55,
@@ -110,6 +111,7 @@
       pilotTop: 900, pilotBase: 3, trackStep: 1, windBlend: 20,
       cableMargin: 6, envelope: 24, bagTerminal: 25, bagDrag: 0.2, bagSpin: 4,
     },
+    trail: {seconds:3.1, interval:.5, opacity:.91, radius:1.75, halo:1.1},
     forecast: { seconds: 2.8, points: 11, step: 0.125, refresh: 0.066, width: 1.35, minLength: 10, opacity: 0.78 },
     recovery: {seconds:120, minSink:.12, width:12, stroke:2, offset:3, sky:'#a6faff', ground:'#005565', contact:'#ae301b'},
     feel: {

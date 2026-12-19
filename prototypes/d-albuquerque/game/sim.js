@@ -271,6 +271,14 @@
     g.tension = value;
   }
 
+  // Integral der linearen Zeitrampe. Das gesamte Modell teilt eine Uhr.
+  // Keine Änderung von Brennerleistung, Kräften oder den Höhenstufen.
+  function flightTime(t) {
+    const ramp=T.start.ramp, factor=T.start.initialRate;
+    const u=Math.min(t,ramp);
+    return t-(1-factor)*u*(1-u/(2*ramp));
+  }
+
   /** Ein Bildschirm-Frame. dtReal in echten Sekunden. */
   function frame(g, dtReal) {
     dtReal = Math.min(dtReal, T.clock.maxFrame);
@@ -333,5 +341,5 @@
     return points;
   }
 
-  HB.abq.sim = { hit, needsMarker, impact, forecast, recovery, create, frame, setLoad, releasePibal, launch, dropSandbag, dropMarker, windAt, reversal, DT, ENVELOPE_TOP, BAND, BANDS };
+  HB.abq.sim = { flightTime, hit, needsMarker, impact, forecast, recovery, create, frame, setLoad, releasePibal, launch, dropSandbag, dropMarker, windAt, reversal, DT, ENVELOPE_TOP, BAND, BANDS };
 })(globalThis.HB = globalThis.HB || {});
