@@ -1,0 +1,30 @@
+{
+ "about": "Schwellen für tests/qa/perf.test.cjs. Jede Zahl nennt die Messung, aus der sie stammt. Erst messen, dann ändern.",
+ "restart": {
+  "listenerGrowth": 0,
+  "runningSourcesGrowth": 2,
+  "audioNodesPerRestart": 30,
+  "heapGrowthMiB": 2,
+  "source": "Messung 19.12.2026, Chromium headless, 40 Neustarts: Listener 43 → 43, DOM-Listener 104 → 104, laufende Tonquellen 10 → 11, 21 erzeugte Tonknoten je Neustart, Speicher 3,47 → 3,71 MiB"
+ },
+ "frameRates": {
+  "rates": [
+   20,
+   30,
+   60,
+   144
+  ],
+  "maxSpreadX": 0.5,
+  "maxSpreadAlt": 0.5,
+  "maxSpreadT": 0.1,
+  "source": "Messung 19.12.2026: Handflug mit festen Eingaben, 120,7 s Simulationszeit. Ort −135,31 bis −135,33 m, Höhe 213,85 m bei allen vier Bildraten"
+ },
+ "sizeKiB": {
+  "flight-07": 2600,
+  "flight-07-web": 2000,
+  "opening-10": 410,
+  "opening-09": 380,
+  "lessons": 410,
+  "source": "Stand 82fad69 mit eingebettetem Fehlerbericht: 2015, 1544, 313, 290, 317 KiB. Schwelle rund 30 Prozent darüber"
+ }
+}

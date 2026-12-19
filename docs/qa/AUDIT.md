@@ -1,6 +1,6 @@
 # Erste Prüfung · 19.12.2026
 
-Zweig `fable/quality-assurance`, abgezweigt von `codex/balloon-opening` 9ae4acc. Eine Stunde Arbeit. Dieses Blatt sagt, was gemessen wurde, was die vorhandenen Prüfungen nicht messen und was noch fehlt. Mängel: [DEFECTS.md](DEFECTS.md). Bedienung: [GUIDE.md](GUIDE.md). Fortsetzen: [HANDOFF.md](HANDOFF.md).
+Zweig `fable/quality-assurance`, abgezweigt von `codex/balloon-opening` 9ae4acc. Dieses Blatt sagt, was gemessen wurde, was die vorhandenen Prüfungen nicht messen und was noch fehlt. Mängel: [DEFECTS.md](DEFECTS.md). Bedienung: [GUIDE.md](GUIDE.md). Fortsetzen: [HANDOFF.md](HANDOFF.md).
 
 ## Was es im Zweig gibt
 
@@ -16,37 +16,44 @@ Zweig `fable/quality-assurance`, abgezweigt von `codex/balloon-opening` 9ae4acc.
 
 ## Ausgangslage der Prüfungen
 
-- 22 Prüfdateien (`*.test.*`), zwei davon brauchen einen Browser. Dazu zwei weitere Browserprogramme (`feel.cjs`, `check.cjs`). Die 20 ohne Browser bestehen lokal mit Node 22. Die Browserprüfungen der Teams habe ich nicht ausgeführt.
+- 22 Prüfdateien (`*.test.*`), zwei davon brauchen einen Browser. Dazu zwei weitere Browserprogramme (`feel.cjs`, `check.cjs`). Die 20 ohne Browser bestehen lokal mit Node 22. Die Browserprüfungen der Teams habe ich lokal nicht ausgeführt.
 - `ci.yml` führt drei davon aus. Die Browserprüfungen stehen in keinem Workflow des Zweigs mehr.
 - Die Prüfungen von Flug 07 sind gründlich in der Physik (Bildraten 20 bis 144 Hz, 16 Flüge, 2.548 Projektionsprüfungen). Sie fliegen aber fast nur den vorgesehenen Weg mit dem programmierten Piloten.
 
 ## Was die vorhandenen Prüfungen nicht messen
 
 1. **Ob es nach einem Endzustand weitergeht.** `rise.test.cjs` wartet auf `lifted` und setzt dann zurück. Ein Mensch erlebte genau diesen Zustand als Hängenbleiben.
-2. **Das ausgelieferte Produkt.** Niemand prüft, was `pages.yml` tatsächlich kopiert. Die Einzeldatei von Flug 07 wird nur in `feel.cjs` geöffnet, und das läuft nicht mehr automatisch.
-3. **Unerwartete Eingaben.** Keine Zufallsfolgen, keine Tasten mit Strg, keine widersprüchlichen Tasten, kein Fokusverlust mitten in einer Handlung.
+2. **Das ausgelieferte Produkt.** Niemand prüft, was `pages.yml` tatsächlich kopiert.
+3. **Unerwartete Eingaben.** Keine Zufallsfolgen, keine Tasten mit Strg, kein Fokusverlust mitten in einer Handlung.
 4. **Firefox und WebKit.** Alle Browserprüfungen starten Chromium.
-5. **Ob ein Merkmal noch da ist.** Es gibt keine Liste dessen, was das Spiel können soll. Was beim Zusammenführen verschwindet, fällt nur auf, wenn eine Prüfung zufällig daran hängt.
-6. **Bilder.** Vorher-Nachher-Aufnahmen entstehen von Hand. Kein automatischer Vergleich.
-7. **Leistung und Dauerlauf.** Keine Messung von Bildzeiten, Speicher oder Listenern.
+5. **Ob ein Merkmal noch da ist.** Es gab keine Liste dessen, was das Spiel können soll.
+6. **Bilder.** Vorher-Nachher-Aufnahmen entstanden von Hand, ohne automatischen Vergleich.
+7. **Fenstergrößen außerhalb der drei geprüften** und die Bedienbarkeit mit dem Finger.
+8. **Lecks und Dauerlauf.**
 
 ## Was diese Sitzung gebaut und nachgewiesen hat
 
 | Baustein | Datei | Nachweis |
 | --- | --- | --- |
-| Wiederholbarer Bau aller sechs Fassungen mit Versionskennung und Prüfsummen | `tools/qa/build.cjs` | Zweiter Bau bytegleich. Fehlende Module, Profile oder verwiesene Dateien brechen den Bau ab. |
-| Alle vorhandenen Prüfdateien in einem Lauf | `tools/qa/existing.cjs` | findet 22 Dateien automatisch |
-| Merkmalsverzeichnis, 24 Einträge | `tests/qa/features.json` | 17 implementiert, 3 experimentell, 2 unvollständig, 2 bewusst entfernt. Belege werden in der gebauten Datei gesucht. Die Belege der beiden entfernten Merkmale sind gegen `codex/albuquerque-flight-feel` geprüft: dort vorhanden, heute nicht. |
-| Statische Prüfungen | `tests/qa/static.test.cjs` | meldet D-002, D-003, D-004, D-005 |
-| Spielwege auf den gebauten Dateien | `tests/qa/journey.test.cjs` | meldet D-001 und D-006. Neustart aus Boden, Flug, Karte, Hangar, Flugwahl und Übung besteht. |
-| Zufallsbedienung mit Wiedergabe und Verkürzung | `tests/qa/fuzz.test.cjs`, `tools/qa/lib/walk.cjs` | verkürzte eine Folge von 23 auf 2 Schritte. Der Befund war ein Fehler meines Werkzeugs, kein Fehler im Spiel. |
+| Wiederholbarer Bau aller sechs Fassungen mit Versionskennung und Prüfsummen | `tools/qa/build.cjs` | Zweiter Bau bytegleich, lokal und im GitHub-Lauf. Fehlende Module, Profile oder verwiesene Dateien brechen den Bau ab. |
+| Alle vorhandenen Prüfdateien in einem Lauf | `tools/qa/existing.cjs` | 21 bestanden, 2 Browserprüfungen ausgelassen |
+| Merkmalsverzeichnis, 24 Einträge | `tests/qa/features.json` | 17 implementiert, 3 experimentell, 2 unvollständig, 2 bewusst entfernt. Die Belege der entfernten Merkmale sind gegen `codex/albuquerque-flight-feel` geprüft: dort vorhanden, heute nicht. |
+| Statische Prüfungen | `tests/qa/static.test.cjs` | 51 bestanden, meldet D-002 bis D-005 |
+| Spielwege auf den gebauten Dateien | `tests/qa/journey.test.cjs` | meldet D-001 und D-006, Neustart aus sechs Abschnitten besteht |
+| Zufallsbedienung mit Wiedergabe und Verkürzung | `tests/qa/fuzz.test.cjs`, `tools/qa/lib/walk.cjs` | verkürzte eine Folge von 23 auf 2 Schritte |
+| Bedienbarkeit in sechs Fenstergrößen | `tests/qa/layout.test.cjs` | meldet D-007 und D-008, Flug 07 und Auftakt 09 ohne Befund |
+| Lecks, Bildraten, Messwerte, Größenbudgets | `tests/qa/perf.test.cjs`, `tests/qa/budgets.json` | 14 bestanden. Schwellen stammen aus den Messungen und nennen ihre Quelle. |
+| Bildvergleich mit Vergleichsblatt | `tools/qa/visual.cjs`, `tests/qa/visual-approved.json` | 24 Ansichten von Flug 07 bildpunktgleich mit dem Vorgängerzweig. Jede Ansicht zweimal aufgenommen und identisch. Eine absichtlich entfernte Bildplatte wird als technischer Fehler gemeldet. |
+| Lokaler Fehlerbericht | `tools/qa/bugreport.js`, `tests/qa/bugreport.test.cjs` | 11 bestanden: Version, Startwert, Eingaben, Zustand, keine Pfade, kein Netz, `?seed=` stellt nach |
 | Bekannte Mängel mit Buchführung | `tests/qa/known-defects.json` | bekannt bleibt sichtbar, blockiert nur den Freigabelauf |
-| Workflows | `.github/workflows/qa.yml`, `release-candidate.yml` | noch nie auf GitHub gelaufen |
+| Workflows | `.github/workflows/qa.yml`, `release-candidate.yml` | `build` auf GitHub grün. Browserteil siehe HANDOFF.md. |
 | Bericht und Merkmalsvergleich | `tools/qa/report.cjs` | `dist/qa/report/report.html` |
 
 ## Grenzen dieser Prüfung
 
-- Nur Chromium, headless, ohne Grafikkarte. Firefox und WebKit sind in den Workflows vorgesehen und ungeprüft.
-- Die Zufallsbedienung lief zweimal je Ziel mit 90 Schritten. Das ist ein Funktionsnachweis des Werkzeugs, keine Stabilitätsaussage.
-- Kein vollständiger Flug bis zur Landung in meinen eigenen Prüfungen. Landung, Auswertung, Wiederholung und Etappenwechsel deckt bisher nur `feel.cjs` der Teams ab.
-- Nicht begonnen: Bildvergleich, Leistungsmessung, Dauerlauf, Fehlerbericht zum Exportieren, Veröffentlichungs-Workflow. Entwurf und Reihenfolge stehen in HANDOFF.md.
+- Lokal nur Chromium, headless, ohne Grafikkarte. Firefox und WebKit laufen nur in `qa.yml`.
+- Kein vollständiger Flug bis zur Landung in meinen eigenen Prüfungen. Landung, Auswertung, Wiederholung und Etappenwechsel deckt bisher nur `feel.cjs` der Teams ab, und das läuft nicht automatisch.
+- Die Zufallsbedienung lief insgesamt rund 850 Schritte.
+- Der Bildvergleich lief lokal nur für Flug 07. Auftakte und Lehrtafeln nimmt erst der GitHub-Lauf auf.
+- Der Fehlerbericht hat auf Touch-Geräten keinen eigenen Knopf. Er lässt sich dort über `#fehlerbericht` in der Adresse auslösen.
+- Kein Dauerlauf über Stunden, keine Messung auf einem echten Laptop, kein `publish.yml`.

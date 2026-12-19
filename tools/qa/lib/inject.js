@@ -38,7 +38,7 @@
       proto[key] = function (...a) {
         const node = make.apply(this, a); qa.audio.nodes++;
         if (node && typeof node.start === 'function') {
-          const start = node.start; node.start = function (...b) { qa.audio.started++; node.addEventListener('ended', () => qa.audio.ended++); return start.apply(node, b); };
+          const start = node.start; node.start = function (...b) { qa.audio.started++; add.call(node, 'ended', () => qa.audio.ended++); return start.apply(node, b); /* eigener Listener, nicht mitgezählt */ };
         }
         return node;
       };

@@ -9,11 +9,11 @@ const pick = (r, list) => list[Math.floor(r() * list.length)];
 const SIZES = [[960, 540], [1590, 630], [390, 844], [844, 390], [320, 480], [2560, 1080], [600, 600]];
 
 /** Ein Schritt im Browser. Unbekannte oder gerade unsichtbare Ziele sind erlaubt und bewirken nichts. */
-async function perform(page, step, touch) {
+async function perform(page, step, touch, frame) {
   const [kind, a, b] = step.split(':');
   if (kind === 'key') await page.keyboard.press(a);
-  else if (kind === 'hold') { await page.keyboard.down(a); await advance(page, +b); await page.keyboard.up(a); }
-  else if (kind === 'chord') { const ks = a.split('+'); for (const k of ks) await page.keyboard.down(k); await advance(page, +b); for (const k of ks.reverse()) await page.keyboard.up(k); }
+  else if (kind === 'hold') { await page.keyboard.down(a); await advance(page, +b, frame); await page.keyboard.up(a); }
+  else if (kind === 'chord') { const ks = a.split('+'); for (const k of ks) await page.keyboard.down(k); await advance(page, +b, frame); for (const k of ks.reverse()) await page.keyboard.up(k); }
   else if (kind === 'mash') { for (let i = 0; i < +b; i++) await page.keyboard.press(a); }
   else if (kind === 'click') {
     const c = (await page.evaluate(controls)).find(c => c.id === a);
@@ -24,7 +24,7 @@ async function perform(page, step, touch) {
   } else if (kind === 'drag') {
     const v = page.viewportSize(), [x0, y0, x1, y1] = a.split(',').map(Number);
     await page.mouse.move(x0 * v.width, y0 * v.height); await page.mouse.down(); await page.mouse.move(x1 * v.width, y1 * v.height, { steps: 4 }); await page.mouse.up();
-  } else if (kind === 'wait') await advance(page, +a, +a >= 5000 ? 50 : undefined);
+  } else if (kind === 'wait') await advance(page, +a, +a >= 5000 ? 50 : frame); // lange Pausen mit 20 Bildern/s, sonst dauert der Prüflauf zu lang
   else if (kind === 'stall') await page.evaluate(ms => __qa.step(ms), +a);
   else if (kind === 'resize') { const [w, h] = a.split('x').map(Number); await page.setViewportSize({ width: w, height: h }); }
   else if (kind === 'blur') await page.evaluate(() => { window.dispatchEvent(new Event('blur')); });
@@ -77,7 +77,8 @@ async function play(browser, opt) {
       const untried = all.filter(a => !node.tried.has(a));
       const step = opt.trace ? opt.trace[i] : invent(r, adapter, visible, untried);
       trace.push(step);
-      try { await perform(page, step, touch); await advance(page, frame * 3, frame); }
+      // Nach jedem Schritt 50 ms Spielzeit, unabhängig von der Bildrate. Sonst verschiebt die Bildrate selbst den Zeitplan.
+      try { await perform(page, step, touch, frame); await advance(page, 50, frame); }
       catch (e) { note('harness', step + ' · ' + e.message.split('\n')[0], i); break; }
       const info = await qa(page), next = await snap();
       node.tried.add(step.startsWith('hold:') || step.startsWith('mash:') ? 'key:' + step.split(':')[1] : step);
@@ -97,7 +98,7 @@ async function play(browser, opt) {
     }
     // Rückweg: aus jedem Endzustand muss man mit wenigen dokumentierten Tasten wieder an den Anfang kommen.
     if (opt.recover && !findings.some(f => f.kind === 'harness')) {
-      for (const k of opt.recover) { await page.keyboard.press(k); await advance(page, frame * 4, frame); }
+      for (const k of opt.recover) { await page.keyboard.press(k); await advance(page, 70, frame); }
       const end = await snap();
       if (opt.recovered ? !opt.recovered(end.st) : end.sig !== home) note('kein-rueckweg', 'Nach ' + opt.recover.join(', ') + ' in ' + end.sig + ' statt ' + home, n);
     }

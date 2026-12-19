@@ -1,0 +1,7 @@
+{
+  "about": "Freigegebener Vergleichsstand für den Bildvergleich. Nur ein Mensch ändert diese Datei, nach Durchsicht des Vergleichsblatts. commit = Stand, dessen Bilder als richtig gelten.",
+  "commit": "9ae4accf4f1c8b75c2bba5499d7a0e87a8188e3c",
+  "approved_by": null,
+  "approved_on": null,
+  "note": "Vorläufig der Ausgangsstand von codex/balloon-opening. Noch von niemandem durchgesehen, deshalb approved_by leer."
+}

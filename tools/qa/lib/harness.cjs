@@ -68,6 +68,8 @@ const adapters = {
         resultShown: vis('result'), quiet: document.body.classList.contains('quiet'), exercise: vis('exercise'), caption: document.getElementById('caption').textContent,
       } : null;
     },
+    // Objektive Bildprüfung: jede Bildplatte des Spiels muss geladen sein und mehr als einen Bildpunkt haben.
+    assets: () => Object.entries((window.HB && HB.abq && HB.abq.images) || {}).filter(([, img]) => img instanceof HTMLImageElement && (!img.complete || img.naturalWidth <= 1 || img.naturalHeight <= 1)).map(([name]) => 'Bildplatte fehlt oder ist leer: ' + name),
     signature: s => s && [s.phase, s.place, s.morning, s.menu ? 'menu' : '', s.hangar ? 'hangar' : '', s.chart ? 'chart' : '', s.playback ? 'playback' : '',
       s.resultShown ? 'result' : '', s.quiet ? 'quiet' : '', s.exercise ? 'exercise' : '', /Vorführung/.test(s.caption) ? 'demo' : '', s.onGround ? 'ground' : 'air'].filter(Boolean).join('·'),
   },

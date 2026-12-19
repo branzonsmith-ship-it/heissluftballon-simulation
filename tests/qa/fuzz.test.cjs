@@ -7,7 +7,8 @@ const { launch, OUT, BUILD } = require('../../tools/qa/lib/harness.cjs');
 const { play, shrink } = require('../../tools/qa/lib/walk.cjs');
 const arg = (name, d) => { const i = process.argv.indexOf('--' + name); return i < 0 ? d : process.argv[i + 1]; };
 const manifest = JSON.parse(fs.readFileSync(path.join(BUILD, 'manifest.json'), 'utf8'));
-const RECOVER = { flight: { keys: ['Escape', 'Escape', 'KeyR'], ok: s => s && s.phase === 'scout' && !s.menu && !s.hangar && !s.chart && !s.playback },
+const RECOVER = { flight: { keys: ['Escape', 'Escape', 'KeyR'], // Eine Übung darf nach R wieder in der Luft beginnen (Übung 2 startet im Flug).
+  ok: s => s && (s.phase === 'scout' || !!s.lesson) && !s.menu && !s.hangar && !s.chart && !s.playback },
   opening: { keys: ['Escape', 'Escape', 'KeyR'], ok: s => s && !s.clean } };
 (async () => {
   const browser = await launch(), dir = path.join(OUT, 'fuzz'); fs.mkdirSync(dir, { recursive: true });

@@ -8,8 +8,9 @@ const BUILD = process.env.QA_BUILD || path.join(ROOT, 'dist/qa/build');
 const load = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return null; } };
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const manifest = load(path.join(BUILD, 'manifest.json')) || { version: 'unbekannt', targets: [] };
-const suites = ['static', 'existing', 'journey'].map(n => load(path.join(OUT, n + '.json'))).filter(Boolean);
+const suites = ['static', 'existing', 'journey', 'layout', 'bugreport', 'perf'].map(n => load(path.join(OUT, n + '.json'))).filter(Boolean);
 const fuzz = load(path.join(OUT, 'fuzz/summary.json'));
+const perf = load(path.join(OUT, 'perf-measurements.json')), visual = load(path.join(OUT, 'bildvergleich.json'));
 const registry = load(path.join(ROOT, 'tests/qa/features.json')), known = load(path.join(ROOT, 'tests/qa/known-defects.json'));
 
 // Merkmalsvergleich: was ist seit dem Vergleichsstand verschwunden, neu oder im Status geändert?
@@ -37,6 +38,8 @@ const html = `<!doctype html><html lang="de"><meta charset="utf-8"><title>Prüfb
 <style>body{font:15px/1.45 system-ui,sans-serif;max-width:1100px;margin:2em auto;padding:0 1em;color:#222}table{border-collapse:collapse;width:100%;margin:1em 0}td,th{border-bottom:1px solid #ddd;padding:4px 8px;text-align:left;vertical-align:top}th{font-weight:600}code{font-size:.9em}small{color:#666}</style>
 <h1>Prüfbericht</h1><p>Version <code>${esc(manifest.version)}</code> · Commit <code>${esc(manifest.commit)}</code> · Zweig ${esc(manifest.branch)}</p>
 <p><b>${summary.ok}</b> bestanden · <b>${summary.known}</b> bekannte Mängel · <b>${summary.failed}</b> neue Fehler · <b>${summary.fixed}</b> als behoben zu bestätigen${fuzz ? ` · <b>${fuzz.length}</b> Befunde der Zufallsbedienung` : ''}</p>
+${visual ? `<h2>Bildvergleich</h2><p>${visual.errors} technische Fehler · ${visual.changes} Änderungen zur Freigabe · ${visual.added} neue Ansichten · ${visual.same} gleich. <a href="bildvergleich.html">Vergleichsblatt öffnen</a></p>` : ''}
+${perf ? `<h2>Messwerte</h2><p>Laden ${perf.loadMs} ms · Bildzeit am Boden p50 ${perf.frameMsGround?.p50} ms, p95 ${perf.frameMsGround?.p95} ms · im Flug p50 ${perf.frameMsFlight?.p50} ms, p95 ${perf.frameMsFlight?.p95} ms · Abweichung zwischen Bildraten: ${perf.rateSpread?.x} m Ort, ${perf.rateSpread?.alt} m Höhe. Bildzeiten hängen vom Gerät ab.</p>` : ''}
 <h2>Fassungen</h2>${table(['Ziel', 'Dateien', 'Größe'], manifest.targets.map(t => `<tr><td>${esc(t.title)} <small>${esc(t.entry)}</small></td><td>${t.files.length}</td><td>${(t.bytes / 1024).toFixed(0)} KiB</td></tr>`))}
 <h2>Bekannte Mängel</h2>${table(['Nr.', 'Mangel', 'Blockiert Freigabe'], known.defects.map(d => `<tr><td>${d.id}</td><td>${esc(d.title)}</td><td>${d.blocks_release ? 'ja' : 'nein'}</td></tr>`))}
 <h2>Merkmale</h2><p>${Object.entries(summary.features).map(([k, v]) => v + ' ' + k).join(' · ')}</p>

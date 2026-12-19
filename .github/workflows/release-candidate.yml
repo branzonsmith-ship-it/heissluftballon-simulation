@@ -31,7 +31,7 @@ jobs:
           test "$(node -p "require('./dist/qa/build/manifest.json').dirty")" = "false"
       - name: Playwright und alle drei Browser
         run: |
-          npm install --no-save --no-package-lock playwright@1.49
+          npm install --no-save --no-package-lock playwright@1.66.1
           npx playwright install --with-deps chromium firefox webkit
       - name: Vorhandene Prüfdateien einschließlich Browser
         run: node tools/qa/existing.cjs --browser
@@ -47,6 +47,23 @@ jobs:
       - name: Zufallsbedienung
         if: always()
         run: node tests/qa/fuzz.test.cjs --seeds 8 --steps 200
+      - name: Bedienbarkeit, Fehlerbericht, Lecks und Bildraten
+        if: always()
+        run: |
+          status=0
+          node tests/qa/layout.test.cjs --shots || status=1
+          node tests/qa/bugreport.test.cjs || status=1
+          node tests/qa/perf.test.cjs || status=1
+          exit $status
+      - name: Bildvergleich mit dem freigegebenen Stand
+        if: always()
+        run: |
+          ref=$(node -p "require('./tests/qa/visual-approved.json').commit")
+          git worktree add --detach ../vergleich "$ref"
+          QA_ROOT=../vergleich node tools/qa/build.cjs dist/qa/build-vergleich --allow-missing
+          QA_VISUAL_ONCE=1 node tools/qa/visual.cjs capture dist/qa/build-vergleich dist/qa/bilder-vergleich
+          node tools/qa/visual.cjs capture dist/qa/build dist/qa/bilder-neu
+          node tools/qa/visual.cjs compare dist/qa/bilder-vergleich dist/qa/bilder-neu dist/qa/report/bildvergleich.html
       - name: Bericht und Merkmalsvergleich
         if: always()
         run: node tools/qa/report.cjs ${{ inputs.against && format('--against {0}', inputs.against) || '' }}

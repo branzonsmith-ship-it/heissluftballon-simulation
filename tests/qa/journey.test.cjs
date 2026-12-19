@@ -36,7 +36,9 @@ const { suite } = require('../../tools/qa/lib/checks.cjs');
     await (async () => {
       const { open, adapters, advance } = require('../../tools/qa/lib/harness.cjs');
       const s = await open(browser, f.entry, { seed: 7 }); await adapters.flight.ready(s.page);
-      await advance(s.page, 1000); await s.page.keyboard.press('Space'); await advance(s.page, 3000);
+      await advance(s.page, 1000);
+      const missing = await s.page.evaluate(adapters.flight.assets);
+      c.check('flight-07.bildplatten-geladen', 'Alle Bildplatten der Einzeldatei sind geladen', missing.length === 0, missing.join(' · ')); await s.page.keyboard.press('Space'); await advance(s.page, 3000);
       const before = (await s.page.evaluate(adapters.flight.state)).bags;
       await s.page.keyboard.press('Control+KeyS'); await advance(s.page, 200);
       const after = (await s.page.evaluate(adapters.flight.state)).bags; await s.close();

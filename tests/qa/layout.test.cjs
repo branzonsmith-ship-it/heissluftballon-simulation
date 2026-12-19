@@ -45,7 +45,8 @@ const audit = (touch) => {
     const text = [...e.childNodes].filter(n => n.nodeType === 3 && n.textContent.trim()).map(n => n.textContent.trim()).join(' ');
     if (!text) continue;
     const size = parseFloat(getComputedStyle(e).fontSize), r = e.getBoundingClientRect(), key = name(e);
-    if (size > 0 && size < 10 && !seen.has('s' + key)) { seen.add('s' + key); out.push('Schrift ' + size.toFixed(1) + ' px: ' + key); }
+    // Tastenhinweise (kbd) sind auf Touch-Geräten ohne Tastatur nicht nötig und zählen dort nicht.
+    if (size > 0 && size < 10 && !(touch && e.tagName === 'KBD') && !seen.has('s' + key)) { seen.add('s' + key); out.push('Schrift ' + size.toFixed(1) + ' px: ' + key); }
     if ((r.right > W + 2 || r.left < -2) && !scrolls(e) && !seen.has('t' + key)) { seen.add('t' + key); out.push('Text ragt aus dem Bild: ' + key + ' ' + Math.round(r.left) + '…' + Math.round(r.right)); }
   }
   if (document.documentElement.scrollWidth > W + 1) out.push('Seite breiter als das Fenster: ' + document.documentElement.scrollWidth + ' > ' + W);

@@ -61,19 +61,37 @@ jobs:
           name: build-${{ needs.build.outputs.version }}
           path: dist/qa/build
       - name: Playwright und Browser
+        id: pw
         run: |
-          npm install --no-save --no-package-lock playwright@1.49
+          npm install --no-save --no-package-lock playwright@1.66.1
           npx playwright install --with-deps ${{ matrix.engine }}
       - name: Spielwege auf den gebauten Dateien
+        if: ${{ !cancelled() && steps.pw.outcome == 'success' }}
         env:
           QA_BROWSER: ${{ matrix.engine }}
         run: node tests/qa/journey.test.cjs
       - name: Zufallsbedienung mit festen Startwerten
+        if: ${{ !cancelled() && steps.pw.outcome == 'success' }}
         env:
           QA_BROWSER: ${{ matrix.engine }}
         run: node tests/qa/fuzz.test.cjs --seeds 4 --steps 120
+      - name: Bedienbarkeit in sechs Fenstergrößen
+        if: ${{ !cancelled() && steps.pw.outcome == 'success' }}
+        env:
+          QA_BROWSER: ${{ matrix.engine }}
+        run: node tests/qa/layout.test.cjs --shots
+      - name: Fehlerbericht
+        if: ${{ !cancelled() && steps.pw.outcome == 'success' }}
+        env:
+          QA_BROWSER: ${{ matrix.engine }}
+        run: node tests/qa/bugreport.test.cjs
+      - name: Lecks, Bildraten und Messwerte
+        if: ${{ !cancelled() && steps.pw.outcome == 'success' }}
+        env:
+          QA_BROWSER: ${{ matrix.engine }}
+        run: node tests/qa/perf.test.cjs
       - name: Browserprüfungen der Teams (nur Chromium)
-        if: matrix.engine == 'chromium'
+        if: ${{ !cancelled() && steps.pw.outcome == 'success' && matrix.engine == 'chromium' }}
         run: node tools/qa/existing.cjs --browser
       - name: Bericht
         if: always()
@@ -82,4 +100,39 @@ jobs:
         if: always()
         with:
           name: bericht-${{ matrix.engine }}
+          path: dist/qa/report
+  visual:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: build-${{ needs.build.outputs.version }}
+          path: dist/qa/build
+      - name: Playwright und Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.66.1
+          npx playwright install --with-deps chromium
+      - name: Freigegebenen Vergleichsstand bauen
+        run: |
+          ref=$(node -p "require('./tests/qa/visual-approved.json').commit")
+          git worktree add --detach ../vergleich "$ref"
+          QA_ROOT=../vergleich node tools/qa/build.cjs dist/qa/build-vergleich --allow-missing
+      - name: Ansichten aufnehmen (neuer Stand doppelt, als Probe auf Wiederholbarkeit)
+        run: |
+          QA_VISUAL_ONCE=1 node tools/qa/visual.cjs capture dist/qa/build-vergleich dist/qa/bilder-vergleich
+          node tools/qa/visual.cjs capture dist/qa/build dist/qa/bilder-neu
+      - name: Vergleichsblatt (scheitert nur bei technischen Fehlern, Änderungen gibt ein Mensch frei)
+        run: node tools/qa/visual.cjs compare dist/qa/bilder-vergleich dist/qa/bilder-neu dist/qa/report/bildvergleich.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bildvergleich
           path: dist/qa/report

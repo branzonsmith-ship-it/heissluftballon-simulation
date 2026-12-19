@@ -6,6 +6,8 @@
     { "id": "D-003", "title": "Allgemeine CI führt nur 3 von 22 vorhandenen Prüfdateien aus", "checks": ["ci.alle-pruefdateien"], "blocks_release": false },
     { "id": "D-004", "title": "Spiel und Auftakt sind getrennte Dateien ohne Übergang", "checks": ["integration.auftakt-fuehrt-ins-spiel"], "blocks_release": true },
     { "id": "D-005", "title": "Browserprüfungen aus dem Flugbuch sind im Zweig nicht mehr vorhanden", "checks": ["ci.browserlaeufe-im-zweig"], "blocks_release": false },
-    { "id": "D-006", "title": "Tastenkürzel des Browsers lösen Spielhandlungen aus (Strg+S wirft Sandsack)", "checks": ["flight-07.strg-taste-ohne-wirkung"], "blocks_release": false }
+    { "id": "D-006", "title": "Tastenkürzel des Browsers lösen Spielhandlungen aus (Strg+S wirft Sandsack)", "checks": ["flight-07.strg-taste-ohne-wirkung"], "blocks_release": false },
+    { "id": "D-007", "title": "Auftakt 10 auf Touch-Geräten: Knopf »i« nur 3 px breit, »Zum Modell« zu flach, Höhenzeile der Sonde 8,6 px klein", "checks": ["layout.opening-10.telefon-klein", "layout.opening-10.telefon", "layout.opening-10.telefon-quer", "layout.opening-10.tablet"], "blocks_release": false },
+    { "id": "D-008", "title": "Lehrtafeln: auf 320 px Breite ragt die Tafelleiste beidseitig aus dem Bild, Ton-Knopf auf Touch-Geräten zu flach", "checks": ["layout.lessons.telefon-klein", "layout.lessons.telefon", "layout.lessons.telefon-quer", "layout.lessons.tablet"], "blocks_release": false }
   ]
 }

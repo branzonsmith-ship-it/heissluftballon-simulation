@@ -5,8 +5,9 @@
 // die Versionskennung (und den lokalen Fehlerbericht) hinzu und prüft, dass nichts fehlt.
 // --verify baut zweimal und vergleicht jede Prüfsumme: derselbe Commit muss dieselben Bytes ergeben.
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), { execFileSync } = require('node:child_process');
-const ROOT = path.resolve(__dirname, '../..');
-const args = process.argv.slice(2), verify = args.includes('--verify');
+// QA_ROOT baut einen anderen Quellstand (zum Beispiel einen Arbeitsbaum der letzten Freigabe) mit diesem Werkzeug.
+const ROOT = path.resolve(process.env.QA_ROOT || path.join(__dirname, '../..'));
+const args = process.argv.slice(2), verify = args.includes('--verify'), allowMissing = args.includes('--allow-missing');
 const OUT = path.resolve(args.find(a => !a.startsWith('--')) || path.join(ROOT, 'dist/qa/build'));
 const git = (...a) => { try { return execFileSync('git', a, { cwd: ROOT, encoding: 'utf8' }).trim(); } catch { return ''; } };
 const node = (script, ...a) => execFileSync(process.execPath, [path.join(ROOT, script), ...a], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
@@ -69,7 +70,12 @@ function build(out) {
   fs.rmSync(out, { recursive: true, force: true });
   for (const t of TARGETS) {
     const dir = path.join(out, t.id); fs.mkdirSync(dir, { recursive: true });
-    try { t.build(dir); } catch (e) { problems.push(t.id + ': Bau fehlgeschlagen · ' + e.message.split('\n')[0]); continue; }
+    try { t.build(dir); } catch (e) {
+      fs.rmSync(dir, { recursive: true, force: true });
+      // Ältere Stände kennen manche Fassung noch nicht. Nur mit --allow-missing ist das kein Fehler.
+      if (!allowMissing) problems.push(t.id + ': Bau fehlgeschlagen · ' + e.message.split('\n')[0]); else console.log(t.id.padEnd(15), 'in diesem Stand nicht vorhanden');
+      continue;
+    }
     const entry = path.join(dir, t.entry);
     if (!fs.existsSync(entry)) { problems.push(t.id + ': Einstieg ' + t.entry + ' fehlt'); continue; }
     stamp(entry, v, t);
