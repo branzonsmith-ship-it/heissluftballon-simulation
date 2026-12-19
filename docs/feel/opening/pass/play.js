@@ -1,4 +1,4 @@
-async function playPass(createWindField){
+async function playPass(createWindField,music){
  'use strict';
  const K=PassSettings,$=s=>document.getElementById(s);
  const stage=$('stage'),canvas=$('world'),view=$('eye'),launch=$('launch');
@@ -39,6 +39,7 @@ async function playPass(createWindField){
  }
  function draw(){
    const f=sim.read(),ready=f.phase==='ready',live=f.phase==='flying',end=!live&&!ready;
+   if(live&&!f.grounded)music?.lift();
    const inside=!retry&&!reduced&&!end&&f.time/K.rate<K.cut;
    if(stage.dataset.view!==(inside?'inside':'field'))stage.dataset.view=inside?'inside':'field';
    if(f.phase!==phase){
@@ -91,7 +92,8 @@ async function playPass(createWindField){
  }
  function act(key){
    if(!sim.press(key))return;
-   audio.unlock();
+   const context=audio.unlock();
+   if(context)music?.prepare(context);
    audio.sound(key==='vent'?'vent':'fire',K[key]/K.rate);
    draw();if(!request)request=requestAnimationFrame(tick);
  }
@@ -101,7 +103,12 @@ async function playPass(createWindField){
    act('start');
  }
  function again(){fresh(true);act('start')}
- function mute(){pressed($('mute'),audio.mute())}
+ function mute(){
+   const muted=audio.mute();
+   pressed($('mute'),muted);
+   if(music&&!muted&&phase!=='ready')music.prepare(audio.unlock());
+   music?.mute(muted);
+ }
  function hide(){clear(!clean);draw()}
  launch.onclick=begin;$('heat').onclick=()=>act('heat');$('vent').onclick=()=>act('vent');
  $('again').onclick=again;$('mute').onclick=mute;view.onclick=hide;
@@ -120,6 +127,7 @@ async function playPass(createWindField){
  addEventListener('resize',fit);
  document.addEventListener('visibilitychange',()=>{
    last=null;
+   music?.hidden(document.hidden);
    if(document.hidden){cancelAnimationFrame(request);request=0;audio.stop()}
    else if(phase==='flying'&&!request)request=requestAnimationFrame(tick);
  });

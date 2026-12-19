@@ -420,3 +420,9 @@ Der erste Gipfel ist entschieden. Das Motiv bleibt auch nach einem Wechsel der S
 5. [Kontrolllauf 11](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50481630329) bestanden. [Hochformat nach der Korrektur](11/schnitt-nach.jpg) · [Strecke und Höhenmaß](11/flug-nach.jpg) · [Rückmeldung nach Bodenkontakt](11/aufgesetzt.jpg). Chromium öffnete die Einzeldatei ohne Netz bei 1.280 × 800, 390 × 844 und mit reduzierter Bewegung bei 844 × 390. Die zusätzliche Fahrt in Echtzeit erreichte die 50-m-Marke. Beim frischen Export aus dem Commit liefen 17 Prüfdateien durch. Der Export von 07 blieb bytegleich.
 
 Der nächste Lauf prüft alle 17 Dateien und verzichtet auf Bilddaten im Protokoll. Die Echtzeitprobe nimmt ein Eingabefenster von 15 bis 21 m, um bei stockender Anzeige den einzelnen Wert 16 nicht zu verpassen. Noch offen bleiben der Versuch mit neuen Spielerinnen und Spielern sowie die Prüfung auf physischen Mobilgeräten.
+
+## 11 · Musik und Bodenkontakt
+
+[Vorher und nachher](11/tonspur.csv) bei 60 Bildern pro Sekunde. Die Spalten rechts zählen die Einsätze im Modelltest mit einer Testquelle. Bislang waren nur die Geräusche zu hören. In der vertonten Fassung endet das erste Brennen bei Bild 59. Die Musik setzt im ersten freien Bild des Korbs ein, hier bei Bild 98. Ein langsamer Decoder kann den Einsatz verschieben. Weder der Schnitt noch ein Tastendruck lösen ihn aus.
+
+Der [Tontest](opening/sound/score.test.cjs) prüft 40 Neustarts, die Stummschaltung, den Tabwechsel und die Trennung von Test und Spiel. Die Originalaufnahme liegt außerhalb des Projekts. Ihre Mischung steht noch aus. Bild, Steuerung und Physik bleiben unverändert.

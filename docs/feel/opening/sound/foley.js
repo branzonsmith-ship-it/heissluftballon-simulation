@@ -13,6 +13,7 @@ globalThis.openingFoley=function(){
        for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
      }
      if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+     return ctx;
    }catch{muted=true}
  }
  function voice(hz,gain,len,delay=0,q=0){
