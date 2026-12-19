@@ -34,3 +34,11 @@ globalThis.RidgeSettings={
   salt:{count:2350,marks:23,contrast:.16},
 };
 
+// Atmosphärische Modellprobe. Geometrische Höhe über Meer, SI-Einheiten.
+// KABQ 5354,9 ft als Bezugsniveau. Die übrigen Werte definieren die Spielaufgabe.
+globalThis.SoundingSettings={
+  site:5354.9*.3048,goal:33000,timeLimit:7200,diameterLimit:7,
+  instrument:.92,drag:.5,massFactor:.5,step:.15,min:1.15,max:2.05,
+  initial:1.70,increment:.01,speedup:580,tapeHeight:38000,frameLimit:.09,
+  burstSeconds:.68,grain:.038,projection:54,
+};
