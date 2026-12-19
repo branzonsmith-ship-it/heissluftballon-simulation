@@ -428,3 +428,5 @@ Der nächste Lauf prüft alle 17 Dateien und verzichtet auf Bilddaten im Protoko
 Der [Tontest](opening/sound/score.test.cjs) prüft 40 Neustarts, die Stummschaltung, den Tabwechsel und die Trennung von Test und Spiel. Die Originalaufnahme liegt außerhalb des Projekts. Ihre Mischung steht noch aus. Bild, Steuerung und Physik bleiben unverändert.
 
 Der [lokale Export](opening/sound/export.cjs) hält die Auswahl der Aufnahme aus dem Spiel heraus. Der [Browsertest](opening/sound/export.test.cjs) prüft die Vorschau und öffnet anschließend den tatsächlich gespeicherten Flug ohne Netz. Der direkte Bau und der Export mit derselben Testaufnahme müssen bytegleich sein.
+
+Die erste Musikprobe sah „The Big Ship“ bereits beim Abheben vor. Im [Entwurf für die Reise](opening/sound/album.cjs) liegt dort das Titelstück. „The Big Ship“ ist ausschließlich der letzten Langstrecke zugeordnet. 14 Stücke, 14 mögliche Einsätze, je ein Durchlauf. Die Zuordnung bleibt im Schnittplatz. Es existiert noch keine spielbare letzte Langstrecke.

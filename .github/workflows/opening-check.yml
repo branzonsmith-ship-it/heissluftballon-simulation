@@ -24,6 +24,7 @@ jobs:
           node docs/feel/opening/pass/flight.test.cjs
           node docs/feel/opening/pass/view.test.cjs
           node docs/feel/opening/sound/score.test.cjs
+          node docs/feel/opening/sound/album.test.cjs
       - name: Eine lokale HTML-Datei bauen und ohne Netz durchspielen
         run: |
           node docs/feel/opening/pass/build.cjs Tiefflug-11.html

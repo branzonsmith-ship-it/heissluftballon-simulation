@@ -1,10 +1,18 @@
 # Ton · Abheben in der Stille
 
+## Musik auf der Reise
+
+Der [Schnittplan](album.cjs) ordnet Brian Enos *Another Green World* den drei Schauplätzen aus Flug 07 und einem eigenen Langstreckenfinale zu. Die Zuordnung zu den einzelnen Momenten ist ein Entwurf. Die Spielprobe 11 hat nur den ersten Schauplatz. Der Plan erzeugt keine zusätzlichen Flüge und lädt keine Musik ins Spiel.
+
+Die gesungenen Stücke liegen in den Pausen. Beim Blick auf die Sonde bleibt offen, welches Wetter den Heimweg erlaubt. Beide Morgen bekommen dasselbe Stück, sobald die Entscheidung gefallen ist.
+
+„The Big Ship“ bleibt der letzten Langstrecke vorbehalten. Vorschlag für den Einsatz ist der Moment, in dem man die letzte vertraute Wiese unter dem Korb vorbeiziehen lässt. Die Aufnahme läuft einmal. Der Flug darf länger dauern als das Stück.
+
 ## 11 · Tiefflug
 
 Vier kurze Klänge für Zündung, Flamme, Ventil und Bodenkontakt. Bei verborgenem Tab verstummen die Quellen. Kein Klang für eine Zahl auf dem Bildschirm.
 
-Für eine private Hörprobe mit Brian Enos „The Big Ship“ aus *Another Green World* erzeugt `export.cjs` einen eigenen lokalen Schnittplatz. Das Werkzeug prüft die gewählte Datei im Browser und speichert die Aufnahme unverändert in einer Kopie des Spiels. Keine Übertragung, keine nachträgliche Auswahl im Spiel. Die Freigabe und die Mischung sind offen.
+Für die private Hörprobe zum Titelstück „Another Green World“ erzeugt `export.cjs` einen eigenen lokalen Schnittplatz. Das Werkzeug prüft die gewählte Datei im Browser und speichert die Aufnahme unverändert in einer Kopie des Spiels. Keine Übertragung, keine nachträgliche Auswahl im Spiel. Die Freigabe und die Mischung sind offen.
 
 Die Aufnahme beginnt am Anfang des Stücks, sobald das Flugmodell zum ersten Mal den Bodenkontakt verliert. Ein einziger Durchlauf trägt über kurze Versuche hinweg. M schaltet Musik und Geräusche gemeinsam stumm. Tabwechsel halten die Tonuhr an. Pegel und Blenden stehen in `PassSettings.music` in `tuning.js`. Die Tests prüfen den Signalweg mit einer stummen WAV-Datei. Sie beurteilen weder Lautheit noch musikalischen Einsatz der Originalaufnahme.
 
