@@ -36,6 +36,9 @@ Wind: pass any object with `wind(x,h,t) → {u,w}` as `sc.wind`, or a `{layers, 
 - 07 currently varies the step with the frame time and reads the wind one tick later. The trajectories differ by millimetres,
   but a recording replays exactly only with a fixed step. For counterfactual replays of real play, record one byte per physics step
   (the bits above) and step with an accumulator at 1/60. That byte array is the whole recording.
+- Exact replays also need the same JavaScript engine. `Math.pow` in the pressure formula gives a different last digit in Node 22 and in Chromium 158
+  for about one height in 200; the same 200 s flight ends 1e-13 m apart. Both flights of a counterfactual pair must therefore run in the same place
+  (both in the browser is fine). Numbers computed here in Node carry over to the browser up to that rounding.
 - Model time = real time × `timeScale`. All player limits in `tuning.js` are in real seconds.
 
 ## Three hooks worth building
@@ -50,9 +53,26 @@ Wind: pass any object with `wind(x,h,t) → {u,w}` as `sc.wind`, or a `{layers, 
 
 ## Browser use
 
-The libraries use `require` only to load each other and the shared physics. They touch no Node API apart from that (the CLI and `S.realWind` do).
-To ship the anticipation tables or the proof in the game, concatenate `tuning.js`, `lib/sim.cjs`, `lib/pilot.cjs`, `lib/bounds.cjs` behind a small
-`require` shim, the way `start.cjs` already inlines scripts. This is not done here; it is about twenty lines.
+`node docs/feel/opening/research/bundle.cjs flight-research.js` writes the library as one classic script (about 40 kB, no modules, runs from `file://`).
+Load it after `src/state.js`, `src/physics/constants.js`, `atmosphere.js` and `balloon.js`. It uses the `HB` that is already on the page and sets
+`globalThis.FlightResearch = { K, S, P, B, Q, CF }`: parameters, simulator, tables and pilot, proofs, search, counterfactual. The generators (`Z`) stay in Node.
+
+```html
+<script src="src/state.js"></script> <script src="src/physics/constants.js"></script>
+<script src="src/physics/atmosphere.js"></script> <script src="src/physics/balloon.js"></script>
+<script src="flight-research.js"></script>
+<script>
+  const F = FlightResearch, sc = F.S.scenario({ wind: F.K.wind.box });
+  const tab = F.P.tables(sc, 545);                 // about 0.25 s, once per mass
+  const stillLost = tab.loss(-2.0, -3);            // metres the balloon will still lose under full burner
+</script>
+```
+
+`S.realWind` does not work there (it imports `wind/` by file path); pass the wind object the game already has as `scenario({ wind })`.
+Checked once in headless Chromium 158 from `file://`: no errors, table values and the verdict equal to Node, both engines equal to each other bit for bit,
+tables built in 0.18 s, the flight equal to Node up to rounding (see the conventions above).
+The built file is not checked in. Build it when needed, the way `start.cjs` builds its page. A test runs the bundle in a context
+without `process` and `require` and compares a flight, a table value and a verdict with the Node library.
 
 ## Design numbers to carry over
 

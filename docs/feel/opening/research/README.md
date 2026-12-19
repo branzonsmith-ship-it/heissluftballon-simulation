@@ -11,7 +11,7 @@ Start with [DIARY.md](DIARY.md) for what was found, [STAGES.md](STAGES.md) for t
 From the project root, Node 22 or newer:
 
 ```sh
-node docs/feel/opening/research/test/research.test.cjs          # 9 checks, about 3 s
+node docs/feel/opening/research/test/research.test.cjs          # 10 checks, about 3 s
 node docs/feel/opening/research/cli.cjs dynamics                # response curves, time constants, numerics
 node docs/feel/opening/research/cli.cjs recovery                # point of no return, proofs
 node docs/feel/opening/research/cli.cjs skim                    # lowest sustained flight by player model and time scale
@@ -19,6 +19,7 @@ node docs/feel/opening/research/cli.cjs box                     # return to laun
 node docs/feel/opening/research/cli.cjs counterfactual          # smallest change that would have worked
 node docs/feel/opening/research/cli.cjs puzzles --type hop --n 360 --seed 1   # also ring, glide, bag, band
 node docs/feel/opening/research/cli.cjs select && node docs/feel/opening/research/cli.cjs report
+node docs/feel/opening/research/bundle.cjs flight-research.js      # the library as one classic script for the browser
 ```
 
 Same arguments, same files: every random draw comes from a seed. Results are JSON in `results/`; `report` rewrites `PUZZLES.md`.
@@ -35,7 +36,8 @@ Same arguments, same files: every random draw comes from a seed. Results are JSO
 | `lib/puzzles.cjs` | Generators (ridge hop, window, glide, single bag, band, box), metrics, selection measure |
 | `lib/counterfactual.cjs` | Minimal edit search and side-by-side replay in the reference engine |
 | `cli.cjs` | Experiments and the report writer |
-| `test/research.test.cjs` | Engine equality, determinism, envelope soundness on 240 flights, proofs, search, counterfactual |
+| `bundle.cjs` | Packs `tuning.js` and the libraries (without the generators) into one classic script that sets `globalThis.FlightResearch` |
+| `test/research.test.cjs` | Engine equality, determinism, envelope soundness on 240 flights, proofs, search, counterfactual, browser bundle |
 | `MODEL-AUDIT.md` | What the model does, numerical behaviour, proposed improvements (none applied) |
 | `PUZZLES.md` | Candidate puzzles by insight, generated from results |
 | `STAGES.md` | Recommendation for the first five stages |

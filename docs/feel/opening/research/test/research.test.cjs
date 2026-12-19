@@ -94,4 +94,17 @@ test('Aufgabenerzeuger ist deterministisch und bewertet mit Zeugen', () => {
   assert(['witness', 'not-found', 'proven-impossible'].includes(m.proof));
 });
 
+test('Browserpaket läuft ohne Node-Schnittstellen und fliegt denselben Flug', () => {
+  const vm = require('vm'), fs = require('fs'), path = require('path'), ctx = vm.createContext({});
+  for (const f of ['src/state', 'src/physics/constants', 'src/physics/atmosphere', 'src/physics/balloon']) vm.runInContext(fs.readFileSync(path.join(S.ROOT, f + '.js'), 'utf8'), ctx);
+  vm.runInContext(require('../bundle.cjs').build(), ctx);
+  const code = `(function () { var F = FlightResearch, sc = F.S.scenario({ wind: F.K.wind.box, horizon: 200, start: { agl: 60 } });
+    var r = F.S.fly(sc, { burns: [[5, 4]], vents: [[90, 3]] }, { engine: 'real', judge: false }), t = F.P.tables(sc, 545), s = F.S.initial(F.S.scenario({ start: { agl: 10, vy: -3, dT: -5 } }));
+    return JSON.stringify({ end: r.end, loss: t.loss(-3, 0), verdict: F.B.canAvoidGround(sc, s, 3, 60).verdict, hasProcess: typeof process, hasRequire: typeof require }); })()`;
+  const inBrowser = JSON.parse(vm.runInContext(code, ctx)), sc = S.scenario({ wind: K.wind.box, horizon: 200, start: { agl: 60 } });
+  assert.deepStrictEqual(inBrowser.end, JSON.parse(JSON.stringify(S.fly(sc, { burns: [[5, 4]], vents: [[90, 3]] }, { engine: 'real', judge: false }).end)));
+  assert.strictEqual(inBrowser.loss, P.tables(sc, 545).loss(-3, 0)); assert.strictEqual(inBrowser.verdict, 'impossible');
+  assert.strictEqual(inBrowser.hasProcess, 'undefined'); assert.strictEqual(inBrowser.hasRequire, 'undefined');
+});
+
 console.log(`\n${count} Prüfungen bestanden`);

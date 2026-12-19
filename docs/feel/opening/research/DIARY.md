@@ -11,7 +11,8 @@ Every figure below is reproducible with the commands in `README.md`; the raw fil
 3. `lib/pilot.cjs`: two anticipation tables (committed descent, committed climb) and a pilot model with human limits.
 4. `lib/search.cjs`, `lib/puzzles.cjs`: exhaustive search in small control families, solution-set statistics, five generators, the box.
 5. `lib/counterfactual.cjs`: smallest change to a recorded flight that makes it succeed, replayed in the reference engine.
-6. `cli.cjs`, `test/research.test.cjs`: seven experiments, nine checks.
+6. `cli.cjs`, `test/research.test.cjs`: seven experiments, ten checks.
+7. `bundle.cjs`: the same library as one classic script for the browser, checked against the Node library.
 
 ## Discoveries
 
@@ -59,6 +60,11 @@ because the model has no heat-mixing lag. The single-bag puzzle is therefore for
 In hop-81 a second, separate solution exists: wait, sink past the ridge and use the burn as a flare (top height 55 m instead of 116 m, landing at 1.6 instead of 2.9 m/s).
 
 **11. Smaller notes.** The vent is 1.9 times as strong as the burner. A balloon that lands hot lifts off again. The integrator is benign: step sizes from 1/15 to 1/600 s move the apex by 8 mm.
+
+**12. The same flight differs between JavaScript engines, in the last digit.** Found while checking the browser bundle. `Math.pow` in the pressure formula
+returns a different final bit in Node 22 and in Chromium 158 for 59 of the 12,000 heights of one test flight. After 200 model seconds the two flights are
+1e-13 m apart in position; table values and verdicts were equal. Inside one engine the two simulators still agree bit for bit (checked in Chromium too).
+Irrelevant for play and for every number here, but a ghost or replay stored as inputs only is exact only in the engine that recorded it.
 
 ## Failed approaches
 

@@ -11,12 +11,13 @@ A cold session (any model, any account) can resume from this branch alone. Read 
 
 | Deliverable | File | Status |
 | --- | --- | --- |
-| Deterministic research library | `lib/*.cjs`, `tuning.js` | done, 9 checks pass |
+| Deterministic research library | `lib/*.cjs`, `tuning.js` | done, 10 checks pass |
 | CLI | `cli.cjs` | done: dynamics, recovery, skim, puzzles, select, report, box, counterfactual |
 | Tests and quantitative results | `test/research.test.cjs`, `results/*.json`, `results/raw/*.json` | done; 2,320 generated tasks plus 12 box instances |
 | 20+ candidate puzzles by insight | `PUZZLES.md` (generated) | done: 25 selected tasks, 12 box instances, skim table |
 | First five stages | `STAGES.md` | done |
 | Integration guide for Codex | `INTEGRATION.md` | done |
+| Browser bundle of the library | `bundle.cjs` | done and tested; nothing in the game loads it yet |
 | Research diary | `DIARY.md` | done |
 | Model audit and proposals | `MODEL-AUDIT.md` | done; nothing applied to the model |
 
@@ -25,6 +26,8 @@ A cold session (any model, any account) can resume from this branch alone. Read 
 - Fast engine equals the shared model bit for bit (terrain, wind layers, burner, vent, ballast; also once under the real `wind/` module).
 - Envelopes contain all 240 test flights; no "impossible" verdict was escaped by random controls; every "possible" has a witness in the reference engine.
 - Same seed gives the same flight and the same result files.
+- The browser bundle runs in headless Chromium 158 from `file://` without errors (checked once by hand, not part of the test file). Table values and verdicts
+  equal Node. Flights equal Node only up to rounding (1e-13 m after 200 s), because `Math.pow` differs in the last digit between the two engines.
 
 ## Not verified, be careful
 
@@ -51,7 +54,7 @@ When starting batches in the background, use absolute paths; a relative path aft
 ## Next steps, most valuable first
 
 1. Playtest stage 2 of `STAGES.md` (lowest sustained flight) and compare the measured mean height with the model table. One button, one number.
-2. Wrap `tuning.js`, `lib/sim.cjs`, `lib/pilot.cjs`, `lib/bounds.cjs` for the browser (about twenty lines, see `INTEGRATION.md`) so Codex can draw the committed-descent line and run the replay sentence.
+2. For Codex: load the browser bundle (`bundle.cjs`, see `INTEGRATION.md`) in the game, draw the committed-descent line and show the replay sentence. The bundle is built and tested; the game side is not started.
 3. Replace random sampling for two-burn tasks with an optimiser on the pulse times; add a fuel-aware bound.
 4. Map two-tool families (burn plus vent, burn plus bag) for genuinely different solutions to one task.
 5. Rerun the candidates under the real wind module with gusts (`S.realWind`).
