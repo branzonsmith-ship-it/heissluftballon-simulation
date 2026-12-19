@@ -2,7 +2,7 @@
  "type": "band",
  "n": 400,
  "seed0": 1,
- "seconds": 138.9,
+ "seconds": 124.4,
  "rows": [
   {
    "id": "band-1",
@@ -43,7 +43,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
    "quality": 0.448
   },
@@ -137,7 +137,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
    "quality": 0.448
   },
@@ -286,7 +286,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.5
    },
    "quality": 0.448
   },
@@ -446,11 +446,11 @@
     "expert": 0.041666666666666664
    },
    "closed": {
-    "expert@3": 0.83,
-    "regular@3": 0.67,
+    "expert@3": 1,
+    "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.649
+   "quality": 0.448
   },
   {
    "id": "band-21",
@@ -559,7 +559,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
    "quality": 0.448
   },
@@ -636,7 +636,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
    "quality": 0.448
   },
@@ -832,7 +832,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
    "quality": 0.448
   },
@@ -892,7 +892,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
    "quality": 0.448
   },
@@ -985,7 +985,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
    "quality": 0.448
   },
@@ -1451,7 +1451,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
    "quality": 0.448
   },
@@ -1753,7 +1753,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.33
+    "regular@8.5": 0
    },
    "quality": 0.448
   },
@@ -1835,9 +1835,9 @@
     "expert": 0.20833333333333334
    },
    "closed": {
-    "expert@3": 0.83,
+    "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
    "quality": 0.448
   },
@@ -1880,7 +1880,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
    "quality": 0.448
   },
@@ -1972,11 +1972,11 @@
     "expert": 0.625
    },
    "closed": {
-    "expert@3": 0.83,
-    "regular@3": 0.83,
+    "expert@3": 1,
+    "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.838
+   "quality": 0.448
   },
   {
    "id": "band-89",
@@ -2259,7 +2259,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
    "quality": 0.448
   },
@@ -2370,7 +2370,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
    "quality": 0.448
   },
@@ -2478,11 +2478,11 @@
     "expert": 0.3333333333333333
    },
    "closed": {
-    "expert@3": 0.83,
-    "regular@3": 0.83,
+    "expert@3": 1,
+    "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.838
+   "quality": 0.448
   },
   {
    "id": "band-114",
@@ -2556,7 +2556,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.5
+    "regular@8.5": 0.33
    },
    "quality": 0.448
   },
@@ -2616,7 +2616,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
    "quality": 0.448
   },
@@ -2658,7 +2658,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.17
+    "regular@8.5": 0.33
    },
    "quality": 0.448
   },
@@ -2699,11 +2699,11 @@
     "expert": 0.16666666666666666
    },
    "closed": {
-    "expert@3": 0.83,
-    "regular@3": 0.17,
+    "expert@3": 1,
+    "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.001
+   "quality": 0.448
   },
   {
    "id": "band-121",
@@ -3042,11 +3042,11 @@
     "expert": 0.20833333333333334
    },
    "closed": {
-    "expert@3": 0.17,
-    "regular@3": 0.5,
+    "expert@3": 1,
+    "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.201
+   "quality": 0.448
   },
   {
    "id": "band-138",
@@ -3139,10 +3139,10 @@
    },
    "closed": {
     "expert@3": 1,
-    "regular@3": 0.83,
-    "regular@8.5": 0
+    "regular@3": 1,
+    "regular@8.5": 0.33
    },
-   "quality": 0.838
+   "quality": 0.448
   },
   {
    "id": "band-142",
@@ -3182,7 +3182,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
    "quality": 0.448
   },
@@ -3223,10 +3223,10 @@
    },
    "closed": {
     "expert@3": 1,
-    "regular@3": 0.83,
-    "regular@8.5": 0
+    "regular@3": 1,
+    "regular@8.5": 0.17
    },
-   "quality": 0.838
+   "quality": 0.448
   },
   {
    "id": "band-144",
@@ -3546,7 +3546,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
    "quality": 0.448
   },
@@ -3606,7 +3606,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
    "quality": 0.448
   },
@@ -3718,7 +3718,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.33
+    "regular@8.5": 0
    },
    "quality": 0.411
   },
@@ -3777,11 +3777,11 @@
     "expert": 0.041666666666666664
    },
    "closed": {
-    "expert@3": 0.5,
-    "regular@3": 0.33,
+    "expert@3": 1,
+    "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.025
+   "quality": 0.448
   },
   {
    "id": "band-170",
@@ -3931,11 +3931,11 @@
     "expert": 0.4166666666666667
    },
    "closed": {
-    "expert@3": 0,
-    "regular@3": 0,
+    "expert@3": 1,
+    "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.003
+   "quality": 0.448
   },
   {
    "id": "band-176",
@@ -4028,7 +4028,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
    "quality": 0.448
   },
@@ -4070,7 +4070,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
    "quality": 0.448
   },
@@ -4129,7 +4129,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.5
    },
    "quality": 0.448
   },
@@ -4380,7 +4380,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.5
+    "regular@8.5": 0.33
    },
    "quality": 0.448
   },
@@ -4534,7 +4534,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.33
+    "regular@8.5": 0
    },
    "quality": 0.448
   },
@@ -4679,7 +4679,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
    "quality": 0.448
   },
@@ -4736,11 +4736,11 @@
     "expert": 0.7083333333333334
    },
    "closed": {
-    "expert@3": 0.67,
-    "regular@3": 0.83,
-    "regular@8.5": 0
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0.5
    },
-   "quality": 0.569
+   "quality": 0.448
   },
   {
    "id": "band-211",
@@ -4798,7 +4798,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
    "quality": 0.448
   },
@@ -5408,7 +5408,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
    "quality": 0.448
   },
@@ -5570,7 +5570,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.33
+    "regular@8.5": 0.17
    },
    "quality": 0.448
   },
@@ -5765,7 +5765,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
    "quality": 0.448
   },
@@ -5858,7 +5858,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.67
    },
    "quality": 0.448
   },
@@ -5949,11 +5949,11 @@
     "expert": 0.20833333333333334
    },
    "closed": {
-    "expert@3": 0,
-    "regular@3": 0.17,
+    "expert@3": 1,
+    "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.003
+   "quality": 0.448
   },
   {
    "id": "band-267",
@@ -6323,9 +6323,9 @@
     "expert": 0.375
    },
    "closed": {
-    "expert@3": 0.67,
+    "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
    "quality": 0.448
   },
@@ -6531,7 +6531,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
    "quality": 0.448
   },
@@ -6716,10 +6716,10 @@
    },
    "closed": {
     "expert@3": 1,
-    "regular@3": 0.83,
+    "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.838
+   "quality": 0.448
   },
   {
    "id": "band-304",
@@ -6777,7 +6777,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.33
+    "regular@8.5": 0
    },
    "quality": 0.448
   },
@@ -6818,10 +6818,10 @@
    },
    "closed": {
     "expert@3": 1,
-    "regular@3": 0,
+    "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.026
+   "quality": 0.448
   },
   {
    "id": "band-307",
@@ -7166,7 +7166,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.17
+    "regular@8.5": 0
    },
    "quality": 0.448
   },
@@ -7243,7 +7243,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.17
+    "regular@8.5": 0
    },
    "quality": 0.448
   },
@@ -7320,10 +7320,10 @@
    },
    "closed": {
     "expert@3": 1,
-    "regular@3": 0.83,
+    "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.838
+   "quality": 0.448
   },
   {
    "id": "band-330",
@@ -7396,11 +7396,11 @@
     "expert": 0.375
    },
    "closed": {
-    "expert@3": 0.83,
-    "regular@3": 0.5,
+    "expert@3": 1,
+    "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.201
+   "quality": 0.448
   },
   {
    "id": "band-333",
@@ -7500,7 +7500,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
    "quality": 0.448
   },
@@ -7630,7 +7630,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
    "quality": 0.448
   },
@@ -7802,7 +7802,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.17
+    "regular@8.5": 0.33
    },
    "quality": 0.448
   },
@@ -7843,10 +7843,10 @@
    },
    "closed": {
     "expert@3": 1,
-    "regular@3": 0.83,
+    "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.838
+   "quality": 0.448
   },
   {
    "id": "band-350",
@@ -7956,7 +7956,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
    "quality": 0.448
   },
@@ -8031,11 +8031,11 @@
     "expert": 0.375
    },
    "closed": {
-    "expert@3": 0.5,
-    "regular@3": 0.17,
+    "expert@3": 1,
+    "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.014
+   "quality": 0.448
   },
   {
    "id": "band-358",
@@ -8185,11 +8185,11 @@
     "expert": 0.041666666666666664
    },
    "closed": {
-    "expert@3": 0.67,
-    "regular@3": 0.17,
+    "expert@3": 1,
+    "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.001
+   "quality": 0.448
   },
   {
    "id": "band-364",
@@ -8315,7 +8315,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
    "quality": 0.448
   },
@@ -8375,7 +8375,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.5
    },
    "quality": 0.448
   },
@@ -8511,7 +8511,7 @@
     "expert": 0.2916666666666667
    },
    "closed": {
-    "expert@3": 0.83,
+    "expert@3": 1,
     "regular@3": 1,
     "regular@8.5": 0
    },
@@ -8765,7 +8765,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
    "quality": 0.448
   },
@@ -8825,7 +8825,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
    "quality": 0.448
   },
@@ -8867,7 +8867,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
    "quality": 0.448
   },
@@ -8980,7 +8980,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
    "quality": 0.448
   },

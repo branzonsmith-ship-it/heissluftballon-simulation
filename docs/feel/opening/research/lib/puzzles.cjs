@@ -96,7 +96,8 @@ function quality(m) {
   if (!m.solvable || m.idle) return 0;
   // Gitterfamilien: robuster Radius in realen Sekunden bei Zeitraffer 3, am besten um 0,5 s (0,18 s … 1,4 s).
   // Stichprobenfamilien: Erfolgsanteil bei ±200 ms (offen) oder mit Reglerpilot (geschlossen), am besten um 0,8.
-  const p = Math.max(m.p200[3], m.type === 'B' && m.closed ? m.closed['regular@3'] : 0); // nur B darf nachregeln; C heißt genau ein Stoß
+  // Nur B darf nachregeln (C heißt genau ein Stoß). B: Mittel aus Zeitraffer 3 und 8,5, damit „bei 3 sicher, bei 8,5 knapp“ vorn liegt.
+  const p = m.type === 'B' && m.closed ? (m.closed['regular@3'] + m.closed['regular@8.5']) / 2 : m.p200[3];
   const bell = m.tolerance != null ? Math.exp(-Math.pow(Math.log2(m.tolerance / 3 / 0.5) / 1.5, 2)) : Math.exp(-Math.pow((p - 0.8) / 0.25, 2));
   return +((1 - m.masher) * bell * (0.7 + 0.15 * Math.min(m.islands || 1, 3))).toFixed(3);
 }

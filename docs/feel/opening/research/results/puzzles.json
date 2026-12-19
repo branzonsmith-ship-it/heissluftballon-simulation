@@ -78,7 +78,7 @@
    "medianP200x1": 0.625,
    "medianP200x3": 0.25,
    "medianP200x8_5": 0.083,
-   "goodCandidates": 9
+   "goodCandidates": 25
   }
  ],
  "picked": [
@@ -615,7 +615,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
    "quality": 0.545,
    "recovery": 0.5,
@@ -699,9 +699,9 @@
     "expert": 0.875
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
    "quality": 0.545,
    "recovery": null,
@@ -787,7 +787,7 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.5
+    "regular@8.5": 1
    },
    "quality": 0.545,
    "recovery": 0.5,
@@ -871,9 +871,9 @@
     "expert": 0.9583333333333334
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
    "quality": 0.545,
    "recovery": null,
@@ -957,9 +957,9 @@
     "expert": 0.9166666666666666
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.5
    },
    "quality": 0.545,
    "recovery": 0.5,
@@ -1893,325 +1893,46 @@
    ]
   },
   {
-   "id": "band-88",
-   "seed": 88,
+   "id": "band-262",
+   "seed": 262,
    "type": "B",
    "insight": "rhythm",
    "family": "burn2",
    "events": 2,
-   "area": 0.004,
+   "area": 0.002,
    "reasons": {
-    "corridor-low": 357,
-    "corridor-high": 141,
-    "ok": 2
+    "corridor-low": 413,
+    "corridor-high": 86,
+    "ok": 1
    },
    "islands": null,
    "solvable": true,
    "idle": false,
    "proof": "witness",
    "best": [
-    22.44,
-    4.62,
-    60.72,
-    0.7
+    7.78,
+    3.65,
+    51.83,
+    1.24
    ],
-   "bits": 7.97,
+   "bits": 8.97,
    "p200": {
-    "1": 1,
+    "1": 0.6666666666666666,
     "3": 0.375,
-    "8.5": 0
-   },
-   "masher": 0,
-   "human": {
-    "novice": 0.125,
-    "regular": 0.2916666666666667,
-    "expert": 0.625
-   },
-   "closed": {
-    "expert@3": 0.83,
-    "regular@3": 0.83,
-    "regular@8.5": 0
-   },
-   "quality": 0.838,
-   "recovery": null,
-   "scenario": {
-    "wind": {
-     "layers": [
-      {
-       "from": -10000,
-       "to": null,
-       "speed": 4.5
-      }
-     ]
-    },
-    "horizon": 260,
-    "start": {
-     "agl": 71,
-     "vy": 0,
-     "dT": 0
-    },
-    "goal": {
-     "noTouch": true,
-     "corridors": [
-      {
-       "x0": 170,
-       "x1": 370,
-       "lo": 65,
-       "hi": 79
-      }
-     ]
-    }
-   },
-   "axes": [
-    [
-     0,
-     70,
-     0
-    ],
-    [
-     0.3,
-     9,
-     0
-    ],
-    [
-     3,
-     90,
-     0
-    ],
-    [
-     0.3,
-     9,
-     0
-    ]
-   ]
-  },
-  {
-   "id": "band-113",
-   "seed": 113,
-   "type": "B",
-   "insight": "rhythm",
-   "family": "burn2",
-   "events": 2,
-   "area": 0.004,
-   "reasons": {
-    "corridor-low": 376,
-    "corridor-high": 122,
-    "ok": 2
-   },
-   "islands": null,
-   "solvable": true,
-   "idle": false,
-   "proof": "witness",
-   "best": [
-    13.57,
-    3.57,
-    57.48,
-    3.63
-   ],
-   "bits": 7.97,
-   "p200": {
-    "1": 0.3333333333333333,
-    "3": 0.20833333333333334,
-    "8.5": 0.08333333333333333
-   },
-   "masher": 0,
-   "human": {
-    "novice": 0,
-    "regular": 0.16666666666666666,
-    "expert": 0.3333333333333333
-   },
-   "closed": {
-    "expert@3": 0.83,
-    "regular@3": 0.83,
-    "regular@8.5": 0
-   },
-   "quality": 0.838,
-   "recovery": null,
-   "scenario": {
-    "wind": {
-     "layers": [
-      {
-       "from": -10000,
-       "to": null,
-       "speed": 4
-      }
-     ]
-    },
-    "horizon": 260,
-    "start": {
-     "agl": 73,
-     "vy": 0,
-     "dT": 0
-    },
-    "goal": {
-     "noTouch": true,
-     "corridors": [
-      {
-       "x0": 190,
-       "x1": 380,
-       "lo": 72.5,
-       "hi": 85.5
-      }
-     ]
-    }
-   },
-   "axes": [
-    [
-     0,
-     70,
-     0
-    ],
-    [
-     0.3,
-     9,
-     0
-    ],
-    [
-     3,
-     90,
-     0
-    ],
-    [
-     0.3,
-     9,
-     0
-    ]
-   ]
-  },
-  {
-   "id": "band-141",
-   "seed": 141,
-   "type": "B",
-   "insight": "rhythm",
-   "family": "burn2",
-   "events": 2,
-   "area": 0.004,
-   "reasons": {
-    "corridor-low": 346,
-    "corridor-high": 152,
-    "ok": 2
-   },
-   "islands": null,
-   "solvable": true,
-   "idle": false,
-   "proof": "witness",
-   "best": [
-    25.71,
-    5.2,
-    66.59,
-    4.07
-   ],
-   "bits": 7.97,
-   "p200": {
-    "1": 0.5,
-    "3": 0.25,
-    "8.5": 0.08333333333333333
-   },
-   "masher": 0,
-   "human": {
-    "novice": 0.041666666666666664,
-    "regular": 0.08333333333333333,
-    "expert": 0.25
-   },
-   "closed": {
-    "expert@3": 1,
-    "regular@3": 0.83,
-    "regular@8.5": 0
-   },
-   "quality": 0.838,
-   "recovery": null,
-   "scenario": {
-    "wind": {
-     "layers": [
-      {
-       "from": -10000,
-       "to": null,
-       "speed": 4.5
-      }
-     ]
-    },
-    "horizon": 260,
-    "start": {
-     "agl": 40,
-     "vy": 0,
-     "dT": 0
-    },
-    "goal": {
-     "noTouch": true,
-     "corridors": [
-      {
-       "x0": 260,
-       "x1": 480,
-       "lo": 25,
-       "hi": 41
-      }
-     ]
-    }
-   },
-   "axes": [
-    [
-     0,
-     70,
-     0
-    ],
-    [
-     0.3,
-     9,
-     0
-    ],
-    [
-     3,
-     90,
-     0
-    ],
-    [
-     0.3,
-     9,
-     0
-    ]
-   ]
-  },
-  {
-   "id": "band-143",
-   "seed": 143,
-   "type": "B",
-   "insight": "rhythm",
-   "family": "burn2",
-   "events": 2,
-   "area": 0.006,
-   "reasons": {
-    "corridor-low": 369,
-    "corridor-high": 128,
-    "ok": 3
-   },
-   "islands": null,
-   "solvable": true,
-   "idle": false,
-   "proof": "witness",
-   "best": [
-    21.38,
-    4.82,
-    88.86,
-    2.38
-   ],
-   "bits": 7.38,
-   "p200": {
-    "1": 0.2916666666666667,
-    "3": 0.041666666666666664,
     "8.5": 0.041666666666666664
    },
    "masher": 0,
    "human": {
-    "novice": 0,
-    "regular": 0.041666666666666664,
-    "expert": 0.20833333333333334
+    "novice": 0.25,
+    "regular": 0.3333333333333333,
+    "expert": 0.375
    },
    "closed": {
     "expert@3": 1,
-    "regular@3": 0.83,
-    "regular@8.5": 0
+    "regular@3": 1,
+    "regular@8.5": 0.67
    },
-   "quality": 0.838,
+   "quality": 0.834,
    "recovery": null,
    "scenario": {
     "wind": {
@@ -2219,7 +1940,7 @@
       {
        "from": -10000,
        "to": null,
-       "speed": 4.5
+       "speed": 3.5
       }
      ]
     },
@@ -2233,10 +1954,10 @@
      "noTouch": true,
      "corridors": [
       {
-       "x0": 180,
-       "x1": 480,
-       "lo": 51.5,
-       "hi": 68.5
+       "x0": 170,
+       "x1": 330,
+       "lo": 69.5,
+       "hi": 86.5
       }
      ]
     }
@@ -2265,16 +1986,109 @@
    ]
   },
   {
-   "id": "band-303",
-   "seed": 303,
+   "id": "band-12",
+   "seed": 12,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.022,
+   "reasons": {
+    "corridor-low": 383,
+    "corridor-high": 106,
+    "ok": 11
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    16.31,
+    4.57,
+    85.79,
+    5.25
+   ],
+   "bits": 5.51,
+   "p200": {
+    "1": 0.7083333333333334,
+    "3": 0.5833333333333334,
+    "8.5": 0.2916666666666667
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.16666666666666666,
+    "expert": 0.20833333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0.5
+   },
+   "quality": 0.817,
+   "recovery": null,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 3
+      }
+     ]
+    },
+    "horizon": 260,
+    "start": {
+     "agl": 35,
+     "vy": 0,
+     "dT": 0
+    },
+    "goal": {
+     "noTouch": true,
+     "corridors": [
+      {
+       "x0": 130,
+       "x1": 280,
+       "lo": 36.5,
+       "hi": 59.5
+      }
+     ]
+    }
+   },
+   "axes": [
+    [
+     0,
+     70,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ],
+    [
+     3,
+     90,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "band-182",
+   "seed": 182,
    "type": "B",
    "insight": "rhythm",
    "family": "burn2",
    "events": 2,
    "area": 0.004,
    "reasons": {
-    "corridor-low": 352,
-    "corridor-high": 146,
+    "corridor-low": 394,
+    "corridor-high": 104,
     "ok": 2
    },
    "islands": null,
@@ -2282,29 +2096,29 @@
    "idle": false,
    "proof": "witness",
    "best": [
-    25.01,
-    5.09,
-    62.89,
-    4.87
+    2.56,
+    2.68,
+    44.17,
+    1.83
    ],
    "bits": 7.97,
    "p200": {
-    "1": 0.9166666666666666,
-    "3": 0.2916666666666667,
+    "1": 0.8333333333333334,
+    "3": 0.4583333333333333,
     "8.5": 0.125
    },
    "masher": 0,
    "human": {
     "novice": 0.08333333333333333,
-    "regular": 0.16666666666666666,
-    "expert": 0.3333333333333333
+    "regular": 0.2916666666666667,
+    "expert": 0.5416666666666666
    },
    "closed": {
     "expert@3": 1,
-    "regular@3": 0.83,
-    "regular@8.5": 0
+    "regular@3": 1,
+    "regular@8.5": 0.5
    },
-   "quality": 0.838,
+   "quality": 0.817,
    "recovery": null,
    "scenario": {
     "wind": {
@@ -2318,7 +2132,7 @@
     },
     "horizon": 260,
     "start": {
-     "agl": 78,
+     "agl": 32,
      "vy": 0,
      "dT": 0
     },
@@ -2326,10 +2140,196 @@
      "noTouch": true,
      "corridors": [
       {
-       "x0": 170,
+       "x0": 250,
+       "x1": 450,
+       "lo": 42,
+       "hi": 60
+      }
+     ]
+    }
+   },
+   "axes": [
+    [
+     0,
+     70,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ],
+    [
+     3,
+     90,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "band-210",
+   "seed": 210,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.024,
+   "reasons": {
+    "corridor-low": 252,
+    "corridor-high": 236,
+    "ok": 12
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    36.71,
+    5.96,
+    34.31,
+    1.48
+   ],
+   "bits": 5.38,
+   "p200": {
+    "1": 1,
+    "3": 0.9583333333333334,
+    "8.5": 0.5416666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.2916666666666667,
+    "regular": 0.5,
+    "expert": 0.7083333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0.5
+   },
+   "quality": 0.817,
+   "recovery": null,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 5
+      }
+     ]
+    },
+    "horizon": 260,
+    "start": {
+     "agl": 43,
+     "vy": 0,
+     "dT": 0
+    },
+    "goal": {
+     "noTouch": true,
+     "corridors": [
+      {
+       "x0": 250,
+       "x1": 420,
+       "lo": 10,
+       "hi": 26
+      }
+     ]
+    }
+   },
+   "axes": [
+    [
+     0,
+     70,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ],
+    [
+     3,
+     90,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "band-371",
+   "seed": 371,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 408,
+    "corridor-high": 91,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    1.59,
+    1.92,
+    42.42,
+    4.26
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.7083333333333334,
+    "3": 0.125,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.25,
+    "expert": 0.5416666666666666
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0.5
+   },
+   "quality": 0.817,
+   "recovery": null,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 4.5
+      }
+     ]
+    },
+    "horizon": 260,
+    "start": {
+     "agl": 65,
+     "vy": 0,
+     "dT": 0
+    },
+    "goal": {
+     "noTouch": true,
+     "corridors": [
+      {
+       "x0": 160,
        "x1": 500,
-       "lo": 68,
-       "hi": 84
+       "lo": 63,
+       "hi": 87
       }
      ]
     }

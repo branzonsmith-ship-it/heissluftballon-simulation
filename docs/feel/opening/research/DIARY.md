@@ -30,7 +30,8 @@ The response is steeply nonlinear: 2 s gives 11 m, 4 s gives 57 m, 8 s gives 189
 | regular | 19 m | 38 m | 89 m |
 | novice | 52 m | 80 m | 232 m |
 
-The same holds for other tasks. Holding a narrow band: regular model 90 % at ×3, 4 % at ×8.5. Flying the box: 25 to 100 % at ×3, mostly 0 % at ×8.5.
+The same holds for holding a narrow band (regular model 100 % at ×3, 16 % at ×8.5) and for flying the box (25 to 100 % at ×3, no success at ×8.5 in 8 of 12 instances).
+Height windows are the exception: 94 % against 75 %.
 07 runs at 8.5 and ships an altitude assist; these numbers say why it needs one. A 200 ms slip is 1.7 model seconds at 8.5, the difference between a 15 m and a 55 m climb.
 
 **4. Whether the ground can still be avoided is decidable.** The best rescue (burner on, all bags out) and the proof of impossibility meet within 0.15 m.
@@ -48,7 +49,7 @@ A player cannot connect that cause to that effect unaided. The replay sentence i
 The best tolerate 0.43 s and survive ±200 ms slips every time. Solvability says almost nothing about playability; the generator plus the tolerance measure does.
 Height windows are worse: 290 of 360 are solvable with one burn, 19 are fit for people.
 
-**8. Feedback changes everything.** A fixed two-burn plan through a narrow band survives ±200 ms in 33 % of cases at ×3. The same task flown with corrections: 90 %.
+**8. Feedback changes everything.** A fixed two-burn plan through a narrow band survives ±200 ms in 33 % of cases at ×3. The same task flown with corrections: 100 %.
 Open-loop robustness is the right measure only when the rules forbid correction.
 
 **9. In this model a sandbag is a burn.** 15 kg equal 1.7 s of flame, delivered at once and permanently. Its effect is not noticeably faster,
@@ -70,12 +71,13 @@ In hop-81 a second, separate solution exists: wait, sink past the ridge and use 
 ## Why these methods
 
 Measured, not assumed. The envelope proof left no state undecided for ground avoidance, so a value-iteration grid over (height, speed, temperature) was not needed.
-One flight costs 0.2 to 1 ms, so a 1,150-cell grid over one burn takes half a second and is exhaustive at its resolution. In total 2,320 generated tasks and 12 box instances were evaluated, roughly 2.5 million simulated flights in about 17 processor minutes.
+One flight costs 0.2 to 1 ms, so a 1,150-cell grid over one burn takes half a second and is exhaustive at its resolution. In total 2,320 generated tasks and 12 box instances were evaluated, about 1.6 million simulated flights in about 17 processor minutes.
 Dynamic programming, shooting methods and sampling planners (RRT) were considered and not built in this hour; where they would pay is listed under open questions.
 
 ## Limits
 
 - **Player models are assumptions.** Reaction delay, attention interval, shortest press and misjudgement come from generic reaction-time ranges (`tuning.js`), not from playtests. They rank tasks and expose scale effects. They do not predict a person's success rate and say nothing about enjoyment.
+- **The pilot model is one hand-built controller, and its numbers move with it.** Changing its law (failed approach 2) moved window success at ×8.5 from 21 % to 75 % and left the "expert" worse than the "regular" on windows (83 % against 94 %): the expert setting climbs more gently and can arrive late (`ring-95`: expert 0 of 6, regular 6 of 6). That is an artefact of the controller, not a statement about experts. The time-scale effect for low flight and band-holding survived the change of law; the box only works with the new law.
 - Success rates rest on 6 to 24 simulated flights each; read them to about ±15 points.
 - Wind is the steady layered stand-in of 07. The real module was checked once through `S.realWind('albuquerque')`: both engines still agree bit for bit and the pilot model flies the box under it (landing 40 m from launch after 495 s). No generator experiment used it; gusts and time-varying wind are untested.
 - The proofs hold for the discrete simulator at 1/60 s, ignore floating-point rounding (about 1e-12 m) and assume unlimited fuel, so fuel-limited impossibility is proven only loosely. Over terrain they use the lowest and highest ground.

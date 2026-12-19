@@ -76,7 +76,7 @@ Overshoot is the larger danger of the two for anyone who waits and then holds th
   and a 200 ms human timing error is 1.7 model seconds. See `DIARY.md`, finding 3. This is a property of the time scale, not of the integrator.
 - `wind(x,h,t).w` (vertical wind) is returned by the wind module but never used by `balloon.step`. Drag is computed against still air vertically.
 - On touchdown `vx` is set to 0 in the next step and `vy` to 0 at once. There is no bounce and no drag along the ground, so wind speed at landing does not matter yet.
-- A balloon that lands hot lifts off again by itself, because touchdown does not remove lift. 07 hides this with its 7 s settle rule.
+- A balloon that lands hot lifts off again by itself, because touchdown does not remove lift. Measured: sinking at 3 m/s from 30 m, 5 K too cold, burner held for 20 s. It touches down after 12 s at 1.8 m/s with the envelope 6 K above hover temperature, is airborne again within two seconds and passes 290 m two minutes later. 07 answers this with its settle rule (a landing counts only after seven seconds on the ground with the burner off).
 - `MAX_INNER_TEMP` is a hard clamp. Burning at the limit wastes fuel without any signal in the state.
 - `equilibriumTemp` becomes `Infinity` when the load cannot be carried. Code that subtracts it needs a guard.
 - The research engine reads the wind at the start of a step (time `t_i`); 07 reads it at `t_i + dt`. Irrelevant for steady profiles, one tick of difference for time-varying ones.

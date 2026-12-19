@@ -2,7 +2,7 @@
  "type": "ring",
  "n": 360,
  "seed0": 1,
- "seconds": 228.7,
+ "seconds": 206.6,
  "rows": [
   {
    "id": "ring-1",
@@ -47,7 +47,7 @@
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-2",
@@ -92,7 +92,7 @@
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-3",
@@ -136,9 +136,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-4",
@@ -199,11 +199,11 @@
     "expert": 0.8333333333333334
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 1
+    "regular@8.5": 0.17
    },
-   "quality": 0.411
+   "quality": 0.04
   },
   {
    "id": "ring-6",
@@ -249,9 +249,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.67
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-7",
@@ -295,9 +295,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-8",
@@ -343,9 +343,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-9",
@@ -409,9 +409,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.5
   },
   {
    "id": "ring-11",
@@ -456,9 +456,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.5
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-12",
@@ -501,9 +501,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.5
   },
   {
    "id": "ring-13",
@@ -548,10 +548,10 @@
    },
    "closed": {
     "expert@3": 1,
-    "regular@3": 0.83,
-    "regular@8.5": 0
+    "regular@3": 1,
+    "regular@8.5": 0.17
    },
-   "quality": 1.134
+   "quality": 0.059
   },
   {
    "id": "ring-14",
@@ -594,9 +594,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.04
   },
   {
    "id": "ring-15",
@@ -639,9 +639,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-16",
@@ -686,9 +686,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-17",
@@ -754,9 +754,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-19",
@@ -821,9 +821,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-21",
@@ -866,9 +866,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-22",
@@ -914,9 +914,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-23",
@@ -960,9 +960,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-24",
@@ -1007,10 +1007,10 @@
    },
    "closed": {
     "expert@3": 1,
-    "regular@3": 0.83,
-    "regular@8.5": 0
+    "regular@3": 1,
+    "regular@8.5": 0.5
    },
-   "quality": 1.134
+   "quality": 0.059
   },
   {
    "id": "ring-25",
@@ -1053,9 +1053,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.373
+   "quality": 0.036
   },
   {
    "id": "ring-26",
@@ -1097,10 +1097,10 @@
    },
    "closed": {
     "expert@3": 1,
-    "regular@3": 0.33,
+    "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.025
+   "quality": 0.044
   },
   {
    "id": "ring-27",
@@ -1163,9 +1163,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.373
+   "quality": 0.454
   },
   {
    "id": "ring-29",
@@ -1210,9 +1210,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-30",
@@ -1274,10 +1274,10 @@
    },
    "closed": {
     "expert@3": 1,
-    "regular@3": 0.83,
+    "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.838
+   "quality": 0.044
   },
   {
    "id": "ring-32",
@@ -1320,9 +1320,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.67
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-33",
@@ -1365,10 +1365,10 @@
    },
    "closed": {
     "expert@3": 1,
-    "regular@3": 0.83,
-    "regular@8.5": 0
+    "regular@3": 1,
+    "regular@8.5": 0.17
    },
-   "quality": 0.986
+   "quality": 0.051
   },
   {
    "id": "ring-34",
@@ -1411,11 +1411,11 @@
     "expert": 0.3333333333333333
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-35",
@@ -1461,9 +1461,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-36",
@@ -1511,7 +1511,7 @@
     "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-37",
@@ -1556,9 +1556,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-38",
@@ -1603,7 +1603,7 @@
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-39",
@@ -1665,9 +1665,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-41",
@@ -1710,9 +1710,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-42",
@@ -1753,11 +1753,11 @@
     "expert": 0.625
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
+    "expert@3": 0,
+    "regular@3": 0,
     "regular@8.5": 0
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-43",
@@ -1799,10 +1799,10 @@
    },
    "closed": {
     "expert@3": 0,
-    "regular@3": 0.83,
+    "regular@3": 0,
     "regular@8.5": 0
    },
-   "quality": 0.838
+   "quality": 0.044
   },
   {
    "id": "ring-44",
@@ -1845,9 +1845,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.5
   },
   {
    "id": "ring-45",
@@ -1911,9 +1911,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.83
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-47",
@@ -1956,9 +1956,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-48",
@@ -2002,9 +2002,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.67
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-49",
@@ -2047,9 +2047,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.5
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-50",
@@ -2113,9 +2113,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.5
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-52",
@@ -2160,9 +2160,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-53",
@@ -2206,9 +2206,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.33
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-54",
@@ -2254,9 +2254,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-55",
@@ -2297,11 +2297,11 @@
     "expert": 0.5833333333333334
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 1
+    "regular@8.5": 0
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-56",
@@ -2345,9 +2345,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.17
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-57",
@@ -2390,9 +2390,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-58",
@@ -2434,10 +2434,10 @@
    },
    "closed": {
     "expert@3": 1,
-    "regular@3": 0.17,
-    "regular@8.5": 0
+    "regular@3": 1,
+    "regular@8.5": 0.17
    },
-   "quality": 0.003
+   "quality": 0.044
   },
   {
    "id": "ring-59",
@@ -2483,9 +2483,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.5
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-60",
@@ -2529,9 +2529,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-61",
@@ -2572,11 +2572,11 @@
     "expert": 0.5
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
-    "regular@8.5": 1
+    "expert@3": 0,
+    "regular@3": 0,
+    "regular@8.5": 0
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-62",
@@ -2621,9 +2621,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-63",
@@ -2688,9 +2688,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-65",
@@ -2735,9 +2735,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.33
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-66",
@@ -2780,9 +2780,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-67",
@@ -2823,11 +2823,11 @@
     "expert": 0.6666666666666666
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
-    "regular@8.5": 1
+    "expert@3": 0,
+    "regular@3": 0,
+    "regular@8.5": 0
    },
-   "quality": 0.411
+   "quality": 0.04
   },
   {
    "id": "ring-68",
@@ -2870,9 +2870,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.04
   },
   {
    "id": "ring-69",
@@ -2915,9 +2915,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-70",
@@ -2960,9 +2960,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.17
+    "regular@8.5": 0.67
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-71",
@@ -3005,9 +3005,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-72",
@@ -3052,9 +3052,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-73",
@@ -3102,7 +3102,7 @@
     "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-74",
@@ -3146,9 +3146,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.17
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-75",
@@ -3212,9 +3212,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.67
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-77",
@@ -3278,9 +3278,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-79",
@@ -3341,11 +3341,11 @@
     "expert": 0
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0.5,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-81",
@@ -3407,9 +3407,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-83",
@@ -3452,9 +3452,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-84",
@@ -3497,9 +3497,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.5
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-85",
@@ -3545,9 +3545,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.33
+    "regular@8.5": 0.17
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-86",
@@ -3611,9 +3611,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-88",
@@ -3658,9 +3658,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-89",
@@ -3739,11 +3739,11 @@
     "expert": 0.625
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
-    "regular@8.5": 1
+    "expert@3": 0,
+    "regular@3": 0,
+    "regular@8.5": 0
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-92",
@@ -3807,9 +3807,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-94",
@@ -3871,11 +3871,11 @@
     "expert": 0.875
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-96",
@@ -3939,9 +3939,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-98",
@@ -4002,11 +4002,11 @@
     "expert": 0.6666666666666666
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
-    "regular@8.5": 1
+    "expert@3": 0,
+    "regular@3": 0.5,
+    "regular@8.5": 0
    },
-   "quality": 0.411
+   "quality": 0.04
   },
   {
    "id": "ring-100",
@@ -4050,9 +4050,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-101",
@@ -4096,9 +4096,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-102",
@@ -4141,9 +4141,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.5
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-103",
@@ -4186,9 +4186,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.67
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.5
   },
   {
    "id": "ring-104",
@@ -4232,11 +4232,11 @@
     "expert": 0.5
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 0.83,
-    "regular@8.5": 0
+    "expert@3": 0,
+    "regular@3": 1,
+    "regular@8.5": 1
    },
-   "quality": 1.134
+   "quality": 0.059
   },
   {
    "id": "ring-105",
@@ -4280,9 +4280,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-106",
@@ -4327,7 +4327,7 @@
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-107",
@@ -4371,9 +4371,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-108",
@@ -4416,9 +4416,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.17
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-109",
@@ -4461,11 +4461,11 @@
     "expert": 0.25
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
-    "regular@8.5": 0.5
+    "expert@3": 0,
+    "regular@3": 0,
+    "regular@8.5": 0
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-110",
@@ -4508,9 +4508,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-111",
@@ -4553,9 +4553,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-112",
@@ -4620,9 +4620,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.67
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-114",
@@ -4665,9 +4665,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-115",
@@ -4713,9 +4713,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.17
+    "regular@8.5": 0
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-116",
@@ -4758,9 +4758,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.17
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.04
   },
   {
    "id": "ring-117",
@@ -4825,7 +4825,7 @@
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-119",
@@ -4866,11 +4866,11 @@
     "expert": 0.9583333333333334
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-120",
@@ -4916,9 +4916,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-121",
@@ -4964,9 +4964,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.5
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-122",
@@ -5009,9 +5009,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.5
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-123",
@@ -5074,9 +5074,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-125",
@@ -5122,9 +5122,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.5
    },
-   "quality": 0.556
+   "quality": 0.054
   },
   {
    "id": "ring-126",
@@ -5166,10 +5166,10 @@
    },
    "closed": {
     "expert@3": 1,
-    "regular@3": 0.67,
+    "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.649
+   "quality": 0.044
   },
   {
    "id": "ring-127",
@@ -5212,9 +5212,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-128",
@@ -5258,11 +5258,11 @@
     "expert": 0.625
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
-   "quality": 0.556
+   "quality": 0.054
   },
   {
    "id": "ring-129",
@@ -5307,9 +5307,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-130",
@@ -5356,7 +5356,7 @@
     "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-131",
@@ -5400,11 +5400,11 @@
     "expert": 0.125
    },
    "closed": {
-    "expert@3": 0.83,
-    "regular@3": 0.83,
-    "regular@8.5": 0
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0.5
    },
-   "quality": 1.134
+   "quality": 0.059
   },
   {
    "id": "ring-132",
@@ -5448,9 +5448,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.5
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-133",
@@ -5495,7 +5495,7 @@
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-134",
@@ -5556,11 +5556,11 @@
     "expert": 0.25
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-136",
@@ -5626,9 +5626,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-138",
@@ -5691,9 +5691,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-140",
@@ -5736,9 +5736,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.83
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-141",
@@ -5781,9 +5781,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.04
   },
   {
    "id": "ring-142",
@@ -5826,9 +5826,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 1
+    "regular@8.5": 0.83
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-143",
@@ -5873,9 +5873,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-144",
@@ -5935,11 +5935,11 @@
     "expert": 0.9166666666666666
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.5
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-146",
@@ -6001,9 +6001,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-148",
@@ -6066,9 +6066,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-150",
@@ -6111,11 +6111,11 @@
     "expert": 0.625
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0.33,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-151",
@@ -6158,9 +6158,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.67
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-152",
@@ -6204,9 +6204,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-153",
@@ -6272,9 +6272,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-155",
@@ -6318,9 +6318,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-156",
@@ -6361,11 +6361,11 @@
     "expert": 0.5833333333333334
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
+    "expert@3": 0,
+    "regular@3": 0.83,
     "regular@8.5": 0
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-157",
@@ -6410,7 +6410,7 @@
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-158",
@@ -6476,9 +6476,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.67
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-160",
@@ -6521,9 +6521,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-161",
@@ -6568,9 +6568,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-162",
@@ -6611,11 +6611,11 @@
     "expert": 0.375
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 1
+    "regular@8.5": 0
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-163",
@@ -6658,9 +6658,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.04
   },
   {
    "id": "ring-164",
@@ -6706,9 +6706,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-165",
@@ -6751,9 +6751,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.5
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-166",
@@ -6797,9 +6797,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-167",
@@ -6839,11 +6839,11 @@
     "expert": 1
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 1
+    "regular@8.5": 0.67
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-168",
@@ -6886,9 +6886,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 1
+    "regular@8.5": 0.83
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-169",
@@ -6951,9 +6951,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-171",
@@ -7000,7 +7000,7 @@
     "regular@3": 1,
     "regular@8.5": 0.67
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-172",
@@ -7046,7 +7046,7 @@
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-173",
@@ -7091,9 +7091,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.5
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-174",
@@ -7139,9 +7139,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.5
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-175",
@@ -7185,11 +7185,11 @@
     "expert": 0.4583333333333333
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
+    "expert@3": 0,
+    "regular@3": 0,
     "regular@8.5": 0
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-176",
@@ -7252,9 +7252,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.04
   },
   {
    "id": "ring-178",
@@ -7299,7 +7299,7 @@
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.5
   },
   {
    "id": "ring-179",
@@ -7342,9 +7342,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-180",
@@ -7385,11 +7385,11 @@
     "expert": 0.4166666666666667
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0.17,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-181",
@@ -7430,11 +7430,11 @@
     "expert": 0.2916666666666667
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-182",
@@ -7477,9 +7477,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-183",
@@ -7598,11 +7598,11 @@
     "expert": 0.20833333333333334
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-188",
@@ -7646,9 +7646,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-189",
@@ -7709,11 +7709,11 @@
     "expert": 0.2916666666666667
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-191",
@@ -7796,9 +7796,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-194",
@@ -7860,9 +7860,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.17
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.5
   },
   {
    "id": "ring-196",
@@ -7906,9 +7906,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-197",
@@ -7973,9 +7973,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.556
+   "quality": 0.054
   },
   {
    "id": "ring-199",
@@ -8021,9 +8021,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-200",
@@ -8068,9 +8068,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-201",
@@ -8113,9 +8113,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.5
   },
   {
    "id": "ring-202",
@@ -8161,9 +8161,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.33
+    "regular@8.5": 0.83
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-203",
@@ -8206,9 +8206,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.67
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-204",
@@ -8249,11 +8249,11 @@
     "expert": 0.2916666666666667
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0.17,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.67
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-205",
@@ -8297,9 +8297,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-206",
@@ -8342,11 +8342,11 @@
     "expert": 0.16666666666666666
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-207",
@@ -8389,9 +8389,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-208",
@@ -8437,9 +8437,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-209",
@@ -8487,7 +8487,7 @@
     "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-210",
@@ -8530,9 +8530,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-211",
@@ -8595,9 +8595,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.17
+    "regular@8.5": 0.83
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-213",
@@ -8641,9 +8641,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-214",
@@ -8684,11 +8684,11 @@
     "expert": 1
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.336
+   "quality": 0.409
   },
   {
    "id": "ring-215",
@@ -8729,11 +8729,11 @@
     "expert": 0.9583333333333334
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.5
   },
   {
    "id": "ring-216",
@@ -8777,9 +8777,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-217",
@@ -8823,9 +8823,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-218",
@@ -8889,9 +8889,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-220",
@@ -8934,9 +8934,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.5
+    "regular@8.5": 0.83
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-221",
@@ -8981,10 +8981,10 @@
    },
    "closed": {
     "expert@3": 1,
-    "regular@3": 0.83,
-    "regular@8.5": 0
+    "regular@3": 1,
+    "regular@8.5": 1
    },
-   "quality": 1.134
+   "quality": 0.059
   },
   {
    "id": "ring-222",
@@ -9030,9 +9030,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-223",
@@ -9075,9 +9075,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-224",
@@ -9123,9 +9123,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-225",
@@ -9171,9 +9171,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.556
+   "quality": 0.054
   },
   {
    "id": "ring-226",
@@ -9214,11 +9214,11 @@
     "expert": 0.4166666666666667
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
-    "regular@8.5": 1
+    "expert@3": 0,
+    "regular@3": 0,
+    "regular@8.5": 0
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-227",
@@ -9261,9 +9261,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-228",
@@ -9306,9 +9306,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-229",
@@ -9354,9 +9354,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.5
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-230",
@@ -9400,9 +9400,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-231",
@@ -9445,9 +9445,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.373
+   "quality": 0.454
   },
   {
    "id": "ring-232",
@@ -9492,7 +9492,7 @@
     "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-233",
@@ -9535,9 +9535,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.04
   },
   {
    "id": "ring-234",
@@ -9580,9 +9580,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.5
   },
   {
    "id": "ring-235",
@@ -9627,7 +9627,7 @@
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-236",
@@ -9690,9 +9690,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.5
   },
   {
    "id": "ring-238",
@@ -9735,9 +9735,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-239",
@@ -9782,9 +9782,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.67
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-240",
@@ -9827,9 +9827,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-241",
@@ -9914,9 +9914,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-244",
@@ -9959,9 +9959,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-245",
@@ -10021,11 +10021,11 @@
     "expert": 0.4583333333333333
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
-    "regular@8.5": 1
+    "expert@3": 0,
+    "regular@3": 0,
+    "regular@8.5": 0
    },
-   "quality": 0.411
+   "quality": 0.04
   },
   {
    "id": "ring-247",
@@ -10084,11 +10084,11 @@
     "expert": 0.5416666666666666
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
-    "regular@8.5": 1
+    "expert@3": 0,
+    "regular@3": 0,
+    "regular@8.5": 0
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-249",
@@ -10131,9 +10131,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-250",
@@ -10174,11 +10174,11 @@
     "expert": 0.5
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-251",
@@ -10221,9 +10221,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-252",
@@ -10266,9 +10266,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.04
   },
   {
    "id": "ring-253",
@@ -10311,9 +10311,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 1
+    "regular@8.5": 0.67
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-254",
@@ -10359,9 +10359,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.67
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-255",
@@ -10406,9 +10406,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-256",
@@ -10454,9 +10454,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-257",
@@ -10500,9 +10500,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-258",
@@ -10545,9 +10545,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.5
   },
   {
    "id": "ring-259",
@@ -10592,9 +10592,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-260",
@@ -10637,11 +10637,11 @@
     "expert": 0.5833333333333334
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
+    "expert@3": 0,
+    "regular@3": 0,
     "regular@8.5": 0
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-261",
@@ -10686,7 +10686,7 @@
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-262",
@@ -10729,9 +10729,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-263",
@@ -10773,11 +10773,11 @@
     "expert": 0.2916666666666667
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
+    "expert@3": 0,
+    "regular@3": 0,
     "regular@8.5": 0
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-264",
@@ -10822,9 +10822,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-265",
@@ -10887,11 +10887,11 @@
     "expert": 0.16666666666666666
    },
    "closed": {
-    "expert@3": 0.83,
-    "regular@3": 0.67,
-    "regular@8.5": 0
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0.67
    },
-   "quality": 0.878
+   "quality": 0.059
   },
   {
    "id": "ring-267",
@@ -10931,11 +10931,11 @@
     "expert": 0.5416666666666666
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
-    "regular@8.5": 1
+    "expert@3": 0,
+    "regular@3": 0,
+    "regular@8.5": 0
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-268",
@@ -10976,11 +10976,11 @@
     "expert": 0.5
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-269",
@@ -11024,9 +11024,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-270",
@@ -11092,9 +11092,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-272",
@@ -11159,10 +11159,10 @@
    },
    "closed": {
     "expert@3": 1,
-    "regular@3": 0.83,
-    "regular@8.5": 0
+    "regular@3": 1,
+    "regular@8.5": 0.17
    },
-   "quality": 1.134
+   "quality": 0.059
   },
   {
    "id": "ring-274",
@@ -11208,9 +11208,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.67
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-275",
@@ -11254,9 +11254,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-276",
@@ -11301,7 +11301,7 @@
     "regular@3": 1,
     "regular@8.5": 0.67
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-277",
@@ -11365,9 +11365,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-279",
@@ -11409,11 +11409,11 @@
     "expert": 0.25
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
+    "expert@3": 0,
+    "regular@3": 0.5,
     "regular@8.5": 0
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-280",
@@ -11455,11 +11455,11 @@
     "expert": 0.625
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-281",
@@ -11524,9 +11524,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.5
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-283",
@@ -11570,11 +11570,11 @@
     "expert": 0.20833333333333334
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 0.83,
-    "regular@8.5": 0
+    "expert@3": 0,
+    "regular@3": 1,
+    "regular@8.5": 1
    },
-   "quality": 1.039
+   "quality": 0.054
   },
   {
    "id": "ring-284",
@@ -11640,9 +11640,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-286",
@@ -11690,7 +11690,7 @@
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-287",
@@ -11733,9 +11733,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-288",
@@ -11820,9 +11820,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-291",
@@ -11865,9 +11865,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.33
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.04
   },
   {
    "id": "ring-292",
@@ -11908,11 +11908,11 @@
     "expert": 0.4583333333333333
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0.17,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.04
   },
   {
    "id": "ring-293",
@@ -11978,9 +11978,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-295",
@@ -12021,11 +12021,11 @@
     "expert": 0.8333333333333334
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 0.83
+    "regular@8.5": 0
    },
-   "quality": 0.411
+   "quality": 0.5
   },
   {
    "id": "ring-296",
@@ -12068,9 +12068,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-297",
@@ -12113,9 +12113,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-298",
@@ -12161,7 +12161,7 @@
     "regular@3": 1,
     "regular@8.5": 0.83
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-299",
@@ -12201,11 +12201,11 @@
     "expert": 0.375
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
-    "regular@8.5": 1
+    "expert@3": 0,
+    "regular@3": 0,
+    "regular@8.5": 0
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-300",
@@ -12267,9 +12267,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-302",
@@ -12330,11 +12330,11 @@
     "expert": 0.8333333333333334
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 1
+    "regular@8.5": 0.33
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-304",
@@ -12378,9 +12378,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 1
+    "regular@8.5": 0.67
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-305",
@@ -12424,9 +12424,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-306",
@@ -12472,9 +12472,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.5
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-307",
@@ -12536,9 +12536,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 1
+    "regular@8.5": 0
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-309",
@@ -12602,9 +12602,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-311",
@@ -12649,7 +12649,7 @@
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.5
   },
   {
    "id": "ring-312",
@@ -12692,9 +12692,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-313",
@@ -12760,7 +12760,7 @@
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-315",
@@ -12806,9 +12806,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.556
+   "quality": 0.054
   },
   {
    "id": "ring-316",
@@ -12851,9 +12851,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.83
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-317",
@@ -12896,9 +12896,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-318",
@@ -12963,9 +12963,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.5
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-320",
@@ -13011,9 +13011,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-321",
@@ -13058,7 +13058,7 @@
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-322",
@@ -13101,11 +13101,11 @@
     "expert": 0.4166666666666667
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
     "regular@8.5": 0
    },
-   "quality": 0.556
+   "quality": 0.054
   },
   {
    "id": "ring-323",
@@ -13145,11 +13145,11 @@
     "expert": 0.5
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-324",
@@ -13195,9 +13195,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.17
+    "regular@8.5": 0.83
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-325",
@@ -13243,9 +13243,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.33
+    "regular@8.5": 0.83
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-326",
@@ -13285,11 +13285,11 @@
     "expert": 0.5833333333333334
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
-    "regular@8.5": 1
+    "expert@3": 0,
+    "regular@3": 0,
+    "regular@8.5": 0
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-327",
@@ -13335,9 +13335,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-328",
@@ -13383,9 +13383,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-329",
@@ -13428,9 +13428,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 1
+    "regular@8.5": 0.83
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-330",
@@ -13476,9 +13476,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-331",
@@ -13543,9 +13543,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-333",
@@ -13588,9 +13588,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.33
+    "regular@8.5": 0.83
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-334",
@@ -13633,9 +13633,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.5
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-335",
@@ -13681,7 +13681,7 @@
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.527
+   "quality": 0.051
   },
   {
    "id": "ring-336",
@@ -13726,7 +13726,7 @@
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-337",
@@ -13772,9 +13772,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-338",
@@ -13817,9 +13817,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.04
   },
   {
    "id": "ring-339",
@@ -13862,9 +13862,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.83
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-340",
@@ -13929,9 +13929,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-342",
@@ -13974,9 +13974,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-343",
@@ -14019,9 +14019,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-344",
@@ -14067,9 +14067,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-345",
@@ -14115,9 +14115,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.33
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-346",
@@ -14179,11 +14179,11 @@
     "expert": 0.9166666666666666
    },
    "closed": {
-    "expert@3": 1,
+    "expert@3": 0,
     "regular@3": 1,
     "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.545
   },
   {
    "id": "ring-348",
@@ -14224,11 +14224,11 @@
     "expert": 0.7083333333333334
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
-    "regular@8.5": 1
+    "expert@3": 0,
+    "regular@3": 0,
+    "regular@8.5": 0
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-349",
@@ -14271,9 +14271,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.33
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.04
   },
   {
    "id": "ring-350",
@@ -14319,9 +14319,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.17
+    "regular@8.5": 0.83
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-351",
@@ -14369,7 +14369,7 @@
     "regular@3": 1,
     "regular@8.5": 0.33
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-352",
@@ -14412,9 +14412,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.411
+   "quality": 0.04
   },
   {
    "id": "ring-353",
@@ -14496,9 +14496,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-356",
@@ -14544,9 +14544,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 1
+    "regular@8.5": 0.17
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-357",
@@ -14589,11 +14589,11 @@
     "expert": 0.2916666666666667
    },
    "closed": {
-    "expert@3": 1,
-    "regular@3": 1,
+    "expert@3": 0,
+    "regular@3": 0,
     "regular@8.5": 0
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-358",
@@ -14636,9 +14636,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0.33
+    "regular@8.5": 1
    },
-   "quality": 0.448
+   "quality": 0.044
   },
   {
    "id": "ring-359",
@@ -14683,9 +14683,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.17
    },
-   "quality": 0.606
+   "quality": 0.059
   },
   {
    "id": "ring-360",
@@ -14729,9 +14729,9 @@
    "closed": {
     "expert@3": 1,
     "regular@3": 1,
-    "regular@8.5": 0
+    "regular@8.5": 0.83
    },
-   "quality": 0.527
+   "quality": 0.051
   }
  ]
 }

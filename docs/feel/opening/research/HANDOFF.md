@@ -32,6 +32,7 @@ A cold session (any model, any account) can resume from this branch alone. Read 
 - Success rates use 6 to 24 flights each.
 - "Not found" tasks (glide 139, band 316, bag 348, hop 56, ring 51) are not proven impossible.
 - Island counts over-count on thin solution sets.
+- Closed-loop percentages depend on the hand-built pilot law in `lib/pilot.cjs`; the "expert" setting is sometimes worse than "regular" on window tasks (see `DIARY.md`, limits).
 - Fuel limits are not part of the proofs.
 
 ## Rerun everything

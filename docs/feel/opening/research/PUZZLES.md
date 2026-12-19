@@ -7,7 +7,7 @@ Regenerate any instance with `Z.generate(type, seed)`; the id carries type and s
 
 Reading the columns: **area** is the share of the searched control space that solves the task (small means precise, large means it can be won by accident). **Islands** counts separate solution regions on the search grid. More than one can mean fundamentally different ways to win, but a thin solution line also breaks into one-cell islands (`DIARY.md`, failed approach 3).
 **Tolerance** is how far every timing may be off around the most robust solution, in real seconds at time scale 3. **±200 ms** is the success rate when each timing is off by up to 200 ms real, at time scales 1, 3 and 8.5.
-**Masher** is a random button presser. **Players** are noisy executions of the best plan by the novice, regular and expert models at time scale 3 (band and window tasks: the regular closed-loop pilot at 3 in brackets). **Rescue** is the share of spoiled first burns that a second burn can still save.
+**Masher** is a random presser of burner and vent (it never drops ballast, so its column says nothing for single-bag tasks). **Players** are noisy executions of the best plan by the novice, regular and expert models at time scale 3 (band and window tasks: the regular closed-loop pilot at 3 in brackets). **Rescue** is the share of spoiled first burns that a second burn can still save.
 
 ## Generator overview
 
@@ -17,7 +17,7 @@ Reading the columns: **area** is the share of the searched control space that so
 | ring | 360 | 290 | 19 | 51 | 0 | 4 | 144 | 1.2 % | 19 |
 | glide | 200 | 60 | 1 | 139 | 0 | 0 | n/a (sampled) | 6.8 % | 12 |
 | bag | 1000 | 626 | 26 | 348 | 9 | 9 | 0 | 8.0 % | 219 |
-| band | 400 | 84 | 0 | 316 | 0 | 0 | n/a (sampled) | 0.4 % | 9 |
+| band | 400 | 84 | 0 | 316 | 0 | 0 | n/a (sampled) | 0.4 % | 25 |
 
 ## C · One burn over the ridge
 
@@ -83,11 +83,11 @@ Controls: Two burns, or continuous correction.
 
 | Id | Task | Witness | Area | Islands | Tolerance (real s at ×3) | ±200 ms at ×1 / ×3 / ×8.5 | Masher | Players nov / reg / exp | Rescue |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| band-88 | Start 71 m up, level. Wind 4.5 m/s to the right. Between x = 170 and 370 m stay 65 to 79 m above ground. | 22.44, 4.62, 60.72, 0.7 | 0.4 % | – | – | 100 % / 38 % / 0 % | 0 % | 13 % / 29 % / 63 % (83 %) | – |
-| band-113 | Start 73 m up, level. Wind 4 m/s to the right. Between x = 190 and 380 m stay 73 to 86 m above ground. | 13.57, 3.57, 57.48, 3.63 | 0.4 % | – | – | 33 % / 21 % / 8 % | 0 % | 0 % / 17 % / 33 % (83 %) | – |
-| band-141 | Start 40 m up, level. Wind 4.5 m/s to the right. Between x = 260 and 480 m stay 25 to 41 m above ground. | 25.71, 5.2, 66.59, 4.07 | 0.4 % | – | – | 50 % / 25 % / 8 % | 0 % | 4 % / 8 % / 25 % (83 %) | – |
-| band-143 | Start 58 m up, level. Wind 4.5 m/s to the right. Between x = 180 and 480 m stay 52 to 69 m above ground. | 21.38, 4.82, 88.86, 2.38 | 0.6 % | – | – | 29 % / 4 % / 4 % | 0 % | 0 % / 4 % / 21 % (83 %) | – |
-| band-303 | Start 78 m up, level. Wind 5 m/s to the right. Between x = 170 and 500 m stay 68 to 84 m above ground. | 25.01, 5.09, 62.89, 4.87 | 0.4 % | – | – | 92 % / 29 % / 13 % | 0 % | 8 % / 17 % / 33 % (83 %) | – |
+| band-262 | Start 58 m up, level. Wind 3.5 m/s to the right. Between x = 170 and 330 m stay 70 to 87 m above ground. | 7.78, 3.65, 51.83, 1.24 | 0.2 % | – | – | 67 % / 38 % / 4 % | 0 % | 25 % / 33 % / 38 % (100 %) | – |
+| band-12 | Start 35 m up, level. Wind 3 m/s to the right. Between x = 130 and 280 m stay 37 to 60 m above ground. | 16.31, 4.57, 85.79, 5.25 | 2.2 % | – | – | 71 % / 58 % / 29 % | 0 % | 8 % / 17 % / 21 % (100 %) | – |
+| band-182 | Start 32 m up, level. Wind 5 m/s to the right. Between x = 250 and 450 m stay 42 to 60 m above ground. | 2.56, 2.68, 44.17, 1.83 | 0.4 % | – | – | 83 % / 46 % / 13 % | 0 % | 8 % / 29 % / 54 % (100 %) | – |
+| band-210 | Start 43 m up, level. Wind 5 m/s to the right. Between x = 250 and 420 m stay 10 to 26 m above ground. | 36.71, 5.96, 34.31, 1.48 | 2.4 % | – | – | 100 % / 96 % / 54 % | 0 % | 29 % / 50 % / 71 % (100 %) | – |
+| band-371 | Start 65 m up, level. Wind 4.5 m/s to the right. Between x = 160 and 500 m stay 63 to 87 m above ground. | 1.59, 1.92, 42.42, 4.26 | 0.2 % | – | – | 71 % / 13 % / 0 % | 0 % | 8 % / 25 % / 54 % (100 %) | – |
 
 ## E · The box
 
