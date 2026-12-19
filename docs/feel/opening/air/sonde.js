@@ -34,7 +34,6 @@
    if(!(step>0&&step<=1))throw RangeError('Zeitschritt');
    const gas=fill(d);
    let z=K.site,v=0,t=0,reserve=0,result='',reached=null,cur=forces(z,v,gas);
-   if(cur.free<=0)result='ground';
    // Mittelpunktsverfahren mit festem Zeitschritt, Ereignisse innerhalb des Schrittes.
    function next(dt){
      const u=v+cur.acc*dt/2;
@@ -54,6 +53,7 @@
    }
    function tick(seconds){
      if(!Number.isFinite(seconds)||seconds<0)throw RangeError('Zeit');
+     if(!result&&t===0&&cur.free<=0)result='ground';
      reserve+=seconds;
      while(!result){
        const dt=Math.min(step,K.timeLimit-t);

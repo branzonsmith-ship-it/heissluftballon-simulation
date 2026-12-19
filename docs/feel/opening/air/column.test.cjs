@@ -22,6 +22,8 @@ for(let z=50;z<=86000;z+=50){
 function run(d,dt,time=K.timeLimit){
  const p=Sonde.release(d,dt);p.tick(time);return p.read();
 }
+const empty=Sonde.release(K.min);assert.equal(empty.read().result,"");
+empty.tick(0);assert.equal(empty.read().result,"ground");
 const heavy=run(1.2),slow=run(1.35),ok=run(1.5),early=run(1.7);
 assert.equal(heavy.result,'ground');assert.equal(heavy.t,0);
 assert.equal(slow.result,'battery');assert.equal(slow.reached,null);

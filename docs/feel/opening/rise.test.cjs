@@ -40,7 +40,7 @@ const assert=require('node:assert/strict');
    assert.equal(await get('#helium').inputValue(),'1.5');
    await click('#verb');await wait('ascent');await layout();
    if(w!==844){
-     await page.waitForFunction(()=>document.querySelector('#alt').textContent.startsWith('2'));
+     await page.waitForFunction(()=>document.querySelector('#alt').textContent.startsWith('29,'));
      await shot('aloft');await wait('burst');
      await get('#verb').waitFor();
      assert.match(await get('#note').textContent(),/33 km gemessen/);await layout();
