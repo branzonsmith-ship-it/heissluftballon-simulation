@@ -9,7 +9,7 @@ globalThis.openingStrap=function(c,state){
  local(990,350+y,-.26,()=>{
    for(let j=-10;j<10;j++){
      const v=j*66,r=rand()*65,a=rand(),u=rand()*140;
- 
+
      const d='M-1250 '+(v*1.52)+' Q-850 '+(v*.65-r)+' -380 '+(v-u*.65)+' T140 '+(v+r*.3)+' Q490 '+(v*1.44+u)+' 1050 '+(v*2.35-r)+' L1050 1600H-1250Z';
      paint(grad(720,v-22,715,v+130,
        j%3?'#8f170d':'#591024',

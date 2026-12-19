@@ -1,18 +1,28 @@
-# Die erste Handbreit · Arbeitsstand 08
+# Die erste Handbreit · Spielbarer Auftakt 09
 
-Fünf getrennte Sitzungen untersuchen eine einzige Einstellung. Der [Flug 07](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/tree/6a74cc598ea094cffbcc248728d34f251a8d0fb2/prototypes/d-albuquerque) bleibt zum Vergleich stehen. Die Versuche hier gehören zur Vorproduktion. Sie verändern kein Spiel und keine gemeinsame Bibliothek.
+Mit Node 22 oder neuer im Projektstamm `node docs/feel/opening/start.cjs Start-09.html` ausführen. Die fertige Datei lässt sich per Doppelklick ohne Netz öffnen. Zum Spielen ist nur die HTML-Datei erforderlich.
+
+**Eine Frage vor dem ersten Flug.** Wie viel verändert eine Flasche am Boden? »Ballon verladen« zieht die Schnalle fest. Eine Flasche mit der Maus oder dem Finger in den Korb ziehen oder antippen. Die zweite ist Reserve. »Losfahren« und am Platz »Ein Heizstoß« wählen. Der Brenner verstummt, bevor sich der Spalt unter dem Korb deutlich öffnet. Mit »Umladen« die andere Beladung bei derselben Temperatur probieren. »Wiederholen« setzt die Probe mit derselben Beladung zurück.
+
+Die Tasten 1 und 2 setzen einzelne Flaschen ein oder nehmen sie heraus. Die Leertaste löst die aktuelle Handlung aus. H verbirgt die Anzeige, M schaltet stumm und R setzt den ganzen Versuch zurück. Bei reduzierter Bewegung entfallen die Autofahrt und die kurzen Bewegungen am Heck.
+
+Der Versuch endet mit dem ersten Abheben. Die Fahrt durch die Windschichten ist Teil von Flug 07. Die Reserve ändert in dieser Probe nur die Masse. Das gemeinsame Modell verarbeitet jeden Heizstoß in 180 Schritten zu 1/60 s. Masse, Starttemperatur, Zeitskala und Kamera stehen in [tuning.js](tuning.js). Den Vergleich für zwei Beladungen dokumentiert das [Arbeitsblatt Auftrieb](lift/SESSION.md).
+
+## Fünf Sitzungen
+
+Fünf getrennte Sitzungen arbeiten am selben Auftakt. Der [Flug 07](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/tree/6a74cc598ea094cffbcc248728d34f251a8d0fb2/prototypes/d-albuquerque) bleibt zum Vergleich stehen. Die Versuche hier gehören zur Vorproduktion. Sie verändern kein Spiel und keine gemeinsame Bibliothek.
 
 | Sitzung | Eigener Ordner | Erste Entscheidung | Woran wir sie prüfen |
 | --- | --- | --- | --- |
-| 01 Regie | [direction](direction/SESSION.md) | Wann übernimmt die Hand? | Die erste sichtbare Lücke unter dem Korb wird ohne Text erkannt. |
+| 01 Regie | [direction](direction/SESSION.md) | Liest man den Schnitt vom Detail in die Totale? | Die erste sichtbare Lücke unter dem Korb wird ohne Text erkannt. |
 | 02 Bild | [art](art/SESSION.md) | Bleibt die Lücke unter dem Korb sichtbar? | Derselbe Zeitpunkt, dieselbe Größe. Der Stoff hebt sich klar vom Berg ab. |
-| 03 Auftrieb | [lift](lift/SESSION.md) | Was kann die Last verständlich machen? | Bei gleicher Temperatur ändert ein Sack die Vorhersage. |
+| 03 Auftrieb | [lift](lift/SESSION.md) | Was ändert die Reserve? | Ein Spieler kann vorhersagen, ob derselbe Heizstoß reicht. |
 | 04 Wind | [wind](wind/SESSION.md) | Reichen Band und eine Sonde? | Jemand deutet vor dem Start auf die richtige Rückströmung. |
 | 05 Ton | [sound](sound/SESSION.md) | Wie lange hört man nach dem letzten Heizstoß nichts? | Die Steigbewegung wird auch nach dem Verstummen erwartet. |
 
 ## Zusammenspiel
 
-Ein Bezugspunkt bleibt der Wagen. Er fährt von rechts ins Bild. Die Sonne bleibt außerhalb des Bildes rechts, die Schatten fallen nach links. Das Band am Wagen folgt der relativen Luftbewegung. Der Wind legt den Stoff aus. Kaltluft füllt ihn, Wärme richtet ihn auf. Die gemeinsame Flugphysik setzt eine volle Hülle voraus. Die ersten Handgriffe sind inszeniert. Die Auftriebsprobe führt direkt ins Modell, ohne automatische Höhenkorrektur. Das letzte Bild muss den Heimweg erkennen lassen.
+Der erste Blick gilt der Schnalle. Erst in der Totale sind Menschen zu sehen. Das Licht kommt von rechts, alle Schlagschatten fallen nach links. Während der Fahrt bleibt der Wagen gleich groß. Der Schnitt vom Halt zum aufgerichteten Ballon überspringt das Auspacken und Vorwärmen. Der Brenner wirkt ausschließlich über das gemeinsame Modell. Die fünf [Bildproben](../09/) halten die Änderungen fest.
 
 **Festgelegt ist der erste Gipfel** aus `game/ridge.webp`. Schnack entscheidet über neues Material für Wagen, Korb und Hülle. Nur vorhandenes Material für Vergleichsproben. Vor neuen Midjourney-Aufträgen erst die Richtung abstimmen. Vor Hochskalierung und Übernahme die Auswahl ausdrücklich festhalten. Kein stiller Austausch. Die Wiedergabe einer Variante ist keine Freigabe.
 
@@ -22,7 +32,19 @@ Zuerst [CLAUDE.md](../../../CLAUDE.md), dann dieses Blatt und das jeweilige SESS
 
 Die Hauptsitzung hält Zeitachse, Oberfläche, Zusammenführung und Freigaben zusammen. Vor der Übernahme die betroffenen Einzeltests und die gemeinsame Bildprobe wiederholen. Keine Veröffentlichung aus den Einzelsitzungen.
 
-## Am Schnittplatz
+## Zuständigkeiten für 09
+
+| Sitzung | Dateien im eigenen Ordner |
+| --- | --- |
+| Regie | `direction/cuts.js`, `cuts.test.mjs`, `render.js` |
+| Bild | `art/strap.js`, `bed.js`, `material.js`, `cylinder.js`, `field.js`, `draw.js` |
+| Auftrieb | `lift/launch.js` |
+| Wind | `wind/model.js` |
+| Ton | `sound/foley.js` |
+
+Die Hauptsitzung hält Eingaben, Zeitskala, Export und die Prüfung des Zusammenspiels zusammen. Die [Midjourney-Auswahl](art/SESSION.md) bleibt außerhalb der Spieldatei. Alle noch offenen Bildentscheidungen betreffen Einzelteile.
+
+## Am Schnittplatz · Studien aus 08
 
 Mit Node 22 oder neuer im Projektstamm `node docs/feel/opening/build.cjs Regie-08.html` ausführen und die Datei im Browser öffnen. Keine Installation für den Bau oder zum Ansehen. Die Quelldatei `studio.html` ist die Vorlage für den Export. In parallelen Arbeitskopien je einen eigenen Ausgabeort wählen. Ein Klick ins Bild startet oder pausiert. H zeigt nur das Bild. Pfeiltasten bewegen die Zeit um ein Zehntel, mit Umschalt um eine Sekunde.
 
@@ -40,8 +62,11 @@ Die gemeinsame Verbindung liegt in `frame.js`, die Oberfläche in `studio.html` 
 
 ## Kontrollfahrten
 
+Für die [Offline-Prüfung von 09](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50472478003) die oben genannte Startdatei bauen. Mit Playwright und Chromium `node docs/feel/opening/start.test.cjs Start-09.html` ausführen. Die Prüfschritte umfassen Ablegen, Abbrechen einer Bewegung, Rückkehr zur Ladefläche, Touch, Tastatur, reduzierte Bewegung und beide Beladungen. Im [Vergleich](../09/05-last.webp) stehen nur die Last und die Zeit in Modellsekunden. Die Kamera, die Temperatur und der Heizstoß sind in beiden Durchläufen gleich eingestellt.
+
 ```sh
 node tests/physics.test.js
+node --test docs/feel/opening/direction/cuts.test.mjs
 node docs/feel/opening/lift/model.test.cjs
 node --test docs/feel/opening/wind/model.test.mjs
 node docs/feel/opening/art/audit.cjs
