@@ -470,3 +470,9 @@ Das Diagramm ist eine Zeitachse. Berühren hält die Modelluhr an, Verschieben v
 [Erster Blick in Chromium](12/auftakt.jpg). Der erste Browsertest las die unsichtbare Einheit im Titel mit. Die Prüfung liest jetzt die eigentliche Überschrift. Die Einheit erhält ihren Inhalt erst in der Außenansicht.
 
 Der zweite Durchlauf maß in der Außenansicht drei Pixel Überlappung zwischen dem Knopf für die Vorschau und der Zeichenfläche bei 1280 × 800. Die vergrößerte Klickfläche reicht jetzt nur nach oben. Der Wechsel zur Hochformatprojektion folgt wie die Bedienleiste dem Seitenverhältnis, auch auf einem Tablet.
+
+### Nach dem Aufsetzen
+
+[Vorher](12/boden-vor.jpg). Die Frage der ersten Einstellung blieb beim Aufsetzen unbeantwortet. Jetzt misst das Flugmodell die Dauer der tatsächlichen Brenneröffnung und die Zeit vom ersten Handgriff bis zum Bodenkontakt. An der Stelle der Vorschau liegt nach dem Aufsetzen der Verlauf der eigenen Fahrt. Ziehen zeigt ein früheres Bild mit der damaligen Höhe und Temperatur. Loslassen kehrt zum Boden zurück, der Livezustand bleibt unangetastet.
+
+Der Speicher umfasst höchstens 2400 Messpunkte pro Aufzeichnung. Anfänglich kommt alle 0,1 s sowie bei Ventilwechsel und Aufsetzen ein Punkt hinzu. Bei langen Flügen wird das Raster schrittweise gröber. Die Aufzeichnung bleibt im Arbeitsspeicher. Die Referenzfahrt zeigt nach 13,83 s eine negative statische Bilanz. Erst bei 26,97 s ist der höchste Punkt erreicht.

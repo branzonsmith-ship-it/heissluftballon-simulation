@@ -21,19 +21,22 @@ async function playPass(createWindField,music){
  let width,height,cache=null;
  const stopped=()=>paused||edit!==null||document.hidden;
  const visible=()=>!clean&&!forecast.hidden;
+ const review=()=>stage.dataset.phase==='rest'?sim.lastFlight():null;
  const timeText=t=>num(t,t%1===0?0:1)+' s';
- plot.setAttribute('aria-valuemax',G.future-G.step);
+ const instructions=$('hint').textContent;
 
  function instrument(f){
-   const rest=f.phase==='rest',inside=f.phase==='ready'||!wide;
+   const rest=f.phase==='rest'&&!edit?.sample,inside=f.phase==='ready'||!wide;
    const deficit=f.balance-f.temp;
    const label=rest?(f.landings?'Aufgesetzt':'Am Boden'):inside?'Abheben':num(f.temp)+' °C';
    set($('title'),label);
    $('unit').hidden=rest||inside;
    set($('unit'),rest||inside?'':' in der Hülle');
    let note;
+   const trip=rest&&sim.lastFlight(),landed=trip&&trip.points.at(-1).tick===f.tick;
    if(rest){
-     note=num(f.temp)+' °C in der Hülle. Zum Schweben fehlen '+(deficit<.05?'< 0,1':num(deficit))+' °C.';
+     note=landed?num(trip.heat)+' s geheizt · '+num(trip.duration)+' s bis zum Aufsetzen':
+       num(f.temp)+' °C in der Hülle. Zum Schweben fehlen '+(deficit<.05?'< 0,1':num(deficit))+' °C.';
    }else if(inside)note='Wie lange trägt dich ein Heizstoß?';
    else if(paused){
      note=num(f.outside)+' °C draußen · '+num(f.balance)+' °C zum Schweben';
@@ -41,11 +44,15 @@ async function playPass(createWindField,music){
    else if(f.burning)note=f.vy<0?'Die Luft wird wärmer. Der Korb sinkt noch.':'Die Luft in der Hülle wird leichter.';
    else if(f.venting)note='Oben entweicht warme Luft.';
    else if(f.grounded)note='Die Flamme ist aus.';
+   else if(f.vy>0&&f.net<0)note='Der Auftrieb reicht nicht mehr. Der Korb steigt noch.';
    else if(f.vy>0)note='Die Luft kühlt ab. Der Korb steigt weiter.';
    else if(f.net>0)note='Der Auftrieb überwiegt. Der Korb sinkt noch.';
    else note='Die Luft kühlt ab. Der Korb sinkt.';
    set($('note'),note);
-   $('reason').hidden=!paused;
+   $('reason').hidden=!paused&&!landed;
+   if(landed){
+     set($('reason'),'Zum Schweben fehlen '+(deficit<.05?'< 0,1':num(deficit))+' °C.');
+   }
    if(paused){
      const less=num(f.displaced-f.insideMass);
      set($('reason'),'Die Luft in der Hülle wiegt '+less+' kg weniger als dasselbe Volumen Außenluft. Zu tragen sind '+num(f.load,0)+' kg.');
@@ -53,9 +60,26 @@ async function playPass(createWindField,music){
  }
  function updateCurve(f){
    if(!visible())return;
+   const trip=review();
+   if(!trip&&!edit&&cache&&!cache.edit&&f.time-cache.time<G.refresh&&(f.scheduled===null)===(cache.t===null))return;
+   plot.setAttribute('aria-label',trip?'Flugverlauf in Sekunden':'Heizstoß in Sekunden');
+   plot.setAttribute('aria-valuemax',trip?trip.duration:G.future-G.step);
+   if(trip){
+     const p=edit?.sample;
+     flag('plan',false);
+     set($('key'),p?timeText(p.t)+' nach Start':'Flugverlauf');
+     set($('plan'),p?'Zurück zum Boden':'Zurückspulen');
+     $('plan').title='Flugverlauf mit dem Finger abfahren';
+     $('cancel').hidden=true;
+     plot.setAttribute('aria-valuenow',p?p.t:trip.duration);
+     plot.setAttribute('aria-valuetext',p?timeText(p.t)+' nach Start, '+num(p.h)+' m':'Aufgesetzt');
+     set($('hint'),'Im Flugverlauf ziehen oder mit den Pfeiltasten zurückblicken. Escape kehrt zum Boden zurück.');
+     graph.paint(trip,null,null,0,p);return;
+   }
+   $('plan').title='Zeitpunkt auf der Kurve wählen';
+   set($('hint'),instructions);
    const t=edit?edit.t:f.scheduled;
    if(cache&&cache.edit===edit&&cache.time===f.time&&cache.t===t)return;
-   if(!edit&&cache&&!cache.edit&&f.time-cache.time<G.refresh&&(t===null)===(cache.t===null))return;
    const base=edit?.base||sim.trace(),other=t!==null?sim.trace(t):null;
    if(other&&!other.fired&&!edit){
      sim.schedule(null);cache=null;say('Vor dem geplanten Heizstoß setzt der Korb auf.');
@@ -84,10 +108,11 @@ async function playPass(createWindField,music){
    $('pause').disabled=!live||!wide;
    $('pause').setAttribute('aria-label',paused?'Weiterfliegen':'Pause');
    pressed($('heat'),f.burning);pressed($('vent'),f.venting);
-   forecast.hidden=!live||!wide;
+   forecast.hidden=(!live&&!review())||!wide;
    if(forecast.hidden)flag('plan',false);
-   instrument(f);
-   if(redraw)render(f,reduced,clean,width,height,wide);
+   const frame=edit?.sample||f;
+   instrument(frame);
+   if(redraw)render(frame,reduced,clean,width,height,wide);
    updateCurve(f);
  }
  function fit(){
@@ -156,6 +181,11 @@ async function playPass(createWindField,music){
  }
  function preview(t,id=null){
    if(!visible())return;
+   const trip=review();
+   if(trip){
+     const sample=trip.points.reduce((a,b)=>Math.abs(a.t-t)<=Math.abs(b.t-t)?a:b);
+     edit={id,t,sample};draw();return;
+   }
    if(!edit){
      const f=sim.read(),base=sim.trace();
      // Beim Schieben bleibt die Höhe der Achse fest. Der frühestmögliche volle Stoß
@@ -167,6 +197,7 @@ async function playPass(createWindField,music){
  }
  function finish(apply){
    if(!edit)return;
+   if(edit.sample){edit=null;draw();return}
    if(apply){
      const ok=sim.schedule(edit.t);
      say(ok?'Heizstoß in '+timeText(edit.t)+' geplant.':'Der Korb setzt vorher auf.');
@@ -178,6 +209,8 @@ async function playPass(createWindField,music){
    sim.schedule(null);cache=null;draw(false);say('Heizstoß gelöscht.');
  }
  function initial(){
+   const trip=review();
+   if(trip)return trip.points.reduce((a,b)=>a.h>b.h?a:b).t;
    const f=sim.read();
    return f.scheduled??Math.min(G.grid,Math.floor(sim.trace().points.at(-1).t/2));
  }
@@ -192,16 +225,16 @@ async function playPass(createWindField,music){
  plot.onpointerdown=e=>{
    if(!e.isPrimary||e.button!==0)return;
    e.preventDefault();plot.setPointerCapture(e.pointerId);
-   preview(graph.position(e.clientX),e.pointerId);
+   preview(graph.position(e.clientX,review()),e.pointerId);
  };
  plot.onpointermove=e=>{
    if(e.pointerId!==edit?.id)return;
-   const t=graph.position(e.clientX);
+   const t=graph.position(e.clientX,review());
    if(t!==edit.t)preview(t,e.pointerId);
  };
  plot.onpointerup=e=>{
    if(e.pointerId!==edit?.id)return;
-   edit.t=graph.position(e.clientX);finish(!outside(e));
+   edit.t=graph.position(e.clientX,review());finish(!outside(e));
  };
  plot.onlostpointercapture=plot.onpointercancel=e=>{if(e.pointerId===edit?.id)finish(false)};
  plot.onblur=()=>{if(edit?.id===null&&!document.hasFocus())finish(false)};
@@ -218,8 +251,8 @@ async function playPass(createWindField,music){
    if(visible()&&(e.target===plot||edit?.id===null)){
      if(e.code==='ArrowLeft'||e.code==='ArrowRight'){
        e.preventDefault();
-       const t=(edit?.t??initial())+(e.code==='ArrowLeft'?-1:1)*G.keyStep;
-       preview(Math.max(0,Math.min(G.future-G.step,t)));return;
+       const t=(edit?.t??review()?.duration??initial())+(e.code==='ArrowLeft'?-1:1)*G.keyStep;
+       preview(Math.max(0,Math.min(review()?.duration??G.future-G.step,t)));return;
      }
      if(e.code==='Enter'){e.preventDefault();if(!e.repeat)togglePlan();return}
      if(e.code==='Delete'||e.code==='Backspace'){e.preventDefault();remove();return}

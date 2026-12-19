@@ -51,3 +51,17 @@ function high(rate){
 const tall=high(15);assert(tall.peak>100&&tall.phase==='live'&&tall.x < -50);
 for(const rate of [30,60,120])assert.deepEqual(high(rate),tall);
 console.log('Durchgängiger Handflug, unmittelbare Ventilwechsel, erneutes Abheben, Gegenproben und exakte Vorhersagen bei 15–120 Hz.');
+const replay=launch();
+replay.advance(46);
+const trip=replay.lastFlight(),rest=replay.read();
+assert.equal(trip.heat,K.heat);assert.equal(trip.duration,rest.time);
+assert.equal(trip.points[0].t,0);assert(trip.points[0].burning);
+assert(!trip.points.at(-1).burning);assert.equal(trip.points.at(-1).x,rest.x);
+assert(trip.points.some(f=>f.net<0&&f.vy>.1));
+for(const p of trip.points)assert(p.t<=trip.duration);
+replay.trace(10);assert.deepEqual(replay.read(),rest);
+replay.press('heat');replay.advance(2);assert.equal(replay.lastFlight(),trip);
+const repeat=launch();repeat.advance(.5);repeat.press('heat');repeat.advance(1.05);
+repeat.press('vent');repeat.advance(100);
+assert.equal(repeat.lastFlight().heat,1.55);
+console.log('Aufzeichnung und Flugzustand bleiben beim Nachsehen getrennt.');

@@ -58,8 +58,8 @@ globalThis.RiseSettings={
 // Zeit in Sekunden, Strecke in Metern. Die Spieluhr läuft in Echtzeit.
 globalThis.PassSettings={
   temp:64.4,tanks:1,heat:1.10,vent:.45,rate:1,maxFrame:.14,cut:2.05,maxPixels:3000,
-  graph:{future:50,step:.25,refresh:.18,near:5,grid:10,minHeight:4,margin:1.13,
-    cancelMargin:28,keyStep:1,point:4.2,stroke:1.65,ink:'#1a2037',heat:'#aa3215'},
+  graph:{future:50,step:.25,refresh:.18,grid:10,minHeight:4,margin:1.13,
+    recordStep:.1,maxSamples:2400,cancelMargin:28,keyStep:1,point:4.2,stroke:1.65,ink:'#1a2037',heat:'#aa3215'},
   lens:{minSpan:43,minHeight:58,floor:.711,seat:.67,portraitSeat:.59,portraitFloor:.63,portraitHorizon:.48,skyMargin:.08,horizon:.552,lag:.34,
     climb:.113,foreground:1.41,farDepth:420,slopeDepth:86,peakX:.20,peakUV:.337,
     minWidth:.83,maxWidth:1.87,farCover:1.19,fieldMarks:1780,saltContrast:.22,grain:.64},

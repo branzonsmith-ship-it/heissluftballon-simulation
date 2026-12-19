@@ -13,7 +13,24 @@
    });
    const live={state,tick:0,action:'',remaining:0,at:null,phase:'ready',burnEnd:null,top:0,
      lifted:false,landings:0,lastPeak:0,ignitions:0,vents:0};
-   let acc=0;
+   let acc=0,record=null,lastFlight=null;
+   // Nur die echte Fahrt zeichnet auf. Auch nach einer langen Reise bleibt der Speicher begrenzt.
+   function sample(force=false){
+     if(!record)return;
+     const a=record.points;
+     if(!force&&live.tick-record.last<record.stride)return;
+     if(a.length>=G.maxSamples){
+       record.points=a.filter((_,i)=>!(i%2));record.stride*=2;
+     }
+     const point={...read(),t:(live.tick-record.start)*dt};
+     if(record.last===live.tick)record.points.pop();
+     record.points.push(point);record.last=live.tick;
+   }
+   function command(key){
+     if(!press(live,key))return false;
+     if(!record)record={points:[],start:live.tick,last:-1,stride:ticks(G.recordStep),heatTicks:0};
+     sample(true);return true;
+   }
    function wind(x,h,t){return field.wind(x,h,T.wind.hour*3600+t).u}
    state.params.windLayers[0].speed=wind(0,0,0);
    B.computeDerived(state,0);
@@ -56,7 +73,18 @@
    function advance(seconds){
      if(live.phase!=='live')return;
      acc+=seconds*K.rate;
-     while(acc>=dt-1e-10&&live.phase==='live'){step(live);acc-=dt}
+     while(acc>=dt-1e-10&&live.phase==='live'){
+       const action=live.action,landings=live.landings;
+       if(record&&(live.action==='heat'||live.at===live.tick))record.heatTicks++;
+       step(live);acc-=dt;
+       const touchdown=live.landings!==landings;
+       sample(action!==live.action||touchdown);
+       if(touchdown&&record){
+         lastFlight={points:record.points,duration:(live.tick-record.start)*dt,heat:record.heatTicks*dt};
+         record=null;
+       }
+       if(live.phase==='rest')record=null;
+     }
      if(live.phase==='rest')acc=0;
    }
    function copy(){
@@ -70,17 +98,15 @@
    function trace(seconds=null){
      const p=copy(),points=[],stride=ticks(G.step),end=ticks(G.future);
      if(seconds!==null&&p.phase==='live')p.at=p.tick+delayTicks(seconds);
-     const target=p.at;
-     let fired=false,near=p.state.balloon.altitude;
+     let fired=false;
      for(let i=0;i<=end;i++){
        const b=p.state.balloon;
-       if(i===ticks(G.near))near=b.altitude;
        if(i%stride===0||p.phase!=='live'||i===end)points.push({t:i*dt,h:b.altitude,x:b.x});
        if(i===end||p.phase!=='live')break;
-       if(target===p.tick)fired=true;
+       if(p.at!==null&&p.at===p.tick)fired=true;
        step(p);
      }
-     return {points,fired,near:points.at(-1).t<G.near?points.at(-1).h:near};
+     return {points,fired};
    }
    function schedule(seconds){
      if(seconds===null){live.at=null;return true}
@@ -99,7 +125,7 @@
        overheat:d.overheated,top:p.top,peak:p.lastPeak,burnEnd:p.burnEnd?{...p.burnEnd}:null,
        scheduled:p.at===null?null:(p.at-p.tick)*dt};
    }
-   return {press:key=>press(live,key),advance,read,wind,trace,schedule};
+   return {press:command,advance,read,wind,trace,schedule,lastFlight:()=>lastFlight};
  }
  globalThis.lowPass=flight;
 })(globalThis.HB);

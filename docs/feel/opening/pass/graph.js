@@ -2,7 +2,7 @@
 // Höhen, auch die des Griffs, kommen ausschließlich aus der Flugrechnung.
 globalThis.passPlot=function(canvas){
  const G=PassSettings.graph,c=canvas.getContext('2d');
- let w,h,left,span,top,floor,ratio,font;
+ let w,h,left,span,top,floor,ratio,font,axis=G.future;
  function fit(){
    const box=canvas.getBoundingClientRect();
    w=box.width;h=box.height;
@@ -15,18 +15,22 @@ globalThis.passPlot=function(canvas){
    top=font*.74;floor=h-font*1.8;
    return true;
  }
- function position(clientX){
-   const t=(clientX-canvas.getBoundingClientRect().left-left)*G.future/span;
+ function position(clientX,history){
+   const t=(clientX-canvas.getBoundingClientRect().left-left)*axis/span;
+   if(history)return Math.max(0,Math.min(history.duration,t));
    return Math.min(G.future-G.step,Math.max(0,Math.round(t/G.step)*G.step));
  }
  function peak(trace){return trace?trace.points.reduce((a,p)=>Math.max(a,p.h),0):0}
- function paint(base,other,delay,range){
+ function paint(base,other,delay,range,sample=null){
    if(!fit())return;
-   const valid=other?.fired,comparing=delay!==null;
+   const review=!!base.duration,valid=other?.fired,comparing=delay!==null;
+   const divisions=G.future/G.grid;
+   const grid=review?Math.max(1,Math.ceil(base.duration/G.future)*G.grid):G.grid;
+   axis=divisions*grid;
    const max=Math.max(G.minHeight,G.margin*Math.max(peak(base),peak(other),range));
    const unit=10**Math.max(0,Math.floor(Math.log10(max))-1);
    const upper=Math.ceil(max/unit)*unit;
-   const x=t=>left+span*t/G.future,y=z=>floor-(floor-top)*z/upper;
+   const x=t=>left+span*t/axis,y=z=>floor-(floor-top)*z/upper;
    c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,w,h);
    c.font='400 '+font+'px "Helvetica Neue",Arial,sans-serif';
    c.lineJoin='round';c.lineCap='round';c.textBaseline='middle';
@@ -42,12 +46,13 @@ globalThis.passPlot=function(canvas){
      c.fillStyle=G.ink;c.textAlign=align;c.fillText(text,a,b);
    }
    label(upper+' m',left-9,top,'right');label('0',left-9,floor,'right');
-   path([[left,top],[left,floor],[x(G.future),floor]],G.ink,1,.48);
-   path([[left,top],[x(G.future),top]],G.ink,.75,.22);
-   for(let t=0;t<=G.future;t+=G.grid){
+   path([[left,top],[left,floor],[x(axis),floor]],G.ink,1,.48);
+   path([[left,top],[x(axis),top]],G.ink,.75,.22);
+   for(let t=0;t<=axis;t+=grid){
      const u=x(t);
      path([[u,floor],[u,floor+3]],G.ink,1,.55);
-     label(t===0?'jetzt':t===G.future?'+'+t+' s':'+'+t,u,floor+font*1.14);
+     const word=t===0?(review?'Start':'jetzt'):(review?'':'+')+t+(t===axis?' s':'');
+     label(word,u,floor+font*1.14);
    }
    const curve=tr=>tr.points.map(p=>[x(p.t),y(p.h)]);
    const original=curve(base);
@@ -70,6 +75,15 @@ globalThis.passPlot=function(canvas){
      }else path([[u,top],[u,floor]],G.heat,1,.65,[2,3]);
    }
    point(...original[0],G.ink);
+   if(review){
+     for(const p of base.points){
+       if(p.burning)path([[x(p.t),floor-1],[x(p.t),floor+1]],G.heat,G.stroke*1.5);
+     }
+     if(sample){
+       path([[x(sample.t),top],[x(sample.t),floor]],G.heat,1,.68);
+       point(x(sample.t),y(sample.h),G.heat);
+     }
+   }
  }
  return {paint,position,peak};
 };

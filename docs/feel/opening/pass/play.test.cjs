@@ -18,7 +18,7 @@ const assert=require('node:assert/strict');
    const title=()=>get('#title').textContent();
    const phase=async p=>assert.equal(await attr('phase'),p,await title()+' / '+(await get('#note').textContent()));
    async function shot(key){
-     if(!process.env.PRINT_FRAMES||w!==1280&&key==='start')return;
+     if(!process.env.PRINT_FRAMES||key==='start')return;
      const jpg=await page.screenshot({type:'jpeg',quality:65,fullPage:true});
      for(const chunk of jpg.toString('base64').match(/.{1,4096}/g))console.log('frame12-'+key+w+' '+chunk);
    }
@@ -83,6 +83,16 @@ const assert=require('node:assert/strict');
    if(w===1280){
      await ready();await run(40320);await phase('rest');
      await layout();await shot('land');
+     const result=await get('#note').textContent();
+     assert.match(result,/1,1 s geheizt/);assert.match(result,/40,3 s/);
+     await page.mouse.move(x(.46),y);await page.mouse.down();
+     assert.equal(await attr('editing'),'true');await phase('rest');
+     assert.match(await get('#note').textContent(),/steigt noch/);
+     await shot('replay');await run(1300);
+     await page.mouse.up();assert.equal(await get('#note').textContent(),result);
+     await click('#plan');await key('ArrowLeft');await key('Escape');
+     assert.equal(await get('#note').textContent(),result);
+     assert.equal(await attr('plan'),'false');
      await key('ArrowUp');await run(1300);await phase('rest');
      assert.equal(await attr('view'),'field');
      await key('ArrowUp');await run(1200);await key('ArrowUp');await run(4800);
