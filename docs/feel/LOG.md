@@ -608,3 +608,26 @@ Bisher stand der Freiflug nur neben den Importen. Jetzt führt nach Kappadokien 
 [Vorher](field/auswahl-vor.webp) · [Nachher](field/auswahl-nach.webp) · [Prüflauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50507780893)
 
 F hält die laufende Fahrt an und öffnet die Auswahl. Die Reise führt von Albuquerque über Kalifornien und Kappadokien in den Freiflug. Die Übungen stellen drei Fragen zum Ballon. Jeder Eintrag bleibt direkt spielbar. Die vormals sichtbaren Dateiimporte liegen in einer getrennten Werkstatt, die nur mit `node prototypes/d-albuquerque/tools/bundle.js --studio` gebaut wird. Der Spielerexport hat kein einziges Dateifeld.
+
+
+## Freiflug · Durchgehende Strecke
+
+[Vor der Verbindung der Etappen](field/auswahl-vor.webp) · [Anschluss in Kappadokien](field/freiflug.jpg) · [Flug über die frühere Grenze hinaus](field/weite.jpg)
+
+Die erste Fassung des Freiflugs zeigte bei der Landung denselben Berg zweimal. Jetzt bleibt der Gipfel am Startplatz verankert. Sein linker Ausläufer verschwindet hinter dem Ufer. Nur der ferne Horizont wird außerhalb des Bildausschnitts fortgesetzt.
+
+[Zwei Gipfel](field/aussicht-vor.jpg) · [Ein Gipfel](field/aussicht-nach.jpg)
+
+## Lesbarkeit · Eine Aufgabe pro Blick
+
+| Moment | Vorher | Nachher |
+| --- | --- | --- |
+| Startplatz | [Auftrag am Rand](field/start-vor.jpg) | [Auftrag mit Platz im Himmel](field/start-nach.jpg) |
+| Steigflug | [Pfeil im Text](field/steigpfeil-vor.jpg) | [Pfeil über der Hülle](field/steigpfeil-nach.jpg) |
+| Landung | [Flugdaten am Rand](field/bericht-vor.jpg) | [Ergebnis und eine Beobachtung in der Mitte](field/bericht-nach.jpg) |
+
+[Flugwahl](field/flugwahl.jpg) · [Hochformat](field/mobil.jpg) · [Browserprüfung](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50508597518)
+
+Der Auftrag steht vor dem Start über der Landschaft. In der Luft bleibt die Mitte für den Ballon frei. Die Kamera lässt über der Hülle Platz für den Steigpfeil. Im Browser wird dessen Abstand zum Text bei einem hohen Flug gemessen. Auftrieb, Windwechsel und Ballast bleiben einzeln spielbar. Ein neuer Versuch beginnt nur auf Eingabe.
+
+Die hier gezeigten Fahrten stammen aus Playwright. Die Verständlichkeit für Erstspieler ist noch offen.
