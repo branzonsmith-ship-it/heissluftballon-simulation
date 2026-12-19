@@ -2,7 +2,9 @@
 // node prototypes/d-albuquerque/tools/bundle.js [ziel.html]
 const fs = require('node:fs'), path = require('node:path');
 const dir = path.join(__dirname, '..'), root = path.join(dir, '..', '..');
-const out = process.argv[2] || path.join(dir, 'dist', 'd-albuquerque.html');
+const args=process.argv.slice(2);
+const studio=args.includes('--studio');
+const out = args.find(arg=>arg!=='--studio') || path.join(dir, 'dist', studio?'studio.html':'d-albuquerque.html');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const moduleURL = code => 'data:text/javascript;base64,' + Buffer.from(code).toString('base64');
 const geometry = moduleURL(read('parallax/geometry.js'));
@@ -24,6 +26,11 @@ for (const id of Object.keys(HB.abq.tune.regions.places)) {
 
 const escape = source => source.replace(/<\/script/gi, '<\\/script');
 let html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+if(studio) {
+  const panel=fs.readFileSync(path.join(__dirname,'studio.html'),'utf8');
+  html=html.replace('</nav>','<button data-panel="studio">Werkstatt</button></nav>')
+    .replace('<section id="chapters"',()=>panel+'<section id="chapters"');
+}
 html = html.replace(/<script src="([^"]+)"><\/script>/g, (_, src) => {
   const code = fs.readFileSync(path.join(dir, src), 'utf8');
   return `<script>/* ${src} */\n${escape(code)}\n</script>`;

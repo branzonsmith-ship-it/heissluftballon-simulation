@@ -596,3 +596,9 @@ Die Eingabe, die vorher zur Kollision führte, lässt im Grundflug den Korb weit
 [Vorher](field/gipfel-vor.webp) · [Nachher](field/gipfel-nach.webp) · [Prüflauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50507153387)
 
 Dieselbe Fahrt in drei Bildern. Flanke und dreieckige Schattenseite bestehen aus dem unveränderten Freisteller der ersten Aufnahme. Nur die Mesas dahinter haben eine zweite Entfernung. Der Bergfuß liegt auf der Tiefe der Uferkante. Im Hochformat wandert der Ausschnitt zum Gipfel.
+
+## Reise · Freiflug
+
+Bisher stand der Freiflug nur neben den Importen. Jetzt führt nach Kappadokien eine eigene Aktion zum Startplatz in Albuquerque. Dort bleibt der Korb am Boden, bis der Spieler selbst startet. Eine neue Fahrt im Freiflug kann auch direkt an jedem der drei Orte beginnen. Keine Zielfläche, kein Marker, keine Grenze nach sechs Kilometern. Die Messung addiert den zurückgelegten Weg über Grund. Der Abstand vom Start ist eine zweite, davon unabhängige Größe.
+
+[Prüflauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50507458832) mit Planung, freiem Flug über die frühere Grenze und Landung nach 8,37 km. Beim Rückzug waren zwei identische Gipfel zu sehen. Für die Schlussansicht bleibt das noch zu beheben.

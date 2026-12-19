@@ -64,7 +64,7 @@
   function endPreview() {
     stop(preview,T.music.preview);
     preview=null;
-    $('audition').textContent='Anhören';
+    if($('audition'))$('audition').textContent='Anhören';
   }
   const A={
     mute(){muted=!muted;volume();return muted;},

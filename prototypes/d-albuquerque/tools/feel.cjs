@@ -502,12 +502,19 @@ fs.mkdirSync(out, { recursive: true });
     await advance(160);
     await k.press('f'); await snap('selection');
     for (const [region,shot] of [['coast','bay'],['cappadocia','valley']]) {
-      await page.evaluate(id=>document.getElementById('place').value=id,region);
-      await tap('free'); await advance(1900); await k.press('ArrowUp'); await advance(5100);
+      await tap('go-free');
+      if(region==='coast')await snap('roam-choice');
+      await tap('free-'+region); await advance(1900); await k.press('ArrowUp'); await advance(5100);
       if(!await page.evaluate(id=>flight.L.free && flight.L.id===id && flight.tookOff,region))throw Error('Freiflug '+region);
       await snap(shot);
       await k.press('f');
     }
+    if(await page.locator('input[type=file],#mix,#files,#studio').count())throw Error('Werkstatt im Spiel');
+    await tap('training');await snap('flight-menu');await tap('variants');await k.press('Escape');
+    await tap('journey');
+    await page.setViewportSize({width:390,height:844});await snap('menu-portrait');
+    await page.setViewportSize({width:960,height:540});
+    await k.press('Escape');
     const meteo=await page.evaluate(()=>{
       const sample={hourly:{time:['2026-03-03T07:00'],wind_speed_10m:[4],wind_direction_10m:[270]},hourly_units:{wind_speed_10m:'m/s'}};
       const profile=HB.abq.regions.imported(sample);
@@ -515,14 +522,6 @@ fs.mkdirSync(out, { recursive: true });
       try {HB.abq.regions.imported(sample);return false;}catch {return profile.layers[0].speed===4;}
     });
     if(!meteo)throw Error('Open-Meteo');
-    await page.locator('#files summary').evaluate(el=>el.click());
-    await page.locator('#weather').setInputFiles({name:'wind.json',mimeType:'application/json',
-      buffer:Buffer.from(JSON.stringify({layers:[{from:-100,to:null,speed:3.25}]}))});
-    await page.waitForFunction(()=>document.getElementById('wind-name').textContent==='wind.json',null,{polling:50,timeout:3000});
-    await page.locator('#panorama').setInputFiles(__dirname+'/../game/ridge.webp');
-    await page.waitForFunction(()=>document.getElementById('photo-name').textContent==='ridge.webp',null,{polling:50,timeout:3000});
-    await tap('free');await advance(1600);
-    if(!await page.evaluate(()=>Math.abs(flight.wind.wind(0,50,0).u-3.25)<1e-8 && flight.wind.wind(0,0,0).u<3.25 && flight.L.scene.kind==='photo'))throw Error('Dateiimport');
     await k.press('f');await k.press('4');await advance(160);
     if(!await page.evaluate(()=>!flight.L.free && flight.wind.wind(0,0,0).u<0))throw Error('Rundflug nach Freiflug');
     // Beim lokalen Standardlauf außerdem die einzelne HTML-Datei ohne externe Abrufe spielen.
@@ -569,6 +568,7 @@ fs.mkdirSync(out, { recursive: true });
     // Zwei zeitlich feste Analysen. Dieselbe Strecke, dieselben Eingaben wie in der Box.
     for(const [date,steps,descent] of [['2023-10-17',3,-105],['2024-10-13',4,0]]) {
       await k.press('f');await advance(120);
+      await tap('training');await tap('variants');
       const rect=await page.locator('[data-morning="'+date+'"]').boundingBox();
       await page.touchscreen.tap(rect.x+rect.width/2,rect.y+rect.height/2);
       await advance(7000);
@@ -692,9 +692,27 @@ fs.mkdirSync(out, { recursive: true });
     const wav=Buffer.concat([header,pcm]);
     fs.writeFileSync(out+'/klang.wav',wav);
     if(process.env.PRINT_AUDIO)for(const data of wav.toString('base64').match(/.{1,4096}/g)) console.log('sound-clip '+data);
-    // Die Testdatei läuft durch denselben Dateidialog wie eine eigene Aufnahme.
+    // Der Spielerexport hat keinen Dateidialog. Im zweiten Lauf die Werkstatt bauen.
     await page.reload();
     await page.waitForFunction(()=>window.HB?.abq?.profiles,null,{polling:100});
+    await advance(80);
+    await k.press('4'); await k.press('f');
+    if(!await page.evaluate(()=>document.querySelectorAll('#flights [data-done]').length===6))throw Error('Flugbuch nach Neuladen');
+    const studio=out+'/studio.html';
+    require('node:child_process').execFileSync(process.execPath,[__dirname+'/bundle.js',studio,'--studio']);
+    await page.goto(require('node:url').pathToFileURL(studio).href);
+    await page.waitForFunction(()=>window.HB?.abq?.profiles,null,{polling:100});
+    await advance(80);await k.press('f');
+    const lab=()=>page.locator('[data-panel="studio"]').click();
+    await lab();await page.locator('#files summary').evaluate(el=>el.click());
+    await page.locator('#weather').setInputFiles({name:'wind.json',mimeType:'application/json',
+      buffer:Buffer.from(JSON.stringify({layers:[{from:-100,to:null,speed:3.25}]}))});
+    await page.waitForFunction(()=>document.getElementById('wind-name').textContent==='wind.json',null,{polling:50,timeout:3000});
+    await page.locator('#panorama').setInputFiles(__dirname+'/../game/ridge.webp');
+    await page.waitForFunction(()=>document.getElementById('photo-name').textContent==='ridge.webp',null,{polling:50,timeout:3000});
+    await tap('studio-free');await advance(1600);
+    if(!await page.evaluate(()=>HB.abq.images && document.getElementById('caption').textContent.includes('Panorama')))throw Error('Dateiimport');
+    await k.press('4');await k.press('f');await lab();
     await page.evaluate(()=>{
       const begin=AudioBufferSourceNode.prototype.start;
       window.samples=0;
@@ -702,10 +720,8 @@ fs.mkdirSync(out, { recursive: true });
         if(this.loop && Math.abs(this.buffer.duration-8)<.001)window.samples++;
         return begin.apply(this,args);
       };
-      window.advance(80);
     });
-    await k.press('4'); await k.press('f');
-    if(!await page.evaluate(()=>document.querySelectorAll('#flights [data-done]').length===6))throw Error('Flugbuch nach Neuladen');
+    await page.locator('#files summary').evaluate(el=>el.click());
     await page.locator('#mix summary').evaluate(el=>el.click());
     await snap('mix');
     for(const slot of ['music','burner']) {
@@ -721,7 +737,7 @@ fs.mkdirSync(out, { recursive: true });
     await k.press('ArrowUp');await k.press('ArrowUp');await advance(10800);
     // Ein zweiter kurzer Brennerstoß und der Musikeinsatz über dem Gegenwind.
     if(await page.evaluate(()=>window.samples)!==4)throw Error('Musikeinsatz '+await page.evaluate(()=>window.samples));
-    await k.press('f');await tap('sound-clear');
+    await k.press('f');await lab();await tap('sound-clear');
     if(!await page.locator('#audition').isDisabled())throw Error('Eigene Tondateien entfernen');
     console.log('RESULT Musik und Brenner gesondert geladen, im Flug ausgelöst und entfernt');
     if (errors.length) throw Error(errors.join('\n'));

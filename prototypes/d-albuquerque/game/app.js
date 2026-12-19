@@ -27,7 +27,7 @@
     $('sound').setAttribute('aria-label', muted ? 'Ton einschalten' : 'Stummschalten');
   }
   $('sound').onclick = toggleSound;
-  AU.bind();
+  if($('studio'))AU.bind();
   document.documentElement.style.setProperty('--fade', E.fade + 's');
   let refreshHall=true;
   let W = 0, H = 0, g, keys = {}, pad = { burn: false, vent: false }, ap = null;
@@ -67,27 +67,60 @@
     button.onclick=()=>chooseMorning(index);
     $('archive').append(button);
   });
-  HB.abq.regions.bind(level=>select('free',level));
-  let exercise=null, route=Lessons.entry(), menu=false;
+  const panels=[...$('flights').querySelectorAll('section')];
+  const tabs=[...$('flights').querySelectorAll('[data-panel]')];
+  let exercise=null, route=Lessons.entry(), menu=false, panel='chapters', beforeMenu=false;
+  function showPanel(id,focus=true) {
+    panel=id;
+    for(const entry of panels)entry.hidden=entry.id!==id;
+    const group=id==='explore'?'chapters':id==='alternatives'?'practice':id;
+    for(const tab of tabs)tab.setAttribute('aria-pressed',String(tab.dataset.panel===group));
+    const nested=id==='explore'||id==='alternatives';
+    $('back').textContent=nested?'← Zurück':g.phase==='fly' && !exercise?'← Fortsetzen':'← Zurück';
+    $('flights').scrollTop=0;
+    if(focus)$(id).querySelector('button:not([hidden])')?.focus({preventScroll:true});
+  }
   function showMenu(open) {
+    if(menu===open)return;
     menu=open;
-    AU.menu(open);
+    AU.menu(open || paused);
     $('flights').hidden=!open;
     $('menu').setAttribute('aria-expanded',open);
+    for(const el of document.querySelectorAll('body > :is(canvas, .tools, .corner, #result, #resume)'))el.inert=open;
     if(open) {
-      setQuiet(false);
-      keys={}; pad.burn=pad.vent=false; AU.loops(false,false,0);
-      for(const id of routes)$('go-'+id).toggleAttribute('data-done',completed.has(id));
-      $('next-weather').textContent='Nächster Wind · '+T.mornings[(day+1)%T.mornings.length].label;
-      $('flights').scrollTop=0;
-      $('back').focus();
-    } else $('cv').focus();
+      beforeMenu=quiet;setQuiet(false);
+      keys={};pad.burn=pad.vent=false;pulse=0;AU.loops(false,false,0);
+      for(const id of routes) {
+        const btn=$('go-'+id);
+        btn.toggleAttribute('data-done',completed.has(id));
+        if(id===route)btn.setAttribute('aria-current','step');
+        else btn.removeAttribute('aria-current');
+      }
+      $('next-weather').textContent=T.mornings[(day+1)%T.mornings.length].label;
+      showPanel(exercise?'practice':'chapters',false);
+      $('back').focus({preventScroll:true});
+    } else {
+      setQuiet(beforeMenu);
+      (paused?$('resume'):cv).focus();
+    }
   }
+  function back() {
+    if(panel==='explore')return showPanel('chapters');
+    if(panel==='alternatives')return showPanel('practice');
+    showMenu(false);
+  }
+  for(const tab of tabs)tab.onclick=()=>showPanel(tab.dataset.panel);
   $('menu').onclick=()=>showMenu(true);
-  $('back').onclick=()=>showMenu(false);
-  for(const id of routes) {
-    $('go-'+id).onclick=()=>select(id);
-    if(T.itinerary[id] && !HB.abq.profiles && location.protocol==='file:' && !globalThis.HB_PACKAGE)$('go-'+id).hidden=true;
+  $('back').onclick=back;
+  $('go-free').onclick=()=>showPanel('explore');
+  $('variants').onclick=()=>showPanel('alternatives');
+  for(const button of $('explore').querySelectorAll('[data-place]'))button.onclick=()=>{
+    if(HB.abq.profiles)select('free',HB.abq.regions.roam(button.dataset.place,HB.abq.level,null,null));
+  };
+  if($('studio'))HB.abq.regions.bind(level=>select('free',level));
+  for(const id of routes)$('go-'+id).onclick=()=>select(id);
+  if(location.protocol==='file:' && !globalThis.HB_PACKAGE) {
+    for(const id of [...Object.keys(T.itinerary),'free'])$('go-'+id).hidden=true;
   }
   function select(id,level) {
     if((T.itinerary[id] || id==='free') && !HB.abq.profiles)return;
@@ -365,7 +398,9 @@
     if(weighing)return loadKey(k);
     if(chart)return mapKey(k);
     if(k==='k')return showChart();
-    if(k==='f' || (menu && k==='escape'))return showMenu(!menu);
+    if(k==='f')return showMenu(!menu);
+    if(menu && k==='escape')return back();
+    if(k==='7' && (menu || (!player && g.phase!=='fly')))return select('free');
     if((menu || (g.phase!=='fly' && !player)) && /^[1-6]$/.test(k))return select(routes[Number(k)-1]);
     if(k==='n' && (menu || (route==='box' && !player && g.phase!=='fly')))return changeWind();
     if(menu)return;
@@ -408,7 +443,17 @@
     if(e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.isComposing)return;
     const k = e.key.toLowerCase();
     if(menu && e.target.tagName==='SELECT' && k!=='escape')return;
-    if(menu && k===' ')return;
+    if(menu) {
+      if(k===' ')return;
+      if(k==='tab' || k==='arrowup' || k==='arrowdown') {
+        e.preventDefault();
+        const choices=[...$('flights').querySelectorAll(k==='tab'?'button,select,input,summary':'section:not([hidden]) button')].filter(el=>el.getClientRects().length && !el.disabled);
+        const dir=k==='arrowup' || (k==='tab' && e.shiftKey)?-1:1;
+        const at=choices.indexOf(document.activeElement);
+        choices[(at<0?(dir===1?0:choices.length-1):(at+dir+choices.length)%choices.length)]?.focus();
+        return;
+      }
+    }
     if (weighing && ['arrowleft','arrowright'].includes(k))e.preventDefault();
     if (chart && ['backspace','arrowleft','arrowright'].includes(k))e.preventDefault();
     if ([' ', 'arrowup', 'arrowdown'].includes(k)) e.preventDefault();

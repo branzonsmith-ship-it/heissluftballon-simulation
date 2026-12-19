@@ -1,0 +1,36 @@
+<!-- Nur mit dem expliziten Schalter --studio in der Werkstattdatei. -->
+<style>
+  #studio {width:min(420px,90vw);text-align:left;margin:auto}
+  #studio :is(select,label,summary) {display:block;position:relative;font:inherit;color:inherit;
+    background:#182d4e;cursor:pointer;padding:9px;margin:6px 0;width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #studio input {position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+  #studio summary {display:list-item}
+  #studio output {color:#ffd27c}
+  #studio p,#studio label {font-size:14px}
+</style>
+<section id="studio" hidden>
+        <select id="place" aria-label="Ort">
+          <option value="albuquerque">Albuquerque</option>
+          <option value="coast">Kalifornische Küste</option>
+          <option value="cappadocia">Kappadokien</option>
+        </select>
+        <button id="studio-free">Freiflug starten →</button>
+        <output id="import-status"></output>
+        <details id="files"><summary>Wind und Panorama</summary>
+        <label><span id="wind-name">Windprofil …</span><input id="weather" type="file" accept=".json,application/json"></label>
+        <label><span id="photo-name">Panorama …</span><input id="panorama" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <button id="clear-imports">Importe entfernen</button>
+        <p>Optional Windprofil oder Open-Meteo-JSON in m/s und ein Querformat laden.</p>
+        </details>
+        <details id="mix"><summary>Eigener Ton</summary>
+        <label>Musik　<span id="name-music">…</span><input id="in-music" type="file" accept="audio/*"></label>
+        <label>Brenner　<span id="name-burner">…</span><input id="in-burner" type="file" accept="audio/*"></label>
+        <label>Ventil　<span id="name-vent">…</span><input id="in-vent" type="file" accept="audio/*"></label>
+        <label>Sandsack　<span id="name-drop">…</span><input id="in-drop" type="file" accept="audio/*"></label>
+        <label>Landung　<span id="name-landing">…</span><input id="in-landing" type="file" accept="audio/*"></label>
+        <p>Die Musik setzt im oberen Wind ein. Musik, Brenner und Ventil laufen als Schleife.</p>
+        <button id="audition" disabled>Anhören</button>
+        <button id="sound-clear">Tondateien entfernen</button>
+        <output id="sound-status"></output>
+        </details>
+</section>

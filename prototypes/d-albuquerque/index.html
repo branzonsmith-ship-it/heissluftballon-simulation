@@ -73,58 +73,42 @@
     }
     @media(max-height:430px) {body {--top:2px} .tools {bottom:env(safe-area-inset-bottom)} }
     @media(prefers-reduced-motion:reduce) {button {transition:none}}
-    body:has(#flights:not([hidden])) > :is(.corner,.tools,#caption,#result) {visibility:hidden}
-    #flights {position:fixed; z-index:4; inset:0; overflow:auto; background:linear-gradient(100deg,#06112af5,#101931e8 57%,#1524449e); touch-action:pan-y}
-    #flights .sheet {display:flex;flex-wrap:wrap;margin-inline:7vw}
-    #flights section {flex:1; min-width:200px}
-    #flights h2 {margin:0 0 1.1em; color:#e7d4be; font:500 13px/1.2 Helvetica,Arial,sans-serif; text-transform:uppercase; letter-spacing:.14em}
-    #chapters button {display:block; text-align:left; font-size:clamp(20px,2.2vw,38px); line-height:1.55; padding:0}
-    #chapters kbd {font-size:12px; vertical-align:middle; margin-right:1.4em}
-    #archive {display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #fff4;margin-bottom:1.75em}
-    #archive button {font-size:15px}
-    @media(max-width:500px) {#result .tools button {font-size:12px;padding:0 6px}}
-    #back {position:absolute; right:var(--edge); top:var(--top); font-size:25px}
-    @media(max-width:620px) {
-      .corner {gap:0}
-      .corner button {min-width:36px;padding:0 6px}
-      #caption {max-width:78vw}
+    body:has(#flights:not([hidden])) > :is(.corner,.tools,#caption,#result,#resume) {visibility:hidden}
+    #flights {position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;overflow:auto;touch-action:pan-y;
+      text-align:center;background:linear-gradient(180deg,#071736a6,#071326dc 52%,#091327c2);
+      backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+    #flights * {touch-action:pan-y}
+    #flights button {text-shadow:none}
+    #flights .sheet {width:min(94vw,640px);margin:auto;padding:clamp(34px,6vh,100px) 0}
+    #flights nav {display:flex;justify-content:center;gap:clamp(18px,3vw,54px);margin-bottom:clamp(16px,4vh,58px)}
+    #flights nav button {padding:0 3px;color:#cbd6e6;font-size:clamp(15px,1.3vw,21px)}
+    #flights nav button[aria-pressed=true] {color:#ffdc94;box-shadow:inset 0 -1px currentColor}
+    #flights .list {display:grid;gap:clamp(13px,3.8vh,64px)}
+    #flights .list button {display:block;margin:auto;font-size:clamp(24px,3.25vw,48px);letter-spacing:-.03em;
+      line-height:1.13;font-weight:400;padding:4px 10px;max-width:100%}
+    #flights .list small, #flights p {display:block;color:#e3e9f2;font-size:clamp(15px,1.25vw,21px);line-height:1.4;
+      letter-spacing:0;margin:.35em auto 0;text-wrap:balance}
+    #flights span {position:relative}
+    #flights [data-done] span::after {content:"✓";position:absolute;left:calc(100% + .66em);top:.62em;font-size:.47em;color:#ffdc94}
+    #flights #back {position:absolute;left:var(--edge);top:var(--top);padding:0;font-size:clamp(15px,1.2vw,21px)}
+    #flights :is(button:hover,button:focus-visible) {color:#ffdc94}
+    #flights button:focus-visible {outline:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+    #flights h2 {font:inherit;letter-spacing:.06em;text-transform:uppercase;margin:0;color:#ffdc94}
+    #archive {display:contents}
+    #flights #go-wind-day {font-size:clamp(20px,2.4vw,36px)}
+    @media(max-width:670px) {
+      #flights .sheet {padding-top:64px}
+      #flights .list small {max-width:30ch}
     }
-    @media(max-width:365px) { .corner button,#eye {min-width:34px;padding-inline:5px} }
-    #flights select,#flights label {display:block; position:relative; font:inherit; color:inherit;
-        border:0; border-bottom:1px solid #ffffff50; height:45px; line-height:45px; padding:0;
-        width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; background:transparent; cursor:pointer}
-    #flights label:focus-within {outline:1px solid white}
-    #flights label:hover,#flights select:hover {color:#ffd27c}
-    #flights input[type=file] {position:absolute; inset:0; opacity:0; width:100%;cursor:pointer}
-    #flights select option {color:#17223a; background:#fff}
-    #flights section p,#flights output,#clear-imports {display:block; font-size:13px; color:#d5dfe8; line-height:1.55; margin:4px 0}
-    #flights section button {padding:0}
-    #flights output {color:#ffd27c}
-    #free {font-size:18px}
-    #mix label span {color:#bacadf}
-    #mix button {font-size:13px; margin-right:12px}
-    #sound-clear {color:#d5dfe8}
-    #flights .sheet {margin-block:clamp(54px,11vh,170px);gap:clamp(20px,4.2vw,105px)}
-    #flights #chapters {flex:1.28}
-    #flights #chapters button {width:100%;font-size:clamp(19px,2.1vw,38px);padding-bottom:12px}
-    #chapters small {display:block;margin-left:28px;font-size:13px;color:#c3d6e5;line-height:1.5}
-    #practice button {display:block;font-size:17px}
-    #practice + section {min-width:180px}
-    #flights [data-done]::after {content:"✓";font-size:14px;color:#ffdc84;margin-left:10px}
-    #flights #chapters [data-done] small::after {content:"  ✓";color:#ffdc84}
-    #flights #chapters [data-done]::after {content:none}
-    #flights details {margin:12px 0;font-size:14px}
-    #flights summary {cursor:pointer;color:#cadbeb;line-height:2.6;touch-action:manipulation}
-    #flights #explore details {margin-top:0}
-    #flights #practice h2:not(:first-child) {margin-top:1.75em}
-    #flights #go-wind-day {font-size:14px}
-    #flights #archive {margin-bottom:0}
-    #flights #back {position:fixed;z-index:1}
-    @media(min-width:701px) and (max-width:920px){#flights .sheet {margin-inline:4vw;gap:2.4vw} #flights section {min-width:160px}}
-    @media(max-width:700px){#flights .sheet {margin-top:46px} #flights #practice h2:not(:first-child){margin-top:18px}}
-
-    #flights :is(button,input,label,select) {touch-action:manipulation}
-    @media(max-width:700px){#flights .sheet {flex-direction:column; gap:26px} #flights section{width:100%}}
+    @media(max-height:500px) {
+      #flights .sheet {padding-block:8px}
+      #flights .list {gap:5px}
+      #flights .list button {font-size:21px}
+      #flights .list small {margin-top:2px;font-size:14px}
+      #flights nav {margin-bottom:6px}
+    }
+    @media(max-width:620px) {.corner button {min-width:36px;padding:0 6px}}
+    @media(max-width:365px) {.corner button,#eye {min-width:34px;padding-inline:5px}}
     body.planning > :not(canvas,script,#map-controls) {visibility:hidden}
     #map-use {color:#ffdc84}
     @media(max-width:500px) {#scout button, #map-controls button, #pad button {font-size:12px;padding:0 6px}}
@@ -213,50 +197,34 @@
     </div>
   </section>
   <div id="flights" role="dialog" aria-modal="true" aria-label="Flüge" hidden>
-    <button id="back" aria-label="Schließen">×</button>
+    <button id="back">← Zurück</button>
     <div class="sheet">
-      <section id="chapters">
-        <h2>Etappen</h2>
-        <button id="go-box"><kbd>4</kbd>Albuquerque<small>Das X treffen und zum Start zurück.</small></button>
-        <button id="go-coast"><kbd>5</kbd>Kalifornien<small>Vom Meer über das X ins Landesinnere.</small></button>
-        <button id="go-cappadocia"><kbd>6</kbd>Kappadokien<small>Auf der anderen Talseite landen.</small></button>
+      <nav aria-label="Flugauswahl">
+        <button id="journey" data-panel="chapters" aria-pressed="true">Reise</button>
+        <button id="training" data-panel="practice" aria-pressed="false">Übungen</button>
+      </nav>
+      <section id="chapters" class="list" aria-label="Reise">
+        <button id="go-box" aria-keyshortcuts="4"><span>Albuquerque</span><small>Das X treffen und zum Start zurückkehren.</small></button>
+        <button id="go-coast" aria-keyshortcuts="5"><span>Kalifornien</span><small>Vom Meer über das X ins Landesinnere.</small></button>
+        <button id="go-cappadocia" aria-keyshortcuts="6"><span>Kappadokien</span><small>Auf der anderen Talseite landen.</small></button>
+        <button id="go-free" aria-keyshortcuts="7"><span>Freiflug</span><small>Wähle deinen Startort. Lande, wo du willst.</small></button>
       </section>
-      <section id="practice">
-        <h2>Übungen</h2>
-        <button id="go-heat"><kbd>1</kbd>Auftrieb</button>
-        <button id="go-wind"><kbd>2</kbd>Windwechsel</button>
-        <button id="go-weight"><kbd>3</kbd>Ballast</button>
-        <h2>Windarchiv · Albuquerque</h2>
-        <p>07 Uhr Ortszeit · NOAA HRRR<br>Modellanalyse · Nord–Süd</p>
+      <section id="practice" class="list" aria-label="Übungen" hidden>
+        <button id="go-heat" aria-keyshortcuts="1"><span>Auftrieb</span><small>Wie lange wirkt ein Heizstoß?</small></button>
+        <button id="go-wind" aria-keyshortcuts="2"><span>Windwechsel</span><small>In welcher Höhe dreht der Wind?</small></button>
+        <button id="go-weight" aria-keyshortcuts="3"><span>Ballast</span><small>Was ändert ein Sandsack beim Landen?</small></button>
+        <button id="variants"><span>Anderer Wind</span><small>Albuquerque an einem anderen Morgen.</small></button>
+      </section>
+      <section id="explore" class="list" aria-labelledby="freedom" hidden>
+        <div><h2 id="freedom">Freiflug</h2><p>Deine Fahrt endet erst mit der Landung.</p></div>
+        <button id="free" data-place="albuquerque">Albuquerque</button>
+        <button id="free-coast" data-place="coast">Kalifornien</button>
+        <button id="free-cappadocia" data-place="cappadocia">Kappadokien</button>
+      </section>
+      <section id="alternatives" class="list" aria-label="Andere Morgen" hidden>
+        <div><h2>Albuquerque</h2><p>Die gleiche Aufgabe an einem anderen Morgen.</p></div>
+        <button id="go-wind-day" aria-keyshortcuts="N"><span id="next-weather">Neuer Wind</span></button>
         <div id="archive"></div>
-        <button id="go-wind-day"><kbd>N</kbd><span id="next-weather">Neuer Wind</span></button>
-      </section>
-      <section id="explore">
-        <h2>Freiflug</h2>
-        <select id="place" aria-label="Ort">
-          <option value="albuquerque">Albuquerque</option>
-          <option value="coast">Kalifornische Küste</option>
-          <option value="cappadocia">Kappadokien</option>
-        </select>
-        <button id="free">Freiflug starten →</button>
-        <output id="import-status"></output>
-        <details id="files"><summary>Wind und Panorama</summary>
-        <label><span id="wind-name">Windprofil …</span><input id="weather" type="file" accept=".json,application/json"></label>
-        <label><span id="photo-name">Panorama …</span><input id="panorama" type="file" accept="image/jpeg,image/png,image/webp"></label>
-        <button id="clear-imports">Importe entfernen</button>
-        <p>Optional Windprofil oder Open-Meteo-JSON in m/s und ein Querformat laden.</p>
-        </details>
-        <details id="mix"><summary>Eigener Ton</summary>
-        <label>Musik　<span id="name-music">…</span><input id="in-music" type="file" accept="audio/*"></label>
-        <label>Brenner　<span id="name-burner">…</span><input id="in-burner" type="file" accept="audio/*"></label>
-        <label>Ventil　<span id="name-vent">…</span><input id="in-vent" type="file" accept="audio/*"></label>
-        <label>Sandsack　<span id="name-drop">…</span><input id="in-drop" type="file" accept="audio/*"></label>
-        <label>Landung　<span id="name-landing">…</span><input id="in-landing" type="file" accept="audio/*"></label>
-        <p>Die Musik setzt im oberen Wind ein. Musik, Brenner und Ventil laufen als Schleife.</p>
-        <button id="audition" disabled>Anhören</button>
-        <button id="sound-clear">Tondateien entfernen</button>
-        <output id="sound-status"></output>
-        </details>
       </section>
     </div>
   </div>

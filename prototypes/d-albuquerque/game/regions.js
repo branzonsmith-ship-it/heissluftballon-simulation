@@ -82,13 +82,13 @@
     let waiting=0;
     async function read(input,fn) {
       const file=input.files[0]; if(!file)return;
-      waiting++; $('free').disabled=true;
+      waiting++; $('studio-free').disabled=true;
       try {
         if(file.size>K.maxMB*1024*1024)throw Error('Datei ist zu groß.');
         await fn(file);
         status.textContent='Nur für diese Sitzung geladen.';
       } catch(e) {status.textContent='Import fehlgeschlagen. '+e.message;}
-      finally {input.value=''; $('free').disabled=--waiting>0;}
+      finally {input.value=''; $('studio-free').disabled=--waiting>0;}
     }
     weather.onchange=()=>read(weather,async file=>{
       profile=imported(JSON.parse(await file.text()));
@@ -108,7 +108,7 @@
       $('photo-name').textContent='Panorama …';
       status.textContent='';
     };
-    $('free').onclick=()=>{
+    $('studio-free').onclick=()=>{
       try {start(roam($('place').value,HB.abq.level));}
       catch(e) {status.textContent=e.message;}
     };
