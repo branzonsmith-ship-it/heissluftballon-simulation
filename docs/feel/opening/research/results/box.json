@@ -1,0 +1,245 @@
+{
+ "note": "Die Box: hinaus in der unteren Schicht, zurück in der oberen, landen am Start. Reglerpilot, 56 Fahrpläne je Aufgabe.",
+ "rows": [
+  {
+   "id": "box-500",
+   "z1": 95,
+   "z2": 155,
+   "far": 250,
+   "field": 90,
+   "solutions": "12/56",
+   "bestTime": 494,
+   "burnSec": 44,
+   "expert@3": 1,
+   "regular@3": 1,
+   "regular@8.5": 0.375,
+   "plan": {
+    "turnX": -260,
+    "low": 40,
+    "high": 200,
+    "descendX": -70,
+    "vLand": 1.2
+   }
+  },
+  {
+   "id": "box-501",
+   "z1": 125,
+   "z2": 170,
+   "far": 360,
+   "field": 95,
+   "solutions": "12/56",
+   "bestTime": 506,
+   "burnSec": 43.3,
+   "expert@3": 1,
+   "regular@3": 1,
+   "regular@8.5": 0.375,
+   "plan": {
+    "turnX": -370,
+    "low": 40,
+    "high": 215,
+    "descendX": -180,
+    "vLand": 1.8
+   }
+  },
+  {
+   "id": "box-502",
+   "z1": 100,
+   "z2": 170,
+   "far": 260,
+   "field": 100,
+   "solutions": "12/56",
+   "bestTime": 475,
+   "burnSec": 40.8,
+   "expert@3": 1,
+   "regular@3": 1,
+   "regular@8.5": 0,
+   "plan": {
+    "turnX": -270,
+    "low": 70,
+    "high": 215,
+    "descendX": -140,
+    "vLand": 1.8
+   }
+  },
+  {
+   "id": "box-503",
+   "z1": 90,
+   "z2": 150,
+   "far": 340,
+   "field": 65,
+   "solutions": "6/56",
+   "bestTime": 467,
+   "burnSec": 42.4,
+   "expert@3": 1,
+   "regular@3": 0.25,
+   "regular@8.5": 0,
+   "plan": {
+    "turnX": -350,
+    "low": 40,
+    "high": 195,
+    "descendX": -340,
+    "vLand": 1.2
+   }
+  },
+  {
+   "id": "box-504",
+   "z1": 130,
+   "z2": 195,
+   "far": 360,
+   "field": 65,
+   "solutions": "9/56",
+   "bestTime": 711,
+   "burnSec": 61.8,
+   "expert@3": 1,
+   "regular@3": 1,
+   "regular@8.5": 1,
+   "plan": {
+    "turnX": -370,
+    "low": 40,
+    "high": 240,
+    "descendX": 0,
+    "vLand": 1.2
+   }
+  },
+  {
+   "id": "box-505",
+   "z1": 80,
+   "z2": 145,
+   "far": 290,
+   "field": 45,
+   "solutions": "6/56",
+   "bestTime": 480,
+   "burnSec": 42.9,
+   "expert@3": 1,
+   "regular@3": 1,
+   "regular@8.5": 0,
+   "plan": {
+    "turnX": -300,
+    "low": 50,
+    "high": 190,
+    "descendX": -170,
+    "vLand": 1.2
+   }
+  },
+  {
+   "id": "box-506",
+   "z1": 80,
+   "z2": 150,
+   "far": 380,
+   "field": 95,
+   "solutions": "12/56",
+   "bestTime": 536,
+   "burnSec": 47.5,
+   "expert@3": 1,
+   "regular@3": 1,
+   "regular@8.5": 0,
+   "plan": {
+    "turnX": -390,
+    "low": 40,
+    "high": 195,
+    "descendX": -260,
+    "vLand": 1.2
+   }
+  },
+  {
+   "id": "box-507",
+   "z1": 125,
+   "z2": 170,
+   "far": 180,
+   "field": 50,
+   "solutions": "4/56",
+   "bestTime": 461,
+   "burnSec": 41.3,
+   "expert@3": 1,
+   "regular@3": 0.75,
+   "regular@8.5": 0.125,
+   "plan": {
+    "turnX": -190,
+    "low": 40,
+    "high": 215,
+    "descendX": -120,
+    "vLand": 1.2
+   }
+  },
+  {
+   "id": "box-508",
+   "z1": 110,
+   "z2": 160,
+   "far": 390,
+   "field": 50,
+   "solutions": "6/56",
+   "bestTime": 517,
+   "burnSec": 45.9,
+   "expert@3": 1,
+   "regular@3": 0.875,
+   "regular@8.5": 0,
+   "plan": {
+    "turnX": -400,
+    "low": 70,
+    "high": 205,
+    "descendX": -90,
+    "vLand": 1.2
+   }
+  },
+  {
+   "id": "box-509",
+   "z1": 90,
+   "z2": 145,
+   "far": 240,
+   "field": 40,
+   "solutions": "4/56",
+   "bestTime": 394,
+   "burnSec": 34.6,
+   "expert@3": 1,
+   "regular@3": 0.375,
+   "regular@8.5": 0,
+   "plan": {
+    "turnX": -250,
+    "low": 60,
+    "high": 190,
+    "descendX": -240,
+    "vLand": 1.8
+   }
+  },
+  {
+   "id": "box-510",
+   "z1": 85,
+   "z2": 135,
+   "far": 310,
+   "field": 65,
+   "solutions": "8/56",
+   "bestTime": 467,
+   "burnSec": 40.2,
+   "expert@3": 1,
+   "regular@3": 0.625,
+   "regular@8.5": 0,
+   "plan": {
+    "turnX": -320,
+    "low": 55,
+    "high": 180,
+    "descendX": -190,
+    "vLand": 1.8
+   }
+  },
+  {
+   "id": "box-511",
+   "z1": 105,
+   "z2": 155,
+   "far": 300,
+   "field": 65,
+   "solutions": "8/56",
+   "bestTime": 490,
+   "burnSec": 42.1,
+   "expert@3": 1,
+   "regular@3": 1,
+   "regular@8.5": 0,
+   "plan": {
+    "turnX": -310,
+    "low": 40,
+    "high": 200,
+    "descendX": -180,
+    "vLand": 1.8
+   }
+  }
+ ]
+}

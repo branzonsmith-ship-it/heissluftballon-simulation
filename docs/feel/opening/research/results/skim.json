@@ -1,0 +1,205 @@
+{
+ "note": "kleinste Zielhöhe, bei der 12 von 12 Flügen über 300 Modellsekunden den Boden nie berühren",
+ "rows": [
+  {
+   "land": "flat",
+   "player": "ideal",
+   "timeScale": 1,
+   "target": 1,
+   "meanAgl": 4,
+   "minAgl": 1,
+   "pulsesPerRealMinute": 286.6,
+   "burnSec": 24.8
+  },
+  {
+   "land": "flat",
+   "player": "expert",
+   "timeScale": 1,
+   "target": 1,
+   "meanAgl": 9.7,
+   "minAgl": 3.1,
+   "pulsesPerRealMinute": 11.7,
+   "burnSec": 24.4
+  },
+  {
+   "land": "flat",
+   "player": "expert",
+   "timeScale": 3,
+   "target": 1,
+   "meanAgl": 15.4,
+   "minAgl": 3,
+   "pulsesPerRealMinute": 8.7,
+   "burnSec": 24
+  },
+  {
+   "land": "flat",
+   "player": "expert",
+   "timeScale": 8.5,
+   "target": 1,
+   "meanAgl": 47.4,
+   "minAgl": 1,
+   "pulsesPerRealMinute": 6.1,
+   "burnSec": 31.5
+  },
+  {
+   "land": "flat",
+   "player": "regular",
+   "timeScale": 1,
+   "target": 1,
+   "meanAgl": 18.5,
+   "minAgl": 4,
+   "pulsesPerRealMinute": 4.6,
+   "burnSec": 24.6
+  },
+  {
+   "land": "flat",
+   "player": "regular",
+   "timeScale": 3,
+   "target": 1,
+   "meanAgl": 37.5,
+   "minAgl": 3.2,
+   "pulsesPerRealMinute": 3.9,
+   "burnSec": 25.7
+  },
+  {
+   "land": "flat",
+   "player": "regular",
+   "timeScale": 8.5,
+   "target": 12,
+   "meanAgl": 89.2,
+   "minAgl": 0.7,
+   "pulsesPerRealMinute": 5.7,
+   "burnSec": 26.8
+  },
+  {
+   "land": "flat",
+   "player": "novice",
+   "timeScale": 1,
+   "target": 1,
+   "meanAgl": 51.7,
+   "minAgl": 2.6,
+   "pulsesPerRealMinute": 2.2,
+   "burnSec": 23.1
+  },
+  {
+   "land": "flat",
+   "player": "novice",
+   "timeScale": 3,
+   "target": 8,
+   "meanAgl": 80.1,
+   "minAgl": 7.3,
+   "pulsesPerRealMinute": 2.4,
+   "burnSec": 24.5
+  },
+  {
+   "land": "flat",
+   "player": "novice",
+   "timeScale": 8.5,
+   "target": 12,
+   "meanAgl": 232.2,
+   "minAgl": 10.2,
+   "pulsesPerRealMinute": 2.8,
+   "burnSec": 20
+  },
+  {
+   "land": "hills",
+   "player": "ideal",
+   "timeScale": 1,
+   "target": 1,
+   "meanAgl": 28.9,
+   "minAgl": 0.5,
+   "pulsesPerRealMinute": 149.6,
+   "burnSec": 28.5
+  },
+  {
+   "land": "hills",
+   "player": "expert",
+   "timeScale": 1,
+   "target": 1,
+   "meanAgl": 42.2,
+   "minAgl": 2.8,
+   "pulsesPerRealMinute": 7.9,
+   "burnSec": 29.7
+  },
+  {
+   "land": "hills",
+   "player": "expert",
+   "timeScale": 3,
+   "target": 1,
+   "meanAgl": 51.9,
+   "minAgl": 3,
+   "pulsesPerRealMinute": 6.2,
+   "burnSec": 26.3
+  },
+  {
+   "land": "hills",
+   "player": "expert",
+   "timeScale": 8.5,
+   "target": 1,
+   "meanAgl": 61.7,
+   "minAgl": 0.2,
+   "pulsesPerRealMinute": 5.8,
+   "burnSec": 27.9
+  },
+  {
+   "land": "hills",
+   "player": "regular",
+   "timeScale": 1,
+   "target": 1,
+   "meanAgl": 34.5,
+   "minAgl": 0,
+   "pulsesPerRealMinute": 3.6,
+   "burnSec": 23.8
+  },
+  {
+   "land": "hills",
+   "player": "regular",
+   "timeScale": 3,
+   "target": 1,
+   "meanAgl": 56.6,
+   "minAgl": 0.4,
+   "pulsesPerRealMinute": 3.4,
+   "burnSec": 28.9
+  },
+  {
+   "land": "hills",
+   "player": "regular",
+   "timeScale": 8.5,
+   "target": 1,
+   "meanAgl": 123,
+   "minAgl": 0.4,
+   "pulsesPerRealMinute": 4.8,
+   "burnSec": 27.4
+  },
+  {
+   "land": "hills",
+   "player": "novice",
+   "timeScale": 1,
+   "target": 1,
+   "meanAgl": 66.4,
+   "minAgl": 3.6,
+   "pulsesPerRealMinute": 1.8,
+   "burnSec": 24.1
+  },
+  {
+   "land": "hills",
+   "player": "novice",
+   "timeScale": 3,
+   "target": 2,
+   "meanAgl": 86.7,
+   "minAgl": 1.4,
+   "pulsesPerRealMinute": 2.1,
+   "burnSec": 25.6
+  },
+  {
+   "land": "hills",
+   "player": "novice",
+   "timeScale": 8.5,
+   "target": 3,
+   "meanAgl": 263.4,
+   "minAgl": 2.7,
+   "pulsesPerRealMinute": 2.5,
+   "burnSec": 20.8
+  }
+ ]
+}

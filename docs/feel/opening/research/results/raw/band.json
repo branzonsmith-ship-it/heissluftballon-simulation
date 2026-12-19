@@ -1,8 +1,8 @@
 {
  "type": "band",
- "n": 6,
+ "n": 400,
  "seed0": 1,
- "seconds": 2,
+ "seconds": 138.9,
  "rows": [
   {
    "id": "band-1",
@@ -12,6 +12,12 @@
    "family": "burn2",
    "events": 2,
    "area": 0.004,
+   "reasons": {
+    "touch": 277,
+    "corridor-high": 151,
+    "corridor-low": 70,
+    "ok": 2
+   },
    "islands": null,
    "solvable": true,
    "idle": false,
@@ -34,7 +40,12 @@
     "regular": 0.041666666666666664,
     "expert": 0.08333333333333333
    },
-   "quality": 0
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
   },
   {
    "id": "band-2",
@@ -44,6 +55,11 @@
    "family": "burn2",
    "events": 2,
    "area": 0,
+   "reasons": {
+    "touch": 186,
+    "corridor-high": 164,
+    "corridor-low": 150
+   },
    "islands": null,
    "solvable": false,
    "idle": false,
@@ -57,6 +73,11 @@
    "family": "burn2",
    "events": 2,
    "area": 0,
+   "reasons": {
+    "touch": 265,
+    "corridor-high": 121,
+    "corridor-low": 114
+   },
    "islands": null,
    "solvable": false,
    "idle": false,
@@ -70,6 +91,9 @@
    "family": "burn2",
    "events": 2,
    "area": 0,
+   "reasons": {
+    "corridor-high": 500
+   },
    "islands": null,
    "solvable": false,
    "idle": false,
@@ -83,6 +107,11 @@
    "family": "burn2",
    "events": 2,
    "area": 0.012,
+   "reasons": {
+    "corridor-low": 323,
+    "corridor-high": 171,
+    "ok": 6
+   },
    "islands": null,
    "solvable": true,
    "idle": false,
@@ -105,7 +134,12 @@
     "regular": 0.25,
     "expert": 0.5833333333333334
    },
-   "quality": 0.014
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
   },
   {
    "id": "band-6",
@@ -115,6 +149,8887 @@
    "family": "burn2",
    "events": 2,
    "area": 0,
+   "reasons": {
+    "touch": 238,
+    "corridor-low": 155,
+    "corridor-high": 107
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-7",
+   "seed": 7,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 265,
+    "corridor-low": 82,
+    "corridor-high": 153
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-8",
+   "seed": 8,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 161,
+    "corridor-low": 149,
+    "touch": 190
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-9",
+   "seed": 9,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 194,
+    "corridor-low": 128,
+    "touch": 178
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-10",
+   "seed": 10,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 403,
+    "corridor-high": 97
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-11",
+   "seed": 11,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 203,
+    "touch": 153,
+    "corridor-high": 144
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-12",
+   "seed": 12,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.022,
+   "reasons": {
+    "corridor-low": 383,
+    "corridor-high": 106,
+    "ok": 11
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    16.31,
+    4.57,
+    85.79,
+    5.25
+   ],
+   "bits": 5.51,
+   "p200": {
+    "1": 0.7083333333333334,
+    "3": 0.5833333333333334,
+    "8.5": 0.2916666666666667
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.16666666666666666,
+    "expert": 0.20833333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-13",
+   "seed": 13,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-14",
+   "seed": 14,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 398,
+    "corridor-high": 102
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-15",
+   "seed": 15,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 150,
+    "corridor-low": 350
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-16",
+   "seed": 16,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 436,
+    "corridor-high": 64
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-17",
+   "seed": 17,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 437,
+    "corridor-high": 63
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-18",
+   "seed": 18,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 151,
+    "touch": 201,
+    "corridor-high": 148
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-19",
+   "seed": 19,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 148,
+    "touch": 320,
+    "corridor-low": 32
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-20",
+   "seed": 20,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 410,
+    "corridor-high": 89,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    3.97,
+    2.91,
+    46.12,
+    0.7
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.3333333333333333,
+    "3": 0.041666666666666664,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.041666666666666664,
+    "regular": 0.041666666666666664,
+    "expert": 0.041666666666666664
+   },
+   "closed": {
+    "expert@3": 0.83,
+    "regular@3": 0.67,
+    "regular@8.5": 0
+   },
+   "quality": 0.649
+  },
+  {
+   "id": "band-21",
+   "seed": 21,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 343,
+    "corridor-high": 157
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-22",
+   "seed": 22,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 327,
+    "corridor-high": 173
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-23",
+   "seed": 23,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 146,
+    "touch": 235,
+    "corridor-high": 119
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-24",
+   "seed": 24,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 154,
+    "corridor-low": 346
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-25",
+   "seed": 25,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.012,
+   "reasons": {
+    "corridor-low": 407,
+    "corridor-high": 87,
+    "ok": 6
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    11.44,
+    3.78,
+    68.08,
+    3.64
+   ],
+   "bits": 6.38,
+   "p200": {
+    "1": 0.7916666666666666,
+    "3": 0.5,
+    "8.5": 0.20833333333333334
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.16666666666666666,
+    "regular": 0.375,
+    "expert": 0.625
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-26",
+   "seed": 26,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 366,
+    "corridor-high": 134
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-27",
+   "seed": 27,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 298,
+    "corridor-low": 16,
+    "corridor-high": 186
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-28",
+   "seed": 28,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 429,
+    "corridor-high": 70,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    5.28,
+    2.74,
+    25.59,
+    1.98
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.20833333333333334,
+    "3": 0.041666666666666664,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0,
+    "expert": 0.08333333333333333
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-29",
+   "seed": 29,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 110,
+    "touch": 228,
+    "corridor-high": 162
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-30",
+   "seed": 30,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 404,
+    "corridor-high": 96
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-31",
+   "seed": 31,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 448,
+    "corridor-high": 52
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-32",
+   "seed": 32,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 183,
+    "corridor-low": 317
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-33",
+   "seed": 33,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 408,
+    "corridor-high": 92
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-34",
+   "seed": 34,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-35",
+   "seed": 35,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 151,
+    "corridor-low": 141,
+    "touch": 208
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-36",
+   "seed": 36,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 332,
+    "corridor-high": 168
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-37",
+   "seed": 37,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 270,
+    "corridor-low": 230
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-38",
+   "seed": 38,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.006,
+   "reasons": {
+    "corridor-low": 301,
+    "corridor-high": 196,
+    "ok": 3
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    35.34,
+    6.06,
+    11.23,
+    0.47
+   ],
+   "bits": 7.38,
+   "p200": {
+    "1": 0.4583333333333333,
+    "3": 0.2916666666666667,
+    "8.5": 0.125
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.16666666666666666,
+    "expert": 0.20833333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-39",
+   "seed": 39,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 158,
+    "touch": 264,
+    "corridor-low": 78
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-40",
+   "seed": 40,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.008,
+   "reasons": {
+    "corridor-low": 256,
+    "corridor-high": 240,
+    "ok": 4
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    33.93,
+    3.56,
+    11.39,
+    3.69
+   ],
+   "bits": 6.97,
+   "p200": {
+    "1": 0.375,
+    "3": 0.08333333333333333,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.16666666666666666,
+    "regular": 0.16666666666666666,
+    "expert": 0.16666666666666666
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-41",
+   "seed": 41,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 371,
+    "corridor-high": 129
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-42",
+   "seed": 42,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 482,
+    "corridor-high": 18
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-43",
+   "seed": 43,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 468,
+    "corridor-high": 32
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-44",
+   "seed": 44,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.008,
+   "reasons": {
+    "corridor-low": 311,
+    "corridor-high": 185,
+    "ok": 4
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    38.58,
+    6.9,
+    88.76,
+    0.42
+   ],
+   "bits": 6.97,
+   "p200": {
+    "1": 1,
+    "3": 0.4583333333333333,
+    "8.5": 0.125
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.16666666666666666,
+    "regular": 0.25,
+    "expert": 0.5833333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-45",
+   "seed": 45,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 161,
+    "corridor-low": 201,
+    "touch": 138
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-46",
+   "seed": 46,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 166,
+    "corridor-low": 334
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-47",
+   "seed": 47,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 376,
+    "corridor-high": 123,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    16.93,
+    3.91,
+    52.39,
+    4.65
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.625,
+    "3": 0.3333333333333333,
+    "8.5": 0.08333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.125,
+    "expert": 0.125
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-48",
+   "seed": 48,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 334,
+    "corridor-high": 166
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-49",
+   "seed": 49,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 406,
+    "corridor-high": 94
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-50",
+   "seed": 50,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 371,
+    "corridor-high": 129
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-51",
+   "seed": 51,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 159,
+    "touch": 205,
+    "corridor-high": 136
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-52",
+   "seed": 52,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 283,
+    "corridor-low": 47,
+    "corridor-high": 170
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-53",
+   "seed": 53,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 205,
+    "corridor-low": 295
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-54",
+   "seed": 54,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 157,
+    "corridor-low": 343
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-55",
+   "seed": 55,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 462,
+    "corridor-high": 38
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-56",
+   "seed": 56,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 128,
+    "corridor-low": 208,
+    "touch": 164
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-57",
+   "seed": 57,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 300,
+    "corridor-high": 200
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-58",
+   "seed": 58,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 257,
+    "touch": 99,
+    "corridor-high": 144
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-59",
+   "seed": 59,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 148,
+    "corridor-low": 352
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-60",
+   "seed": 60,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 90,
+    "touch": 247,
+    "corridor-high": 163
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-61",
+   "seed": 61,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 486,
+    "corridor-high": 14
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-62",
+   "seed": 62,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-63",
+   "seed": 63,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 232,
+    "corridor-high": 175,
+    "corridor-low": 93
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-64",
+   "seed": 64,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 397,
+    "corridor-high": 103
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-65",
+   "seed": 65,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 138,
+    "corridor-low": 246,
+    "touch": 116
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-66",
+   "seed": 66,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 195,
+    "touch": 276,
+    "corridor-low": 29
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-67",
+   "seed": 67,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 434,
+    "corridor-high": 66
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-68",
+   "seed": 68,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.01,
+   "reasons": {
+    "corridor-high": 184,
+    "corridor-low": 311,
+    "ok": 5
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    26.86,
+    5,
+    51.11,
+    3.9
+   ],
+   "bits": 6.64,
+   "p200": {
+    "1": 0.5833333333333334,
+    "3": 0.25,
+    "8.5": 0.08333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.125,
+    "expert": 0.25
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-69",
+   "seed": 69,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 384,
+    "corridor-high": 114,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    14.57,
+    4.47,
+    58.11,
+    2.68
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.875,
+    "3": 0.2916666666666667,
+    "8.5": 0.08333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.20833333333333334,
+    "regular": 0.20833333333333334,
+    "expert": 0.4583333333333333
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-70",
+   "seed": 70,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 186,
+    "corridor-low": 146,
+    "corridor-high": 168
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-71",
+   "seed": 71,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.006,
+   "reasons": {
+    "corridor-low": 401,
+    "corridor-high": 96,
+    "ok": 3
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    15.01,
+    4.26,
+    76.74,
+    3.18
+   ],
+   "bits": 7.38,
+   "p200": {
+    "1": 0.9583333333333334,
+    "3": 0.5416666666666666,
+    "8.5": 0.125
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.20833333333333334,
+    "regular": 0.2916666666666667,
+    "expert": 0.4583333333333333
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-72",
+   "seed": 72,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 329,
+    "corridor-high": 171
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-73",
+   "seed": 73,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 408,
+    "corridor-high": 92
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-74",
+   "seed": 74,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 129,
+    "touch": 182,
+    "corridor-low": 189
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-75",
+   "seed": 75,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 276,
+    "corridor-low": 115,
+    "corridor-high": 109
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-76",
+   "seed": 76,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 234,
+    "touch": 141,
+    "corridor-high": 125
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-77",
+   "seed": 77,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 445,
+    "corridor-high": 55
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-78",
+   "seed": 78,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 244,
+    "corridor-high": 175,
+    "corridor-low": 81
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-79",
+   "seed": 79,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 173,
+    "touch": 232,
+    "corridor-low": 95
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-80",
+   "seed": 80,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 422,
+    "corridor-high": 78
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-81",
+   "seed": 81,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.03,
+   "reasons": {
+    "corridor-low": 364,
+    "corridor-high": 121,
+    "ok": 15
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    25.25,
+    5.18,
+    60.81,
+    8.35
+   ],
+   "bits": 5.06,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.5416666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.3333333333333333,
+    "regular": 0.5416666666666666,
+    "expert": 0.9166666666666666
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0.33
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-82",
+   "seed": 82,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 397,
+    "corridor-high": 102,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    14.18,
+    3.74,
+    52.88,
+    3.46
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.875,
+    "3": 0.16666666666666666,
+    "8.5": 0.125
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.20833333333333334,
+    "regular": 0.4166666666666667,
+    "expert": 0.6666666666666666
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-83",
+   "seed": 83,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 394,
+    "corridor-high": 105,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    13.04,
+    3.48,
+    43.57,
+    3.02
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.4166666666666667,
+    "3": 0.20833333333333334,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.08333333333333333,
+    "expert": 0.20833333333333334
+   },
+   "closed": {
+    "expert@3": 0.83,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-84",
+   "seed": 84,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 285,
+    "touch": 97,
+    "corridor-high": 116,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    5.81,
+    3.64,
+    69.81,
+    5.49
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.375,
+    "3": 0.08333333333333333,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0.125,
+    "expert": 0.25
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-85",
+   "seed": 85,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 390,
+    "corridor-high": 110
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-86",
+   "seed": 86,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 153,
+    "touch": 155,
+    "corridor-low": 192
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-87",
+   "seed": 87,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 159,
+    "corridor-low": 341
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-88",
+   "seed": 88,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 357,
+    "corridor-high": 141,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    22.44,
+    4.62,
+    60.72,
+    0.7
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 1,
+    "3": 0.375,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.125,
+    "regular": 0.2916666666666667,
+    "expert": 0.625
+   },
+   "closed": {
+    "expert@3": 0.83,
+    "regular@3": 0.83,
+    "regular@8.5": 0
+   },
+   "quality": 0.838
+  },
+  {
+   "id": "band-89",
+   "seed": 89,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 492,
+    "corridor-high": 8
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-90",
+   "seed": 90,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 162,
+    "touch": 306,
+    "corridor-low": 32
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-91",
+   "seed": 91,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 474,
+    "corridor-high": 26
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-92",
+   "seed": 92,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 497,
+    "corridor-high": 3
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-93",
+   "seed": 93,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 142,
+    "touch": 221,
+    "corridor-low": 137
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-94",
+   "seed": 94,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 291,
+    "corridor-high": 144,
+    "corridor-low": 65
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-95",
+   "seed": 95,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 350,
+    "corridor-high": 150
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-96",
+   "seed": 96,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 172,
+    "touch": 305,
+    "corridor-low": 23
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-97",
+   "seed": 97,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 439,
+    "corridor-high": 61
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-98",
+   "seed": 98,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 325,
+    "corridor-high": 175
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-99",
+   "seed": 99,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 423,
+    "corridor-high": 77
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-100",
+   "seed": 100,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 118,
+    "corridor-high": 144,
+    "touch": 238
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-101",
+   "seed": 101,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 151,
+    "corridor-low": 349
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-102",
+   "seed": 102,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 373,
+    "corridor-high": 127
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-103",
+   "seed": 103,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-high": 199,
+    "corridor-low": 300,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    30.36,
+    5.38,
+    60.82,
+    8.84
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.7083333333333334,
+    "3": 0.20833333333333334,
+    "8.5": 0.08333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.125,
+    "expert": 0.16666666666666666
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-104",
+   "seed": 104,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 464,
+    "corridor-high": 36
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-105",
+   "seed": 105,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 123,
+    "touch": 247,
+    "corridor-high": 130
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-106",
+   "seed": 106,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 191,
+    "corridor-low": 309
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-107",
+   "seed": 107,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 376,
+    "corridor-high": 124
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-108",
+   "seed": 108,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 396,
+    "corridor-high": 103,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    15.81,
+    4.68,
+    53.78,
+    2.26
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.4583333333333333,
+    "3": 0.08333333333333333,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.125,
+    "expert": 0.25
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-109",
+   "seed": 109,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 444,
+    "corridor-high": 56
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-110",
+   "seed": 110,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 94,
+    "corridor-low": 406
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-111",
+   "seed": 111,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 306,
+    "corridor-high": 194
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-112",
+   "seed": 112,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 428,
+    "corridor-high": 72
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-113",
+   "seed": 113,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 376,
+    "corridor-high": 122,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    13.57,
+    3.57,
+    57.48,
+    3.63
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.3333333333333333,
+    "3": 0.20833333333333334,
+    "8.5": 0.08333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0.16666666666666666,
+    "expert": 0.3333333333333333
+   },
+   "closed": {
+    "expert@3": 0.83,
+    "regular@3": 0.83,
+    "regular@8.5": 0
+   },
+   "quality": 0.838
+  },
+  {
+   "id": "band-114",
+   "seed": 114,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 414,
+    "corridor-high": 86
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-115",
+   "seed": 115,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 105,
+    "corridor-low": 395
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-116",
+   "seed": 116,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.016,
+   "reasons": {
+    "corridor-low": 351,
+    "corridor-high": 141,
+    "ok": 8
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    23.55,
+    4.56,
+    70.99,
+    3.6
+   ],
+   "bits": 5.97,
+   "p200": {
+    "1": 0.9583333333333334,
+    "3": 0.4583333333333333,
+    "8.5": 0.16666666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.16666666666666666,
+    "regular": 0.16666666666666666,
+    "expert": 0.3333333333333333
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0.5
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-117",
+   "seed": 117,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 100,
+    "corridor-low": 355,
+    "touch": 45
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-118",
+   "seed": 118,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-high": 217,
+    "corridor-low": 281,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    35.44,
+    5.57,
+    46.82,
+    5.15
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.125,
+    "3": 0.08333333333333333,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.041666666666666664,
+    "regular": 0.041666666666666664,
+    "expert": 0.041666666666666664
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-119",
+   "seed": 119,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 342,
+    "corridor-high": 156,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    22.03,
+    4.8,
+    68.35,
+    8.94
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.4166666666666667,
+    "3": 0.125,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.16666666666666666,
+    "regular": 0.20833333333333334,
+    "expert": 0.4583333333333333
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0.17
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-120",
+   "seed": 120,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "touch": 220,
+    "corridor-low": 149,
+    "corridor-high": 130,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    6.21,
+    2.64,
+    50.76,
+    4.21
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.25,
+    "3": 0.041666666666666664,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.041666666666666664,
+    "regular": 0.08333333333333333,
+    "expert": 0.16666666666666666
+   },
+   "closed": {
+    "expert@3": 0.83,
+    "regular@3": 0.17,
+    "regular@8.5": 0
+   },
+   "quality": 0.001
+  },
+  {
+   "id": "band-121",
+   "seed": 121,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 136,
+    "corridor-low": 364
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-122",
+   "seed": 122,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 399,
+    "corridor-high": 101
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-123",
+   "seed": 123,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 410,
+    "corridor-high": 90
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-124",
+   "seed": 124,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.006,
+   "reasons": {
+    "corridor-low": 366,
+    "corridor-high": 131,
+    "ok": 3
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    27.6,
+    5.2,
+    84.77,
+    8.3
+   ],
+   "bits": 7.38,
+   "p200": {
+    "1": 0.5833333333333334,
+    "3": 0.5833333333333334,
+    "8.5": 0.16666666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.20833333333333334,
+    "regular": 0.3333333333333333,
+    "expert": 0.375
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-125",
+   "seed": 125,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 389,
+    "corridor-high": 111
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-126",
+   "seed": 126,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 359,
+    "corridor-high": 141
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-127",
+   "seed": 127,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 155,
+    "touch": 175,
+    "corridor-low": 170
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-128",
+   "seed": 128,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 469,
+    "corridor-high": 31
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-129",
+   "seed": 129,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 123,
+    "corridor-high": 151,
+    "touch": 226
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-130",
+   "seed": 130,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 102,
+    "corridor-low": 398
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-131",
+   "seed": 131,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 211,
+    "corridor-low": 289
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-132",
+   "seed": 132,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 145,
+    "corridor-high": 155,
+    "touch": 200
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-133",
+   "seed": 133,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 383,
+    "corridor-high": 117
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-134",
+   "seed": 134,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 473,
+    "corridor-high": 27
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-135",
+   "seed": 135,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 41,
+    "corridor-low": 459
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-136",
+   "seed": 136,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 166,
+    "touch": 207,
+    "corridor-low": 127
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-137",
+   "seed": 137,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.006,
+   "reasons": {
+    "corridor-low": 294,
+    "corridor-high": 203,
+    "ok": 3
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    36.75,
+    5.72,
+    4.29,
+    0.84
+   ],
+   "bits": 7.38,
+   "p200": {
+    "1": 0.4583333333333333,
+    "3": 0.25,
+    "8.5": 0.125
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.041666666666666664,
+    "regular": 0.125,
+    "expert": 0.20833333333333334
+   },
+   "closed": {
+    "expert@3": 0.17,
+    "regular@3": 0.5,
+    "regular@8.5": 0
+   },
+   "quality": 0.201
+  },
+  {
+   "id": "band-138",
+   "seed": 138,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 161,
+    "touch": 227,
+    "corridor-low": 112
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-139",
+   "seed": 139,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 259,
+    "touch": 139,
+    "corridor-high": 102
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-140",
+   "seed": 140,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 188,
+    "touch": 241,
+    "corridor-low": 71
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-141",
+   "seed": 141,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 346,
+    "corridor-high": 152,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    25.71,
+    5.2,
+    66.59,
+    4.07
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.5,
+    "3": 0.25,
+    "8.5": 0.08333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.041666666666666664,
+    "regular": 0.08333333333333333,
+    "expert": 0.25
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 0.83,
+    "regular@8.5": 0
+   },
+   "quality": 0.838
+  },
+  {
+   "id": "band-142",
+   "seed": 142,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 332,
+    "corridor-high": 167,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    22.79,
+    4.63,
+    61.18,
+    8.87
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.3333333333333333,
+    "3": 0.20833333333333334,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0,
+    "expert": 0.125
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-143",
+   "seed": 143,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.006,
+   "reasons": {
+    "corridor-low": 369,
+    "corridor-high": 128,
+    "ok": 3
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    21.38,
+    4.82,
+    88.86,
+    2.38
+   ],
+   "bits": 7.38,
+   "p200": {
+    "1": 0.2916666666666667,
+    "3": 0.041666666666666664,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0.041666666666666664,
+    "expert": 0.20833333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 0.83,
+    "regular@8.5": 0
+   },
+   "quality": 0.838
+  },
+  {
+   "id": "band-144",
+   "seed": 144,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 175,
+    "touch": 290,
+    "corridor-low": 35
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-145",
+   "seed": 145,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 423,
+    "corridor-high": 77
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-146",
+   "seed": 146,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 151,
+    "touch": 339,
+    "corridor-low": 10
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-147",
+   "seed": 147,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 269,
+    "corridor-high": 169,
+    "corridor-low": 62
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-148",
+   "seed": 148,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 451,
+    "corridor-high": 49
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-149",
+   "seed": 149,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 411,
+    "corridor-high": 89
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-150",
+   "seed": 150,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 471,
+    "corridor-high": 29
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-151",
+   "seed": 151,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 52,
+    "touch": 267,
+    "corridor-high": 181
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-152",
+   "seed": 152,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 199,
+    "touch": 167,
+    "corridor-high": 134
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-153",
+   "seed": 153,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 190,
+    "corridor-low": 116,
+    "touch": 194
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-154",
+   "seed": 154,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 333,
+    "corridor-high": 167
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-155",
+   "seed": 155,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 449,
+    "corridor-high": 51
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-156",
+   "seed": 156,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 466,
+    "corridor-high": 34
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-157",
+   "seed": 157,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 126,
+    "corridor-low": 374
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-158",
+   "seed": 158,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 310,
+    "corridor-high": 146,
+    "corridor-low": 44
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-159",
+   "seed": 159,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 203,
+    "touch": 268,
+    "corridor-low": 29
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-160",
+   "seed": 160,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 407,
+    "corridor-high": 92,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    10.01,
+    4.37,
+    42.32,
+    1.09
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.20833333333333334,
+    "3": 0.08333333333333333,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.041666666666666664,
+    "regular": 0.041666666666666664,
+    "expert": 0.08333333333333333
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-161",
+   "seed": 161,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 260,
+    "corridor-low": 117,
+    "corridor-high": 123
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-162",
+   "seed": 162,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.02,
+   "reasons": {
+    "corridor-low": 329,
+    "corridor-high": 161,
+    "ok": 10
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    33.43,
+    6.58,
+    54.91,
+    0.99
+   ],
+   "bits": 5.64,
+   "p200": {
+    "1": 1,
+    "3": 0.9166666666666666,
+    "8.5": 0.3333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.25,
+    "regular": 0.375,
+    "expert": 0.5833333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-163",
+   "seed": 163,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 360,
+    "corridor-high": 140
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-164",
+   "seed": 164,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 142,
+    "corridor-low": 269,
+    "touch": 89
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-165",
+   "seed": 165,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 286,
+    "corridor-high": 214
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-166",
+   "seed": 166,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 245,
+    "corridor-high": 115,
+    "corridor-low": 140
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-167",
+   "seed": 167,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.048,
+   "reasons": {
+    "corridor-low": 316,
+    "corridor-high": 160,
+    "ok": 24
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    27.75,
+    5.46,
+    78.65,
+    2.17
+   ],
+   "bits": 4.38,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.6666666666666666
+   },
+   "masher": 0.08333333333333333,
+   "human": {
+    "novice": 0.7916666666666666,
+    "regular": 0.9166666666666666,
+    "expert": 0.9583333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0.33
+   },
+   "quality": 0.411
+  },
+  {
+   "id": "band-168",
+   "seed": 168,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 121,
+    "touch": 149,
+    "corridor-low": 230
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-169",
+   "seed": 169,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "touch": 302,
+    "corridor-low": 65,
+    "corridor-high": 132,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    28.54,
+    6.2,
+    63.71,
+    3.29
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.08333333333333333,
+    "3": 0.041666666666666664,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0,
+    "expert": 0.041666666666666664
+   },
+   "closed": {
+    "expert@3": 0.5,
+    "regular@3": 0.33,
+    "regular@8.5": 0
+   },
+   "quality": 0.025
+  },
+  {
+   "id": "band-170",
+   "seed": 170,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.014,
+   "reasons": {
+    "corridor-low": 304,
+    "ok": 7,
+    "corridor-high": 189
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    37.97,
+    6.87,
+    68.2,
+    5.93
+   ],
+   "bits": 6.16,
+   "p200": {
+    "1": 0.9166666666666666,
+    "3": 0.625,
+    "8.5": 0.2916666666666667
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.125,
+    "regular": 0.16666666666666666,
+    "expert": 0.3333333333333333
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-171",
+   "seed": 171,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 227,
+    "touch": 74,
+    "corridor-high": 199
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-172",
+   "seed": 172,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 281,
+    "corridor-low": 133,
+    "corridor-high": 86
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-173",
+   "seed": 173,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 171,
+    "corridor-low": 329
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-174",
+   "seed": 174,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 377,
+    "corridor-high": 123
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-175",
+   "seed": 175,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 394,
+    "corridor-high": 105,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    13.19,
+    3.11,
+    32.83,
+    1.1
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.5416666666666666,
+    "3": 0.20833333333333334,
+    "8.5": 0.08333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.25,
+    "expert": 0.4166666666666667
+   },
+   "closed": {
+    "expert@3": 0,
+    "regular@3": 0,
+    "regular@8.5": 0
+   },
+   "quality": 0.003
+  },
+  {
+   "id": "band-176",
+   "seed": 176,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 187,
+    "corridor-low": 126,
+    "touch": 187
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-177",
+   "seed": 177,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 201,
+    "corridor-high": 130,
+    "corridor-low": 169
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-178",
+   "seed": 178,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 467,
+    "corridor-high": 33
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-179",
+   "seed": 179,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 406,
+    "corridor-high": 93,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    4.38,
+    2.99,
+    60.82,
+    4.63
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.875,
+    "3": 0.20833333333333334,
+    "8.5": 0.08333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.16666666666666666,
+    "regular": 0.3333333333333333,
+    "expert": 0.5833333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-180",
+   "seed": 180,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 394,
+    "corridor-high": 104,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    13.75,
+    3.65,
+    59.93,
+    6.72
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.875,
+    "3": 0.25,
+    "8.5": 0.16666666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.125,
+    "regular": 0.20833333333333334,
+    "expert": 0.5833333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-181",
+   "seed": 181,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 468,
+    "corridor-high": 32
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-182",
+   "seed": 182,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 394,
+    "corridor-high": 104,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    2.56,
+    2.68,
+    44.17,
+    1.83
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.8333333333333334,
+    "3": 0.4583333333333333,
+    "8.5": 0.125
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.2916666666666667,
+    "expert": 0.5416666666666666
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-183",
+   "seed": 183,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 170,
+    "touch": 273,
+    "corridor-low": 57
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-184",
+   "seed": 184,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 136,
+    "touch": 177,
+    "corridor-low": 187
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-185",
+   "seed": 185,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 496,
+    "corridor-high": 4
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-186",
+   "seed": 186,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 441,
+    "corridor-high": 59
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-187",
+   "seed": 187,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 421,
+    "corridor-high": 79
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-188",
+   "seed": 188,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 383,
+    "corridor-high": 117
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-189",
+   "seed": 189,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 294,
+    "corridor-high": 164,
+    "corridor-low": 42
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-190",
+   "seed": 190,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 395,
+    "corridor-high": 105
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-191",
+   "seed": 191,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 178,
+    "touch": 212,
+    "corridor-low": 110
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-192",
+   "seed": 192,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 177,
+    "touch": 272,
+    "corridor-low": 51
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-193",
+   "seed": 193,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 396,
+    "corridor-high": 104
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-194",
+   "seed": 194,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 477,
+    "corridor-high": 23
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-195",
+   "seed": 195,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.012,
+   "reasons": {
+    "corridor-low": 350,
+    "corridor-high": 144,
+    "ok": 6
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    33.08,
+    6.2,
+    74.04,
+    6.43
+   ],
+   "bits": 6.38,
+   "p200": {
+    "1": 1,
+    "3": 0.5416666666666666,
+    "8.5": 0.16666666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.16666666666666666,
+    "regular": 0.25,
+    "expert": 0.5833333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0.5
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-196",
+   "seed": 196,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 426,
+    "corridor-high": 72,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    5.32,
+    3.22,
+    79.93,
+    2.11
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.9583333333333334,
+    "3": 0.375,
+    "8.5": 0.08333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.16666666666666666,
+    "regular": 0.25,
+    "expert": 0.8333333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-197",
+   "seed": 197,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 282,
+    "corridor-low": 57,
+    "corridor-high": 161
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-198",
+   "seed": 198,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 255,
+    "corridor-high": 245
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-199",
+   "seed": 199,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 375,
+    "corridor-high": 125
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-200",
+   "seed": 200,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 160,
+    "touch": 192,
+    "corridor-low": 148
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-201",
+   "seed": 201,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.022,
+   "reasons": {
+    "corridor-low": 339,
+    "ok": 11,
+    "corridor-high": 150
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    21.31,
+    4.53,
+    50.44,
+    4.94
+   ],
+   "bits": 5.51,
+   "p200": {
+    "1": 1,
+    "3": 0.5416666666666666,
+    "8.5": 0.16666666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.2916666666666667,
+    "regular": 0.4166666666666667,
+    "expert": 0.5833333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0.33
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-202",
+   "seed": 202,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 176,
+    "corridor-low": 324
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-203",
+   "seed": 203,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 346,
+    "corridor-high": 154
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-204",
+   "seed": 204,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 347,
+    "corridor-high": 153
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-205",
+   "seed": 205,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 134,
+    "corridor-low": 366
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-206",
+   "seed": 206,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 442,
+    "corridor-high": 58
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-207",
+   "seed": 207,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 71,
+    "corridor-low": 429
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-208",
+   "seed": 208,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-high": 149,
+    "touch": 211,
+    "corridor-low": 139,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    30.12,
+    6.26,
+    58.09,
+    3.34
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.08333333333333333,
+    "3": 0,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.041666666666666664,
+    "regular": 0.08333333333333333,
+    "expert": 0.125
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-209",
+   "seed": 209,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 99,
+    "corridor-low": 401
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-210",
+   "seed": 210,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.024,
+   "reasons": {
+    "corridor-low": 252,
+    "corridor-high": 236,
+    "ok": 12
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    36.71,
+    5.96,
+    34.31,
+    1.48
+   ],
+   "bits": 5.38,
+   "p200": {
+    "1": 1,
+    "3": 0.9583333333333334,
+    "8.5": 0.5416666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.2916666666666667,
+    "regular": 0.5,
+    "expert": 0.7083333333333334
+   },
+   "closed": {
+    "expert@3": 0.67,
+    "regular@3": 0.83,
+    "regular@8.5": 0
+   },
+   "quality": 0.569
+  },
+  {
+   "id": "band-211",
+   "seed": 211,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 94,
+    "touch": 248,
+    "corridor-high": 158
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-212",
+   "seed": 212,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.006,
+   "reasons": {
+    "corridor-high": 120,
+    "corridor-low": 377,
+    "ok": 3
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    22.78,
+    4.65,
+    47.4,
+    3.57
+   ],
+   "bits": 7.38,
+   "p200": {
+    "1": 0.5,
+    "3": 0.16666666666666666,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.20833333333333334,
+    "expert": 0.25
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-213",
+   "seed": 213,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 126,
+    "corridor-low": 374
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-214",
+   "seed": 214,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 482,
+    "corridor-high": 18
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-215",
+   "seed": 215,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 408,
+    "corridor-high": 92
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-216",
+   "seed": 216,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 372,
+    "corridor-high": 128
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-217",
+   "seed": 217,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 164,
+    "touch": 252,
+    "corridor-low": 84
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-218",
+   "seed": 218,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 179,
+    "touch": 279,
+    "corridor-low": 42
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-219",
+   "seed": 219,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 138,
+    "corridor-low": 362
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-220",
+   "seed": 220,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 142,
+    "corridor-low": 358
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-221",
+   "seed": 221,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 403,
+    "corridor-high": 97
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-222",
+   "seed": 222,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 130,
+    "corridor-low": 195,
+    "touch": 175
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-223",
+   "seed": 223,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.006,
+   "reasons": {
+    "corridor-low": 395,
+    "ok": 3,
+    "corridor-high": 102
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    18.49,
+    4.47,
+    67.95,
+    5.13
+   ],
+   "bits": 7.38,
+   "p200": {
+    "1": 0.8333333333333334,
+    "3": 0.3333333333333333,
+    "8.5": 0.16666666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.20833333333333334,
+    "expert": 0.5
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-224",
+   "seed": 224,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 190,
+    "corridor-low": 76,
+    "touch": 234
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-225",
+   "seed": 225,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 181,
+    "corridor-low": 105,
+    "touch": 214
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-226",
+   "seed": 226,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 297,
+    "corridor-high": 203
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-227",
+   "seed": 227,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 391,
+    "corridor-high": 109
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-228",
+   "seed": 228,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 340,
+    "corridor-high": 160
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-229",
+   "seed": 229,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 165,
+    "touch": 89,
+    "corridor-low": 246
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-230",
+   "seed": 230,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 273,
+    "corridor-high": 136,
+    "corridor-low": 91
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-231",
+   "seed": 231,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.008,
+   "reasons": {
+    "corridor-low": 386,
+    "corridor-high": 110,
+    "ok": 4
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    12.69,
+    3.91,
+    61.71,
+    4.11
+   ],
+   "bits": 6.97,
+   "p200": {
+    "1": 0.5833333333333334,
+    "3": 0.5,
+    "8.5": 0.25
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.16666666666666666,
+    "regular": 0.375,
+    "expert": 0.5833333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-232",
+   "seed": 232,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 312,
+    "corridor-high": 188
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-233",
+   "seed": 233,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 420,
+    "corridor-high": 80
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-234",
+   "seed": 234,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 148,
+    "corridor-low": 352
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-235",
+   "seed": 235,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 384,
+    "corridor-high": 116
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-236",
+   "seed": 236,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 128,
+    "touch": 231,
+    "corridor-high": 141
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-237",
+   "seed": 237,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 375,
+    "corridor-high": 123,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    25.66,
+    5.37,
+    45.11,
+    1.58
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.6666666666666666,
+    "3": 0.20833333333333334,
+    "8.5": 0.125
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.041666666666666664,
+    "regular": 0.08333333333333333,
+    "expert": 0.20833333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-238",
+   "seed": 238,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 396,
+    "corridor-high": 102,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    20.82,
+    4.73,
+    34.66,
+    1.04
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.5416666666666666,
+    "3": 0.4583333333333333,
+    "8.5": 0.08333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.125,
+    "regular": 0.16666666666666666,
+    "expert": 0.2916666666666667
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-239",
+   "seed": 239,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 150,
+    "corridor-low": 132,
+    "touch": 218
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-240",
+   "seed": 240,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.008,
+   "reasons": {
+    "corridor-high": 156,
+    "ok": 4,
+    "corridor-low": 340
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    32.06,
+    6.27,
+    73.98,
+    2.29
+   ],
+   "bits": 6.97,
+   "p200": {
+    "1": 1,
+    "3": 0.625,
+    "8.5": 0.125
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.16666666666666666,
+    "regular": 0.4166666666666667,
+    "expert": 0.5
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-241",
+   "seed": 241,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 151,
+    "touch": 234,
+    "corridor-high": 115
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-242",
+   "seed": 242,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 487,
+    "corridor-high": 13
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-243",
+   "seed": 243,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 452,
+    "corridor-high": 48
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-244",
+   "seed": 244,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 397,
+    "corridor-high": 103
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-245",
+   "seed": 245,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-246",
+   "seed": 246,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 499,
+    "corridor-high": 1
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-247",
+   "seed": 247,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 148,
+    "touch": 277,
+    "corridor-low": 75
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-248",
+   "seed": 248,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.014,
+   "reasons": {
+    "corridor-low": 305,
+    "corridor-high": 188,
+    "ok": 7
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    35.65,
+    6.52,
+    60.68,
+    4.06
+   ],
+   "bits": 6.16,
+   "p200": {
+    "1": 1,
+    "3": 0.7916666666666666,
+    "8.5": 0.2916666666666667
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.2916666666666667,
+    "regular": 0.375,
+    "expert": 0.5416666666666666
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0.33
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-249",
+   "seed": 249,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 400,
+    "corridor-high": 100
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-250",
+   "seed": 250,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 440,
+    "corridor-high": 60
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-251",
+   "seed": 251,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 112,
+    "corridor-low": 388
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-252",
+   "seed": 252,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 411,
+    "corridor-high": 89
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-253",
+   "seed": 253,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 371,
+    "corridor-high": 129
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-254",
+   "seed": 254,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 396,
+    "corridor-high": 104
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-255",
+   "seed": 255,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 149,
+    "corridor-low": 351
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-256",
+   "seed": 256,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 437,
+    "corridor-high": 63
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-257",
+   "seed": 257,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 378,
+    "corridor-high": 122
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-258",
+   "seed": 258,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 407,
+    "corridor-high": 92,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    2.04,
+    3.09,
+    74.95,
+    7.42
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.7083333333333334,
+    "3": 0.16666666666666666,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.20833333333333334,
+    "expert": 0.4166666666666667
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-259",
+   "seed": 259,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 366,
+    "corridor-high": 134
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-260",
+   "seed": 260,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 458,
+    "corridor-high": 42
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-261",
+   "seed": 261,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 149,
+    "corridor-low": 351
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-262",
+   "seed": 262,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 413,
+    "corridor-high": 86,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    7.78,
+    3.65,
+    51.83,
+    1.24
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.6666666666666666,
+    "3": 0.375,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.25,
+    "regular": 0.3333333333333333,
+    "expert": 0.375
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-263",
+   "seed": 263,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 468,
+    "corridor-high": 32
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-264",
+   "seed": 264,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-265",
+   "seed": 265,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 98,
+    "touch": 252,
+    "corridor-high": 150
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-266",
+   "seed": 266,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 283,
+    "corridor-high": 216,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    39.39,
+    6.94,
+    75.2,
+    6.97
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.7083333333333334,
+    "3": 0.20833333333333334,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.20833333333333334,
+    "expert": 0.20833333333333334
+   },
+   "closed": {
+    "expert@3": 0,
+    "regular@3": 0.17,
+    "regular@8.5": 0
+   },
+   "quality": 0.003
+  },
+  {
+   "id": "band-267",
+   "seed": 267,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 464,
+    "corridor-high": 36
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-268",
+   "seed": 268,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 411,
+    "corridor-high": 89
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-269",
+   "seed": 269,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 166,
+    "touch": 279,
+    "corridor-low": 55
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-270",
+   "seed": 270,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 442,
+    "corridor-high": 58
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-271",
+   "seed": 271,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 395,
+    "corridor-high": 105
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-272",
+   "seed": 272,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 157,
+    "corridor-low": 179,
+    "touch": 164
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-273",
+   "seed": 273,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 199,
+    "touch": 166,
+    "corridor-high": 135
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-274",
+   "seed": 274,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 447,
+    "corridor-high": 53
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-275",
+   "seed": 275,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 244,
+    "corridor-high": 91,
+    "corridor-low": 165
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-276",
+   "seed": 276,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 391,
+    "corridor-high": 109
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-277",
+   "seed": 277,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 455,
+    "corridor-high": 45
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-278",
+   "seed": 278,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 189,
+    "touch": 197,
+    "corridor-low": 114
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-279",
+   "seed": 279,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 479,
+    "corridor-high": 21
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-280",
+   "seed": 280,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 441,
+    "corridor-high": 59
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-281",
+   "seed": 281,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 187,
+    "touch": 275,
+    "corridor-low": 38
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-282",
+   "seed": 282,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 279,
+    "corridor-low": 103,
+    "corridor-high": 118
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-283",
+   "seed": 283,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 338,
+    "corridor-high": 162
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-284",
+   "seed": 284,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 143,
+    "touch": 210,
+    "corridor-low": 147
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-285",
+   "seed": 285,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 190,
+    "touch": 197,
+    "corridor-low": 113
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-286",
+   "seed": 286,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.01,
+   "reasons": {
+    "corridor-low": 305,
+    "corridor-high": 190,
+    "ok": 5
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    38.39,
+    6.65,
+    65.26,
+    5.56
+   ],
+   "bits": 6.64,
+   "p200": {
+    "1": 0.5833333333333334,
+    "3": 0.3333333333333333,
+    "8.5": 0.125
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.125,
+    "regular": 0.16666666666666666,
+    "expert": 0.375
+   },
+   "closed": {
+    "expert@3": 0.67,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-287",
+   "seed": 287,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 299,
+    "corridor-high": 200,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    34.63,
+    6.12,
+    53.9,
+    3.24
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.4583333333333333,
+    "3": 0.2916666666666667,
+    "8.5": 0.125
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0.041666666666666664,
+    "expert": 0.041666666666666664
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-288",
+   "seed": 288,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 417,
+    "corridor-high": 83
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-289",
+   "seed": 289,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 170,
+    "touch": 224,
+    "corridor-low": 106
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-290",
+   "seed": 290,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 448,
+    "corridor-high": 52
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-291",
+   "seed": 291,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 343,
+    "corridor-high": 157
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-292",
+   "seed": 292,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 436,
+    "corridor-high": 64
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-293",
+   "seed": 293,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 69,
+    "touch": 260,
+    "corridor-high": 171
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-294",
+   "seed": 294,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 215,
+    "corridor-low": 196,
+    "corridor-high": 89
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-295",
+   "seed": 295,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.008,
+   "reasons": {
+    "corridor-low": 276,
+    "corridor-high": 220,
+    "ok": 4
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    37.84,
+    6.9,
+    73.02,
+    0.87
+   ],
+   "bits": 6.97,
+   "p200": {
+    "1": 0.9166666666666666,
+    "3": 0.4583333333333333,
+    "8.5": 0.08333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.20833333333333334,
+    "regular": 0.375,
+    "expert": 0.4583333333333333
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-296",
+   "seed": 296,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 369,
+    "corridor-high": 131
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-297",
+   "seed": 297,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 353,
+    "corridor-high": 147
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-298",
+   "seed": 298,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-high": 186,
+    "touch": 77,
+    "corridor-low": 235,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    29.93,
+    5.38,
+    57.53,
+    7.46
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.7083333333333334,
+    "3": 0.16666666666666666,
+    "8.5": 0.125
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.041666666666666664,
+    "regular": 0.08333333333333333,
+    "expert": 0.25
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-299",
+   "seed": 299,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-300",
+   "seed": 300,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 480,
+    "corridor-high": 20
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-301",
+   "seed": 301,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 307,
+    "corridor-high": 100,
+    "touch": 93
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-302",
+   "seed": 302,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-303",
+   "seed": 303,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 352,
+    "corridor-high": 146,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    25.01,
+    5.09,
+    62.89,
+    4.87
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.9166666666666666,
+    "3": 0.2916666666666667,
+    "8.5": 0.125
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.16666666666666666,
+    "expert": 0.3333333333333333
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 0.83,
+    "regular@8.5": 0
+   },
+   "quality": 0.838
+  },
+  {
+   "id": "band-304",
+   "seed": 304,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 219,
+    "corridor-high": 124,
+    "touch": 157
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-305",
+   "seed": 305,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.008,
+   "reasons": {
+    "corridor-low": 352,
+    "ok": 4,
+    "corridor-high": 144
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    29.73,
+    5.41,
+    73.29,
+    2.53
+   ],
+   "bits": 6.97,
+   "p200": {
+    "1": 0.625,
+    "3": 0.4166666666666667,
+    "8.5": 0.16666666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.25,
+    "regular": 0.25,
+    "expert": 0.4583333333333333
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0.33
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-306",
+   "seed": 306,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 325,
+    "corridor-high": 173,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    26.67,
+    4.82,
+    58.24,
+    4.7
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.7083333333333334,
+    "3": 0.3333333333333333,
+    "8.5": 0.08333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.20833333333333334,
+    "regular": 0.2916666666666667,
+    "expert": 0.4166666666666667
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 0,
+    "regular@8.5": 0
+   },
+   "quality": 0.026
+  },
+  {
+   "id": "band-307",
+   "seed": 307,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 167,
+    "touch": 250,
+    "corridor-low": 83
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-308",
+   "seed": 308,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-309",
+   "seed": 309,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 188,
+    "touch": 249,
+    "corridor-low": 63
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-310",
+   "seed": 310,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 233,
+    "corridor-low": 163,
+    "corridor-high": 104
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-311",
+   "seed": 311,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.036,
+   "reasons": {
+    "corridor-low": 341,
+    "corridor-high": 141,
+    "ok": 18
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    22.27,
+    4.4,
+    39.72,
+    2.36
+   ],
+   "bits": 4.8,
+   "p200": {
+    "1": 1,
+    "3": 0.875,
+    "8.5": 0.3333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.375,
+    "regular": 0.5833333333333334,
+    "expert": 0.9166666666666666
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0.17
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-312",
+   "seed": 312,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 229,
+    "corridor-high": 137,
+    "touch": 134
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-313",
+   "seed": 313,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 196,
+    "corridor-low": 127,
+    "touch": 177
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-314",
+   "seed": 314,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 152,
+    "corridor-low": 348
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-315",
+   "seed": 315,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 344,
+    "corridor-high": 156
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-316",
+   "seed": 316,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 276,
+    "corridor-high": 179,
+    "corridor-low": 45
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-317",
+   "seed": 317,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 179,
+    "corridor-low": 229,
+    "corridor-high": 92
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-318",
+   "seed": 318,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 312,
+    "corridor-high": 161,
+    "corridor-low": 27
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-319",
+   "seed": 319,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 192,
+    "corridor-low": 308
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-320",
+   "seed": 320,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 347,
+    "corridor-high": 153
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-321",
+   "seed": 321,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 182,
+    "touch": 124,
+    "corridor-low": 194
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-322",
+   "seed": 322,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 473,
+    "corridor-high": 27
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-323",
+   "seed": 323,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 388,
+    "corridor-high": 111,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    18.48,
+    4.28,
+    49.78,
+    3.7
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.4583333333333333,
+    "3": 0.125,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0,
+    "expert": 0
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0.17
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-324",
+   "seed": 324,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 144,
+    "corridor-high": 174,
+    "touch": 182
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-325",
+   "seed": 325,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 175,
+    "corridor-low": 325
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-326",
+   "seed": 326,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.018,
+   "reasons": {
+    "corridor-low": 341,
+    "corridor-high": 150,
+    "ok": 9
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    28.55,
+    5.2,
+    63.07,
+    5.25
+   ],
+   "bits": 5.8,
+   "p200": {
+    "1": 0.9583333333333334,
+    "3": 0.6666666666666666,
+    "8.5": 0.375
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.4166666666666667,
+    "regular": 0.5,
+    "expert": 0.7083333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0.17
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-327",
+   "seed": 327,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 185,
+    "touch": 199,
+    "corridor-low": 116
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-328",
+   "seed": 328,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 409,
+    "corridor-high": 91
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-329",
+   "seed": 329,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "touch": 97,
+    "corridor-high": 189,
+    "corridor-low": 213,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    20.8,
+    3.38,
+    41.46,
+    4.87
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.5,
+    "3": 0.25,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.20833333333333334,
+    "expert": 0.375
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 0.83,
+    "regular@8.5": 0
+   },
+   "quality": 0.838
+  },
+  {
+   "id": "band-330",
+   "seed": 330,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 169,
+    "corridor-high": 132,
+    "touch": 199
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-331",
+   "seed": 331,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 498,
+    "corridor-high": 2
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-332",
+   "seed": 332,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 386,
+    "corridor-high": 112,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    18.45,
+    3.91,
+    49.34,
+    2.64
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.5,
+    "3": 0.25,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.20833333333333334,
+    "expert": 0.375
+   },
+   "closed": {
+    "expert@3": 0.83,
+    "regular@3": 0.5,
+    "regular@8.5": 0
+   },
+   "quality": 0.201
+  },
+  {
+   "id": "band-333",
+   "seed": 333,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 172,
+    "corridor-low": 328
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-334",
+   "seed": 334,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 346,
+    "corridor-high": 153,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    26.15,
+    5.48,
+    63.37,
+    7.1
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.375,
+    "3": 0.125,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0,
+    "expert": 0.125
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-335",
+   "seed": 335,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-high": 220,
+    "touch": 131,
+    "corridor-low": 148,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    43.59,
+    7.54,
+    60.28,
+    3.34
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.5,
+    "3": 0,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0.08333333333333333,
+    "expert": 0.125
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-336",
+   "seed": 336,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 352,
+    "corridor-high": 148
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-337",
+   "seed": 337,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 167,
+    "touch": 260,
+    "corridor-low": 73
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-338",
+   "seed": 338,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-339",
+   "seed": 339,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 138,
+    "touch": 233,
+    "corridor-high": 129
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-340",
+   "seed": 340,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 39,
+    "touch": 266,
+    "corridor-high": 195
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-341",
+   "seed": 341,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-high": 150,
+    "touch": 191,
+    "corridor-low": 157,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    33.46,
+    7.52,
+    67.92,
+    2
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.20833333333333334,
+    "3": 0.16666666666666666,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0.041666666666666664,
+    "expert": 0.041666666666666664
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-342",
+   "seed": 342,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 250,
+    "touch": 111,
+    "corridor-high": 139
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-343",
+   "seed": 343,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 166,
+    "touch": 310,
+    "corridor-low": 24
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-344",
+   "seed": 344,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 414,
+    "corridor-high": 86
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-345",
+   "seed": 345,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 380,
+    "corridor-high": 120
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-346",
+   "seed": 346,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 198,
+    "touch": 201,
+    "corridor-low": 101
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-347",
+   "seed": 347,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 391,
+    "corridor-high": 108,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    13.08,
+    2.68,
+    31.41,
+    2.64
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.625,
+    "3": 0.25,
+    "8.5": 0.08333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.125,
+    "regular": 0.25,
+    "expert": 0.5416666666666666
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-348",
+   "seed": 348,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.038,
+   "reasons": {
+    "corridor-low": 365,
+    "corridor-high": 116,
+    "ok": 19
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    21.93,
+    4.57,
+    76.02,
+    4.44
+   ],
+   "bits": 4.72,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.625
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.5,
+    "regular": 0.75,
+    "expert": 1
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0.17
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-349",
+   "seed": 349,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 364,
+    "corridor-high": 134,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    21.69,
+    4.26,
+    24.9,
+    1
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.5,
+    "3": 0.20833333333333334,
+    "8.5": 0.125
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.041666666666666664,
+    "regular": 0.16666666666666666,
+    "expert": 0.375
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 0.83,
+    "regular@8.5": 0
+   },
+   "quality": 0.838
+  },
+  {
+   "id": "band-350",
+   "seed": 350,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 113,
+    "corridor-low": 369,
+    "touch": 18
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-351",
+   "seed": 351,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 396,
+    "corridor-high": 104
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-352",
+   "seed": 352,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 361,
+    "corridor-high": 139
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-353",
+   "seed": 353,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 106,
+    "touch": 258,
+    "corridor-low": 136
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-354",
+   "seed": 354,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.022,
+   "reasons": {
+    "corridor-low": 427,
+    "ok": 11,
+    "corridor-high": 62
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    10.48,
+    3.37,
+    54.25,
+    6.57
+   ],
+   "bits": 5.51,
+   "p200": {
+    "1": 1,
+    "3": 0.75,
+    "8.5": 0.25
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.3333333333333333,
+    "regular": 0.625,
+    "expert": 1
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-355",
+   "seed": 355,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 372,
+    "corridor-high": 128
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-356",
+   "seed": 356,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 165,
+    "touch": 219,
+    "corridor-high": 116
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-357",
+   "seed": 357,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.01,
+   "reasons": {
+    "corridor-low": 370,
+    "corridor-high": 125,
+    "ok": 5
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    17.85,
+    3.95,
+    63.28,
+    2.64
+   ],
+   "bits": 6.64,
+   "p200": {
+    "1": 0.6666666666666666,
+    "3": 0.2916666666666667,
+    "8.5": 0.125
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.125,
+    "regular": 0.16666666666666666,
+    "expert": 0.375
+   },
+   "closed": {
+    "expert@3": 0.5,
+    "regular@3": 0.17,
+    "regular@8.5": 0
+   },
+   "quality": 0.014
+  },
+  {
+   "id": "band-358",
+   "seed": 358,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 196,
+    "touch": 204,
+    "corridor-high": 100
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-359",
+   "seed": 359,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 130,
+    "corridor-low": 370
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-360",
+   "seed": 360,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 91,
+    "touch": 189,
+    "corridor-high": 220
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-361",
+   "seed": 361,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 402,
+    "corridor-high": 98
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-362",
+   "seed": 362,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 371,
+    "corridor-high": 128,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    21.1,
+    4.78,
+    61.14,
+    6.54
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.5833333333333334,
+    "3": 0.2916666666666667,
+    "8.5": 0.125
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.125,
+    "regular": 0.16666666666666666,
+    "expert": 0.3333333333333333
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-363",
+   "seed": 363,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-high": 143,
+    "corridor-low": 356,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    28.04,
+    5.68,
+    68.92,
+    7.92
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.2916666666666667,
+    "3": 0.08333333333333333,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0,
+    "expert": 0.041666666666666664
+   },
+   "closed": {
+    "expert@3": 0.67,
+    "regular@3": 0.17,
+    "regular@8.5": 0
+   },
+   "quality": 0.001
+  },
+  {
+   "id": "band-364",
+   "seed": 364,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 470,
+    "corridor-high": 30
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-365",
+   "seed": 365,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 323,
+    "corridor-high": 177
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-366",
+   "seed": 366,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 473,
+    "corridor-high": 27
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-367",
+   "seed": 367,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 253,
+    "corridor-high": 147,
+    "corridor-low": 100
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-368",
+   "seed": 368,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 492,
+    "corridor-high": 8
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-369",
+   "seed": 369,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 341,
+    "corridor-high": 157,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    15.76,
+    3.43,
+    48.94,
+    4.26
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.6666666666666666,
+    "3": 0.25,
+    "8.5": 0.08333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.08333333333333333,
+    "expert": 0.20833333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-370",
+   "seed": 370,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 298,
+    "touch": 92,
+    "corridor-high": 110
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-371",
+   "seed": 371,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 408,
+    "corridor-high": 91,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    1.59,
+    1.92,
+    42.42,
+    4.26
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.7083333333333334,
+    "3": 0.125,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.25,
+    "expert": 0.5416666666666666
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-372",
+   "seed": 372,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 149,
+    "touch": 232,
+    "corridor-high": 119
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-373",
+   "seed": 373,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 414,
+    "corridor-high": 84,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    16.58,
+    4.67,
+    75.23,
+    7.11
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.9583333333333334,
+    "3": 0.25,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.125,
+    "regular": 0.20833333333333334,
+    "expert": 0.4166666666666667
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-374",
+   "seed": 374,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 226,
+    "corridor-high": 115,
+    "corridor-low": 159
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-375",
+   "seed": 375,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 282,
+    "corridor-low": 84,
+    "corridor-high": 134
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-376",
+   "seed": 376,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 378,
+    "corridor-high": 120,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    19.85,
+    4.57,
+    80.32,
+    1.88
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.7083333333333334,
+    "3": 0.20833333333333334,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.16666666666666666,
+    "regular": 0.25,
+    "expert": 0.2916666666666667
+   },
+   "closed": {
+    "expert@3": 0.83,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-377",
+   "seed": 377,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 342,
+    "corridor-high": 158
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-378",
+   "seed": 378,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 451,
+    "corridor-high": 49
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-379",
+   "seed": 379,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 132,
+    "corridor-low": 368
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-380",
+   "seed": 380,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 364,
+    "corridor-high": 136
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-381",
+   "seed": 381,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "touch": 234,
+    "corridor-low": 145,
+    "corridor-high": 121
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-382",
+   "seed": 382,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 436,
+    "corridor-high": 64
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-383",
+   "seed": 383,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 462,
+    "corridor-high": 38
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-384",
+   "seed": 384,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 205,
+    "corridor-low": 242,
+    "touch": 53
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-385",
+   "seed": 385,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 178,
+    "touch": 224,
+    "corridor-low": 98
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-386",
+   "seed": 386,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 199,
+    "corridor-low": 230,
+    "touch": 71
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-387",
+   "seed": 387,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 210,
+    "corridor-low": 290
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-388",
+   "seed": 388,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 120,
+    "corridor-low": 230,
+    "touch": 150
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-389",
+   "seed": 389,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-high": 161,
+    "touch": 85,
+    "corridor-low": 252,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    2.41,
+    2.52,
+    70.03,
+    7.31
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.25,
+    "3": 0.08333333333333333,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.08333333333333333,
+    "expert": 0.20833333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-390",
+   "seed": 390,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 96,
+    "corridor-high": 158,
+    "touch": 246
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-391",
+   "seed": 391,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-low": 369,
+    "corridor-high": 130,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    20.19,
+    4.7,
+    69.13,
+    5.72
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.5833333333333334,
+    "3": 0.08333333333333333,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.041666666666666664,
+    "regular": 0.16666666666666666,
+    "expert": 0.25
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-392",
+   "seed": 392,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.038,
+   "reasons": {
+    "corridor-low": 316,
+    "corridor-high": 165,
+    "ok": 19
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    33.49,
+    6.69,
+    83.33,
+    4.92
+   ],
+   "bits": 4.72,
+   "p200": {
+    "1": 1,
+    "3": 0.7083333333333334,
+    "8.5": 0.4166666666666667
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.3333333333333333,
+    "regular": 0.4583333333333333,
+    "expert": 0.7083333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-393",
+   "seed": 393,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 399,
+    "corridor-high": 101
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-394",
+   "seed": 394,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 178,
+    "touch": 283,
+    "corridor-low": 39
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-395",
+   "seed": 395,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 305,
+    "corridor-high": 195
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-396",
+   "seed": 396,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-high": 195,
+    "touch": 195,
+    "corridor-low": 110
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-397",
+   "seed": 397,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "corridor-high": 190,
+    "touch": 265,
+    "corridor-low": 44,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    19.85,
+    4.87,
+    79.23,
+    7.42
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.3333333333333333,
+    "3": 0.125,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0.041666666666666664,
+    "expert": 0.08333333333333333
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 1,
+    "regular@8.5": 0
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "band-398",
+   "seed": 398,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-399",
+   "seed": 399,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 112,
+    "touch": 246,
+    "corridor-high": 142
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "band-400",
+   "seed": 400,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "corridor-low": 308,
+    "corridor-high": 192
+   },
    "islands": null,
    "solvable": false,
    "idle": false,

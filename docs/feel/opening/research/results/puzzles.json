@@ -1,0 +1,2376 @@
+{
+ "summary": [
+  {
+   "type": "hop",
+   "generated": 360,
+   "solvable": 284,
+   "provenImpossible": 20,
+   "notFound": 56,
+   "idleWins": 0,
+   "masherOver10pct": 5,
+   "multiIsland": 93,
+   "medianArea": 0.012,
+   "medianTolerance": 0.25,
+   "medianP200x1": 1,
+   "medianP200x3": 0.792,
+   "medianP200x8_5": 0.417,
+   "goodCandidates": 112
+  },
+  {
+   "type": "ring",
+   "generated": 360,
+   "solvable": 290,
+   "provenImpossible": 19,
+   "notFound": 51,
+   "idleWins": 0,
+   "masherOver10pct": 4,
+   "multiIsland": 144,
+   "medianArea": 0.012,
+   "medianTolerance": 0.25,
+   "medianP200x1": 0.833,
+   "medianP200x3": 0.5,
+   "medianP200x8_5": 0.208,
+   "goodCandidates": 147
+  },
+  {
+   "type": "glide",
+   "generated": 200,
+   "solvable": 60,
+   "provenImpossible": 1,
+   "notFound": 139,
+   "idleWins": 0,
+   "masherOver10pct": 0,
+   "multiIsland": 0,
+   "medianArea": 0.068,
+   "medianTolerance": null,
+   "medianP200x1": 1,
+   "medianP200x3": 1,
+   "medianP200x8_5": 0.833,
+   "goodCandidates": 12
+  },
+  {
+   "type": "bag",
+   "generated": 500,
+   "solvable": 306,
+   "provenImpossible": 15,
+   "notFound": 179,
+   "idleWins": 3,
+   "masherOver10pct": 3,
+   "multiIsland": 0,
+   "medianArea": 0.08,
+   "medianTolerance": 3.75,
+   "medianP200x1": 1,
+   "medianP200x3": 1,
+   "medianP200x8_5": 1,
+   "goodCandidates": 100
+  },
+  {
+   "type": "band",
+   "generated": 400,
+   "solvable": 84,
+   "provenImpossible": 0,
+   "notFound": 316,
+   "idleWins": 0,
+   "masherOver10pct": 0,
+   "multiIsland": 0,
+   "medianArea": 0.004,
+   "medianTolerance": null,
+   "medianP200x1": 0.625,
+   "medianP200x3": 0.25,
+   "medianP200x8_5": 0.083,
+   "goodCandidates": 9
+  }
+ ],
+ "picked": [
+  {
+   "id": "hop-62",
+   "seed": 62,
+   "type": "C",
+   "insight": "delay",
+   "family": "burn1",
+   "events": 1,
+   "area": 0.04782608695652174,
+   "islands": 2,
+   "sizes": [
+    54,
+    1
+   ],
+   "tolerance": 1.25,
+   "reasons": {
+    "missed-field": 1062,
+    "ok": 55,
+    "timeout": 33
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    4,
+    9
+   ],
+   "bits": 4.39,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.5833333333333334,
+    "regular": 0.875,
+    "expert": 1
+   },
+   "quality": 0.97,
+   "recovery": 0.5,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 2.5
+      }
+     ]
+    },
+    "terrain": [
+     [
+      -9860,
+      0
+     ],
+     [
+      140,
+      0
+     ],
+     [
+      190,
+      26
+     ],
+     [
+      240,
+      0
+     ],
+     [
+      10240,
+      0
+     ]
+    ],
+    "horizon": 240,
+    "start": {
+     "agl": 60,
+     "vy": -2.1,
+     "dT": -2
+    },
+    "goal": {
+     "land": {
+      "x0": 320,
+      "x1": 560,
+      "soft": 4
+     }
+    }
+   },
+   "axes": [
+    [
+     0,
+     90,
+     46
+    ],
+    [
+     0.5,
+     12.5,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "hop-81",
+   "seed": 81,
+   "type": "C",
+   "insight": "delay",
+   "family": "burn1",
+   "events": 1,
+   "area": 0.05565217391304348,
+   "islands": 2,
+   "sizes": [
+    63,
+    1
+   ],
+   "tolerance": 1.25,
+   "reasons": {
+    "missed-field": 1038,
+    "ok": 64,
+    "timeout": 48
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    4,
+    7.5
+   ],
+   "bits": 4.17,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.875
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.5,
+    "regular": 0.8333333333333334,
+    "expert": 1
+   },
+   "quality": 0.97,
+   "recovery": 0.5,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 3
+      }
+     ]
+    },
+    "terrain": [
+     [
+      -9810,
+      0
+     ],
+     [
+      190,
+      0
+     ],
+     [
+      240,
+      30
+     ],
+     [
+      290,
+      0
+     ],
+     [
+      10290,
+      0
+     ]
+    ],
+    "horizon": 240,
+    "start": {
+     "agl": 55,
+     "vy": -0.9,
+     "dT": -2
+    },
+    "goal": {
+     "land": {
+      "x0": 335,
+      "x1": 605,
+      "soft": 4
+     }
+    }
+   },
+   "axes": [
+    [
+     0,
+     90,
+     46
+    ],
+    [
+     0.5,
+     12.5,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "hop-15",
+   "seed": 15,
+   "type": "C",
+   "insight": "delay",
+   "family": "burn1",
+   "events": 1,
+   "area": 0.07043478260869565,
+   "islands": 1,
+   "sizes": [
+    81
+   ],
+   "tolerance": 1.25,
+   "reasons": {
+    "missed-field": 1029,
+    "ok": 81,
+    "timeout": 40
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    4,
+    8.5
+   ],
+   "bits": 3.83,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.875
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.5416666666666666,
+    "regular": 0.875,
+    "expert": 1
+   },
+   "quality": 0.824,
+   "recovery": 1,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": -3
+      }
+     ]
+    },
+    "terrain": [
+     [
+      -10300,
+      0
+     ],
+     [
+      -300,
+      0
+     ],
+     [
+      -240,
+      27
+     ],
+     [
+      -180,
+      0
+     ],
+     [
+      9820,
+      0
+     ]
+    ],
+    "horizon": 240,
+    "start": {
+     "agl": 36,
+     "vy": -0.5,
+     "dT": -2
+    },
+    "goal": {
+     "land": {
+      "x0": -715,
+      "x1": -445,
+      "soft": 4
+     }
+    }
+   },
+   "axes": [
+    [
+     0,
+     90,
+     46
+    ],
+    [
+     0.5,
+     12.5,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "hop-65",
+   "seed": 65,
+   "type": "C",
+   "insight": "delay",
+   "family": "burn1",
+   "events": 1,
+   "area": 0.06347826086956522,
+   "islands": 1,
+   "sizes": [
+    73
+   ],
+   "tolerance": 1.25,
+   "reasons": {
+    "missed-field": 1012,
+    "ok": 73,
+    "timeout": 65
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    4,
+    7.5
+   ],
+   "bits": 3.98,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.9583333333333334
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.875,
+    "regular": 0.9583333333333334,
+    "expert": 1
+   },
+   "quality": 0.824,
+   "recovery": 0.5,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": -3
+      }
+     ]
+    },
+    "terrain": [
+     [
+      -10360,
+      0
+     ],
+     [
+      -360,
+      0
+     ],
+     [
+      -290,
+      36
+     ],
+     [
+      -220,
+      0
+     ],
+     [
+      9780,
+      0
+     ]
+    ],
+    "horizon": 240,
+    "start": {
+     "agl": 55,
+     "vy": -1.5,
+     "dT": -1
+    },
+    "goal": {
+     "land": {
+      "x0": -660,
+      "x1": -380,
+      "soft": 4
+     }
+    }
+   },
+   "axes": [
+    [
+     0,
+     90,
+     46
+    ],
+    [
+     0.5,
+     12.5,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "hop-72",
+   "seed": 72,
+   "type": "C",
+   "insight": "delay",
+   "family": "burn1",
+   "events": 1,
+   "area": 0.05304347826086957,
+   "islands": 1,
+   "sizes": [
+    61
+   ],
+   "tolerance": 1.25,
+   "reasons": {
+    "missed-field": 1066,
+    "ok": 61,
+    "timeout": 23
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    4,
+    9
+   ],
+   "bits": 4.24,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.5,
+    "regular": 0.75,
+    "expert": 1
+   },
+   "quality": 0.824,
+   "recovery": 1,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": -2.5
+      }
+     ]
+    },
+    "terrain": [
+     [
+      -10260,
+      0
+     ],
+     [
+      -260,
+      0
+     ],
+     [
+      -210,
+      16
+     ],
+     [
+      -160,
+      0
+     ],
+     [
+      9840,
+      0
+     ]
+    ],
+    "horizon": 240,
+    "start": {
+     "agl": 57,
+     "vy": -2.1,
+     "dT": -2
+    },
+    "goal": {
+     "land": {
+      "x0": -595,
+      "x1": -345,
+      "soft": 4
+     }
+    }
+   },
+   "axes": [
+    [
+     0,
+     90,
+     46
+    ],
+    [
+     0.5,
+     12.5,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "ring-13",
+   "seed": 13,
+   "type": "C",
+   "insight": "coast",
+   "family": "burn1",
+   "events": 1,
+   "area": 0.00608695652173913,
+   "islands": 4,
+   "sizes": [
+    3,
+    2,
+    1,
+    1
+   ],
+   "tolerance": 0.25,
+   "reasons": {
+    "corridor-low": 311,
+    "ok": 7,
+    "corridor-high": 207,
+    "touch": 625
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    0,
+    3
+   ],
+   "bits": 7.36,
+   "p200": {
+    "1": 0.8333333333333334,
+    "3": 0.4583333333333333,
+    "8.5": 0.16666666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.2916666666666667,
+    "regular": 0.375,
+    "expert": 0.625
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 0.83,
+    "regular@8.5": 0
+   },
+   "quality": 1.134,
+   "recovery": 0.5,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 3.5
+      }
+     ]
+    },
+    "horizon": 200,
+    "start": {
+     "agl": 34,
+     "vy": 0,
+     "dT": 0
+    },
+    "goal": {
+     "noTouch": true,
+     "corridors": [
+      {
+       "x0": 210,
+       "x1": 250,
+       "lo": 54,
+       "hi": 67
+      }
+     ]
+    }
+   },
+   "axes": [
+    [
+     0,
+     90,
+     46
+    ],
+    [
+     0.5,
+     12.5,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "ring-24",
+   "seed": 24,
+   "type": "C",
+   "insight": "coast",
+   "family": "burn1",
+   "events": 1,
+   "area": 0.0034782608695652175,
+   "islands": 4,
+   "sizes": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "tolerance": 0.25,
+   "reasons": {
+    "touch": 863,
+    "corridor-low": 99,
+    "corridor-high": 184,
+    "ok": 4
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    24,
+    8.5
+   ],
+   "bits": 8.17,
+   "p200": {
+    "1": 0.5416666666666666,
+    "3": 0.16666666666666666,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0.08333333333333333,
+    "expert": 0.125
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 0.83,
+    "regular@8.5": 0
+   },
+   "quality": 1.134,
+   "recovery": 0.5,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 3
+      }
+     ]
+    },
+    "horizon": 200,
+    "start": {
+     "agl": 59,
+     "vy": -0.2,
+     "dT": -1
+    },
+    "goal": {
+     "noTouch": true,
+     "corridors": [
+      {
+       "x0": 370,
+       "x1": 420,
+       "lo": 96,
+       "hi": 111
+      }
+     ]
+    }
+   },
+   "axes": [
+    [
+     0,
+     90,
+     46
+    ],
+    [
+     0.5,
+     12.5,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "ring-104",
+   "seed": 104,
+   "type": "C",
+   "insight": "coast",
+   "family": "burn1",
+   "events": 1,
+   "area": 0.004347826086956522,
+   "islands": 4,
+   "sizes": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "tolerance": 0.25,
+   "reasons": {
+    "touch": 932,
+    "corridor-low": 194,
+    "ok": 5,
+    "corridor-high": 19
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    0,
+    9
+   ],
+   "bits": 7.85,
+   "p200": {
+    "1": 1,
+    "3": 0.6666666666666666,
+    "8.5": 0.3333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.125,
+    "regular": 0.25,
+    "expert": 0.5
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 0.83,
+    "regular@8.5": 0
+   },
+   "quality": 1.134,
+   "recovery": 0.6666666666666666,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 5
+      }
+     ]
+    },
+    "horizon": 200,
+    "start": {
+     "agl": 58,
+     "vy": -0.1,
+     "dT": -3
+    },
+    "goal": {
+     "noTouch": true,
+     "corridors": [
+      {
+       "x0": 340,
+       "x1": 390,
+       "lo": 128,
+       "hi": 152
+      }
+     ]
+    }
+   },
+   "axes": [
+    [
+     0,
+     90,
+     46
+    ],
+    [
+     0.5,
+     12.5,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "ring-131",
+   "seed": 131,
+   "type": "C",
+   "insight": "coast",
+   "family": "burn1",
+   "events": 1,
+   "area": 0.004347826086956522,
+   "islands": 4,
+   "sizes": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "tolerance": 0.25,
+   "reasons": {
+    "touch": 879,
+    "corridor-low": 73,
+    "corridor-high": 193,
+    "ok": 5
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    12,
+    6.5
+   ],
+   "bits": 7.85,
+   "p200": {
+    "1": 0.375,
+    "3": 0.08333333333333333,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.041666666666666664,
+    "regular": 0.08333333333333333,
+    "expert": 0.125
+   },
+   "closed": {
+    "expert@3": 0.83,
+    "regular@3": 0.83,
+    "regular@8.5": 0
+   },
+   "quality": 1.134,
+   "recovery": 0.5,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 2.5
+      }
+     ]
+    },
+    "horizon": 200,
+    "start": {
+     "agl": 59,
+     "vy": -1.3,
+     "dT": 0
+    },
+    "goal": {
+     "noTouch": true,
+     "corridors": [
+      {
+       "x0": 280,
+       "x1": 320,
+       "lo": 82,
+       "hi": 96
+      }
+     ]
+    }
+   },
+   "axes": [
+    [
+     0,
+     90,
+     46
+    ],
+    [
+     0.5,
+     12.5,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "ring-221",
+   "seed": 221,
+   "type": "C",
+   "insight": "coast",
+   "family": "burn1",
+   "events": 1,
+   "area": 0.006956521739130435,
+   "islands": 7,
+   "sizes": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "tolerance": 0.25,
+   "reasons": {
+    "touch": 1038,
+    "corridor-low": 74,
+    "ok": 8,
+    "corridor-high": 30
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    0,
+    8.5
+   ],
+   "bits": 7.17,
+   "p200": {
+    "1": 1,
+    "3": 0.4166666666666667,
+    "8.5": 0.16666666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.20833333333333334,
+    "regular": 0.2916666666666667,
+    "expert": 0.375
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 0.83,
+    "regular@8.5": 0
+   },
+   "quality": 1.134,
+   "recovery": 0.6666666666666666,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 4
+      }
+     ]
+    },
+    "horizon": 200,
+    "start": {
+     "agl": 36,
+     "vy": -0.5,
+     "dT": -3
+    },
+    "goal": {
+     "noTouch": true,
+     "corridors": [
+      {
+       "x0": 300,
+       "x1": 320,
+       "lo": 85,
+       "hi": 101
+      }
+     ]
+    }
+   },
+   "axes": [
+    [
+     0,
+     90,
+     46
+    ],
+    [
+     0.5,
+     12.5,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "glide-58",
+   "seed": 58,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.01,
+   "reasons": {
+    "missed-field": 483,
+    "ok": 5,
+    "hard-landing": 12
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    11.83,
+    3.58,
+    102.04,
+    6.42
+   ],
+   "bits": 6.64,
+   "p200": {
+    "1": 1,
+    "3": 0.7916666666666666,
+    "8.5": 0.2916666666666667
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.5416666666666666,
+    "regular": 0.7083333333333334,
+    "expert": 0.9166666666666666
+   },
+   "quality": 0.849,
+   "recovery": null,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": 115,
+       "speed": 0.5
+      },
+      {
+       "from": 115,
+       "to": null,
+       "speed": 4
+      }
+     ]
+    },
+    "fuel": 9,
+    "horizon": 330,
+    "start": {
+     "agl": 130,
+     "vy": 0,
+     "dT": 0
+    },
+    "goal": {
+     "land": {
+      "x0": 490,
+      "x1": 610,
+      "soft": 2.5
+     }
+    }
+   },
+   "axes": [
+    [
+     0,
+     150,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ],
+    [
+     2,
+     120,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "glide-79",
+   "seed": 79,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.058,
+   "reasons": {
+    "missed-field": 461,
+    "ok": 29,
+    "hard-landing": 10
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    19.59,
+    3.76,
+    103.99,
+    7.84
+   ],
+   "bits": 4.11,
+   "p200": {
+    "1": 1,
+    "3": 0.8333333333333334,
+    "8.5": 0.2916666666666667
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.4166666666666667,
+    "regular": 0.7916666666666666,
+    "expert": 0.875
+   },
+   "quality": 0.835,
+   "recovery": null,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": 120,
+       "speed": 3
+      },
+      {
+       "from": 120,
+       "to": null,
+       "speed": 2
+      }
+     ]
+    },
+    "fuel": 9.5,
+    "horizon": 330,
+    "start": {
+     "agl": 180,
+     "vy": 0,
+     "dT": 0
+    },
+    "goal": {
+     "land": {
+      "x0": 335,
+      "x1": 405,
+      "soft": 2.5
+     }
+    }
+   },
+   "axes": [
+    [
+     0,
+     150,
+     0
+    ],
+    [
+     0.3,
+     9.5,
+     0
+    ],
+    [
+     2,
+     120,
+     0
+    ],
+    [
+     0.3,
+     9.5,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "glide-177",
+   "seed": 177,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.018,
+   "reasons": {
+    "missed-field": 475,
+    "hard-landing": 16,
+    "ok": 9
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    59.16,
+    6.56,
+    82.13,
+    4.51
+   ],
+   "bits": 5.8,
+   "p200": {
+    "1": 1,
+    "3": 0.8333333333333334,
+    "8.5": 0.4166666666666667
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.25,
+    "regular": 0.375,
+    "expert": 0.4583333333333333
+   },
+   "quality": 0.835,
+   "recovery": null,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": 105,
+       "speed": -3
+      },
+      {
+       "from": 105,
+       "to": null,
+       "speed": 4.5
+      }
+     ]
+    },
+    "fuel": 9,
+    "horizon": 330,
+    "start": {
+     "agl": 220,
+     "vy": 0,
+     "dT": 0
+    },
+    "goal": {
+     "land": {
+      "x0": 530,
+      "x1": 630,
+      "soft": 2.5
+     }
+    }
+   },
+   "axes": [
+    [
+     0,
+     150,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ],
+    [
+     2,
+     120,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "glide-6",
+   "seed": 6,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.018,
+   "reasons": {
+    "missed-field": 469,
+    "ok": 9,
+    "hard-landing": 22
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    14.52,
+    1.4,
+    88.64,
+    3.61
+   ],
+   "bits": 5.8,
+   "p200": {
+    "1": 1,
+    "3": 0.75,
+    "8.5": 0.16666666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.7916666666666666,
+    "regular": 0.9583333333333334,
+    "expert": 1
+   },
+   "quality": 0.817,
+   "recovery": null,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": 115,
+       "speed": -4
+      },
+      {
+       "from": 115,
+       "to": null,
+       "speed": 4
+      }
+     ]
+    },
+    "fuel": 7,
+    "horizon": 330,
+    "start": {
+     "agl": 155,
+     "vy": 0,
+     "dT": 0
+    },
+    "goal": {
+     "land": {
+      "x0": 215,
+      "x1": 285,
+      "soft": 2.5
+     }
+    }
+   },
+   "axes": [
+    [
+     0,
+     150,
+     0
+    ],
+    [
+     0.3,
+     7,
+     0
+    ],
+    [
+     2,
+     120,
+     0
+    ],
+    [
+     0.3,
+     7,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "glide-85",
+   "seed": 85,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.006,
+   "reasons": {
+    "missed-field": 489,
+    "ok": 3,
+    "hard-landing": 8
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    7.27,
+    2.41,
+    100.74,
+    4.14
+   ],
+   "bits": 7.38,
+   "p200": {
+    "1": 1,
+    "3": 0.75,
+    "8.5": 0.25
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.375,
+    "regular": 0.7083333333333334,
+    "expert": 0.9166666666666666
+   },
+   "quality": 0.817,
+   "recovery": null,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": 115,
+       "speed": -1.5
+      },
+      {
+       "from": 115,
+       "to": null,
+       "speed": 4
+      }
+     ]
+    },
+    "fuel": 7.5,
+    "horizon": 330,
+    "start": {
+     "agl": 155,
+     "vy": 0,
+     "dT": 0
+    },
+    "goal": {
+     "land": {
+      "x0": 415,
+      "x1": 525,
+      "soft": 2.5
+     }
+    }
+   },
+   "axes": [
+    [
+     0,
+     150,
+     0
+    ],
+    [
+     0.3,
+     7.5,
+     0
+    ],
+    [
+     2,
+     120,
+     0
+    ],
+    [
+     0.3,
+     7.5,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bag-25",
+   "seed": 25,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.03482587064676617,
+   "islands": 1,
+   "sizes": [
+    7
+   ],
+   "tolerance": 1.75,
+   "reasons": {
+    "missed-field": 194,
+    "ok": 7
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    33.5
+   ],
+   "bits": 4.84,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.9166666666666666,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.832,
+   "recovery": null,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 4.5
+      }
+     ]
+    },
+    "terrain": [
+     [
+      -9800,
+      0
+     ],
+     [
+      200,
+      0
+     ],
+     [
+      270,
+      10
+     ],
+     [
+      340,
+      0
+     ],
+     [
+      10340,
+      0
+     ]
+    ],
+    "fuel": 0,
+    "ballast": {
+     "count": 1,
+     "kg": 60
+    },
+    "horizon": 240,
+    "start": {
+     "agl": 64,
+     "vy": -0.5,
+     "dT": -1
+    },
+    "goal": {
+     "land": {
+      "x0": 390,
+      "x1": 490,
+      "soft": 4
+     }
+    }
+   },
+   "axes": [
+    [
+     0,
+     100,
+     201
+    ]
+   ]
+  },
+  {
+   "id": "bag-31",
+   "seed": 31,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.03980099502487562,
+   "islands": 1,
+   "sizes": [
+    8
+   ],
+   "tolerance": 1.75,
+   "reasons": {
+    "missed-field": 193,
+    "ok": 8
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    43.5
+   ],
+   "bits": 4.65,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.9583333333333334,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.832,
+   "recovery": null,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 4.5
+      }
+     ]
+    },
+    "terrain": [
+     [
+      -9970,
+      0
+     ],
+     [
+      30,
+      0
+     ],
+     [
+      130,
+      15
+     ],
+     [
+      230,
+      0
+     ],
+     [
+      10230,
+      0
+     ]
+    ],
+    "fuel": 0,
+    "ballast": {
+     "count": 1,
+     "kg": 65
+    },
+    "horizon": 240,
+    "start": {
+     "agl": 97,
+     "vy": -1.1,
+     "dT": -1
+    },
+    "goal": {
+     "land": {
+      "x0": 325,
+      "x1": 395,
+      "soft": 4
+     }
+    }
+   },
+   "axes": [
+    [
+     0,
+     100,
+     201
+    ]
+   ]
+  },
+  {
+   "id": "bag-61",
+   "seed": 61,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.03482587064676617,
+   "islands": 1,
+   "sizes": [
+    7
+   ],
+   "tolerance": 1.75,
+   "reasons": {
+    "missed-field": 194,
+    "ok": 7
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    31
+   ],
+   "bits": 4.84,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.9166666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.9166666666666666,
+    "regular": 0.9583333333333334,
+    "expert": 1
+   },
+   "quality": 0.832,
+   "recovery": null,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 4
+      }
+     ]
+    },
+    "terrain": null,
+    "fuel": 0,
+    "ballast": {
+     "count": 1,
+     "kg": 75
+    },
+    "horizon": 240,
+    "start": {
+     "agl": 69,
+     "vy": -0.7000000000000001,
+     "dT": -2
+    },
+    "goal": {
+     "land": {
+      "x0": 410,
+      "x1": 530,
+      "soft": 4
+     }
+    }
+   },
+   "axes": [
+    [
+     0,
+     100,
+     201
+    ]
+   ]
+  },
+  {
+   "id": "bag-82",
+   "seed": 82,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.03980099502487562,
+   "islands": 1,
+   "sizes": [
+    8
+   ],
+   "tolerance": 1.75,
+   "reasons": {
+    "missed-field": 193,
+    "ok": 8
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    22
+   ],
+   "bits": 4.65,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.9583333333333334,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.832,
+   "recovery": null,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 4.5
+      }
+     ]
+    },
+    "terrain": [
+     [
+      -9820,
+      0
+     ],
+     [
+      180,
+      0
+     ],
+     [
+      250,
+      18
+     ],
+     [
+      320,
+      0
+     ],
+     [
+      10320,
+      0
+     ]
+    ],
+    "fuel": 0,
+    "ballast": {
+     "count": 1,
+     "kg": 55
+    },
+    "horizon": 240,
+    "start": {
+     "agl": 64,
+     "vy": -1,
+     "dT": -1
+    },
+    "goal": {
+     "land": {
+      "x0": 405,
+      "x1": 555,
+      "soft": 4
+     }
+    }
+   },
+   "axes": [
+    [
+     0,
+     100,
+     201
+    ]
+   ]
+  },
+  {
+   "id": "bag-99",
+   "seed": 99,
+   "type": "F",
+   "insight": "mass",
+   "family": "drop1",
+   "events": 1,
+   "area": 0.03980099502487562,
+   "islands": 1,
+   "sizes": [
+    8
+   ],
+   "tolerance": 1.75,
+   "reasons": {
+    "missed-field": 193,
+    "ok": 8
+   },
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    5
+   ],
+   "bits": 4.65,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.9583333333333334,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.832,
+   "recovery": null,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": -4.5
+      }
+     ]
+    },
+    "terrain": null,
+    "fuel": 0,
+    "ballast": {
+     "count": 1,
+     "kg": 55
+    },
+    "horizon": 240,
+    "start": {
+     "agl": 47,
+     "vy": -0.7000000000000001,
+     "dT": -2
+    },
+    "goal": {
+     "land": {
+      "x0": -630,
+      "x1": -570,
+      "soft": 4
+     }
+    }
+   },
+   "axes": [
+    [
+     0,
+     100,
+     201
+    ]
+   ]
+  },
+  {
+   "id": "band-88",
+   "seed": 88,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 357,
+    "corridor-high": 141,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    22.44,
+    4.62,
+    60.72,
+    0.7
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 1,
+    "3": 0.375,
+    "8.5": 0
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.125,
+    "regular": 0.2916666666666667,
+    "expert": 0.625
+   },
+   "closed": {
+    "expert@3": 0.83,
+    "regular@3": 0.83,
+    "regular@8.5": 0
+   },
+   "quality": 0.838,
+   "recovery": null,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 4.5
+      }
+     ]
+    },
+    "horizon": 260,
+    "start": {
+     "agl": 71,
+     "vy": 0,
+     "dT": 0
+    },
+    "goal": {
+     "noTouch": true,
+     "corridors": [
+      {
+       "x0": 170,
+       "x1": 370,
+       "lo": 65,
+       "hi": 79
+      }
+     ]
+    }
+   },
+   "axes": [
+    [
+     0,
+     70,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ],
+    [
+     3,
+     90,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "band-113",
+   "seed": 113,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 376,
+    "corridor-high": 122,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    13.57,
+    3.57,
+    57.48,
+    3.63
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.3333333333333333,
+    "3": 0.20833333333333334,
+    "8.5": 0.08333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0.16666666666666666,
+    "expert": 0.3333333333333333
+   },
+   "closed": {
+    "expert@3": 0.83,
+    "regular@3": 0.83,
+    "regular@8.5": 0
+   },
+   "quality": 0.838,
+   "recovery": null,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 4
+      }
+     ]
+    },
+    "horizon": 260,
+    "start": {
+     "agl": 73,
+     "vy": 0,
+     "dT": 0
+    },
+    "goal": {
+     "noTouch": true,
+     "corridors": [
+      {
+       "x0": 190,
+       "x1": 380,
+       "lo": 72.5,
+       "hi": 85.5
+      }
+     ]
+    }
+   },
+   "axes": [
+    [
+     0,
+     70,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ],
+    [
+     3,
+     90,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "band-141",
+   "seed": 141,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 346,
+    "corridor-high": 152,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    25.71,
+    5.2,
+    66.59,
+    4.07
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.5,
+    "3": 0.25,
+    "8.5": 0.08333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.041666666666666664,
+    "regular": 0.08333333333333333,
+    "expert": 0.25
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 0.83,
+    "regular@8.5": 0
+   },
+   "quality": 0.838,
+   "recovery": null,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 4.5
+      }
+     ]
+    },
+    "horizon": 260,
+    "start": {
+     "agl": 40,
+     "vy": 0,
+     "dT": 0
+    },
+    "goal": {
+     "noTouch": true,
+     "corridors": [
+      {
+       "x0": 260,
+       "x1": 480,
+       "lo": 25,
+       "hi": 41
+      }
+     ]
+    }
+   },
+   "axes": [
+    [
+     0,
+     70,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ],
+    [
+     3,
+     90,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "band-143",
+   "seed": 143,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.006,
+   "reasons": {
+    "corridor-low": 369,
+    "corridor-high": 128,
+    "ok": 3
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    21.38,
+    4.82,
+    88.86,
+    2.38
+   ],
+   "bits": 7.38,
+   "p200": {
+    "1": 0.2916666666666667,
+    "3": 0.041666666666666664,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0,
+    "regular": 0.041666666666666664,
+    "expert": 0.20833333333333334
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 0.83,
+    "regular@8.5": 0
+   },
+   "quality": 0.838,
+   "recovery": null,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 4.5
+      }
+     ]
+    },
+    "horizon": 260,
+    "start": {
+     "agl": 58,
+     "vy": 0,
+     "dT": 0
+    },
+    "goal": {
+     "noTouch": true,
+     "corridors": [
+      {
+       "x0": 180,
+       "x1": 480,
+       "lo": 51.5,
+       "hi": 68.5
+      }
+     ]
+    }
+   },
+   "axes": [
+    [
+     0,
+     70,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ],
+    [
+     3,
+     90,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "band-303",
+   "seed": 303,
+   "type": "B",
+   "insight": "rhythm",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.004,
+   "reasons": {
+    "corridor-low": 352,
+    "corridor-high": 146,
+    "ok": 2
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    25.01,
+    5.09,
+    62.89,
+    4.87
+   ],
+   "bits": 7.97,
+   "p200": {
+    "1": 0.9166666666666666,
+    "3": 0.2916666666666667,
+    "8.5": 0.125
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.16666666666666666,
+    "expert": 0.3333333333333333
+   },
+   "closed": {
+    "expert@3": 1,
+    "regular@3": 0.83,
+    "regular@8.5": 0
+   },
+   "quality": 0.838,
+   "recovery": null,
+   "scenario": {
+    "wind": {
+     "layers": [
+      {
+       "from": -10000,
+       "to": null,
+       "speed": 5
+      }
+     ]
+    },
+    "horizon": 260,
+    "start": {
+     "agl": 78,
+     "vy": 0,
+     "dT": 0
+    },
+    "goal": {
+     "noTouch": true,
+     "corridors": [
+      {
+       "x0": 170,
+       "x1": 500,
+       "lo": 68,
+       "hi": 84
+      }
+     ]
+    }
+   },
+   "axes": [
+    [
+     0,
+     70,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ],
+    [
+     3,
+     90,
+     0
+    ],
+    [
+     0.3,
+     9,
+     0
+    ]
+   ]
+  }
+ ]
+}

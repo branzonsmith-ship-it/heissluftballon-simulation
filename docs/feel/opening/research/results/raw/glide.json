@@ -1,8 +1,8 @@
 {
  "type": "glide",
- "n": 6,
+ "n": 200,
  "seed0": 1,
- "seconds": 5.5,
+ "seconds": 162,
  "rows": [
   {
    "id": "glide-1",
@@ -12,6 +12,10 @@
    "family": "burn2",
    "events": 2,
    "area": 0.11,
+   "reasons": {
+    "missed-field": 445,
+    "ok": 55
+   },
    "islands": null,
    "solvable": true,
    "idle": false,
@@ -44,6 +48,11 @@
    "family": "burn2",
    "events": 2,
    "area": 0.054,
+   "reasons": {
+    "missed-field": 442,
+    "ok": 27,
+    "hard-landing": 31
+   },
    "islands": null,
    "solvable": true,
    "idle": false,
@@ -76,6 +85,11 @@
    "family": "burn2",
    "events": 2,
    "area": 0.004,
+   "reasons": {
+    "missed-field": 495,
+    "ok": 2,
+    "hard-landing": 3
+   },
    "islands": null,
    "solvable": true,
    "idle": false,
@@ -108,6 +122,11 @@
    "family": "burn2",
    "events": 2,
    "area": 0.044,
+   "reasons": {
+    "missed-field": 461,
+    "ok": 22,
+    "hard-landing": 17
+   },
    "islands": null,
    "solvable": true,
    "idle": false,
@@ -140,6 +159,10 @@
    "family": "burn2",
    "events": 2,
    "area": 0,
+   "reasons": {
+    "hard-landing": 424,
+    "missed-field": 76
+   },
    "islands": null,
    "solvable": false,
    "idle": false,
@@ -153,6 +176,11 @@
    "family": "burn2",
    "events": 2,
    "area": 0.018,
+   "reasons": {
+    "missed-field": 469,
+    "ok": 9,
+    "hard-landing": 22
+   },
    "islands": null,
    "solvable": true,
    "idle": false,
@@ -176,6 +204,4341 @@
     "expert": 1
    },
    "quality": 0.817
+  },
+  {
+   "id": "glide-7",
+   "seed": 7,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-8",
+   "seed": 8,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "hard-landing": 62,
+    "missed-field": 438
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-9",
+   "seed": 9,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 473,
+    "hard-landing": 27
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-10",
+   "seed": 10,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.036,
+   "reasons": {
+    "missed-field": 226,
+    "hard-landing": 256,
+    "ok": 18
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    101.53,
+    4.86,
+    5.37,
+    3.26
+   ],
+   "bits": 4.8,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.9583333333333334
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.9583333333333334,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-11",
+   "seed": 11,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.02,
+   "reasons": {
+    "missed-field": 476,
+    "hard-landing": 14,
+    "ok": 10
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    46.65,
+    5.7,
+    79.07,
+    6.07
+   ],
+   "bits": 5.64,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.2916666666666667
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.4166666666666667,
+    "regular": 0.625,
+    "expert": 0.9583333333333334
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-12",
+   "seed": 12,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-13",
+   "seed": 13,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-14",
+   "seed": 14,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 427,
+    "hard-landing": 73
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-15",
+   "seed": 15,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-16",
+   "seed": 16,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.014,
+   "reasons": {
+    "missed-field": 493,
+    "ok": 7
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    66.38,
+    4.73,
+    8.72,
+    3.8
+   ],
+   "bits": 6.16,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.9583333333333334
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.9583333333333334,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-17",
+   "seed": 17,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-18",
+   "seed": 18,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.014,
+   "reasons": {
+    "missed-field": 469,
+    "ok": 7,
+    "hard-landing": 24
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    22.2,
+    4.4,
+    102.25,
+    3.74
+   ],
+   "bits": 6.16,
+   "p200": {
+    "1": 1,
+    "3": 0.6666666666666666,
+    "8.5": 0.125
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.2916666666666667,
+    "regular": 0.4166666666666667,
+    "expert": 0.9166666666666666
+   },
+   "quality": 0.64
+  },
+  {
+   "id": "glide-19",
+   "seed": 19,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 457,
+    "hard-landing": 43
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-20",
+   "seed": 20,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.154,
+   "reasons": {
+    "hard-landing": 208,
+    "missed-field": 215,
+    "ok": 77
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    62.4,
+    5.78,
+    31.17,
+    1.24
+   ],
+   "bits": 2.7,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.9583333333333334
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.9583333333333334,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-21",
+   "seed": 21,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 485,
+    "hard-landing": 15
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-22",
+   "seed": 22,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 481,
+    "hard-landing": 19
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-23",
+   "seed": 23,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 457,
+    "hard-landing": 43
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-24",
+   "seed": 24,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-25",
+   "seed": 25,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-26",
+   "seed": 26,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.03,
+   "reasons": {
+    "missed-field": 472,
+    "ok": 15,
+    "hard-landing": 13
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    25.52,
+    3.28,
+    49.5,
+    6.01
+   ],
+   "bits": 5.06,
+   "p200": {
+    "1": 1,
+    "3": 0.9583333333333334,
+    "8.5": 0.2916666666666667
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.7083333333333334,
+    "regular": 0.8333333333333334,
+    "expert": 1
+   },
+   "quality": 0.569
+  },
+  {
+   "id": "glide-27",
+   "seed": 27,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.068,
+   "reasons": {
+    "missed-field": 449,
+    "ok": 34,
+    "hard-landing": 17
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    54.9,
+    5.85,
+    25.75,
+    1.57
+   ],
+   "bits": 3.88,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.625
+   },
+   "masher": 0.08333333333333333,
+   "human": {
+    "novice": 0.4583333333333333,
+    "regular": 0.7083333333333334,
+    "expert": 1
+   },
+   "quality": 0.411
+  },
+  {
+   "id": "glide-28",
+   "seed": 28,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.016,
+   "reasons": {
+    "hard-landing": 302,
+    "missed-field": 190,
+    "ok": 8
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    87.1,
+    3.37,
+    18.69,
+    2.82
+   ],
+   "bits": 5.97,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.7083333333333334
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.8333333333333334,
+    "regular": 0.9583333333333334,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-29",
+   "seed": 29,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 467,
+    "hard-landing": 33
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-30",
+   "seed": 30,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.098,
+   "reasons": {
+    "hard-landing": 313,
+    "missed-field": 138,
+    "ok": 49
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    66.2,
+    3.51,
+    66.48,
+    0.86
+   ],
+   "bits": 3.35,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.7916666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.75,
+    "regular": 0.8333333333333334,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-31",
+   "seed": 31,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.236,
+   "reasons": {
+    "missed-field": 353,
+    "ok": 118,
+    "hard-landing": 29
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    62.51,
+    2.27,
+    10.88,
+    5.61
+   ],
+   "bits": 2.08,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-32",
+   "seed": 32,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.088,
+   "reasons": {
+    "missed-field": 380,
+    "ok": 44,
+    "hard-landing": 76
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    83.88,
+    3.4,
+    3.08,
+    4.06
+   ],
+   "bits": 3.51,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.9166666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.9166666666666666,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-33",
+   "seed": 33,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 484,
+    "hard-landing": 16
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-34",
+   "seed": 34,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 470,
+    "hard-landing": 30
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-35",
+   "seed": 35,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "hard-landing": 53,
+    "missed-field": 447
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-36",
+   "seed": 36,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.054,
+   "reasons": {
+    "missed-field": 469,
+    "ok": 27,
+    "hard-landing": 4
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    49.34,
+    5.22,
+    46.41,
+    8.38
+   ],
+   "bits": 4.21,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.4166666666666667
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.4583333333333333,
+    "regular": 0.6666666666666666,
+    "expert": 0.9166666666666666
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-37",
+   "seed": 37,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "hard-landing": 126,
+    "missed-field": 374
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-38",
+   "seed": 38,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-39",
+   "seed": 39,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "hard-landing": 30,
+    "missed-field": 470
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-40",
+   "seed": 40,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 419,
+    "hard-landing": 81
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-41",
+   "seed": 41,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.194,
+   "reasons": {
+    "hard-landing": 223,
+    "missed-field": 180,
+    "ok": 97
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    89.64,
+    8.68,
+    35.53,
+    5.53
+   ],
+   "bits": 2.37,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0.08333333333333333,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.411
+  },
+  {
+   "id": "glide-42",
+   "seed": 42,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 453,
+    "hard-landing": 47
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-43",
+   "seed": 43,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 494,
+    "hard-landing": 6
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-44",
+   "seed": 44,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-45",
+   "seed": 45,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-46",
+   "seed": 46,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "hard-landing": 83,
+    "missed-field": 417
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-47",
+   "seed": 47,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 461,
+    "hard-landing": 39
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-48",
+   "seed": 48,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "missed-field": 485,
+    "hard-landing": 14,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    38.19,
+    4.85,
+    15.22,
+    3.62
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 1,
+    "3": 0.4166666666666667,
+    "8.5": 0.125
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.3333333333333333,
+    "regular": 0.4583333333333333,
+    "expert": 0.75
+   },
+   "quality": 0.081
+  },
+  {
+   "id": "glide-49",
+   "seed": 49,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.198,
+   "reasons": {
+    "ok": 99,
+    "missed-field": 373,
+    "hard-landing": 28
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    56.09,
+    4.05,
+    93.77,
+    1.01
+   ],
+   "bits": 2.34,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.875
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.9166666666666666,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-50",
+   "seed": 50,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-51",
+   "seed": 51,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 487,
+    "hard-landing": 13
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-52",
+   "seed": 52,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 475,
+    "hard-landing": 25
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-53",
+   "seed": 53,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-54",
+   "seed": 54,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-55",
+   "seed": 55,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-56",
+   "seed": 56,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-57",
+   "seed": 57,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.088,
+   "reasons": {
+    "missed-field": 393,
+    "ok": 44,
+    "hard-landing": 63
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    70.01,
+    4.05,
+    30.23,
+    3.49
+   ],
+   "bits": 3.51,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.7916666666666666,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-58",
+   "seed": 58,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.01,
+   "reasons": {
+    "missed-field": 483,
+    "ok": 5,
+    "hard-landing": 12
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    11.83,
+    3.58,
+    102.04,
+    6.42
+   ],
+   "bits": 6.64,
+   "p200": {
+    "1": 1,
+    "3": 0.7916666666666666,
+    "8.5": 0.2916666666666667
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.5416666666666666,
+    "regular": 0.7083333333333334,
+    "expert": 0.9166666666666666
+   },
+   "quality": 0.849
+  },
+  {
+   "id": "glide-59",
+   "seed": 59,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 499,
+    "hard-landing": 1
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-60",
+   "seed": 60,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 463,
+    "hard-landing": 37
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-61",
+   "seed": 61,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-62",
+   "seed": 62,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-63",
+   "seed": 63,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-64",
+   "seed": 64,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "missed-field": 481,
+    "hard-landing": 18,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    23.18,
+    4.83,
+    116.12,
+    6.89
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.625,
+    "3": 0.16666666666666666,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.041666666666666664,
+    "regular": 0.08333333333333333,
+    "expert": 0.2916666666666667
+   },
+   "quality": 0.001
+  },
+  {
+   "id": "glide-65",
+   "seed": 65,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.062,
+   "reasons": {
+    "hard-landing": 427,
+    "ok": 31,
+    "missed-field": 42
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    91.68,
+    5.17,
+    15.19,
+    3.44
+   ],
+   "bits": 4.01,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-66",
+   "seed": 66,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-67",
+   "seed": 67,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 464,
+    "hard-landing": 36
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-68",
+   "seed": 68,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 428,
+    "hard-landing": 72
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-69",
+   "seed": 69,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.206,
+   "reasons": {
+    "hard-landing": 225,
+    "missed-field": 172,
+    "ok": 103
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    86.84,
+    6.56,
+    106.01,
+    7.41
+   ],
+   "bits": 2.28,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.875
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.8333333333333334,
+    "regular": 0.9166666666666666,
+    "expert": 0.9583333333333334
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-70",
+   "seed": 70,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.02,
+   "reasons": {
+    "missed-field": 486,
+    "ok": 10,
+    "hard-landing": 4
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    41.81,
+    6.74,
+    116.57,
+    8.32
+   ],
+   "bits": 5.64,
+   "p200": {
+    "1": 0.7083333333333334,
+    "3": 0.5833333333333334,
+    "8.5": 0.20833333333333334
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.25,
+    "regular": 0.25,
+    "expert": 0.4166666666666667
+   },
+   "quality": 0.401
+  },
+  {
+   "id": "glide-71",
+   "seed": 71,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-72",
+   "seed": 72,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 475,
+    "hard-landing": 25
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-73",
+   "seed": 73,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-74",
+   "seed": 74,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.052,
+   "reasons": {
+    "hard-landing": 63,
+    "missed-field": 411,
+    "ok": 26
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    57.98,
+    6.28,
+    19.19,
+    2.87
+   ],
+   "bits": 4.27,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.7916666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.8333333333333334,
+    "regular": 0.9166666666666666,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-75",
+   "seed": 75,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-76",
+   "seed": 76,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.036,
+   "reasons": {
+    "missed-field": 461,
+    "ok": 18,
+    "hard-landing": 21
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    33.31,
+    4.56,
+    73.67,
+    9.98
+   ],
+   "bits": 4.8,
+   "p200": {
+    "1": 1,
+    "3": 0.9583333333333334,
+    "8.5": 0.5
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.4583333333333333,
+    "regular": 0.8333333333333334,
+    "expert": 0.9166666666666666
+   },
+   "quality": 0.569
+  },
+  {
+   "id": "glide-77",
+   "seed": 77,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-78",
+   "seed": 78,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 482,
+    "hard-landing": 18
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-79",
+   "seed": 79,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.058,
+   "reasons": {
+    "missed-field": 461,
+    "ok": 29,
+    "hard-landing": 10
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    19.59,
+    3.76,
+    103.99,
+    7.84
+   ],
+   "bits": 4.11,
+   "p200": {
+    "1": 1,
+    "3": 0.8333333333333334,
+    "8.5": 0.2916666666666667
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.4166666666666667,
+    "regular": 0.7916666666666666,
+    "expert": 0.875
+   },
+   "quality": 0.835
+  },
+  {
+   "id": "glide-80",
+   "seed": 80,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.006,
+   "reasons": {
+    "missed-field": 490,
+    "ok": 3,
+    "hard-landing": 7
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    23.5,
+    5.08,
+    101,
+    4.95
+   ],
+   "bits": 7.38,
+   "p200": {
+    "1": 0.8333333333333334,
+    "3": 0.5416666666666666,
+    "8.5": 0.20833333333333334
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.20833333333333334,
+    "regular": 0.25,
+    "expert": 0.375
+   },
+   "quality": 0.292
+  },
+  {
+   "id": "glide-81",
+   "seed": 81,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-82",
+   "seed": 82,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-83",
+   "seed": 83,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.11,
+   "reasons": {
+    "hard-landing": 232,
+    "missed-field": 213,
+    "ok": 55
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    79.24,
+    3.66,
+    10.67,
+    5.99
+   ],
+   "bits": 3.18,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-84",
+   "seed": 84,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-85",
+   "seed": 85,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.006,
+   "reasons": {
+    "missed-field": 489,
+    "ok": 3,
+    "hard-landing": 8
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    7.27,
+    2.41,
+    100.74,
+    4.14
+   ],
+   "bits": 7.38,
+   "p200": {
+    "1": 1,
+    "3": 0.75,
+    "8.5": 0.25
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.375,
+    "regular": 0.7083333333333334,
+    "expert": 0.9166666666666666
+   },
+   "quality": 0.817
+  },
+  {
+   "id": "glide-86",
+   "seed": 86,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.002,
+   "reasons": {
+    "missed-field": 309,
+    "hard-landing": 190,
+    "ok": 1
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    102.24,
+    2.77,
+    14.99,
+    5.76
+   ],
+   "bits": 8.97,
+   "p200": {
+    "1": 0.6666666666666666,
+    "3": 0.6666666666666666,
+    "8.5": 0.3333333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.2916666666666667,
+    "regular": 0.5416666666666666,
+    "expert": 0.625
+   },
+   "quality": 0.64
+  },
+  {
+   "id": "glide-87",
+   "seed": 87,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-88",
+   "seed": 88,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-89",
+   "seed": 89,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-90",
+   "seed": 90,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-91",
+   "seed": 91,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 499,
+    "hard-landing": 1
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-92",
+   "seed": 92,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-93",
+   "seed": 93,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 471,
+    "hard-landing": 29
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-94",
+   "seed": 94,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 454,
+    "hard-landing": 46
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-95",
+   "seed": 95,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 467,
+    "hard-landing": 33
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-96",
+   "seed": 96,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "proven-impossible"
+  },
+  {
+   "id": "glide-97",
+   "seed": 97,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 463,
+    "hard-landing": 37
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-98",
+   "seed": 98,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 490,
+    "hard-landing": 10
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-99",
+   "seed": 99,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-100",
+   "seed": 100,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 482,
+    "hard-landing": 18
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-101",
+   "seed": 101,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-102",
+   "seed": 102,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.144,
+   "reasons": {
+    "missed-field": 349,
+    "hard-landing": 79,
+    "ok": 72
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    100.09,
+    8.4,
+    50.57,
+    4.76
+   ],
+   "bits": 2.8,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.9583333333333334,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-103",
+   "seed": 103,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 361,
+    "hard-landing": 139
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-104",
+   "seed": 104,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-105",
+   "seed": 105,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 447,
+    "hard-landing": 53
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-106",
+   "seed": 106,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 459,
+    "hard-landing": 41
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-107",
+   "seed": 107,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-108",
+   "seed": 108,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.088,
+   "reasons": {
+    "hard-landing": 320,
+    "missed-field": 136,
+    "ok": 44
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    78.22,
+    2.56,
+    30.23,
+    5.48
+   ],
+   "bits": 3.51,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-109",
+   "seed": 109,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.242,
+   "reasons": {
+    "hard-landing": 282,
+    "ok": 121,
+    "missed-field": 97
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    60.98,
+    4.31,
+    50.7,
+    0.77
+   ],
+   "bits": 2.05,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.9583333333333334,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-110",
+   "seed": 110,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "hard-landing": 74,
+    "missed-field": 426
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-111",
+   "seed": 111,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.146,
+   "reasons": {
+    "missed-field": 355,
+    "hard-landing": 72,
+    "ok": 73
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    95.23,
+    7.43,
+    30.33,
+    3.67
+   ],
+   "bits": 2.78,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.9583333333333334,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-112",
+   "seed": 112,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 471,
+    "hard-landing": 29
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-113",
+   "seed": 113,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-114",
+   "seed": 114,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.026,
+   "reasons": {
+    "hard-landing": 105,
+    "missed-field": 382,
+    "ok": 13
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    67.34,
+    4.2,
+    54.69,
+    4.68
+   ],
+   "bits": 5.27,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.625
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.75,
+    "regular": 0.9583333333333334,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-115",
+   "seed": 115,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 463,
+    "hard-landing": 37
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-116",
+   "seed": 116,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-117",
+   "seed": 117,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-118",
+   "seed": 118,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 7,
+    "hard-landing": 493
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-119",
+   "seed": 119,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "hard-landing": 380,
+    "missed-field": 120
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-120",
+   "seed": 120,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.016,
+   "reasons": {
+    "missed-field": 488,
+    "hard-landing": 4,
+    "ok": 8
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    2.09,
+    1.69,
+    107.32,
+    9
+   ],
+   "bits": 5.97,
+   "p200": {
+    "1": 0.9583333333333334,
+    "3": 0.5833333333333334,
+    "8.5": 0.375
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.75,
+    "regular": 0.9166666666666666,
+    "expert": 1
+   },
+   "quality": 0.401
+  },
+  {
+   "id": "glide-121",
+   "seed": 121,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.086,
+   "reasons": {
+    "missed-field": 181,
+    "ok": 43,
+    "hard-landing": 276
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    73.52,
+    0.62,
+    18.56,
+    4.75
+   ],
+   "bits": 3.54,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-122",
+   "seed": 122,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.202,
+   "reasons": {
+    "hard-landing": 250,
+    "missed-field": 149,
+    "ok": 101
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    68.43,
+    5.27,
+    40.27,
+    6.82
+   ],
+   "bits": 2.31,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-123",
+   "seed": 123,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 479,
+    "hard-landing": 21
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-124",
+   "seed": 124,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-125",
+   "seed": 125,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.124,
+   "reasons": {
+    "hard-landing": 252,
+    "ok": 62,
+    "missed-field": 186
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    92.55,
+    7.55,
+    60.78,
+    3.1
+   ],
+   "bits": 3.01,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-126",
+   "seed": 126,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 475,
+    "hard-landing": 25
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-127",
+   "seed": 127,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.08,
+   "reasons": {
+    "missed-field": 418,
+    "ok": 40,
+    "hard-landing": 42
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    62.08,
+    8.02,
+    74.04,
+    1.24
+   ],
+   "bits": 3.64,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.7916666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.7083333333333334,
+    "regular": 0.875,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-128",
+   "seed": 128,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 469,
+    "hard-landing": 31
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-129",
+   "seed": 129,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-130",
+   "seed": 130,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.31,
+   "reasons": {
+    "missed-field": 63,
+    "hard-landing": 282,
+    "ok": 155
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    77.13,
+    4.13,
+    66.9,
+    3.75
+   ],
+   "bits": 1.69,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0.08333333333333333,
+   "human": {
+    "novice": 0.9583333333333334,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.411
+  },
+  {
+   "id": "glide-131",
+   "seed": 131,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-132",
+   "seed": 132,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 453,
+    "hard-landing": 47
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-133",
+   "seed": 133,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.096,
+   "reasons": {
+    "missed-field": 222,
+    "hard-landing": 230,
+    "ok": 48
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    93.87,
+    5.69,
+    28.68,
+    4.85
+   ],
+   "bits": 3.38,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.9583333333333334
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.75,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-134",
+   "seed": 134,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 490,
+    "hard-landing": 10
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-135",
+   "seed": 135,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-136",
+   "seed": 136,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 475,
+    "hard-landing": 25
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-137",
+   "seed": 137,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-138",
+   "seed": 138,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "hard-landing": 56,
+    "missed-field": 444
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-139",
+   "seed": 139,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 470,
+    "hard-landing": 30
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-140",
+   "seed": 140,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-141",
+   "seed": 141,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-142",
+   "seed": 142,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-143",
+   "seed": 143,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.116,
+   "reasons": {
+    "hard-landing": 263,
+    "missed-field": 179,
+    "ok": 58
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    77.75,
+    4.38,
+    30.07,
+    5.87
+   ],
+   "bits": 3.11,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-144",
+   "seed": 144,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 485,
+    "hard-landing": 15
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-145",
+   "seed": 145,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 468,
+    "hard-landing": 32
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-146",
+   "seed": 146,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "hard-landing": 31,
+    "missed-field": 469
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-147",
+   "seed": 147,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.218,
+   "reasons": {
+    "ok": 109,
+    "hard-landing": 228,
+    "missed-field": 163
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    57.82,
+    1.92,
+    32.99,
+    4.39
+   ],
+   "bits": 2.2,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.9583333333333334
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.9166666666666666,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-148",
+   "seed": 148,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 460,
+    "hard-landing": 40
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-149",
+   "seed": 149,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 473,
+    "hard-landing": 27
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-150",
+   "seed": 150,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-151",
+   "seed": 151,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 473,
+    "hard-landing": 27
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-152",
+   "seed": 152,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 486,
+    "hard-landing": 14
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-153",
+   "seed": 153,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "hard-landing": 30,
+    "missed-field": 470
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-154",
+   "seed": 154,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.152,
+   "reasons": {
+    "missed-field": 392,
+    "ok": 76,
+    "hard-landing": 32
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    46.11,
+    5.12,
+    42.33,
+    4.68
+   ],
+   "bits": 2.72,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.9166666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.9583333333333334,
+    "regular": 0.9583333333333334,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-155",
+   "seed": 155,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "hard-landing": 401,
+    "missed-field": 99
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-156",
+   "seed": 156,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "hard-landing": 393,
+    "missed-field": 107
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-157",
+   "seed": 157,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.028,
+   "reasons": {
+    "missed-field": 251,
+    "hard-landing": 235,
+    "ok": 14
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    88.48,
+    1.49,
+    13.44,
+    5.82
+   ],
+   "bits": 5.16,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.9166666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.875,
+    "regular": 0.9583333333333334,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-158",
+   "seed": 158,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 478,
+    "hard-landing": 22
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-159",
+   "seed": 159,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.09,
+   "reasons": {
+    "missed-field": 431,
+    "ok": 45,
+    "hard-landing": 24
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    56.31,
+    4.14,
+    30.87,
+    3.16
+   ],
+   "bits": 3.47,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.7916666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.875,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-160",
+   "seed": 160,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.194,
+   "reasons": {
+    "hard-landing": 197,
+    "missed-field": 206,
+    "ok": 97
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    109.35,
+    6.41,
+    96.64,
+    9.21
+   ],
+   "bits": 2.37,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.5416666666666666
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.7083333333333334,
+    "regular": 0.8333333333333334,
+    "expert": 0.9166666666666666
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-161",
+   "seed": 161,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 481,
+    "hard-landing": 19
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-162",
+   "seed": 162,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-163",
+   "seed": 163,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "hard-landing": 354,
+    "missed-field": 146
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-164",
+   "seed": 164,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-165",
+   "seed": 165,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 459,
+    "hard-landing": 41
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-166",
+   "seed": 166,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 495,
+    "hard-landing": 5
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-167",
+   "seed": 167,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-168",
+   "seed": 168,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-169",
+   "seed": 169,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.022,
+   "reasons": {
+    "missed-field": 480,
+    "ok": 11,
+    "hard-landing": 9
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    9,
+    1.63,
+    91.66,
+    6.54
+   ],
+   "bits": 5.51,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.75
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.9583333333333334,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-170",
+   "seed": 170,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-171",
+   "seed": 171,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.162,
+   "reasons": {
+    "ok": 81,
+    "hard-landing": 208,
+    "missed-field": 211
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    94.83,
+    5.36,
+    5.18,
+    5.51
+   ],
+   "bits": 2.63,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-172",
+   "seed": 172,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-173",
+   "seed": 173,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-174",
+   "seed": 174,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.068,
+   "reasons": {
+    "missed-field": 452,
+    "ok": 34,
+    "hard-landing": 14
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    35,
+    4.49,
+    77.7,
+    2.83
+   ],
+   "bits": 3.88,
+   "p200": {
+    "1": 1,
+    "3": 0.9583333333333334,
+    "8.5": 0.4583333333333333
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.375,
+    "regular": 0.5833333333333334,
+    "expert": 0.8333333333333334
+   },
+   "quality": 0.569
+  },
+  {
+   "id": "glide-175",
+   "seed": 175,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-176",
+   "seed": 176,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 468,
+    "hard-landing": 32
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-177",
+   "seed": 177,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.018,
+   "reasons": {
+    "missed-field": 475,
+    "hard-landing": 16,
+    "ok": 9
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    59.16,
+    6.56,
+    82.13,
+    4.51
+   ],
+   "bits": 5.8,
+   "p200": {
+    "1": 1,
+    "3": 0.8333333333333334,
+    "8.5": 0.4166666666666667
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.25,
+    "regular": 0.375,
+    "expert": 0.4583333333333333
+   },
+   "quality": 0.835
+  },
+  {
+   "id": "glide-178",
+   "seed": 178,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-179",
+   "seed": 179,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-180",
+   "seed": 180,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.09,
+   "reasons": {
+    "hard-landing": 238,
+    "missed-field": 217,
+    "ok": 45
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    86.14,
+    5.02,
+    100.55,
+    4.13
+   ],
+   "bits": 3.47,
+   "p200": {
+    "1": 1,
+    "3": 0.9583333333333334,
+    "8.5": 0.5833333333333334
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.5833333333333334,
+    "regular": 0.75,
+    "expert": 0.875
+   },
+   "quality": 0.569
+  },
+  {
+   "id": "glide-181",
+   "seed": 181,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 424,
+    "hard-landing": 76
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-182",
+   "seed": 182,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-183",
+   "seed": 183,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 433,
+    "hard-landing": 67
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-184",
+   "seed": 184,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.006,
+   "reasons": {
+    "hard-landing": 29,
+    "missed-field": 468,
+    "ok": 3
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    1.31,
+    3.1,
+    95.35,
+    7.13
+   ],
+   "bits": 7.38,
+   "p200": {
+    "1": 0.8333333333333334,
+    "3": 0.125,
+    "8.5": 0.041666666666666664
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.08333333333333333,
+    "regular": 0.25,
+    "expert": 0.4166666666666667
+   },
+   "quality": 0.001
+  },
+  {
+   "id": "glide-185",
+   "seed": 185,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 487,
+    "hard-landing": 13
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-186",
+   "seed": 186,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 483,
+    "hard-landing": 17
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-187",
+   "seed": 187,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 486,
+    "hard-landing": 14
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-188",
+   "seed": 188,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 485,
+    "hard-landing": 15
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-189",
+   "seed": 189,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 470,
+    "hard-landing": 30
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-190",
+   "seed": 190,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 474,
+    "hard-landing": 26
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-191",
+   "seed": 191,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "hard-landing": 82,
+    "missed-field": 418
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-192",
+   "seed": 192,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 456,
+    "hard-landing": 44
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-193",
+   "seed": 193,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 477,
+    "hard-landing": 23
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-194",
+   "seed": 194,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 413,
+    "hard-landing": 87
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-195",
+   "seed": 195,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-196",
+   "seed": 196,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-197",
+   "seed": 197,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.206,
+   "reasons": {
+    "ok": 103,
+    "hard-landing": 225,
+    "missed-field": 172
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    34.15,
+    2.95,
+    100.74,
+    9.6
+   ],
+   "bits": 2.28,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.875
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.875,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-198",
+   "seed": 198,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0,
+   "reasons": {
+    "missed-field": 500
+   },
+   "islands": null,
+   "solvable": false,
+   "idle": false,
+   "proof": "not-found"
+  },
+  {
+   "id": "glide-199",
+   "seed": 199,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.254,
+   "reasons": {
+    "hard-landing": 234,
+    "missed-field": 139,
+    "ok": 127
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    75.91,
+    8.97,
+    109.61,
+    0.75
+   ],
+   "bits": 1.98,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 1
+   },
+   "masher": 0,
+   "human": {
+    "novice": 1,
+    "regular": 1,
+    "expert": 1
+   },
+   "quality": 0.448
+  },
+  {
+   "id": "glide-200",
+   "seed": 200,
+   "type": "D",
+   "insight": "cooling",
+   "family": "burn2",
+   "events": 2,
+   "area": 0.048,
+   "reasons": {
+    "ok": 24,
+    "missed-field": 433,
+    "hard-landing": 43
+   },
+   "islands": null,
+   "solvable": true,
+   "idle": false,
+   "proof": "witness",
+   "best": [
+    54.98,
+    3.91,
+    30.02,
+    6.57
+   ],
+   "bits": 4.38,
+   "p200": {
+    "1": 1,
+    "3": 1,
+    "8.5": 0.9583333333333334
+   },
+   "masher": 0,
+   "human": {
+    "novice": 0.7916666666666666,
+    "regular": 0.9166666666666666,
+    "expert": 1
+   },
+   "quality": 0.448
   }
  ]
 }

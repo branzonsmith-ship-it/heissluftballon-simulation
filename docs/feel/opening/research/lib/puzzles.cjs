@@ -96,8 +96,8 @@ function quality(m) {
   if (!m.solvable || m.idle) return 0;
   // Gitterfamilien: robuster Radius in realen Sekunden bei Zeitraffer 3, am besten um 0,5 s (0,18 s … 1,4 s).
   // Stichprobenfamilien: Erfolgsanteil bei ±200 ms (offen) oder mit Reglerpilot (geschlossen), am besten um 0,8.
-  const p = Math.max(m.p200[3], m.closed ? m.closed['regular@3'] : 0);
-  const bell = m.tolerance != null && !m.closed ? Math.exp(-Math.pow(Math.log2(m.tolerance / 3 / 0.5) / 1.5, 2)) : Math.exp(-Math.pow((p - 0.8) / 0.25, 2));
+  const p = Math.max(m.p200[3], m.type === 'B' && m.closed ? m.closed['regular@3'] : 0); // nur B darf nachregeln; C heißt genau ein Stoß
+  const bell = m.tolerance != null ? Math.exp(-Math.pow(Math.log2(m.tolerance / 3 / 0.5) / 1.5, 2)) : Math.exp(-Math.pow((p - 0.8) / 0.25, 2));
   return +((1 - m.masher) * bell * (0.7 + 0.15 * Math.min(m.islands || 1, 3))).toFixed(3);
 }
 // Rettungschance: Der erste Heizstoß geht daneben (Beginn und Dauer um 3·Toleranz versetzt). Gibt es einen zweiten, der es noch rettet?
@@ -128,7 +128,7 @@ function boxSchedule(p) {
   return (o) => {
     if (stage === 0 && o.x <= p.turnX) stage = 1;
     if (stage === 1 && o.x >= p.descendX && o.h > p.high - 30) stage = 2;
-    return stage === 0 ? { target: p.low } : stage === 1 ? { target: p.high } : { land: true, vent: true, vLand: p.vLand };
+    return stage === 0 ? { target: p.low } : stage === 1 ? { target: p.high, vent: true } : { land: true, vent: true, vLand: p.vLand };
   };
 }
 function evaluateBox(pz, skillName = 'ideal', seed = 1) {

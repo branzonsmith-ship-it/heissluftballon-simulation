@@ -27,7 +27,7 @@
     },
     soft: 2.5, // m/s, weiches Aufsetzen wie in Flug 07
     firm: 4,   // m/s, hartes, aber noch gültiges Aufsetzen (darüber Bruch)
-    pilot: { lambda: 0.1, landLead: 6, vLand: 1.2, ventLand: 0.6, ventAt: 0.12 }, // Reglermodell, 1/s, s, m/s
+    pilot: { lambda: 0.1, landLead: 6, vLand: 1.2, vUp: 2.5, vDown: 3, aMax: 0.06, ventAt: 0.03 }, // Reglermodell: 1/s, s, m/s, m/s²
 
     tables: { vy: [-8, 8, 0.5], dT: [-24, 24, 2], refAgl: 120, maxTime: 240 }, // Vorgriffstabellen
     bounds: { sampleEvery: 30, windStep: 2 },

@@ -48,8 +48,8 @@ function accel(sc, h, vy, T, mass) {
 }
 
 // Pilot als Regler. schedule(obs) → {target, floor, land, vLand, vent, drop}, Höhen in m über dem Gelände voraus.
-// Gleitfläche s = a + 2λ·vy + λ²·(h − Ziel): Brenner, wenn s < 0. Dazu die Rettungsgrenze aus der loss-Tabelle
-// als harte Untergrenze. skill: Eintrag aus tuning.players (Verzögerung, Aufmerksamkeit, Mindeststoß in REALEN s).
+// Brenner, wenn die Beschleunigung unter der gewünschten liegt (Kaskade unten). Dazu die Rettungsgrenze aus der
+// loss-Tabelle als harte Untergrenze. skill: Eintrag aus tuning.players (Verzögerung, Aufmerksamkeit, Mindeststoß in REALEN s).
 function pilot(sc, schedule, skill, seed = 1) {
   const r = S.rng(seed), ts = sc.timeScale, dt = K.dt, lam = K.pilot.lambda;
   const delay = Math.round(skill.delay * ts / dt), tick = Math.max(1, Math.round(skill.attention * ts / dt)), minPulse = Math.round(skill.minPulse * ts / dt);
@@ -66,14 +66,14 @@ function pilot(sc, schedule, skill, seed = 1) {
     const tab = tables(sc, mass), dT = T - S.equilibriumTemp(sc, h, mass), a = skill.belief * accel(sc, h, vy, T, mass);
     const ahead = look(x, x + vx * (tab.lossTime(vy, dT) + 6));
     let b = 0;
-    if (goal.land) {
-      const sl = K.pilot.landLead * a + vy + (goal.vLand ?? K.pilot.vLand);
-      if (sl < 0) b = BURN; else if (goal.vent && sl > K.pilot.ventLand) b = VENT;
-    } else {
-      const s = a + 2 * lam * vy + lam * lam * (h - ahead - goal.target);
-      if (s < 0) b = BURN; else if (goal.vent && s > K.pilot.ventAt) b = VENT;
-      if (vy < 0 && h - ahead - (goal.floor ?? 0) <= skill.belief * tab.loss(vy, dT) + skill.margin) b = BURN;
-    }
+    // Kaskade mit Begrenzung: Höhenfehler → gewünschte Steigrate → gewünschte Beschleunigung (höchstens aMax).
+    const sat = (v, m) => Math.max(-m, Math.min(m, v)), Kp = K.pilot;
+    const vDes = goal.land ? -(goal.vLand ?? Kp.vLand) : Math.max(-Kp.vDown, Math.min(Kp.vUp, -(lam / 2) * (h - ahead - goal.target)));
+    const aDes = sat((goal.land ? 1 / Kp.landLead : 2 * lam) * (vDes - vy), Kp.aMax);
+    if (a < aDes) b = BURN; else if (goal.vent && a > aDes + Kp.ventAt) b = VENT;
+    // Vorgriff nach oben: Reicht der Schwung schon bis zum Ziel, kommt der Rest von allein.
+    if (!goal.land && b === BURN && vy > 0 && h + skill.belief * tab.gain(vy, dT) > ahead + goal.target) b = 0;
+    if (!goal.land && vy < 0 && h - ahead - (goal.floor ?? 0) <= skill.belief * tab.loss(vy, dT) + skill.margin) b = BURN;
     if (goal.drop) b |= DROP;
     if ((b & 3) !== (bits & 3)) hold = minPulse;
     bits = b;
