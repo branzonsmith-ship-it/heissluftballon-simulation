@@ -26,7 +26,7 @@ Die beiden Windsäcke am Feld zeigen die Luftbewegung über Grund. Das kurze Ban
 
 **F** öffnet die Flugwahl. Während einer Fahrt sind die Zifferntasten erst in der Flugwahl aktiv. **1–3** sind freiwillige Übungen zu Auftrieb, Windwechsel und Ballast. Mit ↵ geht es jeweils weiter. Beim dritten Versuch landet zum Vergleich eine zweite Simulation aus demselben Anfangszustand mit einem zusätzlichen Sack an Bord. **4** startet den Rundflug neu. Mit **5** und **6** lassen sich die beiden weiteren Etappen sofort ausprobieren. Für den direkten Einstieg in einen Versuch gibt es die URL-Parameter `?flug=heat`, `?flug=wind` und `?flug=weight`.
 
-**R** wiederholt denselben Morgen. **N** wechselt den Modellwind in Albuquerque vor dem Start oder nach der Landung. Beim zweiten Morgen reicht die Kaltluft höher. Beim dritten liegt ein schmales Band zwischen zwei gleichgerichteten Strömungen. Die Vergleichsspur bleibt an das jeweilige Wetter gebunden. **G** öffnet vor dem Start den Hangar.
+**R** wiederholt denselben Morgen. **N** wechselt den Modellwind in Albuquerque vor dem Start oder nach der Landung. Beim zweiten Morgen reicht die Kaltluft höher. Ein einzelnes Flugzeug kreuzt auf 330 m. Bei geringem Abstand zeigt der Flug den Abstand zur Hülle und läuft weiter. Beim dritten liegt ein schmales Band zwischen zwei gleichgerichteten Strömungen. Die Vergleichsspur bleibt an das jeweilige Wetter gebunden. **G** öffnet vor dem Start den Hangar.
 
 ### Freie Sicht
 
@@ -50,7 +50,7 @@ Das Spiel bezieht die Werte direkt vom vorbereiteten Ballon. Der neue Wert ersch
 
 ## Drei Etappen
 
-Nach einem gelungenen Flug öffnet ↵ den nächsten Ort. R wiederholt die Etappe, L spielt sie ab. Das Flugbuch merkt sich für jeden Ort und Morgen die letzte eigene Spur, solange die Seite offen bleibt. Die Vorführung zeigt nur Albuquerque.
+Nach einem gelungenen Flug öffnet ↵ den nächsten Ort. R wiederholt die Etappe, L spielt sie ab. Das Flugbuch merkt sich für jeden Ort und Morgen die letzte eigene Spur, solange die Seite offen bleibt. Ein Haken in der Flugwahl zeigt abgeschlossene Übungen und Etappen. Bei verfügbarem Browserspeicher bleiben diese sechs Haken über das Schließen hinaus erhalten. Die Vorführung zeigt nur Albuquerque.
 
 | Ort | Was der Wind macht | Aufgabe |
 | --- | --- | --- |
@@ -94,12 +94,12 @@ Für die Entwicklung im Hauptverzeichnis `python3 -m http.server 8765 --bind 127
 | H oder Auge | Freie Sicht ein- oder ausschalten. Auch während der Wiederholung. |
 | Q | Ton ein- oder ausschalten. |
 | R | Sofort von vorn. Nach der Landung geht auch die Leertaste. |
-| A am Boden | Vorführung starten. |
+| A am Boden | Am ersten Morgen in Albuquerque die Vorführung starten. |
 | L nach der Landung | Eigene Fahrt wiederholen. Nochmals L oder Esc beendet die Wiedergabe. |
 | Leertaste während der Wiederholung | Anhalten oder fortsetzen. |
 | ← und → während der Wiederholung | Zum vorherigen oder nächsten Ereignis springen. |
 
-Die **Höhenhilfe** ist anfangs an. Der goldene Zeiger an der Skala zeigt den Wunsch des Piloten. Wähle eine Höhe direkt im Flugbild oder verwende die Stufen Landung, 18, 55, 125, 196, 265 und 335 m. Die Hilfe bedient ausschließlich Brenner und Ventil. Im Handflug steuerst du diese direkt. Die Sonde und die Messwerte sind auch im Handflug verfügbar.
+Die **Höhenhilfe** ist anfangs an. Der goldene Zeiger an der Skala zeigt den Wunsch des Piloten. Wähle eine Höhe direkt im Flugbild oder verwende die Stufen Landung, 18, 55, 125, 196, 265 und 335 m. In Kalifornien reicht die Sondenmessung bis 500 m. Eine zusätzliche Stufe bei 450 m erreicht die Rückströmung aufs Meer. Die Hilfe bedient ausschließlich Brenner und Ventil. Im Handflug steuerst du diese direkt. Die Sonde und die Messwerte sind auch im Handflug verfügbar.
 
 ## Was man am Flug ablesen kann
 

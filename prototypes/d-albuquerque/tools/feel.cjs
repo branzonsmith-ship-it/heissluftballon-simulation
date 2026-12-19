@@ -355,6 +355,7 @@ fs.mkdirSync(out, { recursive: true });
     await advance(1500);
     await snap('last');
     const tap = async id => {
+      await page.locator('#' + id).evaluate(el=>el.scrollIntoView({block:'nearest'}));
       const box = await page.locator('#' + id).boundingBox();
       if (!box) throw Error('Taste fehlt: ' + id);
       await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
@@ -390,6 +391,13 @@ fs.mkdirSync(out, { recursive: true });
     for(const id of ['coast','cappadocia']) {
       if(!await page.evaluate(id=>flight.L.id===id && flight.L.leg && !flight.previous,id))throw Error('Ortswechsel '+id);
       await snap(id+'-start');
+      if(id==='coast'){
+        await advance(7800);await k.press('k');await advance(120);
+        for(let i=0;i<5;i++)await k.press('ArrowUp');
+        await advance(100);await snap('field-coast-route');
+        if(!await page.evaluate(()=>flight.observations[19]?.u<0))throw Error('Rückströmung fehlt');
+        await k.press('Escape');
+      }
       await k.press('ArrowUp');await advance(600);
       if(id==='coast')await follow('marker','m',810,'coast-aim');
       else {
@@ -409,6 +417,7 @@ fs.mkdirSync(out, { recursive: true });
         await k.press('Enter');await advance(1300);
       } else if(!await page.locator('#result').innerText().then(x=>x.includes('Alle drei Etappen geschafft.')))throw Error('Reise fehlt');
     }
+    if(!await page.locator('#b-log').isVisible())throw Error('Flugbuch am Reiseende fehlt');
     await tap('b-again');
     await advance(120);
     if(!await page.evaluate(()=>flight.phase==='scout' && flight.L.id==='cappadocia' && !!flight.previous))throw Error('Falscher Neustart');
@@ -431,7 +440,7 @@ fs.mkdirSync(out, { recursive: true });
     await advance(450);
     await snap('oops');
     await k.press('Space');
-    await advance(1400);
+    await advance(1400);await snap('field-debrief');
     if(!await page.evaluate(()=>flight.phase==='done' && !document.querySelector('#result').hidden))throw Error('Landung übersprungen');
     await k.press('r');await advance(160);
     if (await page.evaluate(() => flight.phase !== 'scout' || !document.querySelector('#result').hidden)) throw Error('Altes Ergebnis');
@@ -493,6 +502,7 @@ fs.mkdirSync(out, { recursive: true });
       try {HB.abq.regions.imported(sample);return false;}catch {return profile.layers[0].speed===4;}
     });
     if(!meteo)throw Error('Open-Meteo');
+    await page.locator('#files summary').evaluate(el=>el.click());
     await page.locator('#weather').setInputFiles({name:'wind.json',mimeType:'application/json',
       buffer:Buffer.from(JSON.stringify({layers:[{from:-100,to:null,speed:3.25}]}))});
     await page.waitForFunction(()=>document.getElementById('wind-name').textContent==='wind.json',null,{polling:50,timeout:3000});
@@ -682,6 +692,8 @@ fs.mkdirSync(out, { recursive: true });
       window.advance(80);
     });
     await k.press('4'); await k.press('f');
+    if(!await page.evaluate(()=>document.querySelectorAll('#flights [data-done]').length===6))throw Error('Flugbuch nach Neuladen');
+    await page.locator('#mix summary').evaluate(el=>el.click());
     await snap('mix');
     for(const slot of ['music','burner']) {
       const file=slot+'.wav';

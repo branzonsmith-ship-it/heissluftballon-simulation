@@ -42,7 +42,7 @@
     const b=g.st.balloon, small=W<T.art.compact;
     const x=small?16:Math.max(28,W*.032);
     const top=small?C.smallTop:C.top,lower=Math.max(top+1,H-T.camera.shortFloor);
-    const full=Math.max(S.BANDS*S.BAND,b.altitude);
+    const full=Math.max((g.L.probeBands??S.BANDS)*S.BAND,b.altitude);
     const space=Math.max(1,Math.min(lower,V.launchY(W,H))-top);
     const k=Math.min(V.cam().ppm,space/full);
     const y=clamp(V.toScreen(b.x,b.altitude,W,H)[1]+b.altitude*k,top+full*k,lower);

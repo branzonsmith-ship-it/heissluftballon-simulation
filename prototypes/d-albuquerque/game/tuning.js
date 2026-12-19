@@ -47,7 +47,7 @@
     ],
     itinerary: {
       coast:{
-        label:'Kalifornien', task:'Marker aufs X. Dann zum Wagen.',
+        label:'Kalifornien', ceiling:450, probeBands:20, task:'Marker aufs X. Dann zum Wagen.',
         target:{x:470,r:42}, field:{x0:1172,x1:1272}, descentX:635, finalX:1194,
         approachAt:38,
       },

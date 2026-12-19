@@ -3,9 +3,9 @@
 (function (HB) {
   'use strict';
   const T = HB.abq.tune.trim;
-  function create() {return {target:T.lower,lastTime:null,pulseUntil:0,sign:0};}
+  function create(L) {return {target:T.lower,ceiling:L?.ceiling??T.limit,lastTime:null,pulseUntil:0,sign:0};}
   function set(trim,height,time,pulse=true) {
-    const next=height<=T.groundSnap?T.land:Math.min(T.limit,height);
+    const next=height<=T.groundSnap?T.land:Math.min(trim.ceiling??T.limit,height);
     if(next===trim.target)return;
     trim.sign=Math.sign(next-trim.target);
     trim.target=next;
@@ -13,6 +13,7 @@
   }
   function choose(trim,direction,time) {
     const stops=[T.land,T.approach,T.lower,...T.steps];
+    if(trim.ceiling>T.limit)stops.push(trim.ceiling);
     const next=direction>0?stops.find(h=>h>trim.target):stops.findLast(h=>h<trim.target);
     if(next!=null)set(trim,next,time);
   }

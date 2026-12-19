@@ -353,7 +353,7 @@
     }
     if(!quiet && !g.replay && g.phase!=='done') for(const p of g.pibals){
       // Beim Start läuft die Messung weiter. Die Spur verschwindet nach der höchsten Messschicht.
-      const above = p.alt - S.BANDS*S.BAND;
+      const above = p.alt - (g.L.probeBands??S.BANDS)*S.BAND;
       const fade = 1 - ease(above/(T.start.probeSpeed*g.L.timeScale*T.start.trailFade));
       if(fade<=0 || p.age>=T.start.probeLife || p.alt<=0)continue;
       drawLine(c,p.trail,W,H,{color:A.rim,width:1.2,dash:[1,5],alpha:T.start.trailOpacity*fade});

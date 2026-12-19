@@ -572,3 +572,11 @@ Esc und der Schalter oben halten während der Fahrt an. Beim Fensterwechsel läu
 Der erste Tastendruck heizt sofort. Die Modelluhr beschleunigt während der ersten vier Sekunden gleichmäßig von 2,125 auf 8,5. Nach zwei Sekunden ist der Korb knapp vom Boden gelöst, nach drei Sekunden mehrere Meter hoch. Der Physikschritt, die Windstärken und die Brennerleistung bleiben gleich. Gegenüber der Karte dauert der Start 1,5 Sekunden länger. Die Wiederholung hält sich an die abgelaufene Spielzeit.
 
 Eine kurze Folge von Messpunkten bleibt hinter dem Korb zurück. Die Windleiter zeigt die Luft am Korb. Ziehen beide in entgegengesetzte Richtungen, nennt die Anzeige beide Richtungen. Bei schwacher Strömung und vor dem Rand des Fluggebiets erscheint die jeweilige Beobachtung. Bei gewählter Landung bleibt die aus der Sonde geschätzte Spur sichtbar und endet am voraussichtlichen Aufsetzpunkt. Jenseits der letzten Messung endet die Vorhersage.
+
+## Feldflug 46 · Ein Flugbuch für alle sechs Flüge
+
+F öffnet die drei Etappen und die drei Übungen. Die Aufgaben stehen beim Ort. Eigener Ton und Dateiimporte sind einklappbar. Nur die sechs Abschlussmarken werden bei verfügbarem Browserspeicher lokal gespeichert. Das Ende der Reise führt zurück zur Flugwahl. Die Vorführung kann während des eigenen Flugs nicht mehr eingreifen.
+
+Wer außerhalb landet, sieht die verfehlte Seite und die Entfernung bis zum nahen Feldrand. Ein Treffer und eine Heimkehr werden einzeln gewertet. Erst ein vollständig erledigter Auftrag löst das Erfolgssignal aus. Im Bericht erscheinen die gemessene Drift des Markers oder der Weg bis zur Wende beziehungsweise bis zum Aufsetzen.
+
+In Kalifornien lag der Rückwind über der bisherigen Höchststufe der Höhenhilfe. Hier reicht die Sonde nun bis 500 m und die Höhenwahl bis 450 m. Ein Test überfährt das X bewusst, kehrt oben um, trifft auf dem zweiten Anflug und landet im Feld. Der zusätzliche Umweg dauert länger als die direkte Etappe. Auf den übrigen Strecken bleibt die Höhenwahl unverändert.

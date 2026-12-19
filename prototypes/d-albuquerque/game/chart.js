@@ -17,7 +17,7 @@
     const left=small?38:Math.max(58,W*.064),right=W-left*.66;
     const top=short?46:small?99:Math.max(78,H*.128);
     const floor=H-(short?108:small?165:Math.max(148,H*.212));
-    const k=(floor-top)/Math.max(T.wind.band*T.wind.bands,b.altitude);
+    const k=(floor-top)/Math.max(T.wind.band*(L.probeBands??T.wind.bands),b.altitude);
     const axis=floor+(short?40:64);
     const scale=(right-left)/(hi-lo);
     const x=v=>left+(v-lo)*scale,y=z=>floor-z*k;
@@ -81,7 +81,7 @@
     // Das Gitter liegt auf echten Höhen. Fehlende Messungen bleiben leer.
     c.strokeStyle=chalk;
     const dz=floor-top<250?100:50;
-    for(let z=0;z<=T.wind.bands*T.wind.band;z+=dz) {
+    for(let z=0;z<=(L.probeBands??T.wind.bands)*T.wind.band;z+=dz) {
       const row=y(z);
       c.globalAlpha=z?.15:.55;line(c,left,row,right,row);
       label(z+(z===0 && !small?' m':''),left-9,row,chalk,small?10:12,'right',.82);

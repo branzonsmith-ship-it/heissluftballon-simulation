@@ -49,3 +49,32 @@ function flight(id,fps,load,reaction) {
   assert(time>=60 && time<=90);
 }
 for(const id of ids)for(const fps of [20,60])for(const load of [1,3])for(const reaction of [.4,1.1])flight(id,fps,load,reaction);
+
+// Einen Küstenanflug ganz überfahren. Mit der höchsten gemessenen Strömung
+// zurück, Marker abwerfen, dann erneut im Seewind zum Landefeld.
+for(const fps of [25,60]) {
+  const L=regions.leg('coast'),tr=R.create(L),g=S.create(L),b=g.st.balloon;
+  let stage=0;
+  S.launch(g);
+  for(let n=0;n<fps*220 && !g.result;n++) {
+    if(stage===0 && b.x>550) {
+      assert(S.reversal(g)?.above.from>=375);
+      for(let j=0;j<5;j++)R.choose(tr,1,g.phaseT);
+      assert.equal(tr.target,450);
+      stage++;
+    } else if(stage===1 && b.vx<0 && b.x<460 && Math.abs(S.impact(g).x-L.target.x)<10) {
+      assert(S.dropMarker(g));R.set(tr,55,g.phaseT);stage++;
+    } else if(stage===2 && b.x>635 && b.vx>0) {
+      assert(S.hit(g));R.choose(tr,-1,g.phaseT);stage++;
+    } else if(stage===3 && b.x>=1194) {
+      R.choose(tr,-1,g.phaseT);stage++;
+    } else if(stage===4 && b.vy<=-.95) {
+      S.dropSandbag(g);stage++;
+    }
+    Object.assign(g.ctl,R.control(tr,b.altitude,b.vy,g.phaseT,L.timeScale));
+    if(g.phaseT<T.start.impulse)g.ctl.burner=true;
+    S.frame(g,1/fps);g.events.length=0;
+  }
+  console.log('Zweiter Anflug',fps,stage,g.simT/g.L.timeScale,b.x,g.result?.success);
+  assert(g.result?.success);
+}

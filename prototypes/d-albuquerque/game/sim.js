@@ -103,7 +103,7 @@
       p.t+=h; p.age+=h;
       left-=h;
       if(crossed) {
-        if(p.band<BANDS) {
+        if(p.band<(g.L.probeBands??BANDS)) {
           const dx=p.x-p.x0, elapsed=p.age-p.t0;
           const obs={from:p.z0,to:top,dx,dt:elapsed,u:dx/elapsed,probe:p.id};
           g.known[p.band]=obs.u;g.measurements++;

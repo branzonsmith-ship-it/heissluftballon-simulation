@@ -38,6 +38,16 @@
   const previousFlights=new Map(), completed=new Set();
   const journeys=['box',...Object.keys(T.itinerary)];
   const routes=[...Lessons.order,...journeys.slice(1)];
+  const logKey='hb.albuquerque.completed.v1';
+  try {
+    const saved=JSON.parse(localStorage.getItem(logKey));
+    if(Array.isArray(saved))for(const id of saved)if(routes.includes(id))completed.add(id);
+  } catch { /* Auch offline ohne lokalen Speicher spielbar. */ }
+  function complete(id) {
+    if(completed.has(id))return;
+    completed.add(id);
+    try {localStorage.setItem(logKey,JSON.stringify([...completed]));} catch {}
+  }
   const nextLeg=()=>!ap && g.result?.success && journeys.includes(route) && HB.abq.profiles
     ? journeys[journeys.indexOf(route)+1] : null;
   let freeLevel=null,sceneDef=null,day=0;
@@ -67,6 +77,8 @@
     if(open) {
       setQuiet(false);
       keys={}; pad.burn=pad.vent=false; AU.loops(false,false,0);
+      for(const id of routes)$('go-'+id).toggleAttribute('data-done',completed.has(id));
+      $('next-weather').textContent='Nächster Wind · '+T.mornings[(day+1)%T.mornings.length].label;
       $('flights').scrollTop=0;
       $('back').focus();
     } else $('cv').focus();
@@ -100,7 +112,7 @@
       if(e.type==='touchdown') { AU.blip('bump'); V.bump(Math.min(1,e.speed/E.fullBump)); }
     }
     g.events.length=0;
-    if(!finished && p.success) AU.blip('hit');
+    if(!finished && p.success){complete(p.id);AU.blip('hit');}
     AU.sky(g);
     AU.loops(focused && g.ctl.burner && !g.trimming,focused && g.ctl.vent && !g.trimming,0);
     const action=Lessons.button(p), caption=Lessons.prompt(p);
@@ -365,7 +377,7 @@
     if(k==='escape')return setPaused(true);
     if (k === 'l' && g.phase === 'done') return startReplay();
     if (k === 'i' && !exercise && g.phase !== 'done') return toggleInfo();
-    if (k === 'a' && g.phase!=='fly' && !exercise) return newGame(true);
+    if (k === 'a' && g.phase==='scout' && route==='box' && !day && !ap) return newGame(true);
     if(exercise) {
       const advance=exercise.finished && [' ','enter','arrowup'].includes(k);
       const act=exercise.id==='weight' ? ['s','b'].includes(k) : [' ','enter','arrowup','w'].includes(k);
@@ -373,6 +385,7 @@
       return;
     }
     if (k==='p' || k==='e')return readWind();
+    if(ap && g.phase!=='done')return;
     if (g.phase === 'scout') {
       if ([' ', 'enter', 'arrowup', 'w'].includes(k)) return ignite();
       if (k === 'g') return showLoad(true);
@@ -445,7 +458,7 @@
         break;
       case 'launch':
         $('suspend').hidden=false;
-        $('scout').hidden = true; $('pad').hidden = false; $('reset').hidden = false;
+        $('scout').hidden = true; $('pad').hidden = !!ap; $('reset').hidden = false;
         break;
       case 'danger': AU.blip('danger'); break;
       case 'sandbag':
@@ -478,7 +491,7 @@
     const b = g.st.balloon;
     if(!g.L.free && !ap) {
       previousFlights.set(recordKey(),survey.remember(g));
-      if(g.result.success)completed.add(route);
+      if(g.result.success)complete(route);
     }
     $('suspend').hidden=true;
     $('pad').hidden = true; $('info').hidden = true; setQuiet(false);
@@ -487,13 +500,14 @@
       V.burst(b.x, b.altitude + T.world.envelope / 2, 'spark', E.sparks);
     } else if (reason === 'river') {
       AU.blip('splash'); V.burst(b.x, 0, 'splash', E.splash);
-    } else AU.blip(g.result.home ? 'win' : reason === 'landed' ? 'tumble' : 'miss');
+    } else AU.blip(g.result.success ? 'win' : reason==='landed' && !g.result.soft ? 'tumble' : 'miss');
   }
 
   function observation(r) {
-    if(g.L.leg && r.success && journeys.every(id=>completed.has(id)))return 'Alle drei Etappen geschafft.';
+    if(route===journeys.at(-1) && r.success && journeys.every(id=>completed.has(id)))return 'Alle drei Etappen geschafft.';
     const dir=dx=>metres(dx)+(dx<0?' nach links':' nach rechts');
     if(g.marker?.landed && (!r.markerHit || g.L.leg))return 'Im Fall trieb der Marker '+dir(g.marker.x-g.marker.releaseX)+'.';
+    if(!r.home && r.reason==='landed' && g.lastDescent!=null)return 'Im Sinkflug fuhr der Korb noch '+dir(r.x-g.lastDescent)+'.';
     if(g.marker && g.turnX!=null && g.marker.releaseX>g.turnX)
       return 'Vom Abwurf bis zur Wende fuhr der Korb noch '+dir(g.turnX-g.marker.releaseX)+'.';
     const turn=S.reversal(g);
@@ -507,30 +521,31 @@
     const r = g.result, el = $('result');
     const marker = r.marker == null ? (r.attempts?'Marker noch in der Luft':'Kein Abwurf') :
       (r.attempts>1?r.attempts+'. Wurf · ':'')+metres(r.marker)+(r.markerHit?' vom Mittelpunkt':g.marker.x<g.L.target.x?' links vom X':' rechts vom X');
-    const offset=r.x-(g.L.field.x0+g.L.field.x1)/2;
-    const landing = r.reason === 'landed' ? metres(offset) + (g.L.leg?' von der Feldmitte':' vom Start') : 'außerhalb des Felds';
+    const {x0,x1}=g.L.field,offset=r.x-(x0+x1)/2;
+    const landing=r.reason!=='landed'?'Landefeld nicht erreicht':r.home
+      ?metres(offset)+(g.L.leg?' von der Feldmitte':' vom Start')
+      :r.x<x0?metres(x0-r.x)+' links vom Feld':metres(r.x-x1)+' rechts vom Feld';
     const touchdown = r.speed == null ? '' : '　·　' + (r.soft ? 'sanft' : 'hart') + ' mit ' + r.speed.toFixed(2).replace('.', ',') + ' m/s';
     const previous=g.previous?.result;
     const reserve=(r.sandbagsLeft*g.L.sandbagKg)+' kg Ballast übrig';
     const delta=previous?.speed!=null && r.speed!=null ? (r.speed-previous.speed) : null;
     const comparison=delta!=null && Math.abs(delta)>=.01 ?
       '　·　'+Math.abs(delta).toFixed(2).replace('.',',')+' m/s '+(delta<0?'langsamer':'schneller')+' aufgesetzt als zuvor':'';
-    const ending = {
-      river: 'Tiefgang statt Auftrieb.',
-      strom: 'Der Strom ist weg.',
-      weg: 'Es geht noch eine ganze Weile so weiter.',
-      berge: 'Hinter dem Berg kommt noch einer.',
+    const ending={
+      river:'Im Fluss aufgesetzt.', strom:'Stromleitung berührt.',
+      weg:'Fluggebiet verlassen.', berge:'Fluggebiet verlassen.',
     };
-    const legStatus=r.success?g.L.label+' erreicht.':r.home?'Gelandet. Das X bleibt frei.':'Landefeld verfehlt.';
-    const status = ending[r.reason] || (g.L.leg?legStatus:r.stars === 2 ? 'Treffer. Wieder am Start.' :
-      !r.soft ? 'Die Bodenprobe ist abgeschlossen.' : r.home ? 'Wieder am Wagen. Das X bleibt frei.' : r.markerHit ? 'Treffer. Landefeld verfehlt.' : 'Außenlandung.');
+    const status=ending[r.reason] || (r.success
+      ? (g.L.leg?g.L.label+' erreicht.':'Treffer. Wieder am Start.')
+      : r.home?'Im Feld gelandet. Das X bleibt frei.'
+      : r.markerHit?'Treffer. Landefeld verfehlt.':'Außerhalb des Feldes gelandet.');
     const freeReport='<p class="lead">'+(r.reason==='landed'?'Landung':'Ende der Strecke')+'</p>'+
       '<p class="facts">'+metres(r.x)+' vom Start　·　'+metres(g.st.balloon.maxAltitude)+' Gipfelhöhe'+touchdown+'</p>';
     const onward=nextLeg();
     const variation=route==='box'?'<button id="b-wind-day"><kbd>N</kbd>Neuer Wind</button>':'';
     const last=onward
       ? '<button id="b-forward"><kbd>↵</kbd>'+T.itinerary[onward].label+' →</button>'
-      : variation?'':'<button id="b-demo"><kbd>A</kbd>Vorführung</button>';
+      : variation?'':'<button id="b-log">Flüge</button>';
     el.innerHTML = `<div class="report">${g.L.free ? freeReport : `
         <p class="lead">${status}</p>
         <p class="facts">${g.L.target?marker+'　·　':''}${landing}${touchdown}</p>
@@ -543,7 +558,7 @@
     $('b-replay').onclick = startReplay;
     if(variation)$('b-wind-day').onclick=changeWind;
     if(onward)$('b-forward').onclick=()=>select(onward);
-    else if(!variation)$('b-demo').onclick = () => newGame(true);
+    else if(!variation)$('b-log').onclick = () => showMenu(true);
   }
 
   // Derselbe Bezug wie in der Windleiter. Wenn die Luft schon anders zieht,

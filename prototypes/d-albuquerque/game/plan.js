@@ -64,12 +64,12 @@
   }
   function height(p,h) {
     const min=p.start.ground && !p.pins.length ? T.trim.approach : T.trim.land;
-    const selected={target:p.target};
+    const selected={target:p.target,ceiling:p.start.trim.ceiling};
     Tr.set(selected,Math.max(min,h),0,false);
     p.target=selected.target;
   }
   function adjust(p,dir) {
-    const selected={target:p.target};
+    const selected={target:p.target,ceiling:p.start.trim.ceiling};
     Tr.choose(selected,dir,0);
     height(p,selected.target);
   }
