@@ -89,9 +89,9 @@ function sample(){
 }
 function markers(){
  const a=OpeningBeats.map((b,i)=>[b.start,b.label,idx===4?K.listening[i]:K.stills[i]]);
- if(mode==='lift')return [[0,'Ausgangslast',0],[.5,'Nach 3 s',.5],[1.5,'Nach 9 s',1.5],[3.5,'Nach 21 s',3.5],[5,'Nach 30 s',5],[10,'Nach 60 s',10]];
+ if(mode==='lift')return [[0,'Ausgangslast',0],[.5,'Nach 3 s',.5],[1.5,'Nach 9 s',1.5],[4.5,'Nach 27 s',4.5],[5,'Nach 30 s',5],[10,'Nach 60 s',10]];
  if(mode==='wind')return [[0,'Fahrt',2.4],[4.75,'Umkehr',4.992],[6,'Halt',6],[7.94,'119 m',7.944],[10.28,'Rückkehr',10.279],[11,'Höhenwind',12]];
- if(mode==='sound')return a.map((e,i)=>[e[0],['Kies','Zurröse','Gebläse','Brenner','Stille','Korb'][i],e[2]]);
+ if(mode==='sound')return a.map((e,i)=>[i===0?0:K.listening[i],['Kies','Zurröse','Gebläse','Brenner','Stille','Korb'][i],e[2]]);
  return a;
 }
 function paint(){

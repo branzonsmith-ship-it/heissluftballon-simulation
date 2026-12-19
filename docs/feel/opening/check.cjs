@@ -28,7 +28,7 @@ const {pathToFileURL}=require('node:url');
      const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
      assert(overflow<=1,'Überbreite '+overflow+' px');
    }
-   await mark(3);await width();await shot('flanke'+w);
+   await shot('start'+w);await mark(3);await width();await shot('flanke'+w);
    const old=await get('#clock').textContent();
    const stage=()=>get('canvas').evaluate(el=>el.toDataURL('image/jpeg',.25));
    const a=await stage();await tab(1);await get('[data-id="B"]').click();
@@ -36,7 +36,7 @@ const {pathToFileURL}=require('node:url');
    await get('[data-id="A"]').click();assert.equal(await stage(),a);
    await get('#review summary').click();await get('#votes select').first().selectOption({index:1});
    await width();await tab(2);await mark(3);assert.match(await read(),/Höhe 0,00/);
-   await get('#loads button').nth(1).click();await mark(3);assert.match(await read(),/Höhe 2,1/);
+   await get('#loads button').nth(1).click();await mark(3);assert.match(await read(),/Höhe 2,18/);
    await get('#loads button').first().click();await mark(5);assert.match(await read(),/28,90/);
    await width();await shot('lift'+w);
    await get('#pulse').selectOption('1.5');await mark(5);
