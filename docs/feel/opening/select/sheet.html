@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Motivauswahl · 16 Aufnahmen</title>
+<style>
+:root{font:15px/1.35 "Helvetica Neue",Arial,sans-serif;color:#202126;background:#f4f2eb;--red:#c13d1f;--in:clamp(12px,3vw,54px)}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1700px;padding:0 var(--in) 5em}
+header{display:flex;align-items:center;gap:2em;padding:1.55em 0;flex-wrap:wrap}
+h1{font-size:clamp(22px,2.1vw,39px);font-weight:500;letter-spacing:-.043em;margin:0}
+p{margin:0;color:#505056}
+header small{margin-left:auto;letter-spacing:.07em;color:#686965}
+button,a{color:inherit;background:none;cursor:pointer;font:inherit;border:0;text-decoration:none;padding:0;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid #067993;outline-offset:3px}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1vw,18px)}
+h2{font-size:15px;letter-spacing:.02em;display:flex;gap:.65em;font-weight:500;line-height:1.65;padding:.65em 0 .45em;margin:0;border-top:1px solid #c8c6bf}
+h2 b{font-weight:500;color:var(--red)}
+figure{margin:0;min-width:0}
+.pick{width:100%;display:block;position:relative;text-align:left;}
+.pick img{width:100%;height:auto;aspect-ratio:var(--r);object-fit:contain;display:block;background:#e6e3d9}
+.pick[aria-pressed=true]:after{content:'';position:absolute;inset:0;border:3px solid #ee522c;box-shadow:inset 0 0 0 1px #fff}
+.pick[aria-pressed=true] .tag:after{content:'  ✓';font-weight:bold}
+.tag,.zoom{display:inline-flex;align-items:center;justify-content:center;min-height:35px}
+.tag{position:absolute;left:8px;bottom:8px;padding:0 10px;min-height:26px;font-size:14px;letter-spacing:.035em;background:#f4f2eb;font-weight:500;color:#161719;font-variant-numeric:tabular-nums}
+[aria-pressed=true] .tag,#confirm[aria-pressed=true]{color:white;background:var(--red)}
+.zoom{display:flex;justify-content:space-between;width:100%;font-size:12px;color:#535451}
+.zoom span{font-size:19px}
+.zoom:hover,a:hover{text-decoration:underline}
+section{margin-bottom:6px}
+#bottles{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,33px)}
+footer{position:fixed;inset:auto 0 0;background:#171b20;color:#fffdf5;display:flex;align-items:center;gap:1em;padding:9px var(--in) calc(9px + env(safe-area-inset-bottom));z-index:3;font-variant-numeric:tabular-nums}
+#codes{font-size:16px;flex:1;letter-spacing:.025em;overflow:auto;white-space:nowrap;user-select:all;min-width:0}
+#copy{background:#ffdf97;color:#111615;padding:11px 20px;font-weight:500}
+#copy:disabled,#clear:disabled{opacity:.52;cursor:default}
+#clear{font-size:13px;color:#cfccc6}
+#inspect{background:#0b0d12;color:#fffdf5;position:fixed;inset:0;z-index:4;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;padding:18px var(--in)}
+[hidden]{display:none!important}
+#large{height:100%;width:100%;object-fit:contain}
+nav{display:flex;align-items:center;gap:24px;min-height:42px}
+nav button,nav a{min-height:40px;display:grid;place-items:center}
+#confirm{border:1px solid #918d85;padding:6px 16px}
+#info{margin-right:auto;font-size:18px}
+#prev,#next{font-size:24px;min-width:44px}
+nav:last-child{justify-content:center}
+#source{color:#cbcbcb;font-size:13px}
+#manual{position:fixed;bottom:70px;left:3vw;padding:16px;background:white;width:94vw;z-index:5}
+@media(max-width:850px){#bottles{display:block}header{gap:7px;display:block}header small{display:none}header p{font-size:13px;margin-top:8px}.tag{font-size:12px;padding:0 7px;left:5px;bottom:5px;min-height:22px}}
+@media(max-width:620px){.row{grid-template-columns:1fr 1fr}#codes{font-size:13px}#copy{padding:10px;font-size:13px}footer{gap:10px}nav{gap:12px}#info{font-size:16px}#clear{font-size:12px}}
+</style>
+<header><h1>Motivauswahl</h1><p>Bild antippen zum Markieren. Mehrere Favoriten sind möglich.</p><small>MIDJOURNEY &nbsp; / &nbsp; V9</small></header>
+<main id="groups"><div id="bottles"></div></main>
+<footer><output id="codes" aria-live="polite"></output><button id="clear">Leeren</button><button id="copy">Auswahl kopieren</button></footer>
+<input readonly id="manual" hidden aria-label="Auswahl zum Kopieren">
+<div id="inspect" role="dialog" aria-modal="true" aria-labelledby="info" hidden>
+<nav><strong id="info"></strong><a id="source" target="_blank" rel="noopener noreferrer">Original ↗</a><button id="close">Schließen</button></nav>
+<img id="large" alt="">
+<nav><button id="prev" aria-label="Zurück">←</button><button id="confirm">Markieren</button><button id="next" aria-label="Weiter">→</button></nav>
+</div>
+<script>
+'use strict';
+const entries=/*PICTURES*/,el=id=>document.getElementById(id);
+const k='abq-motive-10';
+const picks=new Set(),boxes=[];
+let active=-1,from;
+try{for(const key of JSON.parse(localStorage.getItem(k)||'[]'))if(entries.some(e=>e.id===key))picks.add(key)}catch{}
+const codes=()=>Array.from(picks).sort().join('  ');
+function refresh(){
+  boxes.forEach((b,j)=>b.setAttribute('aria-pressed',String(picks.has(entries[j].id))));
+  el('codes').textContent=codes()||'Keine Auswahl';
+  el('clear').disabled=el('copy').disabled=!picks.size;
+  el('copy').textContent='Auswahl kopieren';el('manual').hidden=true;
+  const marked=picks.has(entries[active]?.id);
+  el('confirm').textContent=marked?'Markiert ✓':'Markieren';
+  el('confirm').setAttribute('aria-pressed',String(marked));
+  try{localStorage.setItem(k,JSON.stringify([...picks]))}catch{}
+}
+function toggle(j){
+  const key=entries[j].id;
+  if(picks.has(key))picks.delete(key);else picks.add(key);
+  refresh();
+}
+function show(j){
+  if(active===-1)from=document.activeElement;
+  active=(j+entries.length)%entries.length;
+  const row=entries[active];el('info').textContent=row.id+'   '+row.title;
+  el('source').href=row.origin;el('large').src=row.src;el('large').alt=row.title+' '+row.id;
+  el('inspect').hidden=false;document.body.style.overflow='hidden';refresh();el('confirm').focus();
+}
+function hide(){
+  active=-1;el('inspect').hidden=true;document.body.style.overflow='';from?.focus({preventScroll:true});
+}
+entries.forEach((p,j)=>{
+  let group=p.id[0],grid=el(group);
+  if(!grid){
+    const sec=document.createElement('section'),h=document.createElement('h2'),tag=document.createElement('b');
+    tag.textContent=group;h.append(tag,p.title);
+    grid=document.createElement('div');grid.id=group;grid.className='row';sec.append(h,grid);
+    if(j>=8)el('bottles').append(sec);else el('groups').insertBefore(sec,el('bottles'));
+  }
+  const f=document.createElement('figure'),button=document.createElement('button'),img=new Image();
+  img.alt=p.title+' '+p.id;img.style.setProperty('--r',p.ratio);img.src=p.src;
+  const tag=document.createElement('span');tag.className='tag';tag.textContent=p.id;
+  button.className='pick';button.append(img,tag);button.onclick=()=>toggle(j);
+  boxes.push(button);
+  const zoom=document.createElement('button');zoom.className='zoom';zoom.innerHTML='Vergrößern <span>↗</span>';
+  zoom.setAttribute('aria-label',p.id+' vergrößern');zoom.onclick=()=>show(j);
+  f.append(button,zoom);grid.append(f);
+});
+el('copy').onclick=async()=>{
+  const text=codes();
+  try{await navigator.clipboard.writeText(text)}
+  catch{
+    const manual=el('manual');manual.value=text;manual.hidden=false;manual.select();
+    if(!document.execCommand('copy'))return;
+    manual.hidden=true;
+  }
+  el('copy').textContent='Kopiert ✓';
+};
+el('clear').onclick=()=>{picks.clear();refresh()};
+el('prev').onclick=()=>show(active-1);el('next').onclick=()=>show(active+1);
+el('confirm').onclick=()=>toggle(active);el('close').onclick=hide;
+addEventListener('keydown',e=>{
+  if(active<0)return;
+  if(e.key==='Escape')hide();
+  if(e.key==='ArrowRight')show(active+1);
+  if(e.key==='ArrowLeft')show(active-1);
+  if(e.key==='Tab'){
+    const buttons=[...el('inspect').querySelectorAll('button,a')],index=buttons.indexOf(document.activeElement);
+    e.preventDefault();buttons[(index+(e.shiftKey?-1:1)+buttons.length)%buttons.length].focus();
+  }
+});
+refresh();
+</script>
+</html>
