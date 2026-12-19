@@ -1,4 +1,4 @@
-// Gemeinsame Projektion der drei Felsplatten und der horizontalen Salzfläche.
+// Gemeinsame Projektion des fernen Tafelbergs, der ganzen Flanke und der horizontalen Salzfläche.
 // Eingang in Metern. Die Bildränder der fotografierten Flanke sind endlich.
 globalThis.ridgeView=function(c,imgs){
  const R=RidgeSettings,{width:W,height:H}=R;

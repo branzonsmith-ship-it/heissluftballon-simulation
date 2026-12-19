@@ -29,7 +29,8 @@ globalThis.TakeSettings = {
 // Nur die Projektion nutzt diese Werte. Das Flugmodell kennt keine Kamera.
 globalThis.RidgeSettings={
   width:1600,height:800,span:88,horizon:.65,ground:.805,overscan:1.155,
-  sources:[['mesas',38],['flanke',6.9],['schatten',2.52]],
+  sources:[['mesas',38],['flanke',4.8]],
   travel:14,proofTime:7,seat:.64,track:.66,crane:.19,tilt:.16,
-  salt:{seed:327,count:2350,marks:23,contrast:.16},
+  salt:{count:2350,marks:23,contrast:.16},
 };
+
