@@ -9,17 +9,21 @@ const {sim:S,trim:R,tune:T}=HB.abq;
 const {morning}=HB.abq.regions;
 const standard=JSON.parse(fs.readFileSync(new URL('../../../wind/profiles/albuquerque.json',import.meta.url),'utf8'));
 HB.abq.createWindField=p=>{const field=createWindField(p===HB.abq.level.windProfile?standard:p);return {wind:(x,h,t)=>field.wind(x,h,T.wind.hour*3600+t)}};
-function trial(index,up,fps,descent) {
+function trial(index,up,fps,descent,brake=false) {
  const L=morning(index),g=S.create(L,L.seed??7),r=R.create(),b=g.st.balloon;
  for(let i=0;i<fps*7;i++)S.frame(g,1/fps);
  const desc=descent??169, land=107;
+ let caught=false;
  S.launch(g);
  for(let i=0;i<fps*104&&!g.result;i++) {
    if(!g.marker && !b.onGround && b.x<-176 && S.impact(g).x<L.target.x+3){S.dropMarker(g);}
    if((L.analysis?g.marker:g.marker?.landed) && r.target===55){R.set(r,up,g.phaseT);}
    if(b.x>desc && b.vx>0 && r.target===up && g.returning){R.set(r,L.analysis?-4:18,g.phaseT);}
-   if(r.target===18 && b.x<land && b.vx<0){R.set(r,-4,g.phaseT);}
-   if(r.target===-4 && b.vy<-.95 && g.sandbags===3){S.dropSandbag(g);}
+   if(brake && !caught && r.target===-4 && b.altitude<100 && b.vy<-1 && S.recovery(g)?.height<=10) {
+     R.set(r,18,g.phaseT);caught=true;
+   }
+   if(r.target===18 && (brake?b.altitude<24 && b.vy>-.6:b.x<land && b.vx<0)){R.set(r,-4,g.phaseT);}
+   if((!brake || caught) && r.target===-4 && b.vy<-.95 && g.sandbags===3){S.dropSandbag(g);}
    Object.assign(g.ctl,R.control(r,b.altitude,b.vy,g.phaseT,L.timeScale));
    if(g.phaseT<T.start.impulse)g.ctl.burner=true;
    S.frame(g,1/fps);g.events.length=0;
@@ -48,6 +52,9 @@ for(const [date,high,descent,lo,hi] of [
    const {result,seconds,x}=trial(i,high,fps,descent);
    console.log(date,high+' m',fps+' Hz',seconds.toFixed(1)+' s',x.toFixed(1)+' m',result?.success);
    assert(result?.success && result.markerHit && seconds>=60 && seconds<=90);
+   const soft=trial(i,high,fps,descent,true);
+   assert(soft.result?.success && soft.result.soft && soft.seconds<=90);
+   assert(soft.result.speed<result.speed && soft.result.sandbagsLeft===result.sandbagsLeft);
  }
  assert(!trial(i,196,25,descent).result?.success);
 }

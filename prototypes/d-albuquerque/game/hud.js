@@ -46,7 +46,7 @@
     const space=Math.max(1,Math.min(lower,V.launchY(W,H))-top);
     const k=Math.min(V.cam().ppm,space/full);
     const y=clamp(V.toScreen(b.x,b.altitude,W,H)[1]+b.altitude*k,top+full*k,lower);
-    return {x,y,k,small,top,lower,pos:y-b.altitude*k,step:k*S.BAND};
+    return {x,y,k,small,top,lower:y,pos:y-b.altitude*k,step:k*S.BAND};
   }
   function ladder(c,g,W,H,V,trim,details) {
     const b=g.st.balloon;
@@ -100,6 +100,17 @@
         'Wind    '+(u<0?'← ':'→ ')+decimal(Math.abs(u))+' m/s',
         'Vertikal    '+(b.vy>0?'+':'')+decimal(b.vy)+' m/s'];
       if(trim && g.phase==='fly') rows.push('Soll    '+Math.max(0,trim.target)+' m');
+      const floor=S.recovery(g);
+      if(floor) {
+        const D=T.recovery,stop=y-floor.height*k;
+        const color=floor.ground?D.contact:stop>horizon?D.ground:D.sky;
+        c.save();contrast(stop);c.strokeStyle=color;
+        c.lineWidth=D.stroke;line(c,x-D.offset-D.width,stop,x-D.offset,stop);
+        c.globalAlpha=.72;c.lineWidth=D.stroke/2;
+        line(c,x-D.offset-D.width,pos,x-D.offset-D.width,stop);
+        c.restore();
+        rows.push('Tiefpunkt mit Brenner    '+(floor.ground?'Boden':decimal(floor.height)+' m'));
+      }
       if(g.phase==='scout' && g.latest) {
         const {from,to,dx,dt,u}=g.latest;
         rows.length=0;

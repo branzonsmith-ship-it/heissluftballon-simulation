@@ -12,6 +12,8 @@ Wirf den Marker aufs rote Kreuz. Lande wieder zwischen den Windsäcken beim tür
 
 Die beiden Windsäcke am Feld zeigen die Luftbewegung über Grund. Das kurze Band am Korb kann trotz schneller Fahrt schlaff hängen. Es zeigt, wie schnell die Luft am Korb vorbeiströmt. Das Auge blendet die Bänder und die Instrumente aus.
 
+**I** öffnet die Messwerte. Beim Sinken markiert ein Strich links der Höhenskala den Tiefpunkt, wenn der Brenner ab jetzt ununterbrochen heizt und das Ventil geschlossen bleibt. Bis dorthin würde der Korb bei gleicher Last noch fallen. Beobachte, wie der Strich auf einen abgeworfenen Sack reagiert. Die Höhenhilfe kann während des echten Flugs anders heizen. Auf der Skala lässt sich die gewünschte Höhe direkt wählen, auch wenn am Bildschirm nicht alle Luftschichten in die Landschaft passen.
+
 ### Windkarte
 
 - Im Bild eine Höhe antippen oder ziehen. ↑ und ↓ blättern durch die Stufen. Die goldene Kurve schätzt, was bis dahin mit dem Korb passiert. Bei fehlenden Messungen endet sie. Die punktierte Bahn am Kurvenende gehört dem Marker.

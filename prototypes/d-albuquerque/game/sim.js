@@ -289,12 +289,29 @@
     if (g.phase === 'fly' && !L.free && !L.lesson) warning(g);
   }
 
+  function copyForForecast(st,burner) {
+    return { balloon: { ...st.balloon }, controls: { burner, vent: false },
+      params: { ...st.params, windLayers: [{ ...st.params.windLayers[0] }] }, time: st.time, events: [] };
+  }
+  // Wie weit sinkt der Korb bei voller Flamme noch? Nur die vertikale Bewegung
+  // ist gefragt. Sie ist im Flugmodell vom horizontalen Wind unabhängig. Kein
+  // Zugriff auf höhere Windschichten, Sollhöhe oder spätere Eingaben.
+  function recovery(g) {
+    const now=g.st.balloon;
+    if(g.phase!=='fly' || g.replay || now.onGround || now.vy>=-T.recovery.minSink)return null;
+    const tmp=copyForForecast(g.st,true),b=tmp.balloon;
+    let low=b.altitude;
+    for(let i=0;i<T.recovery.seconds/DT;i++) {
+      PH.balloon.step(tmp,DT,0);
+      low=Math.min(b.altitude,low);
+      if(b.onGround || b.vy>=0)return {height:low,loss:now.altitude-low,ground:b.onGround};
+    }
+    return null;
+  }
   // Freie Flugbahn ab jetzt, wenn man beide Ventile schließt. Dieselbe Physik in einer
   // eigenen Kopie. Nur die zeitliche Auflösung der Vorschau ist gröber als im Flug.
   function forecast(g) {
-    const F = T.forecast, st = g.st;
-    const tmp = { balloon: { ...st.balloon }, controls: { burner: false, vent: false },
-      params: { ...st.params, windLayers: [{ ...st.params.windLayers[0] }] }, time: st.time, events: [] };
+    const F = T.forecast, tmp=copyForForecast(g.st,false);
     const b = tmp.balloon, points = [];
     const span = g.L.timeScale * F.seconds / F.points;
     const steps = Math.ceil(span / F.step), dt = span / steps;
@@ -311,5 +328,5 @@
     return points;
   }
 
-  HB.abq.sim = { impact, forecast, create, frame, setLoad, releasePibal, launch, dropSandbag, dropMarker, windAt, reversal, DT, ENVELOPE_TOP, BAND, BANDS };
+  HB.abq.sim = { impact, forecast, recovery, create, frame, setLoad, releasePibal, launch, dropSandbag, dropMarker, windAt, reversal, DT, ENVELOPE_TOP, BAND, BANDS };
 })(globalThis.HB = globalThis.HB || {});

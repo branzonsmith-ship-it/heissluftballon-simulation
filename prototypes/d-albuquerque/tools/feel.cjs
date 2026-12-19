@@ -538,11 +538,31 @@ fs.mkdirSync(out, { recursive: true });
         throw Error('Archiv · keine Rückkehr '+JSON.stringify(flight.result));
       },descent);
       for(let j=0;j<steps+2;j++)await k.press('ArrowDown');
+      // Abfangen allein anhand des sichtbaren Tiefpunkts. Keine neue Flugautomatik.
+      await k.press('i');
+      await page.evaluate(()=>{
+        for(let i=0;i<1000;i++){
+          const b=flight.st.balloon;
+          if(b.altitude<100 && b.vy<-1 && HB.abq.sim.recovery(flight)?.height<=10)return;
+          window.advance(40,false);
+        }
+        throw Error('Tiefpunkt fehlt');
+      });
+      await k.press('ArrowUp');
+      await page.evaluate(()=>{
+        for(let i=0;i<800;i++){
+          const b=flight.st.balloon;
+          if(b.altitude<24 && b.vy>-.6 && !b.onGround)return;
+          window.advance(40,false);
+        }
+        throw Error('Abfangen nicht gelungen');
+      });
+      await k.press('ArrowDown');await k.press('i');
       await follow('bag','s',40,'bag-'+date);
       await until('landing','land-'+date);
       const result=await page.evaluate(()=>flight.result);
       console.log('RESULT HRRR',date,JSON.stringify(result));
-      if(!result?.success)throw Error('Archiv · Landefeld verfehlt');
+      if(!result?.success || !result.soft)throw Error('Archiv · weiche Landung verfehlt');
       await k.press('r');await advance(100);
       if(!await page.evaluate(d=>flight.L.analysis===d && flight.phase==='scout',date))throw Error('Archiv nach Neustart');
     }

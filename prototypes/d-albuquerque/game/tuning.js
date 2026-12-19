@@ -110,6 +110,7 @@
       aircraftHit: 16, cableMargin: 6, envelope: 24, bagTerminal: 25, bagDrag: 0.2, bagSpin: 4,
     },
     forecast: { seconds: 2.8, points: 11, step: 0.125, refresh: 0.066, width: 1.35, minLength: 10, opacity: 0.78 },
+    recovery: {seconds:120, minSink:.12, width:12, stroke:2, offset:3, sky:'#a6faff', ground:'#005565', contact:'#ae301b'},
     feel: {
       tap: 0.08, bloom: 0.85, attack: 23, decay: 5.6, pulse: 13,
       breath: 0.15, heatGlow: 0.24, bagPulse: 0.58, flame: 7.7, flicker: 31, flutter: 0.16, hot: 42, range: 40,

@@ -521,3 +521,11 @@ Im Test mit 25, 30, 60 und 120 Bildern pro Sekunde treffen zwei mit der Höhenhi
 ### 4 · Sichtbare Gegenströmung
 
 [Zwei Aufstiege vor der Korrektur](field/leiter-vor.webp) · Bei 960 × 540 Pixeln verschwanden die höchsten Messungen. Die Skala erhält jetzt ausreichend Platz für alle 375 m. Sie bleibt während des Sondenaufstiegs stabil und zeichnet nur schon gemessene Schichten ein. Auf hellem Boden wechselt die Schrift zu dunkler Tinte. Bei Berührung der Leiter gilt ihr eigener Maßstab, im Gelände bleibt die Berührung höhengleich mit der Welt. Die Testzeichnung prüft beide Pfeilrichtungen auf fünf Bildschirmformaten und die Ablesbarkeit der aktuellen Höhe in 70 Kombinationen.
+
+[Beide Aufstiege mit der neuen Skala](field/leiter-nach.webp) · [Prüflauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50498519594). Die Sonde muss den oberen Wind weiterhin erreichen, bevor der erste Pfeil erscheint. Der Browser wählt über die Skala 265 m, dann 55 m, und fliegt beide Strecken.
+
+### 5 · Die Höhe, die beim Heizen noch verloren geht
+
+[Anflug mit Messwerten vor der Änderung](field/sinkweg-vor.webp) · Auf Anregung der [Flugstudie](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/blob/ac96980f20b6e38efe4ea86207f69fe5abb8c945/docs/feel/opening/research/STAGES.md) berechnet die Messansicht den tiefsten Punkt bei sofort laufendem Brenner, geschlossenem Ventil und gleichbleibender Last. Ein kurzer Strich links der Skala markiert diese Höhe. Die Rechnung arbeitet mit einer Kopie des aktuellen Zustands und der gemeinsamen Physik. Sie braucht keine Winddaten aus der Zukunft. Im normalen Blick und bei ausgeblendeten Instrumenten gibt es keine Zusatzanzeige.
+
+Im Prüffall bei 176 m, 55,2 °C und 1,6 m/s Sinkgeschwindigkeit liegen die Tiefpunkte vor und nach Abwurf eines 15-kg-Sacks bei 155,98 m und 159,33 m. Die Geschwindigkeit beim Abwurf bleibt gleich. Fünf Ausgangslagen mit je drei Beladungen ergeben mit voller Flamme im wirklichen Flug denselben Tiefpunkt wie im Instrument. Die beiden Archivflüge prüfen zusätzlich das Abfangen mit der bisherigen Höhenhilfe bei unveränderter Zeitraffung.
