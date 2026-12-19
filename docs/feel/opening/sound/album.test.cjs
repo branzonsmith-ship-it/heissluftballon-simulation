@@ -26,3 +26,22 @@ assert.equal(cueAt('final','lift'),null);
 assert.equal(cueAt('final','past-last-field').title,'The Big Ship');
 assert.equal(cueAt('final','past-last-field').time,'03:01');
 console.log('14 Aufnahmen, drei Orte, ein Finale. Kein Einsatz verrät das Wetter vor der Wahl.');
+// Kein Medienabruf im Test. Nur die Zuordnung in einem leeren Arbeitsordner prüfen.
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {prepare,filename}=require('./references.cjs');
+const player=require('../pass/build.cjs');
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'album-'));
+try{
+ const requests=[];
+ const fake=(t,file)=>{requests.push(t.number);fs.writeFileSync(file,'Test '+t.number)};
+ const gap=prepare(dir,(t,file)=>{if(t.number===7)throw Error('Keine Aufnahme');fake(t,file)});
+ assert.deepEqual(gap,['Another Green World']);
+ assert(!fs.existsSync(path.join(dir,'Flug.html')));
+ assert.equal(requests.length,13);
+ assert.deepEqual(prepare(dir,fake),[]);
+ assert.equal(requests.length,14);
+ assert.equal(fs.readdirSync(path.join(dir,'album')).length,14);
+ assert(!filename(cueAt('cappadocia','crest')).includes('/'));
+ assert(fs.readFileSync(path.join(dir,'Flug.html'),'utf8')===player(Buffer.from('Test 7').toString('base64')));
+ assert.deepEqual(prepare(dir,fake),[]);assert.equal(requests.length,14);
+}finally{fs.rmSync(dir,{recursive:true,force:true})}

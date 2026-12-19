@@ -46,3 +46,9 @@ Die synthetische Skizze in `study.js` startet stumm. Nach einer bewussten Tonwah
 Für die erste Originalfassung alle Geräusche einzeln mit Vor- und Nachlauf in 48 kHz / 24 Bit aufnehmen. Zusätzlich eine Minute leeren Platz. Zwei exakt 30 s lange Stereomischungen mit identischem Pegel ausspielen. A behält die Stille, B lässt den Platzton über den Brennerschluss hinweg stehen. Zur Probe die gewählte lokale Datei über den Dateidialog einlesen, mit `decodeAudioData` dekodieren und anstelle des Puffers aus `render` einsetzen. Originale bleiben lokal.
 
 **Abnahme.** Eine Person sieht den Film einmal und zeigt anschließend auf der Zeitleiste das Ende des Heizens und den Beginn des Steigens. Erkennt sie zwei verschiedene Momente? Danach dieselbe Probe ohne Ton. Die Bewegung muss auch dann lesbar bleiben.
+
+## Lokale Arbeitskopien
+
+Der manuelle Befehl `node docs/feel/opening/sound/references.cjs --yt-dlp` setzt ein installiertes yt-dlp voraus. Er fragt die 14 verlinkten Albumfassungen als M4A an. Nur für freigegebene Arbeitskopien verwenden. Vorhandene Aufnahmen bleiben stehen. Fehlende Aufnahmen werden am Ende gemeldet. Die Dateien landen in `dist/tonspur/album`. Nur bei vorhandenem Titelstück wird daneben eine vertonte Kopie des Tiefflugs erstellt. Keine Aufnahme gehört ins Repository oder in die Testartefakte.
+
+Spiel, Schnittplatz und CI rufen diesen Befehl nie auf. Der Test verwendet lokale Ersatzdaten. Das Abrufen und Abhören der tatsächlichen Aufnahmen erfordert einen getrennten Durchlauf.
