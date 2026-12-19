@@ -24,3 +24,12 @@ globalThis.TakeSettings = {
   glow:.61, falloff:.18, flame:.09, flutter:27, fabricPixels:600,
   gores:[0,0,1,1,0,4,4,0,1,1,0,0,1,1,0,4,4,0,1,1],
 };
+
+// 10 · Tiefen als Abstand zur Kamera in Einheiten des Startplatz-Abstands.
+// Nur die Projektion nutzt diese Werte. Das Flugmodell kennt keine Kamera.
+globalThis.RidgeSettings={
+  width:1600,height:800,span:88,horizon:.65,ground:.805,overscan:1.155,
+  sources:[['mesas',38],['flanke',6.9],['schatten',2.52]],
+  travel:14,proofTime:7,seat:.64,track:.66,crane:.19,tilt:.16,
+  salt:{seed:327,count:2350,marks:23,contrast:.16},
+};
