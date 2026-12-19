@@ -515,3 +515,9 @@ Im Test mit 25, 30, 60 und 120 Bildern pro Sekunde treffen zwei mit der Höhenhi
 ### 3 · Der Boden beim Abheben
 
 [Boden vor der Überarbeitung](field/ufer-vor.webp) · Die Kamera folgt den ersten neun Metern des Aufstiegs nur seitlich. Die Salzkrusten aus der Landschaftsstudie liegen fest in verschiedenen Tiefen auf der Ebene, von der nahen Böschung bis zum Wasser. Beim Rückzug bleibt das Seitenverhältnis der Berge erhalten. Die beleuchtete Bergflanke und ihr Schatten stammen weiterhin aus einem Bild. Für die Länge des Ballonschattens gilt nun derselbe Maßstab wie für die Feldmasten. Vorher wanderte der Schatten bei breiter Darstellung bis ins X.
+
+[Boden nach der Überarbeitung](field/ufer-nach.webp) · Der [Prüflauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50498305370) misst bei den ersten fünf Metern weniger als 0,1 Pixel vertikale Bewegung des Startplatzes. Der Korb bewegt sich relativ zu den Masten.
+
+### 4 · Sichtbare Gegenströmung
+
+[Zwei Aufstiege vor der Korrektur](field/leiter-vor.webp) · Bei 960 × 540 Pixeln verschwanden die höchsten Messungen. Die Skala erhält jetzt ausreichend Platz für alle 375 m. Sie bleibt während des Sondenaufstiegs stabil und zeichnet nur schon gemessene Schichten ein. Auf hellem Boden wechselt die Schrift zu dunkler Tinte. Bei Berührung der Leiter gilt ihr eigener Maßstab, im Gelände bleibt die Berührung höhengleich mit der Welt. Die Testzeichnung prüft beide Pfeilrichtungen auf fünf Bildschirmformaten und die Ablesbarkeit der aktuellen Höhe in 70 Kombinationen.

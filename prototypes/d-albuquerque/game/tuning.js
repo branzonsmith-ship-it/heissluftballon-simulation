@@ -210,8 +210,9 @@
       rim: '#fff9e7', ink: '#131b28', red: '#da4524', sky: '#326594', gold: '#ffcb5b', green: '#246352',
     },
     instruments: {
+      top:68, smallTop:94, tapColumn:82, fineStep:14, shoreGap:8, amberInk:'#853417', lightShadow:'#fff4d7',
       ruler: 0.43, base: 0.59, span: 300, windWidth: 18, liftScale: 14, verticalDeadband: 0.045,
-      verticalMax: 3, separation: 15, clearance: 35, leader: 32, compactLeader: 20, cueMargin: 28,
+      verticalMax: 3, separation: 15, leader: 32, compactLeader: 20, cueMargin: 28,
       lineWidth: 1.4, darkThreshold: 4, minTicks: 1,
       targetColor:'#dd3015', targetWidth:12, targetHeight:4, targetStroke:2.8, aimRadius: 9, firstClimb: 4.8, coast: 0.32,
     },

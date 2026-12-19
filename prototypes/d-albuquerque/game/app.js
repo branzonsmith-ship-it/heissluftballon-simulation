@@ -303,12 +303,15 @@
     if (trim) { HB.abq.trim.choose(trim,dir,g.phaseT);g.requested=trim.target; }
     else pulse = dir * T.feel.tap; // Auch zwei Tastaturereignisse zwischen zwei Bildern ergeben einen kurzen Ventil- oder Feuerstoß.
   }
+  let ladderDrag=false;
   function altitude(e,initial=false) {
     if(weighing)return;
     if(chart)return Chart.drag(chart,e,initial);
     if(!g || !trim || exercise || ap || player || menu || g.phase==='done' || !V.cam())return;
-    const ground=V.toScreen(0,0,W,H)[1];
-    let h=Math.round((ground-e.clientY)/V.cam().ppm/T.trim.snap)*T.trim.snap;
+    const scale=HB.abq.hud.geometry(g,W,H,V);
+    if(initial)ladderDrag=!quiet && e.clientX<=scale.x+T.instruments.tapColumn;
+    const hRaw=ladderDrag?(scale.y-e.clientY)/scale.k:(V.toScreen(0,0,W,H)[1]-e.clientY)/V.cam().ppm;
+    let h=Math.round(hRaw/T.trim.snap)*T.trim.snap;
     if(g.phase==='scout')h=Math.max(T.trim.approach,h);
     HB.abq.trim.set(trim,h,g.phaseT,g.phase==='fly');
     g.requested=trim.target;

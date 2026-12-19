@@ -53,6 +53,7 @@
   function floor(W, H) {
     return Math.max(H * K.ground, H <= K.shortHeight ? K.shortFloor : K.floor);
   }
+  V.launchY=(W,H)=>H-floor(W,H);
   // Festes Objektiv vom Erkunden bis zur Landung. Nur der Schluss fährt zurück.
   const lens=HB.abq.projection.lens;
   function overviewCam(W,H) {

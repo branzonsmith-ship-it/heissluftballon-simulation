@@ -36,15 +36,28 @@
     }
     return rows;
   }
-  // Skala und Probe liegen im selben Höhenmaßstab wie der Korb. Es gibt
-  // keinen Zeiger für eine vermeintlich richtige Schicht.
-  function ladder(c,g,W,H,V,trim,details) {
+  // Ein fester Maßstab vom Start bis zur höchsten Sondenschicht. Bei flachen
+  // Fenstern passt sich die Leiter an, ohne eine neue Kamerafahrt auszulösen.
+  function geometry(g,W,H,V) {
     const b=g.st.balloon, small=W<T.art.compact;
     const x=small?16:Math.max(28,W*.032);
-    const y=V.toScreen(0,0,W,H)[1], k=V.cam().ppm;
-    const step=k*S.BAND, pos=y-b.altitude*k, top=small?94:68;
+    const top=small?C.smallTop:C.top,lower=Math.max(top+1,H-T.camera.shortFloor);
+    const full=Math.max(S.BANDS*S.BAND,b.altitude);
+    const space=Math.max(1,Math.min(lower,V.launchY(W,H))-top);
+    const k=Math.min(V.cam().ppm,space/full);
+    const y=clamp(V.toScreen(b.x,b.altitude,W,H)[1]+b.altitude*k,top+full*k,lower);
+    return {x,y,k,small,top,lower,pos:y-b.altitude*k,step:k*S.BAND};
+  }
+  function ladder(c,g,W,H,V,trim,details) {
+    const b=g.st.balloon;
+    const {x,y,k,small,top,lower,pos,step}=geometry(g,W,H,V);
+    const horizon=V.horizon()+C.shoreGap;
+    function contrast(row,hot=false) {
+      const sand=row>horizon;
+      c.shadowColor=sand?C.lightShadow:'#081025ed';
+      c.fillStyle=c.strokeStyle=hot?(sand?C.amberInk:amber):(sand?ink:white);
+    }
     const levels=Math.max(1,...Object.keys(g.known).map(i=>Number(i)+1),Math.ceil(b.altitude/S.BAND));
-    const lower=Math.min(H-T.camera.shortFloor,y);
     c.save();c.shadowColor='#081025ed';c.shadowBlur=3;
     c.lineWidth=1;c.strokeStyle=c.fillStyle=white;
     const upper=Math.max(top,y-levels*step);
@@ -52,33 +65,35 @@
     for(let i=0;i<=levels;i++) {
       const row=y-i*step;
       if(row<top || row>lower || (!details && i%4))continue;
-      c.globalAlpha=.6;line(c,x,row,x+(i%4?4:8),row);
+      contrast(row);c.globalAlpha=.6;line(c,x,row,x+(i%4?4:8),row);
     }
-    for(const {from,to,sum} of bands(g.known,details)) {
+    const fine=details && step>=C.fineStep;
+    for(const {from,to,sum} of bands(g.known,fine)) {
       const bottom=Math.min(lower,y-from*step), high=Math.max(top,y-to*step);
       if(high>=bottom)continue;
       const mid=(bottom+high)*.5;
-      if(!details && high>top){
-        c.globalAlpha=.72;line(c,x-2,high,x+9,high);
+      if(!fine && high>top){
+        contrast(high);c.globalAlpha=.72;line(c,x-2,high,x+9,high);
       }
-      if(Math.abs(mid-pos)<C.separation || (!details && pos<=bottom && pos>=high))continue;
-      c.globalAlpha=.91;wind(c,x+22,mid,sum/(to-from),C.windWidth);
+      if(Math.abs(mid-pos)<C.separation || (!fine && pos<=bottom && pos>=high))continue;
+      contrast(mid);c.globalAlpha=.91;wind(c,x+22,mid,sum/(to-from),C.windWidth);
     }
     c.globalAlpha=1;
     if(trim && (details || g.phase!=='scout')) {
       const target=clamp(y-Math.max(0,trim.target)*k,top,lower);
-      c.fillStyle=amber;
+      contrast(target,true);
       c.beginPath();c.moveTo(x-1,target);c.lineTo(x-9,target-4);c.lineTo(x-9,target+4);c.fill();
       if(Math.abs(target-pos)>22 && g.phase!=='scout' && trim.target>=0) {
         c.font='400 12px'+font;c.fillText(Math.round(trim.target)+' m',x+39,target);
       }
     }
-    c.fillStyle=white;c.lineWidth=1.6;
+    contrast(pos);c.lineWidth=1.6;
     line(c,x-3,pos,x+8,pos);
     wind(c,x+22,pos,S.windAt(g,b.x,b.altitude),C.windWidth+3);
     c.font='500 '+(small?14:16)+'px'+font;
     c.fillText(Math.round(b.altitude)+' m',x+39,pos);
     if(details) {
+      contrast(top);
       const u=S.windAt(g,b.x,b.altitude);
       c.font='400 '+(small?11:13)+'px'+font;
       const rows=['Innen    '+decimal(b.innerTemp-273.15)+' °C',
@@ -121,7 +136,7 @@
     const [bx,by]=V.toScreen(b.x,b.altitude,W,H);
     const small=W<T.art.compact, reach=small?C.compactLeader:C.leader;
     const low=H-Math.max(76,H*.14);
-    const inset=x<C.cueMargin?C.cueMargin+C.clearance:C.cueMargin;
+    const inset=x<C.cueMargin?C.cueMargin+C.tapColumn:C.cueMargin;
     const px=clamp(x,inset,W-C.cueMargin), py=Math.min(y-reach,low);
     const onScreen=x===px && y<=low+reach;
     if(drop && !onScreen && y<=low+reach && x>=-L.target.r*V.cam().ppm*.6 && x<=W+L.target.r*V.cam().ppm*.6)return;
@@ -173,5 +188,5 @@
     if(aim)sight(c,g,W,H,V,aim);
     c.restore();
   }
-  HB.abq.hud={draw};
+  HB.abq.hud={draw,geometry};
 })(globalThis.HB);

@@ -515,6 +515,11 @@ fs.mkdirSync(out, { recursive: true });
       if(!await page.evaluate(d=>flight.L.analysis===d && !!HB.abq.sim.reversal(flight) &&
          !flight.previous && flight.wind.real,date))throw Error('Windarchiv '+date);
       await snap('field-'+date);
+      const ruler=await page.evaluate(()=>HB.abq.hud.geometry(flight,innerWidth,innerHeight,HB.abq.view));
+      await page.touchscreen.tap(Math.round(ruler.x+20),Math.round(ruler.y-265*ruler.k));
+      if(!await page.evaluate(()=>flight.requested===265))throw Error('Skala und Finger versetzt');
+      await page.touchscreen.tap(Math.round(ruler.x+20),Math.round(ruler.y-55*ruler.k));
+      if(!await page.evaluate(()=>flight.requested===55))throw Error('Rückkehr zur Starthöhe');
       await k.press('ArrowUp');
       await page.evaluate(()=>{
         for(let i=0;i<1000;i++){
