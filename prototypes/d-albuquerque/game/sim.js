@@ -11,12 +11,7 @@
   // Wind kommt aus dem Wind-Modul (game/wind.js, später das echte aus der Handoff-Datei)
   function windAt(g, x, h) { return g.wind.wind(x, h, g.simT).u; }
 
-  function rng(seed) {
-    let s = (seed >>> 0) || 1;
-    return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
-  }
-
-  function create(L, seed) {
+  function create(L) {
     const st = HB.state.createState({
       params: { groundTemp: L.groundTemp, windLayers: [{ from: -1e9, to: null, speed: 0 }], volume: L.volume,
         emptyMass: L.emptyMass + L.sandbags * L.sandbagKg, passengers: L.passengers },
@@ -24,13 +19,12 @@
     PH.balloon.computeDerived(st, 0);
     st.balloon.innerTemp = st.derived.equilibriumTemp - T.start.preheatGap; // aufgerüstet, kurz vor dem Abheben
     PH.balloon.computeDerived(st, 0);
-    const r = rng(seed || 7);
     return {
-      L, st, r, wind: HB.abq.createWindField(L.windProfile), phase: 'scout', phaseT: 0, simT: 0,
+      L, st, wind: HB.abq.createWindField(L.windProfile), phase: 'scout', phaseT: 0, simT: 0,
       ctl: { burner: false, vent: false },
       preparedTemp: st.balloon.innerTemp, capacity: L.sandbags, sandbags: L.sandbags, marker: null, returning: false, tookOff: false, groundT: 0,
       pibals: [], known: {}, measurements:0, observations: [], track: [], drops: [], events: [], // known: Windleiter (Band à 25 m → Wind), vom Pilotballon erkundet
-      plane: { x: L.world.x1 + 600, alt: L.plane.alt, dir: -1, wait: D.aircraftWait },
+      plane: L.crossing ? { ...L.crossing, x:L.crossing.time*L.timeScale*L.crossing.speed } : null,
       swing: {angle:0,velocity:0},
       result: null, tension: 0, trackT: 0,
     };
@@ -132,15 +126,18 @@
     return null;
   }
 
-  // Dekoration einmal pro Bild bewegen. Ballon und Abwürfe behalten ihre kleinen Zeitschritte.
-  function scenery(g, dt) {
-    const L = g.L;
-    if(L.free || L.lesson || L.leg)return;
-    const pl = g.plane;
-    if (pl.wait > 0) { pl.wait -= dt; if (pl.wait <= 0) { pl.dir = -pl.dir; pl.x = pl.dir > 0 ? L.world.x0 - 300 : L.world.x1 + 300; pl.alt = L.plane.alt + (g.r() - 0.5) * D.aircraftSpread; } }
-    else {
-      pl.x += pl.dir * D.aircraftSpeed * dt;
-      if (pl.x < L.world.x0 - 320 || pl.x > L.world.x1 + 320) pl.wait = L.plane.every * (1 + (2 * g.r() - 1) * D.aircraftJitter);
+  // Eine angekündigte Querung auf Morgen II. Die Uhr läuft erst ab dem Start.
+  // Wir messen den Abstand zur ganzen Hülle. Keine unsichtbare Trefferbox.
+  function traffic(g) {
+    const p=g.plane;
+    if(!p)return;
+    const b=g.st.balloon;
+    p.x=(p.time*g.L.timeScale-g.simT)*p.speed;
+    const dx=p.x-b.x;
+    p.warning=dx>0 && dx<Math.max(0,p.speed+b.vx)*g.L.timeScale*p.lead;
+    if(dx<=0 && p.gap==null) {
+      p.gap=Math.max(0,b.altitude-p.alt,p.alt-b.altitude-ENVELOPE_TOP);
+      g.events.push({type:'pass',gap:p.gap});
     }
   }
 
@@ -241,8 +238,7 @@
     for (const w of L.lines) {
       if (b.x > w.x0 - D.cableMargin && b.x < w.x1 + D.cableMargin && w.h > b.altitude - 0.5 && w.h < b.altitude + ENVELOPE_TOP) return finish(g, 'strom');
     }
-    const pl = g.plane;
-    if (pl.wait <= 0 && Math.abs(pl.x - b.x) < D.aircraftHit && Math.abs(pl.alt - (b.altitude + 14)) < D.aircraftHit) return finish(g, 'flugzeug');
+    traffic(g);
     if (b.x > L.world.x1) return finish(g, 'berge');
     if (b.x < L.world.x0) return finish(g, 'weg');
 
@@ -259,7 +255,7 @@
       ? 1 - b.altitude / E.danger : 0;
     const wire = L.lines.reduce((a, w) => Math.max(a, 1 - Math.max(
       (w.x0 - b.x) / E.near, (b.x - w.x1) / E.near, Math.abs(w.h - b.altitude) / E.wire)), 0);
-    const air = p.wait > 0 ? 0 : 1 - Math.hypot((p.x - b.x) / E.near, (p.alt - b.altitude - 14) / E.air);
+    const air = !p ? 0 : 1 - Math.hypot((p.x - b.x) / E.near, (p.alt - b.altitude - ENVELOPE_TOP/2) / E.air);
     const value = Math.max(0, ground, wire, air);
     if (value > 0 && !g.tension) g.events.push({ type: 'danger' });
     g.tension = value;
@@ -273,7 +269,6 @@
     if (!L.lesson && g.phase === 'scout' && !g.pibals.length && g.phaseT >= T.start.probeDelay) releasePibal(g);
     const simDt = dtReal * L.timeScale;
     if (g.phase === 'done') return;
-    scenery(g, simDt);
     const n = Math.max(1, Math.round(simDt / DT));
     const h = simDt / n;
     for (let i = 0; i < n && g.phase !== 'done'; i++) {

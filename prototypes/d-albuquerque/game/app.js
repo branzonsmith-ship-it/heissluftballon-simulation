@@ -327,7 +327,7 @@
     if(chart)return mapKey(k);
     if(k==='k')return showChart();
     if(k==='f' || (menu && k==='escape'))return showMenu(!menu);
-    if(/^[1-6]$/.test(k))return select(routes[Number(k)-1]);
+    if((menu || (g.phase!=='fly' && !player)) && /^[1-6]$/.test(k))return select(routes[Number(k)-1]);
     if(k==='n' && (menu || (route==='box' && !player && g.phase!=='fly')))return changeWind();
     if(menu)return;
     if (k === 'r') return newGame(false);
@@ -341,7 +341,7 @@
     }
     if (k === 'l' && g.phase === 'done') return startReplay();
     if (k === 'i' && !exercise && g.phase !== 'done') return toggleInfo();
-    if (k === 'a') return newGame(true);
+    if (k === 'a' && g.phase!=='fly' && !exercise) return newGame(true);
     if(exercise) {
       const advance=exercise.finished && [' ','enter','arrowup'].includes(k);
       const act=exercise.id==='weight' ? ['s','b'].includes(k) : [' ','enter','arrowup','w'].includes(k);
@@ -361,9 +361,10 @@
       if (k === 'm') S.dropMarker(g);
     }
     if(g.phase==='done' && k==='enter' && nextLeg() && !$('result').hidden)return select(nextLeg());
-    if (g.phase === 'done' && (k === ' ' || k === 'enter')) newGame(false);
+    if (g.phase === 'done' && !$('result').hidden && (k === ' ' || k === 'enter')) newGame(false);
   }
   window.addEventListener('keydown', (e) => {
+    if(e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.isComposing)return;
     const k = e.key.toLowerCase();
     if(menu && e.target.tagName==='SELECT' && k!=='escape')return;
     if(menu && k===' ')return;
@@ -375,7 +376,7 @@
     if ((chart || weighing) && k===' ' && e.target.tagName==='BUTTON') { e.target.click();return; }
     if (chart && e.repeat && ['arrowleft','arrowright'].includes(k))mapKey(k);
     if (!e.repeat && !keys[k]) down(k);
-    keys[k] = true;
+    if(!e.repeat && !menu && !chart && !weighing && !exercise && !player && g.phase==='fly')keys[k] = true;
   });
   window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
   window.addEventListener('focus', () => { focused = true; AU.focus(true); });
@@ -412,6 +413,9 @@
         AU.blip('sandbag'); V.burst(b.x, b.altitude, 'sand', E.dust);
         notice('−' + L.sandbagKg + ' kg    ·    Die Gewichtskraft sinkt sofort.');
         break;
+      case 'pass':
+        if(e.gap<g.plane.clearance)notice('Zu nah am Flugzeug · '+metres(e.gap)+' Abstand');
+        break;
       case 'thud': AU.blip('thud'); V.burst(e.x, 0, 'sand', E.sand); break;
       case 'marker': AU.blip('marker'); break;
       case 'markerLanded':
@@ -442,9 +446,6 @@
       V.burst(b.x, b.altitude + T.world.envelope / 2, 'spark', E.sparks);
     } else if (reason === 'river') {
       AU.blip('splash'); V.burst(b.x, 0, 'splash', E.splash);
-    } else if (reason === 'flugzeug') {
-      AU.blip('crash'); V.bump(1);
-      V.burst(b.x, b.altitude + T.world.envelope / 2, 'feather', E.sparks);
     } else AU.blip(g.result.home ? 'win' : reason === 'landed' ? 'tumble' : 'miss');
   }
 
@@ -475,7 +476,6 @@
     const ending = {
       river: 'Tiefgang statt Auftrieb.',
       strom: 'Der Strom ist weg.',
-      flugzeug: 'Die Flugsicherung hätte eine Frage.',
       weg: 'Es geht noch eine ganze Weile so weiter.',
       berge: 'Hinter dem Berg kommt noch einer.',
     };
@@ -516,7 +516,9 @@
     if(g.phase!=='done') {
       if(ap)note='Vorführung';
       else if(L.free)note=L.label;
+      else if(g.plane?.warning)note='Flugzeug von rechts · '+g.plane.alt+' m';
       else if(messageTime>0)note=message;
+      else if(g.phase==='scout' && g.plane)note='Marker aufs X. Zurück zum Wagen. Flugzeug auf '+g.plane.alt+' m.';
       else if(g.phase==='scout')note=L.leg?L.label+'    ·    '+L.task:(day?T.mornings[day].label+'   ·   ':'')+'Marker aufs X. Zurück zum Wagen.';
       else if(g.marker && !g.marker.landed)note='Marker unterwegs';
       else if(g.marker || !L.target)note='Landung beim Wagen';
@@ -595,7 +597,7 @@
 
     cues(g, b, dt);
     if (g.phase === 'done' && g.phaseT >= E.resultDelay && $('result').hidden) showResult();
-    const planeNear = g.plane.wait > 0 ? 0 : Math.max(0, 1 - Math.abs(g.plane.x - b.x) / T.sound.plane.range);
+    const planeNear = !g.plane ? 0 : Math.max(0, 1 - Math.abs(g.plane.x - b.x) / T.sound.plane.range);
     const flying = g.phase === 'fly';
     const fire = flying && g.ctl.burner && !g.trimming;
     const vent = flying && g.ctl.vent && !g.trimming;

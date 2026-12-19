@@ -63,7 +63,7 @@
     const layers=m.bands.map(([to,speed,gust],i)=>({
       id:'band-'+i,from:i?m.bands[i-1][0]:-100,to,speed,gust,
     }));
-    return {...level,morning:index,
+    return {...level,morning:index,crossing:m.crossing,
       windProfile:{layers,seed:m.seed,blend:m.blend,t0:T.wind.hour},
       scene:{...T.landscape,dawn:m.dawn,offset:m.offset},
     };

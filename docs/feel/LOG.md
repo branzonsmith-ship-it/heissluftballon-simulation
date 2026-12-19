@@ -540,3 +540,17 @@ Im Prüffall bei 176 m, 55,2 °C und 1,6 m/s Sinkgeschwindigkeit liegen die Tief
 Die beiden Manöver unterscheiden sich in Höhenwahl und Zeitpunkt des Sackabwurfs im Endanflug. Es sind Beispiele für erreichbare Landungen. Die Prüfungen ersetzen keinen Spieltest mit einem Menschen. Die Datenquelle, Projektion und Modellgrenzen stehen in der [Anleitung](../../prototypes/d-albuquerque/README.md#windarchiv).
 
 [Alle fünf Bildvergleiche](field/README.md) · SHA-256 der Einzeldatei im Browserlauf und im lokalen Export `d2876b632238ac95a81b278d13f31ee98f93f255b8f1f0d962d52ffb5acfdd66`.
+
+## Feldflug 42 · Vorbereitung, Begegnung und Landung
+
+Fünf Beobachtungen aus dem bisherigen Spiel, nach Auswirkung geordnet.
+
+1. Die Erkundung am Boden stellte unbemerkt die Uhr einer tödlichen Flugzeugquerung.
+2. Gedrückthalten änderte die Sollhöhe und überschrieb zugleich den Regler. Auch A, Ziffern und Systemkürzel konnten eine Fahrt zerstören.
+3. Ein einziger Fehlwurf machte das Ziel unerreichbar. Der Auftrag sprang trotzdem zur Landung.
+4. Über der Ebene fehlten die Zusammenhänge zwischen Höhenwahl, Wind, tatsächlicher Fahrt und Restweg.
+5. Die Auswertung ließ die Ursache einer Außenlandung offen. Eingaben vor dem Bericht konnten ihn ganz überspringen.
+
+Im Grundflug und den Wetteranalysen gibt es keinen Flieger. Auf Morgen II ist eine einzelne Querung vor dem Start und in der Karte angekündigt. Die Uhr beginnt beim Start. Der Abstand zur Hülle wird gemessen, auch bei null Metern läuft die Fahrt weiter. Im Versuch mit 0, 7, 48 und 120 Sekunden Vorbereitung erscheint der Hinweis jeweils 7,88 Sekunden vorher. Die Fahrt bei 330 m trifft die Flugbahn bei 31,68 Sekunden.
+
+Systemkürzel, A und 1–6 beenden oder verändern den laufenden Flug nicht mehr. Die Flugwahl bleibt über F erreichbar. Leertaste und Eingabe überspringen die Landung nicht mehr. R bleibt der direkte Neustart.

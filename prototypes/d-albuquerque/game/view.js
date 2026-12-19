@@ -162,7 +162,7 @@
   }
   function balloon(c,x,y,s,g,W,H,quiet) {
     const age=g.phaseT,r=g.result;
-    const bad=r && (['strom','river','flugzeug'].includes(r.reason) || (r.reason==='landed' && !r.soft && !r.home));
+    const bad=r && (['strom','river'].includes(r.reason) || (r.reason==='landed' && !r.soft && !r.home));
     const fall=bad?E.flop*ease(age/Q.ring):0;
     const bounce=reduced?0:intensity*Math.exp(-bumpAge*E.settle)*Math.sin(Math.min(bumpAge,1)*E.spring);
     const heat=Math.max(0,Math.min(1,(g.st.balloon.innerTemp-g.st.derived.outsideTemp-F.hot)/F.range));
@@ -312,11 +312,20 @@
   }
 
   function objects(c,g,W,H,quiet){
-    if(g.plane.wait<=0) {
-      const p=g.plane;
-      c.save();c.translate(sx(p.x,1,W),sy(p.alt,1,H));c.scale(p.dir*cam.ppm,cam.ppm);
-      stroke(c,'#635458',2,-7,-3,-5,0,7,0);
-      stroke(c,ink,.7,-6,.8,6,.8);stroke(c,ink,1.6,-3,-2,2,0,-3,3);c.restore();
+    if(g.plane && g.phase==='fly') {
+      const p=g.plane, size=T.feedback.aircraft;
+      const scale=Math.max(size.min,Math.min(size.max,size.width*cam.ppm))/48;
+      c.save();c.translate(sx(p.x,1,W),sy(p.alt,1,H));c.scale(scale,scale);
+      c.fillStyle='#192737';
+      c.beginPath();c.moveTo(-24,1);c.quadraticCurveTo(-23,-2,-16,-2);
+      c.lineTo(-10,-6);c.lineTo(-2,-6);c.lineTo(5,-2);c.lineTo(17,-3);
+      c.lineTo(21,-10);c.lineTo(24,-10);c.lineTo(23,0);
+      c.lineTo(3,3);c.lineTo(-17,4);c.quadraticCurveTo(-24,4,-24,1);c.fill();
+      stroke(c,'#fff0cc',1.8,-22,0,-13,-1,3,-1,18,-2);
+      stroke(c,'#192737',3,-11,-6,5,-10);
+      stroke(c,'#192737',3,-11,-5,-1,8,7,9);
+      stroke(c,'#d84e2a',3,20,-5,22,-9);
+      c.restore();
     }
     if(!quiet && !g.replay && g.phase!=='done') for(const p of g.pibals){
       // Beim Start läuft die Messung weiter. Die Spur verschwindet nach der höchsten Messschicht.

@@ -101,6 +101,11 @@
       }
     }
     c.strokeStyle=gold;c.globalAlpha=.52;c.setLineDash(K.dash);
+    if(g.plane && g.plane.gap==null) {
+      const row=y(g.plane.alt);
+      line(c,left,row,right,row);
+      label('← Flugzeug · '+g.plane.alt+' m',right,row-10,gold,12,'right');
+    }
     line(c,left,y(Math.max(p.target,0)),right,y(Math.max(p.target,0)));
     if(g.plan) {
       c.strokeStyle=gold;c.globalAlpha=K.alpha;

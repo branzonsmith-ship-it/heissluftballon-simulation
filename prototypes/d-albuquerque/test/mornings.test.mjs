@@ -68,3 +68,28 @@ for(const [i,h] of [[0,196],[1,265],[2,125]])for(const fps of [25,60]) {
     assert(!old.result?.success && old.x<-500);
   }
 }
+
+// Unabhängig von der Dauer der Erkundung gibt es nur eine Begegnung, nur auf Morgen II.
+// Bewusst auf Flughöhe bleiben. Auch bei null Abstand bleibt die Steuerung erhalten.
+for(const i of [0,2,3,4])assert.equal(S.create(morning(i)).plane,null);
+let reference;
+for(const wait of [0,7,48,120]) {
+  const g=S.create(morning(1)),r=R.create(),b=g.st.balloon;
+  for(let n=0;n<wait*25;n++)S.frame(g,.04);
+  assert.equal(g.simT,0);assert.equal(g.plane.x,g.plane.time*g.L.timeScale*g.plane.speed);
+  R.set(r,g.plane.alt,0,false);S.launch(g);
+  let warned,passes=0,passed;
+  for(let n=0;n<35*25;n++) {
+    Object.assign(g.ctl,R.control(r,b.altitude,b.vy,g.phaseT,g.L.timeScale));
+    if(g.phaseT<T.start.impulse)g.ctl.burner=true;
+    S.frame(g,.04);
+    if(g.plane.warning)warned??=g.phaseT;
+    if(g.events.some(e=>e.type==='pass')){passes++;passed=g.phaseT;}
+    g.events.length=0;
+  }
+  assert.equal(passes,1);assert(passed-warned>7);
+  assert.equal(g.phase,'fly');assert(g.plane.gap<g.plane.clearance);
+  reference??=passed;
+  assert.equal(passed,reference);
+  console.log('Querung nach',wait,'s Vorbereitung, Vorlauf',(passed-warned).toFixed(2),'s, Abstand',g.plane.gap.toFixed(2),'m');
+}
