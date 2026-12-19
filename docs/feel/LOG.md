@@ -362,3 +362,11 @@ Beim Anflug auf das Küstenfeld zog sich eine helle Stelle am Rand des mittleren
 [Vorher](41-vorher.webp) · [Nachher](41-nachher.webp) · [Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50400371497)
 
 Für die Abschnitte 36 bis 38 stammen die Bildfolgen aus den lokalen Canvas-Kontrollfahrten, für 39 bis 41 aus Chromium. Die Browsertests liefen in allen Abschnitten. Die drei Testflüge endeten mit weichen Landungen im Feld. Der getrennte Kontrollflug nach festem Eingabeplan dauerte 71,1 Spielsekunden und setzte den Marker 4,9 m neben die Mitte des Kreuzes. Beim Öffnen der Einzeldatei rief das Spiel keine weiteren Netzressourcen ab. Die Prüfung mit Erstspielern steht noch aus.
+
+## 42 · Die erste Handbreit
+
+[Regieprobe 08](opening/README.md) untersucht vor der nächsten Spielfassung eine Ankunft im Freien. Fünf Sitzungen trennen Inszenierung, Bild, Auftrieb, Wind und Ton. Die beiden Bergvarianten lassen sich bei gleicher Kameraposition und Filmzeit vergleichen. Der Auftrieb wechselt im Einzelversuch mit der Last. Die Anfangstemperatur bleibt fest. Die Sonde kehrt im ersten Profil bei rund 119 m um.
+
+Eine frühere Auswertung schrieb dem Flug mit einem Sack bei 59 °C eine Gipfelhöhe von 13,76 m zu. Das war die Höhe nach 30 Modellsekunden. Nach 60 s steigt der Korb bei 28,90 m noch immer. Mit zwei Säcken liegt das Maximum bei 2,18 m nach rund 27 s. Mit drei Säcken bleibt der Korb ohne Brenner am Boden.
+
+[Prüfung der fünf Sitzungen](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50469679994) · Die Bildauswahl ist offen. Stand 07 bleibt unverändert spielbar.
