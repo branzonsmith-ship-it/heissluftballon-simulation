@@ -79,19 +79,24 @@
       contrast(mid);c.globalAlpha=.91;wind(c,x+22,mid,sum/(to-from),C.windWidth);
     }
     c.globalAlpha=1;
-    if(trim && (details || g.phase!=='scout')) {
+    let height=Math.round(b.altitude)+' m';
+    if(trim && (details || g.phase!=='scout' || trim.target!==T.trim.lower)) {
       const target=clamp(y-Math.max(0,trim.target)*k,top,lower);
       contrast(target,true);
       c.beginPath();c.moveTo(x-1,target);c.lineTo(x-9,target-4);c.lineTo(x-9,target+4);c.fill();
-      if(Math.abs(target-pos)>22 && g.phase!=='scout' && trim.target>=0) {
-        c.font='400 12px'+font;c.fillText(Math.round(trim.target)+' m',x+39,target);
+      const wish=trim.target<=0?'Landung':'Ziel '+Math.round(trim.target)+' m';
+      if(Math.abs(target-pos)>C.targetGap) {
+        c.font='400 12px'+font;c.fillText(wish,x+39,target);
+      } else if(!details) {
+        const settled=trim.target>0 && Math.abs(b.altitude-trim.target)<C.settled && Math.abs(b.vy)<T.instruments.coast;
+        height=settled?'Hält '+Math.round(trim.target)+' m':height+' · '+wish;
       }
     }
     contrast(pos);c.lineWidth=1.6;
     line(c,x-3,pos,x+8,pos);
     wind(c,x+22,pos,S.windAt(g,b.x,b.altitude),C.windWidth+3);
     c.font='500 '+(small?14:16)+'px'+font;
-    c.fillText(Math.round(b.altitude)+' m',x+39,pos);
+    c.fillText(height,x+39,pos);
     if(details) {
       contrast(top);
       const u=S.windAt(g,b.x,b.altitude);

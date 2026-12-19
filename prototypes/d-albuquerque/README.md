@@ -24,7 +24,7 @@ Die beiden Windsäcke am Feld zeigen die Luftbewegung über Grund. Das kurze Ban
 
 ### Noch einmal
 
-**F** öffnet die Flugwahl. **1–3** sind freiwillige Übungen zu Auftrieb, Windwechsel und Ballast. Mit ↵ geht es jeweils weiter. Beim dritten Versuch landet zum Vergleich eine zweite Simulation aus demselben Anfangszustand mit einem zusätzlichen Sack an Bord. **4** startet den Rundflug neu. Mit **5** und **6** lassen sich die beiden weiteren Etappen sofort ausprobieren. Für den direkten Einstieg in einen Versuch gibt es die URL-Parameter `?flug=heat`, `?flug=wind` und `?flug=weight`.
+**F** öffnet die Flugwahl. Während einer Fahrt sind die Zifferntasten erst in der Flugwahl aktiv. **1–3** sind freiwillige Übungen zu Auftrieb, Windwechsel und Ballast. Mit ↵ geht es jeweils weiter. Beim dritten Versuch landet zum Vergleich eine zweite Simulation aus demselben Anfangszustand mit einem zusätzlichen Sack an Bord. **4** startet den Rundflug neu. Mit **5** und **6** lassen sich die beiden weiteren Etappen sofort ausprobieren. Für den direkten Einstieg in einen Versuch gibt es die URL-Parameter `?flug=heat`, `?flug=wind` und `?flug=weight`.
 
 **R** wiederholt denselben Morgen. **N** wechselt den Modellwind in Albuquerque vor dem Start oder nach der Landung. Beim zweiten Morgen reicht die Kaltluft höher. Beim dritten liegt ein schmales Band zwischen zwei gleichgerichteten Strömungen. Die Vergleichsspur bleibt an das jeweilige Wetter gebunden. **G** öffnet vor dem Start den Hangar.
 
@@ -76,6 +76,7 @@ Für die Entwicklung im Hauptverzeichnis `python3 -m http.server 8765 --bind 127
 
 | Taste | Wirkung |
 | --- | --- |
+| Esc | Im Flug anhalten und fortsetzen. Beim Fensterwechsel bleibt die Fahrt bis zur Rückkehr und Bestätigung stehen. |
 | F | Flugwahl, eigene Tonaufnahmen und Freiflug. Die Uhr steht währenddessen still. |
 | 1, 2, 3 | Auftrieb, Windwechsel oder Ballast ausprobieren. |
 | 4, 5, 6 | Albuquerque, Kalifornien oder Kappadokien wählen. |
@@ -84,8 +85,8 @@ Für die Entwicklung im Hauptverzeichnis `python3 -m http.server 8765 --bind 127
 | N | In Albuquerque am Boden den nächsten Morgen laden. Auch in der Flugwahl. |
 | P | Windmessungen auf die Landschaft legen und die vorige Route in Gold einblenden. Am Boden auch eine weitere Sonde starten. Die erste steigt automatisch auf. |
 | G vor dem Start | Hangar öffnen oder schließen. Mit ← und → zwischen 15, 30 und 45 kg Ballast wählen. |
-| ↑ oder Leertaste | Abheben, danach eine höhere Stufe wählen. Halten heizt weiter. |
-| ↓ oder V | Eine tiefere Stufe wählen. Halten lässt heiße Luft ab. |
+| ↑ oder Leertaste | Abheben, danach eine höhere Stufe wählen. Im Handflug heizt der Brenner beim Halten weiter. |
+| ↓ oder V | Eine tiefere Stufe wählen. Im Handflug öffnet Halten das Ventil. |
 | M | Marker werfen. Der Ring zeigt den berechneten Aufschlag. Nach einem Fehlwurf ist ein neuer Abwurf möglich. |
 | S | Einen der mitgeführten Sandsäcke abwerfen. Die Masse sinkt sofort um 15 kg. |
 | T vor dem Start | Zwischen Höhenhilfe und Handflug wechseln. |
@@ -93,7 +94,7 @@ Für die Entwicklung im Hauptverzeichnis `python3 -m http.server 8765 --bind 127
 | H oder Auge | Freie Sicht ein- oder ausschalten. Auch während der Wiederholung. |
 | Q | Ton ein- oder ausschalten. |
 | R | Sofort von vorn. Nach der Landung geht auch die Leertaste. |
-| A | Vorführung starten. |
+| A am Boden | Vorführung starten. |
 | L nach der Landung | Eigene Fahrt wiederholen. Nochmals L oder Esc beendet die Wiedergabe. |
 | Leertaste während der Wiederholung | Anhalten oder fortsetzen. |
 | ← und → während der Wiederholung | Zum vorherigen oder nächsten Ereignis springen. |

@@ -28,6 +28,10 @@
     #assist[aria-pressed=true]::after, #info[aria-pressed=true]::after {content:""; display:inline-block;
       width:5px; height:5px; margin:0 0 .2em .5em; border-radius:50%; background:#ffd27c}
     #reset {font-size:1.28em}
+    #suspend svg {width:13px;height:13px;fill:currentColor;vertical-align:middle}
+    body.suspended :is(#pad,#exercise,#caption,.corner) {visibility:hidden}
+    #resume {position:fixed;bottom:2vh;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff4d8}
+    #resume::before {content:"";position:absolute;z-index:-1;inset:-8vh -50vw -7vh;background:linear-gradient(transparent,#071320a8 65%,#071320cf)}
     #sound svg {width:17px; height:17px; stroke:currentColor; stroke-width:1.6; fill:none; vertical-align:middle}
     #sound[aria-pressed=false] .mute,#sound[aria-pressed=true] .wave {display:none}
     #caption,.report {position:fixed; left:var(--edge); top:calc(var(--top) + 13px); max-width:55vw;
@@ -245,6 +249,7 @@
     </button>
     <button id="info" aria-pressed="false" title="Sondendrift am Boden, Temperatur, Wind und Steigrate während der Fahrt"><kbd>I</kbd>Messwerte</button>
     <button id="assist" title="Die Höhenhilfe hält die gewählte Höhe mit Brenner und Ventil. T für Handsteuerung."><kbd>T</kbd><span id="mode">Höhenhilfe</span></button>
+    <button id="suspend" title="Flug anhalten (Esc)" aria-label="Pause" aria-keyshortcuts="Escape" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h3v14H3zM10 1h3v14h-3z"/></svg></button>
     <button id="reset" title="Neu starten (R)" aria-label="Neu starten, R" hidden><kbd>R</kbd>↺</button>
     <button id="eye" aria-label="Freie Sicht" aria-keyshortcuts="h" aria-pressed="false" title="Instrumente ausblenden (H)">
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -253,6 +258,7 @@
       </svg>
     </button>
   </div>
+  <button id="resume" hidden><kbd>Esc</kbd>Flug fortsetzen</button>
   <div id="caption" role="status"></div>
   <div id="result" role="region" aria-label="Flugauswertung" aria-live="polite" hidden></div>
 

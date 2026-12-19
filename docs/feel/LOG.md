@@ -560,3 +560,9 @@ Systemkürzel, A und 1–6 beenden oder verändern den laufenden Flug nicht mehr
 Der Kreis am Boden und der Abwurf werden mit demselben Bewegungsmodell bis zum Bodenkontakt berechnet. Über dem X wechseln Kreis und Abwurf gemeinsam zu Gold. Solange der Marker fällt, ist ein zweiter Wurf gesperrt. Nach einem Fehlwurf bleiben das X und die Abwurffunktion aktiv. Erst der Treffer wechselt den Auftrag zum Feld zwischen den Windsäcken. Die Zahl der Würfe erscheint bei einem weiteren Versuch im Bericht.
 
 In allen fünf Morgenprofilen bei 20, 30, 60 und 120 Bildern pro Sekunde kommt nach einem zu frühen Wurf ein zweiter ins Ziel. Der tatsächliche Aufschlag des zweiten Wurfs liegt jeweils weniger als 15 cm vom berechneten Punkt entfernt. Ein erneuter Druck auf M nach dem Treffer überschreibt ihn nicht.
+
+## Feldflug 44 · Eine Wirkung pro Eingabe
+
+In der Höhenhilfe wählt ↑ eine höhere Stufe, ↓ eine tiefere. Vorher befeuerte ein langes Halten zusätzlich den Brenner oder öffnete das Ventil dauerhaft. Im Handflug bleibt die Dauer der Eingabe maßgeblich. Eine neue Ventileingabe beendet den Startstoß. Die Skala trennt Isthöhe und Wunsch, auch wenn sie fast aufeinanderfallen. Die letzte Stufe heißt „Landen“.
+
+Esc und der Schalter oben halten während der Fahrt an. Beim Fensterwechsel läuft der Ballon nicht ohne seinen Piloten weiter. Beim Fortsetzen gibt es keinen neuen Zündimpuls. Der Browserlauf vergleicht unter anderem einen einzelnen Tastendruck mit einer 8,2 Sekunden gehaltenen Taste und prüft während der Pause den vollständigen Physikzustand.

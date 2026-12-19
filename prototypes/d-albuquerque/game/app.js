@@ -5,6 +5,7 @@
   const E = T.feedback;
   const cv = $('cv'), ctx = cv.getContext('2d');
   const Replay = HB.abq.replay;
+  let paused=false, redraw=false, wasQuiet=false;
   let scene, focused = true, archive, player = null, quiet = false;
   function setQuiet(on) {
     quiet = on;
@@ -116,14 +117,30 @@
 
   function resize() {
     const dpr = Math.min(T.camera.pixelRatio, window.devicePixelRatio || 1);
-    refreshHall=true;
+    refreshHall=redraw=true;
     W = window.innerWidth; H = window.innerHeight;
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
     ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
   }
   window.addEventListener('resize', resize); resize();
 
+  function setPaused(on) {
+    if(on===paused || (on && (!g || g.phase!=='fly' || chart || menu || weighing || exercise || player)))return;
+    if(on){wasQuiet=quiet;setQuiet(false);}
+    paused=on;
+    keys={};pad.burn=pad.vent=false;pulse=0;
+    AU.loops(false,false,0);AU.menu(on);
+    document.body.classList.toggle('suspended',on);
+    $('resume').hidden=!on;
+    if(on){redraw=true;$('resume').focus();}
+    else {setQuiet(wasQuiet);cv.focus();}
+  }
+  $('suspend').onclick=()=>setPaused(true);
+  $('resume').onclick=()=>setPaused(false);
+
   function newGame(auto) {
+    setPaused(false);
+    $('suspend').hidden=true;
     if(auto){route='box';day=0;}
     AU.reset();
     archive = Replay.create(); player = null; $('playback').hidden = true; setQuiet(false);
@@ -299,13 +316,14 @@
   }
   $('assist').onclick = toggleAssist;
   function choose(dir) {
-    if (g.phase !== 'fly') return;
+    if (paused || g.phase !== 'fly') return;
+    if(dir<0)ignition=0;
     if (trim) { HB.abq.trim.choose(trim,dir,g.phaseT);g.requested=trim.target; }
     else pulse = dir * T.feel.tap; // Auch zwei Tastaturereignisse zwischen zwei Bildern ergeben einen kurzen Ventil- oder Feuerstoß.
   }
   let ladderDrag=false;
   function altitude(e,initial=false) {
-    if(weighing)return;
+    if(weighing || paused)return;
     if(chart)return Chart.drag(chart,e,initial);
     if(!g || !trim || exercise || ap || player || menu || g.phase==='done' || !V.cam())return;
     const scale=HB.abq.hud.geometry(g,W,H,V);
@@ -323,6 +341,11 @@
   cv.addEventListener('pointermove',e=>{if(cv.hasPointerCapture(e.pointerId))altitude(e);});
   function down(k) {
     AU.start();
+    if(paused) {
+      if(k==='escape' || k==='enter' || k===' ')setPaused(false);
+      else if(k==='r')newGame(false);
+      return;
+    }
     if(weighing)return loadKey(k);
     if(chart)return mapKey(k);
     if(k==='k')return showChart();
@@ -339,6 +362,7 @@
       else if (k === 'arrowleft' || k === 'arrowright') Replay.skip(player, k === 'arrowleft' ? -1 : 1);
       return;
     }
+    if(k==='escape')return setPaused(true);
     if (k === 'l' && g.phase === 'done') return startReplay();
     if (k === 'i' && !exercise && g.phase !== 'done') return toggleInfo();
     if (k === 'a' && g.phase!=='fly' && !exercise) return newGame(true);
@@ -375,16 +399,30 @@
     if (k === 'enter' && e.target.tagName === 'BUTTON') return;
     if ((chart || weighing) && k===' ' && e.target.tagName==='BUTTON') { e.target.click();return; }
     if (chart && e.repeat && ['arrowleft','arrowright'].includes(k))mapKey(k);
+    const wasPlaying=!paused && !menu && !chart && !weighing && !exercise && !player;
     if (!e.repeat && !keys[k]) down(k);
-    if(!e.repeat && !menu && !chart && !weighing && !exercise && !player && g.phase==='fly')keys[k] = true;
+    if(wasPlaying && !e.repeat && !paused && !menu && !chart && g.phase==='fly')keys[k] = true;
   });
   window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
   window.addEventListener('focus', () => { focused = true; AU.focus(true); });
-  window.addEventListener('blur', () => { focused = false; AU.focus(false); keys = {}; pad.burn = pad.vent = false; pulse = 0; AU.loops(false, false, 0); });
+  function background() {
+    focused=false; AU.focus(false);
+    keys={};pad.burn=pad.vent=false;pulse=0;AU.loops(false,false,0);
+    setPaused(true);
+  }
+  window.addEventListener('blur',background);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)background();
+    else if(document.hasFocus()){focused=true;AU.focus(true);}
+  });
 
   const hold = (id, field) => {
-    const el = $(id);
-    el.addEventListener('pointerdown', (e) => { e.preventDefault(); AU.start(); choose(field === 'burn' ? 1 : -1); pad[field] = true; el.setPointerCapture(e.pointerId); });
+    const el = $(id),direction=field==='burn'?1:-1;
+    el.addEventListener('pointerdown', (e) => {
+      if(e.button!==0 || paused)return;
+      e.preventDefault();AU.start();choose(direction);pad[field]=true;el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('click',e=>{if(!e.detail && !e.pointerType)choose(direction);});
     for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(ev, () => { pad[field] = false; });
   };
   hold('b-burn', 'burn'); hold('b-vent', 'vent');
@@ -406,6 +444,7 @@
         if(g.pibals.length>=T.start.probes)$('b-pibal').innerHTML='<kbd>P</kbd>Wind lesen';
         break;
       case 'launch':
+        $('suspend').hidden=false;
         $('scout').hidden = true; $('pad').hidden = false; $('reset').hidden = false;
         break;
       case 'danger': AU.blip('danger'); break;
@@ -441,6 +480,7 @@
       previousFlights.set(recordKey(),survey.remember(g));
       if(g.result.success)completed.add(route);
     }
+    $('suspend').hidden=true;
     $('pad').hidden = true; $('info').hidden = true; setQuiet(false);
     if (reason === 'strom') {
       AU.blip('zap'); V.bump(1);
@@ -573,6 +613,15 @@
   function loop(now) {
     const dt = Math.min(T.clock.maxFrame, (now - last) / 1000); last = now;
     if (menu) { requestAnimationFrame(loop); return; }
+    if (paused) {
+      if(redraw) {
+        V.updateCamera(g,W,H,0);
+        V.draw(ctx,g,W,H,0,false,false,details);
+        HB.abq.hud.draw(ctx,g,W,H,V,aim,trim,details);
+        redraw=false;
+      }
+      requestAnimationFrame(loop);return;
+    }
     if (weighing) { paintHall();requestAnimationFrame(loop);return; }
     if (chart) { mapFrame(dt);requestAnimationFrame(loop);return; }
     if (exercise) { lessonLoop(dt); requestAnimationFrame(loop); return; }
@@ -580,8 +629,10 @@
     const b = g.st.balloon;
     if (ap) { HB.abq.autopilot.control(ap, g); g.trimming = true; }
     else {
-      const burn = !!(ignition > 0 || keys[' '] || keys['arrowup'] || keys['w'] || pad.burn || pulse > 0);
-      const vent = !!(keys['arrowdown'] || keys['v'] || pad.vent || pulse < 0);
+      // Eine Taste hat pro Modus genau eine Wirkung. Die Höhenhilfe bekommt
+      // einen Sollwert. Nur im Handflug steuert die Haltedauer das Ventil.
+      const burn = ignition>0 || (!trim && !!(keys[' '] || keys.arrowup || keys.w || pad.burn || pulse>0));
+      const vent = !trim && !!(keys.arrowdown || keys.v || pad.vent || pulse<0);
       const active = g.phase === 'fly';
       const correction = trim && active && HB.abq.trim.control(trim, b.altitude, b.vy, g.phaseT, g.L.timeScale);
       g.ctl.burner = active && !vent && (burn || !!correction?.burner);
@@ -606,6 +657,10 @@
     AU.sky(g);
     AU.loops(focused && fire, focused && vent, focused && flying ? planeNear : 0);
 
+    if(trim && flying) {
+      const wording=trim.target<=0?'Landung':trim.target<=T.trim.approach?'Landen':'Tiefer';
+      if($('vent-label').textContent!==wording)$('vent-label').textContent=wording;
+    }
     $('b-burn').setAttribute('aria-pressed', fire);
     $('b-vent').setAttribute('aria-pressed', vent);
     const bags = 'Ballast ' + g.sandbags*g.L.sandbagKg+' kg';
