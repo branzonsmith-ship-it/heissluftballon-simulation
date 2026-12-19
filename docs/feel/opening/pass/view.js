@@ -1,7 +1,7 @@
 // Eine feste Brennweite. Der Korb steigt zunächst frei im Bild, dann folgt ihm die
 // Kamera. Die Schatten bleiben an der Bodenebene, der Berghang ist eine ganze Platte.
 globalThis.passFrame=function(w,h,f,reduce=false){
- const V=PassSettings.lens,portrait=w<=720&&h>w;
+ const V=PassSettings.lens,portrait=h>=w;
  const k=Math.min(w/V.minSpan,h/V.minHeight),sky=h*(portrait?V.portraitHorizon:V.horizon);
  const seat=w*(portrait?V.portraitSeat:V.seat),base=h*(portrait?V.portraitFloor:V.floor);
  const free=h*V.climb/k;

@@ -468,3 +468,5 @@ Statt einer Höhenbegrenzung zeigen die Bänder zwei Bezugssysteme. Das Band am 
 Das Diagramm ist eine Zeitachse. Berühren hält die Modelluhr an, Verschieben vergleicht und Loslassen übernimmt einen gültigen Zeitpunkt. Der Handflug bleibt verfügbar. Ein Klick auf das Kreuz entfernt den Auftrag. Beim Aufsetzen bleibt der Korb am Ort. Die fehlende Temperatur bis zum Schweben ist ablesbar. Neu beginnen geht ausdrücklich mit R.
 
 [Erster Blick in Chromium](12/auftakt.jpg). Der erste Browsertest las die unsichtbare Einheit im Titel mit. Die Prüfung liest jetzt die eigentliche Überschrift. Die Einheit erhält ihren Inhalt erst in der Außenansicht.
+
+Der zweite Durchlauf maß in der Außenansicht drei Pixel Überlappung zwischen dem Knopf für die Vorschau und der Zeichenfläche bei 1280 × 800. Die vergrößerte Klickfläche reicht jetzt nur nach oben. Der Wechsel zur Hochformatprojektion folgt wie die Bedienleiste dem Seitenverhältnis, auch auf einem Tablet.

@@ -52,7 +52,7 @@ figcaption{display:flex;align-items:center;justify-content:space-between;font-si
 #key{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 #key::before{content:'';border-top:2px solid;width:1.55em}
 [data-plan=true] #key::before{border-top-style:dashed}
-#plan,#cancel{color:var(--hot);font-weight:500;min-height:44px;margin-block:-7px;position:relative}
+#plan,#cancel{color:var(--hot);font-weight:500;min-height:44px;margin-block:-11px 0;position:relative}
 #plan{margin-left:auto;white-space:nowrap}
 #cancel{margin-right:-9px;font-size:1.6em}
 #plot{display:block;width:100%;height:0;flex:1;min-height:0;touch-action:none;cursor:crosshair;outline-offset:1px}
@@ -88,7 +88,7 @@ figcaption{display:flex;align-items:center;justify-content:space-between;font-si
 @media(max-height:520px) and (orientation:landscape){
  figure{height:26vh;bottom:max(1.4vh,env(safe-area-inset-bottom));width:min(49vw,550px)}
  figcaption{font-size:13px;min-height:23px;margin-bottom:1px}
- #plan,#cancel{min-height:34px;margin-block:-6px}
+ #plan,#cancel{min-height:34px;margin-block:-11px 0}
  [data-view=field] h1{font-size:clamp(21px,6.8vh,37px)}
  [data-view=field] #note{margin-top:4px}
  #unit{font-size:13px}
