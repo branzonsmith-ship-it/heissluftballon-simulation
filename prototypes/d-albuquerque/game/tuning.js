@@ -186,13 +186,20 @@
       gores:20, segments:6, rows:36, pixels:256, extent:25, margin:.8, seam:.023, stitch:.24, course:6,
       mouth:3.85, middle:15.5, neck:1.28, shoulder:9.1, control:5.7, cap:8.55,
       gravityArm:14, damping:.85, azimuth:.83, elevation:.69, angleStep:.005,
-      pressure:.008, flare:.93, lightStep:55, sky:.135, haze:.075, inner:.56, sunGain:1.17, transmission:.36, fill:.41, lightPrecision:96,
+      pressure:.008, flare:.93, lightStep:55, sky:.158, haze:.075, inner:.56, sunGain:1.17, transmission:.36, fill:.57, lightPrecision:96,
+      dawnRim:.26, rimPower:3, reflected:.22,
       colors:[[236,62,20],[255,128,24],[255,207,114],[25,52,64],[161,38,24]],
       panels:[0,0,1,2,0,3,3,4,0,1,2,2,0,0,3,3,4,0,1,0],
     },
+    fieldLight: {flatten:.186, basket:1.18, contact:4, opacity:.67, shade:'#241527', softness:.48},
+    silk: {
+      pole:24, sections:4, width:13, band:3.3, min:8, max:26, folds:15, stripes:5,
+      relative:2.8, flutter:5.7, bend:1.02, ripple:1.9, tilt:.47, basket:3.6, knot:1.08, arm:2.12,
+      ink:'#341f29', white:'#fff4da', red:'#d43813', lit:'#ff651c', dark:'#93381c',
+    },
     art: {
-      size: 1.25, minHeight: 82, maxHeight: 146, compact: 620,
-      flightHeight: 0.175, flightWidth: 0.21, heroEnd: 25, flagRate: 6, poleHeight:8, flag:10, minFlag:5, maxFlag:19, crossSlope:.17, crossStroke:.077,
+      size: 1.25, minHeight: 94, maxHeight: 173, compact: 620,
+      flightHeight: 0.207, flightWidth: 0.236, heroEnd: 25, crossSlope:.17, crossStroke:.077,
       rim: '#fff9e7', ink: '#131b28', red: '#da4524', sky: '#326594', gold: '#ffcb5b', green: '#246352',
     },
     instruments: {

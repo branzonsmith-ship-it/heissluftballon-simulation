@@ -104,7 +104,9 @@
       const light=(nx*sun.side*run+v.ny-nz*K.inner)*inv;
       const edge=1-Math.abs(nz*cp+v.ny*sp);
       const transmitted=K.transmission*direct*Math.max(0,.57+nx*sun.side*.55)*sun.warmth;
-      v.light=(K.sky+K.fill*(1-direct)*(.46+.42*v.ny)+transmitted+direct*Math.max(0,light)*K.sunGain)*v.seam;
+      // Vor Sonnenaufgang streut die helle Himmelsseite Licht auf die äußeren Bahnen.
+      const openSky=(1-direct)*(K.dawnRim*edge**K.rimPower+K.reflected)*Math.max(0,nx*sun.side);
+      v.light=(K.sky+K.fill*(1-direct)*(.46+.42*v.ny)+openSky+transmitted+direct*Math.max(0,light)*K.sunGain)*v.seam;
       v.rim=(1-direct)*K.fill+.24+.72*edge*edge+Math.max(0,-v.ny)*K.haze;
       v.heat=v.glow*glow*K.flare*(.15+.85*sun.warmth)*v.seam;
     }
@@ -120,5 +122,9 @@
     ctx.putImageData(buffer,0,0);
     return canvas;
   }
-  HB.abq.envelope={geometry,render};
+  function shape(volume) {
+    if(!mesh || volume!==mesh.volume)init(volume);
+    return mesh;
+  }
+  HB.abq.envelope={geometry,render,shape};
 })(globalThis.HB);

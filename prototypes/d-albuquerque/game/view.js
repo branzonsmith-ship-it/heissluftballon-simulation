@@ -135,7 +135,29 @@
   function ellipse(c,x,y,rx,ry,color) {
     c.fillStyle=color; c.beginPath(); c.ellipse(x,y,rx,ry,0,0,2*Math.PI); c.fill();
   }
-  function balloon(c,x,y,s,g,W,H) {
+  // Am Mast zählt die Luft über Grund, an der Gondel nur die Relativgeschwindigkeit.
+  function silk(c,x,y,span,u,t,basket) {
+    const D=T.silk,ratio=Math.min(1,Math.abs(u)/D.relative),a=ratio*Math.sign(u)*Math.PI*D.tilt;
+    const dx=Math.sin(a),dy=Math.cos(a),phase=reduced?0:t*D.flutter;
+    const point=(i,side)=>{
+      const v=i/D.folds;
+      const fold=ratio*v*(Math.sin(v*Math.PI*2-phase)*D.bend+D.ripple*v);
+      const half=D.band*(basket?.31:1-v*.57)*.5;
+      const offset=(side*half+fold)*span/D.width;
+      return [x+v*span*dx-offset*dy,y+v*span*dy+offset*dx];
+    };
+    c.save();
+    for(let i=0;i<D.folds;i++){
+      const red=basket || !(Math.floor(i*D.stripes/D.folds)%2);
+      const shade=Math.sin(i/D.folds*Math.PI*2-phase)*ratio;
+      c.fillStyle=red?(shade>.52?D.lit:shade<-.52?D.dark:D.red):D.white;
+      c.beginPath();c.moveTo(...point(i,-1));c.lineTo(...point(i,1));
+      c.lineTo(...point(i+1,1));c.lineTo(...point(i+1,-1));c.closePath();
+      c.fill();c.strokeStyle=c.fillStyle;c.lineWidth=.49;c.stroke();
+    }
+    c.restore();
+  }
+  function balloon(c,x,y,s,g,W,H,quiet) {
     const age=g.phaseT,r=g.result;
     const bad=r && (['strom','river','flugzeug'].includes(r.reason) || (r.reason==='landed' && !r.soft && !r.home));
     const fall=bad?E.flop*ease(age/Q.ring):0;
@@ -177,6 +199,37 @@
       }
     }
     c.restore();
+    if(!quiet && !bad) {
+      const b=g.st.balloon,D=T.silk,u=S.windAt(g,b.x,b.altitude)-b.vx;
+      const knot=-D.knot;
+      silk(c,x+s*(knot*Math.cos(angle)+D.arm*Math.sin(angle)),
+        y+s*(knot*Math.sin(angle)-D.arm*Math.cos(angle)),s*D.basket,u,g.simT/g.L.timeScale,true);
+    }
+  }
+
+  // Der Umriss und sein Schatten stammen aus denselben Volumenringen. Der
+  // Bodenabstand verschiebt den ganzen Schatten, auch beim Rückzug am Schluss.
+  function cast(c,g,x,y,k,size) {
+    const h=g.st.balloon.altitude,sun=scene.light,D=T.fieldLight;
+    if(h>=sun.fadeHeight)return;
+    const mesh=HB.abq.envelope.shape(g.L.volume);
+    c.save();c.translate(x,y);
+    if(h<D.contact) {
+      c.globalAlpha=D.opacity*(1-ease(h/D.contact));
+      ellipse(c,0,0,size*D.basket,size*D.softness,D.shade);
+    }
+    c.translate(h*k*sun.castX,h*k*sun.skew);
+    c.transform(sun.castX*size,sun.skew*size,0,size*D.flatten,0,0);
+    c.fillStyle=sun.shadow;c.globalAlpha=sun.cast*(1-ease(h/sun.fadeHeight));
+    c.beginPath();
+    for(const dir of [1,-1])for(let i=0;i<mesh.rings.length;i++) {
+      const ring=mesh.rings[dir===1?i:mesh.rings.length-1-i];
+      c.lineTo(ring.h,dir*ring.r*mesh.factor);
+    }
+    c.closePath();c.fill();
+    c.fillRect(0,-D.basket,D.basket,D.basket*2);
+    for(const d of [1,-1])stroke(c,sun.shadow,.16,D.basket,d,T.envelope3d.mouth,d*T.envelope3d.neck);
+    c.restore();
   }
 
   function field(c,g,W,H,quiet){
@@ -184,14 +237,7 @@
     const b=g.st.balloon;
     const sun=scene.light;
     const size=V.playerScale(g,W,H);
-    const shadow=Math.max(0,1-b.altitude/sun.fadeHeight);
-    c.save();c.globalAlpha=sun.cast*shadow;
-    const shadowX=X(b.x+b.altitude*sun.castX), syGround=y+b.altitude*k*sun.skew;
-    c.translate(shadowX,syGround);c.rotate(Math.atan2(sun.skew,sun.castX));
-    const radius=9*size*sun.run;
-    ellipse(c,radius,0,radius,1+size*sun.skew*6,sun.shadow);
-    ellipse(c,0,0,1.3*size,1.2,sun.shadow);
-    c.restore();
+    cast(c,g,X(b.x),y,k,size);
     if(L.lesson || L.free)return;
     for(const wire of L.lines){
       for(const wx of [wire.x0,wire.x1]){
@@ -210,13 +256,14 @@
       c.fillStyle='#bcad58';c.fillRect(left,y-2,right-left,5);
       stroke(c,'#faf8dd',2,left,y,right,y);
     }
-    const dir=Math.sign(S.windAt(g,(L.field.x0+L.field.x1)/2,3)) || -1;
-    for(const x of [left,right]){
-      const span=Math.min(A.maxFlag,Math.max(A.minFlag,A.flag*k)),height=span*A.poleHeight/A.flag;
-      stroke(c,ink,1,x,y,x,y-height);
-      if(quiet)continue;
-      const flap=Math.sin(g.phaseT*A.flagRate)*1.3;
-      for(let i=0;i<4;i++)stroke(c,i%2 ? A.rim : A.red,span*(.27-i*.025),x+dir*i*span/4,y-height+flap*i/4,x+dir*(i+1)*span/4,y-height+flap*(i+1)/4);
+    const D=T.silk;
+    for(const wx of [L.field.x0,L.field.x1]){
+      const x=X(wx),height=D.pole*k,span=Math.min(D.max,Math.max(D.min,D.width*k));
+      c.save();c.globalAlpha=sun.cast;
+      stroke(c,sun.shadow,1,x,y,x+height*sun.castX,y+height*sun.skew);c.restore();
+      for(let i=0;i<D.sections;i++)stroke(c,i%2?D.white:D.ink,Math.max(1,k),
+        x,y-i*height/D.sections,x,y-(i+1)*height/D.sections);
+      if(!quiet)silk(c,x,y-height,span,S.windAt(g,wx,D.pole),g.simT/L.timeScale,false);
     }
   }
 
@@ -366,7 +413,7 @@
     }
     objects(c,g,W,H,quiet);
     const b=g.st.balloon;
-    balloon(c,sx(b.x,1,W),sy(b.altitude,1,H),V.playerScale(g,W,H),g,W,H);
+    balloon(c,sx(b.x,1,W),sy(b.altitude,1,H),V.playerScale(g,W,H),g,W,H,quiet);
     drawFx(c,W,H);scene.drawFront();
     cam=base;
   };

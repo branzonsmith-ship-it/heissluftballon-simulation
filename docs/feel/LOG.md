@@ -497,3 +497,7 @@ Alle Bilder der Bedienoberfläche stammen aus Playwright in Chromium ohne Verbin
 ## Feldflug · Die Reise aus 07
 
 Die Einzeldatei aus dem aktuellen D-Verzeichnis ist bytegleich mit Albuquerque-07.html. Der Prüflauf öffnet diese Datei direkt vom Datenträger und spielt die Übungen und die drei Etappen. Er bleibt auf dem Arbeitszweig. Das gemeinsame Flugmodell und die Steuerung aus 07 sind die Referenz.
+
+### 1 · Boden und Korb
+
+[Start in 07](field/start-vor.webp) · Vier Bilder aus dem [Referenzlauf](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50497152938). Im ersten Versuch verschwanden der dunkle Ballon vor der Bergflanke und die ersten Meter im nahezu gleichförmigen Boden. Die beiden Feldmasten stehen jetzt in derselben Entfernungsebene wie der Korb. An ihnen ist der Höhengewinn sichtbar. Ihre Windsäcke folgen der örtlichen Strömung. Das Band am Korb zeigt den Fahrtwind, also Wind über Grund abzüglich der Korbgeschwindigkeit. Das Auge blendet alle drei Bänder aus. Der Schatten nutzt den Querschnitt der 3D-Hülle aus der Lichtstudie. Das Bodenlicht am Korb löst sich beim Abheben. Brenner, Höhenhilfe und Flugdauer blieben gleich.
