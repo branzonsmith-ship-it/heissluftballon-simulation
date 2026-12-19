@@ -27,8 +27,8 @@ function setup(){
  const {m,ctx,events,param}=setup();
  await m.prepare(ctx);
  for(let i=0;i<41;i++){
-   const sim=model();sim.press('start');
-   for(let f=1;f<=120;f++){
+   const sim=model();sim.press('heat');
+   for(let f=1;f<=240;f++){
      sim.advance(1/60);
      const state=sim.read();
      if(!state.grounded)m.lift();

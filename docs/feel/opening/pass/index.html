@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Albuquerque · Tiefflug</title>
+<title>Albuquerque · Abheben</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;font:16px/1.26 'Helvetica Neue',Helvetica,Arial,sans-serif;background:#1a2037;
@@ -12,18 +12,18 @@ body{margin:0;overscroll-behavior:none;user-select:none;-webkit-user-select:none
 main{width:100%;height:100vh;height:100dvh;position:relative;overflow:hidden}
 [hidden]{display:none!important}
 #world{display:block;width:100%;height:100%;touch-action:manipulation}
-header,nav,footer{position:absolute}
+header,nav,footer,figure{position:absolute}
 header,footer{left:max(var(--edge),env(safe-area-inset-left))}
 header{top:max(clamp(22px,6.3vh,92px),env(safe-area-inset-top));pointer-events:none}
 h1,p{margin:0;font-weight:400}
 h1{font-size:clamp(30px,min(5vw,7.3vh),90px);line-height:1.04;letter-spacing:-.055em}
 #note{margin-top:clamp(7px,1.3vh,18px);font-size:clamp(14px,min(1.6vw,2.4vh),26px);letter-spacing:-.013em}
 #reason{margin-top:7px;max-width:38ch;text-wrap:pretty;line-height:1.36;font-size:clamp(13px,1.2vw,19px)}
-header{text-shadow:0 1px 5px #0e102138}
+header{text-shadow:0 1px 5px #0e102158}
 nav{display:flex;align-items:center;gap:clamp(2px,.55vw,12px);right:max(calc(var(--edge) - 10px),env(safe-area-inset-right));top:max(calc(6.3vh - 8px),env(safe-area-inset-top))}
 button{display:inline-flex;justify-content:center;align-items:center;border:0;padding:0;cursor:pointer;background:transparent;
  color:inherit;font:inherit;touch-action:manipulation;min-height:44px;min-width:44px}
-button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+button:focus-visible,#plot:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 nav button{opacity:.94;border-radius:50%}
 nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-pressed=false] .off,nav button[aria-pressed=true] .on{display:none}
@@ -32,31 +32,67 @@ footer button{gap:12px;min-height:51px;letter-spacing:-.025em;font-size:clamp(18
 kbd{font:inherit;display:grid;place-items:center;width:clamp(40px,5.6vh,62px);aspect-ratio:1;border-radius:50%;border:1.5px solid currentColor}
 kbd svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 #vent kbd{transform:rotate(180deg)}
-#heat kbd,#launch kbd{background:var(--ink);color:#fff3d4;border-color:var(--ink)}
+#heat kbd{background:var(--ink);color:#fff3d4;border-color:var(--ink)}
 #heat[aria-pressed=true],#vent[aria-pressed=true]{color:var(--hot)}
 :is(#heat,#vent)[aria-pressed=true] kbd{background:var(--hot);color:white;border-color:var(--hot)}
 [data-view=inside] footer{color:#fff9ed}
-[data-view=inside][data-phase=flying] footer{visibility:hidden}
-[data-view=field][data-phase=flying] h1{font-size:clamp(23px,min(3.1vw,5.6vh),49px);letter-spacing:-.037em}
-[data-view=field][data-phase=flying] #note{margin-top:7px}
-[data-view=inside] #launch kbd{color:#49171a;background:#fff9ed;border-color:#fff9ed}
+[data-view=inside] #heat[aria-pressed=false] kbd{color:#49171a;background:#fff9ed;border-color:#fff9ed}
+[data-view=inside] footer [aria-pressed=true]{color:#fff7d6}
 [data-view=inside] #world{cursor:pointer}
-[data-clear=true] :is(header,footer,#again,#mute){visibility:hidden}
-[data-clear=true] #eye{opacity:.52}
+[data-view=field] h1{font-size:clamp(28px,min(3.35vw,5.6vh),51px);letter-spacing:-.042em}
+[data-view=field] #note{margin-top:7px;max-width:49vw;text-wrap:pretty}
+#unit{font-size:clamp(14px,1.42vw,23px);letter-spacing:-.018em;padding-left:.6em}
+[data-clear=true] :is(header,footer,figure,#pause,#mute){visibility:hidden}
+[data-clear=true] #eye{opacity:.55}
+#pause:disabled{visibility:hidden}
+#reason{max-width:min(40vw,40ch)}
+figure{color:var(--ink);margin:0;right:max(var(--edge),env(safe-area-inset-right));bottom:max(3.7vh,env(safe-area-inset-bottom));
+ width:clamp(326px,43vw,760px);height:clamp(121px,21vh,234px);display:flex;flex-direction:column;letter-spacing:-.018em}
+figcaption{display:flex;align-items:center;justify-content:space-between;font-size:clamp(14px,1.27vw,22px);min-height:32px;margin-bottom:3px}
+#key{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+#key::before{content:'';border-top:2px solid;width:1.55em}
+[data-plan=true] #key::before{border-top-style:dashed}
+#plan,#cancel{color:var(--hot);font-weight:500;min-height:44px;margin-block:-7px;position:relative}
+#plan{margin-left:auto;white-space:nowrap}
+#cancel{margin-right:-9px;font-size:1.6em}
+#plot{display:block;width:100%;height:0;flex:1;min-height:0;touch-action:none;cursor:crosshair;outline-offset:1px}
+#plot:active{cursor:ew-resize}
+.sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
 @media (hover:hover){
  nav button:hover{background:#12162c45}
- footer button:hover{ text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px }
+ footer button:hover,#plan:hover{ text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px }
 }
 @media(max-aspect-ratio:1/1){
+ figure{bottom:max(13vh,calc(56px + env(safe-area-inset-bottom)));width:auto;left:max(var(--edge),env(safe-area-inset-left));height:clamp(94px,18.75vh,184px)}
+ [data-view=field] #note,#reason{max-width:85vw}
+ #reason{font-size:clamp(12px,3.3vw,17px)}
+ [data-view=field] header{top:max(9vh,calc(55px + env(safe-area-inset-top)))}
+ [data-view=field] h1{font-size:clamp(26px,7vw,46px)}
+ #unit{font-size:clamp(14px,3.9vw,19px)}
+ figcaption{font-size:clamp(13px,3.6vw,19px)}
+ [data-view=field] footer{bottom:max(3.1vh,env(safe-area-inset-bottom))}
+
  header{top:max(13vh,calc(63px + env(safe-area-inset-top)))}
- nav{top:max(2.6vh,env(safe-area-inset-top))}
+ nav{top:max(1.3vh,env(safe-area-inset-top))}
  h1{font-size:clamp(32px,8.5vw,60px)}
  #note{font-size:clamp(14px,4vw,22px);max-width:86vw}
  #reason{max-width:min(86vw,37ch)}
  footer{right:max(var(--edge),env(safe-area-inset-right));justify-content:space-between;bottom:max(7vh,env(safe-area-inset-bottom))}
  footer button{font-size:clamp(18px,4.7vw,24px);gap:9px}
 }
+@media(orientation:landscape) and (max-width:770px){
+ footer{gap:16px}
+ footer button{font-size:16px;gap:7px}
+ figure{width:47vw}
+}
 @media(max-height:520px) and (orientation:landscape){
+ figure{height:26vh;bottom:max(1.4vh,env(safe-area-inset-bottom));width:min(49vw,550px)}
+ figcaption{font-size:13px;min-height:23px;margin-bottom:1px}
+ #plan,#cancel{min-height:34px;margin-block:-6px}
+ [data-view=field] h1{font-size:clamp(21px,6.8vh,37px)}
+ [data-view=field] #note{margin-top:4px}
+ #unit{font-size:13px}
+
  header{top:max(5vh,env(safe-area-inset-top))}
  h1{font-size:clamp(21px,6.8vh,37px)}
  #note{font-size:clamp(12px,3.55vh,16px);margin-top:4px}
@@ -64,21 +100,33 @@ kbd svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.65;str
  footer{bottom:max(2.4vh,env(safe-area-inset-bottom))}
  footer button{min-height:44px;font-size:16px}
  kbd{width:33px}
- #reason{font-size:12px;margin-top:3px;max-width:57vw}
+ #reason{font-size:12px;margin-top:3px;max-width:44vw}
+}
+@media(orientation:landscape) and (max-width:555px){
+ footer button{flex-direction:column;gap:2px;font-size:14px}
+ figure{width:55vw}
+ figcaption{font-size:12px}
+ #key::before{display:none}
+}
+@media(orientation:portrait) and (max-width:355px){
+ footer button{font-size:16px;gap:6px}
+ footer{gap:12px}
+ #key::before{display:none}
+ #cancel{margin-right:-7px;min-width:36px}
 }
 </style>
 </head>
 <body>
 <main id="stage" data-phase="loading" data-view="inside" data-clear="false">
- <canvas id="world" aria-label="Heißluftballon über der Salzebene. Die roten Windbänder markieren die Höhengrenze."></canvas>
+ <canvas id="world" aria-label="Heißluftballon über der Salzebene. Am Boden und am Korb weht je ein Windband."></canvas>
  <header>
-   <h1 id="title">Tiefflug</h1>
+   <h1><span id="title">Abheben</span><span id="unit" hidden></span></h1>
    <p id="note">Die Hülle wird vorbereitet …</p>
    <p id="reason" hidden></p>
  </header>
  <nav aria-label="Ansicht" hidden>
-   <button id="again" aria-label="Neu starten" title="Neu starten (R)">
-     <svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1.4 7M4 4v6h6"/></svg>
+   <button id="pause" aria-label="Pause" aria-pressed="false" aria-keyshortcuts="P" title="Pause (P)" disabled>
+     <svg viewBox="0 0 24 24"><path class="on" d="M8 5v14M16 5v14"/><path class="off" d="M6 4v16l13-8Z"/></svg>
    </button>
    <button id="mute" aria-label="Stumm" aria-pressed="false" title="Ton (M)">
      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path class="off" d="m16 10 5 5m0-5-5 5"/></svg>
@@ -88,11 +136,19 @@ kbd svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.65;str
    </button>
  </nav>
  <footer hidden>
-   <button id="launch" aria-keyshortcuts="Space ArrowUp Enter"><kbd aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></kbd><span>Abheben</span></button>
    <button id="heat" aria-pressed="false" aria-keyshortcuts="ArrowUp Space"><kbd aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></kbd>Heizstoß</button>
    <button id="vent" aria-pressed="false" aria-keyshortcuts="ArrowDown"><kbd aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></kbd>Ventil</button>
  </footer>
- <span aria-live="polite" id="talk" style="position:absolute;clip-path:inset(100%)"></span>
+ <figure id="forecast" hidden>
+   <figcaption>
+     <span id="key">Flughöhe</span>
+     <button id="plan" title="Zeitpunkt auf der Kurve wählen">+ Heizstoß planen</button>
+     <button id="cancel" aria-label="Geplanten Heizstoß löschen" title="Plan löschen" hidden>×</button>
+   </figcaption>
+   <canvas id="plot" tabindex="0" role="slider" aria-label="Heizstoß in Sekunden" aria-valuemin="0" aria-valuenow="0" aria-describedby="hint"></canvas>
+   <span id="hint" class="sr">Ziehen hält die Zeit an. Loslassen plant einen Heizstoß. Mit Pfeil links und rechts verschieben, mit Eingabe bestätigen, mit Escape verwerfen.</span>
+ </figure>
+ <span aria-live="polite" id="talk" class="sr"></span>
 </main>
 <!--SCRIPTS-->
 </body>

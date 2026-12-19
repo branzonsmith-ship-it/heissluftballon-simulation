@@ -1,7 +1,7 @@
-name: Tiefflug 11
+name: Abheben 12
 on:
   push:
-    branches: [codex/balloon-opening, codex/flight-soundtrack]
+    branches: [codex/slow-liftoff]
     paths: ['docs/feel/opening/**','.github/workflows/opening-check.yml','src/physics/**','src/state.js','prototypes/d-albuquerque/game/**','wind/**']
 permissions:
   contents: read
@@ -27,14 +27,14 @@ jobs:
           node docs/feel/opening/sound/album.test.cjs
       - name: Eine lokale HTML-Datei bauen und ohne Netz durchspielen
         run: |
-          node docs/feel/opening/pass/build.cjs Tiefflug-11.html
+          node docs/feel/opening/pass/build.cjs Abheben-12.html
           npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.56.1
           export NODE_PATH="$RUNNER_TEMP/qa/node_modules" CHROME="$(which google-chrome)"
+          PRINT_FRAMES=1 node docs/feel/opening/pass/play.test.cjs Abheben-12.html
           node docs/feel/opening/sound/export.cjs "$RUNNER_TEMP/Tonspur.html"
           node docs/feel/opening/sound/export.test.cjs "$RUNNER_TEMP/Tonspur.html"
-          node docs/feel/opening/pass/play.test.cjs Tiefflug-11.html
       - uses: actions/upload-artifact@v4
         with:
-          name: Tiefflug-11
-          path: Tiefflug-11.html
+          name: Abheben-12
+          path: Abheben-12.html
           retention-days: 7

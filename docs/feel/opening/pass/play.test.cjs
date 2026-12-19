@@ -1,5 +1,5 @@
 // Öffnet die ausgelieferte Datei offline. Eingaben an den echten Bedienelementen.
-// Die Seitenzeit wird in 80-ms-Schritten geführt, ohne Zugriff auf den Flugzustand.
+// Die Seitenzeit wird in 100-ms-Schritten geführt, ohne Zugriff auf den Flugzustand.
 const {chromium}=require('playwright');
 const {pathToFileURL}=require('node:url'),path=require('node:path');
 const assert=require('node:assert/strict');
@@ -18,12 +18,12 @@ const assert=require('node:assert/strict');
    const title=()=>get('h1').textContent();
    const phase=async p=>assert.equal(await attr('phase'),p,await title()+' / '+(await get('#note').textContent()));
    async function shot(key){
-     if(!process.env.PRINT_FRAMES)return;
-     const jpg=await page.screenshot({type:'jpeg',quality:76,fullPage:true});
-     for(const chunk of jpg.toString('base64').match(/.{1,4096}/g))console.log('frame11-'+key+w+' '+chunk);
+     if(!process.env.PRINT_FRAMES||w!==1280&&key==='start')return;
+     const jpg=await page.screenshot({type:'jpeg',quality:65,fullPage:true});
+     for(const chunk of jpg.toString('base64').match(/.{1,4096}/g))console.log('frame12-'+key+w+' '+chunk);
    }
    async function layout(){
-     const rects=await page.evaluate(()=>[...document.querySelectorAll('header,button')].filter(e=>e.offsetWidth&&getComputedStyle(e).visibility!=='hidden').map(e=>{
+     const rects=await page.evaluate(()=>[...document.querySelectorAll('header,button,#plot')].filter(e=>e.offsetWidth&&getComputedStyle(e).visibility!=='hidden').map(e=>{
        const b=e.getBoundingClientRect();return [e.id||e.tagName,b.x,b.y,b.right,b.bottom];
      }));
      for(const [id,x,y,right,bottom] of rects)assert(x>=-.5&&y>=-.5&&right<=w+.5&&bottom<=h+.5,'Außerhalb '+id+' '+JSON.stringify(rects));
@@ -31,47 +31,92 @@ const assert=require('node:assert/strict');
        assert(r<=a+1||u<=x+1||b<=c+1||v<=y+1,'Überlappung '+id+' '+other+' '+JSON.stringify(rects));
      }
    }
-   const run=async ms=>{while(ms>0){const n=Math.min(80,ms);await page.clock.fastForward(n);ms-=n}};
+   const run=async ms=>{while(ms>0){const n=Math.min(100,ms);await page.clock.fastForward(n);ms-=n}};
    await page.clock.install({time:new Date('2026-01-01T10:00:00Z')});
    await page.clock.pauseAt(new Date('2026-01-01T10:00:01Z'));
    await page.goto(pathToFileURL(path.resolve(process.argv[2])).href);
    await get('main[data-phase=ready]').waitFor();await layout();await shot('start');
-   if(w===1280)await key('Space');else await click('#launch');
-   await run(8200);await phase('flying');await layout();
-   assert.equal(await attr('view'),'field');
-   const before=await title();await click('#eye');assert(await get('#heat').isHidden());
-   await run(3000);assert.notEqual(before,await title());await click('#eye');await layout();
-   await shot('air');await run(800);
-   if(w===1280)await key('ArrowUp');else await click('#heat');
-   assert.equal(await get('#heat').getAttribute('aria-pressed'),'true');
-   await run(240);if(!reduced)await shot('fire');
-   await run(9650);await phase('flying');assert.equal(await attr('won'),'yes');await shot('pass');
-   await run(5000);await phase('landed');assert.match(await get('#note').textContent(),/geschafft/);await layout();
-   await click('#launch');assert.equal(await attr('view'),'field');
-   await run(21800);await phase('landed');assert.equal(await attr('won'),'no');await layout();await shot('land');
-   await key('r');await run(8000);await click('#heat');await run(6200);await phase('high');
-   await layout();
+   const active=async id=>await get('#'+id).getAttribute('aria-pressed')==='true';
+   const ready=async()=>{
+     await key('r');await phase('ready');assert.equal(await title(),'Abheben');
+     if(w===1280)await key('Space');else await click('#heat');
+   };
+   const value=async()=>Number(await get('#plot').getAttribute('aria-valuenow'));
+   await ready();await phase('live');assert(await active('heat'));
+   await run(200);await click('#vent');assert(await active('vent')&&!await active('heat'));
+   await run(100);await click('#heat');assert(await active('heat')&&!await active('vent'));
+   await run(800);await key('ArrowUp');await run(500);assert(await active('heat'));
+   await ready();await run(6000);await phase('live');
+   assert.equal(await attr('view'),'field');assert(await get('#plot').isVisible());
+   await layout();if(w===1280)await shot('coast');
+   const coast=await title();
+   await click('#eye');assert(await get('#heat').isHidden()&&await get('#plot').isHidden());
+   await run(2200);assert.notEqual(coast,await title());await click('#eye');
+   const box=await get('#plot').boundingBox(),y=box.y+box.height*.52;
+   const x=f=>box.x+box.width*f;
+   await page.mouse.move(x(.30),y);await page.mouse.down();
+   assert.equal(await attr('editing'),'true');
+   const frozen=await title(),left=await value();
+   await page.mouse.move(x(.48),y,{steps:4});await run(2400);
+   assert.equal(await title(),frozen);assert(await value()>left);
+   await page.mouse.move(x(.98),y);assert.equal(await attr('plan'),'false');
+   assert.match(await get('#plan').textContent(),/Vorher/);
+   await page.mouse.move(x(.35),y);await page.mouse.up();
+   assert.equal(await attr('editing'),'false');assert.equal(await attr('plan'),'true');
+   await layout();await shot('plan');
+   const when=await value();await run(900);assert(await value()<when);
+   await click('#cancel');assert.equal(await attr('plan'),'false');
+   await click('#pause');await run(100);assert(await active('pause'));
+   assert.match(await get('#reason').textContent(),/520 kg/);await layout();
+   if(w===1280)await shot('pause');
+   await click('#plan');assert.equal(await attr('editing'),'true');
+   const before=await value();await key('ArrowRight');assert.equal(await value(),before+1);
+   await key('Escape');assert.equal(await attr('plan'),'false');
+   if(w===1280)await page.mouse.click(x(.25),y);else await page.touchscreen.tap(x(.25),y);
+   const delay=await value();assert(delay>0&&delay<10);
+   await run(3000);assert.equal(delay,await value());
+   await key('p');await run(1000*delay+200);
+   assert(await active('heat'));assert.equal(await attr('plan'),'false');
+   await run(1300);assert(!await active('heat'));
+   await click('#mute');assert(await active('mute'));
+   await run(2500);await phase('live');
    if(w===1280){
-     await key('r');await run(8000);await key('Space');await run(1000);await key('ArrowDown');
-     assert.equal(await get('#vent').getAttribute('aria-pressed'),'true');
-     await run(14500);await phase('landed');assert.equal(await attr('won'),'yes');
-     await key('r');await run(3200);await click('#again');assert.equal(await title(),'0 von 50 m');
-     await click('#mute');assert.equal(await get('#mute').getAttribute('aria-pressed'),'true');
-     await page.setViewportSize({width:320,height:568});await layout();
+     await ready();await run(40320);await phase('rest');
+     await layout();await shot('land');
+     await key('ArrowUp');await run(1300);await phase('rest');
+     assert.equal(await attr('view'),'field');
+     await key('ArrowUp');await run(1200);await key('ArrowUp');await run(4800);
+     await phase('live');assert.match(await get('#note').textContent(),/steigt/);
+     await get('#plot').focus();await key('ArrowRight');await key('Enter');
+     assert.equal(await attr('plan'),'true');
+     await key('Delete');assert.equal(await attr('plan'),'false');
+     for(const [width,height] of [[320,568],[768,1024],[568,320],[1366,768]]){
+       await page.setViewportSize({width,height});
+       const fits=await page.evaluate(()=>{
+         const f=document.querySelector('figure').getBoundingClientRect();
+         const b=document.querySelector('footer').getBoundingClientRect();
+         return f.left>=0&&f.bottom<=innerHeight+1&&(f.left>=b.right||f.bottom<=b.top+1);
+       });
+       assert(fits,'Platz für Diagramm und Tasten bei '+width);
+     }
+     await page.setViewportSize({width:w,height:h});
+     await ready();
+     for(let i=0;i<5;i++){await run(1000);await key('ArrowUp')}
+     await run(21400);await phase('live');await layout();
    }
    assert.deepEqual(errors,[]);assert.deepEqual(net,[]);
    console.log('OK',w,h,{reduced});await page.close();
  }
- // Zusätzliche Fahrt mit der echten Browseruhr und nativem Bildtakt.
+ // In Echtzeit prüfen, dass ein kurzer Druck ohne weitere Eingabe tatsächlich abhebt.
  const real=await browser.newPage({offline:true,viewport:{width:1024,height:640}});
  const errors=[];real.on('pageerror',e=>errors.push(e.message));
  await real.goto(pathToFileURL(path.resolve(process.argv[2])).href);
- await real.locator('#launch').click();
- await real.getByText(/^(1[5-9]|2[01]) von 50 m$/).waitFor({timeout:35000});
- await real.keyboard.press('ArrowUp');
- await real.locator('main[data-won="yes"]').waitFor({timeout:35000});
+ await real.locator('#heat').click();
+ await real.waitForFunction(()=>document.querySelector('#note').textContent.includes('steigt'),null,{timeout:20000});
+ await real.locator('#plan').click();await real.keyboard.press('Enter');
+ await real.locator('main[data-plan=true][data-editing=false]').waitFor();
  assert.deepEqual(errors,[]);
- console.log('OK, Echtzeit im Browser bis zur 50-m-Marke.');
+ console.log('OK, Echtzeit im Browser bis zum geplanten zweiten Heizstoß.');
  await real.close();
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

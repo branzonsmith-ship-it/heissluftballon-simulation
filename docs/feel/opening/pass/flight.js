@@ -94,7 +94,7 @@
      return {phase:p.phase,tick:p.tick,time:p.tick*dt,x:b.x,h:b.altitude,vy:b.vy,vx:b.vx,
        action:p.action,burning:p.action==='heat',venting:p.action==='vent',pulse:p.remaining*dt,
        wind:d.wind,slip:d.wind-b.vx,temp:b.innerTemp-273.15,outside:d.outsideTemp-273.15,
-       net:d.netKg,insideMass:d.innerAirMass,displaced:d.displacedAirMass,load:d.mass,
+       balance:d.equilibriumTemp-273.15,net:d.netKg,insideMass:d.innerAirMass,displaced:d.displacedAirMass,load:d.mass,
        grounded:b.onGround,landings:p.landings,ignitions:p.ignitions,vents:p.vents,lifted:p.lifted,
        overheat:d.overheated,top:p.top,peak:p.lastPeak,burnEnd:p.burnEnd?{...p.burnEnd}:null,
        scheduled:p.at===null?null:(p.at-p.tick)*dt};

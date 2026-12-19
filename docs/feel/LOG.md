@@ -460,3 +460,9 @@ Statt einer Höhenbegrenzung zeigen die Bänder zwei Bezugssysteme. Das Band am 
 ### Mit und ohne Heizstoß
 
 [Vorher](11/flug-nach.jpg) · [Ausschnitt aus dem Kurventest](12/heizstoss.webp). Ausgangspunkt ist die fünfte Sekunde desselben Flugs. Die Zeit steht für den Vergleich still. Der Eingriff wandert auf der Zeitachse. Dunkel gestrichelt bleibt der Verlauf ohne Eingriff sichtbar. Rot zeigt die zweite Rechnung ab der Zündung. Ein Versuch hinter dem Aufsetzpunkt erzeugt keine erfundene Fortsetzung. Die vertikale Skala bleibt beim Ziehen für beide Verläufe gleich. Die Beschriftung im Film stammt aus dem Testaufbau.
+
+### Die Kurve im Flug
+
+[Alte Ankunft](11/aufgesetzt.jpg) · [Probe für das Verschieben](12/heizstoss.webp). Beide Tasten bleiben ab dem ersten Bild aktiv. Die Einführung fragt nach der Wirkung eines einzigen Heizstoßes. Die Messung links oben folgt der Temperatur in der Hülle. Pause vergleicht die Luftmassen bei gleichem Volumen mit der zu tragenden Masse. Die Höhe steht am Korb.
+
+Das Diagramm ist eine Zeitachse. Berühren hält die Modelluhr an, Verschieben vergleicht und Loslassen übernimmt einen gültigen Zeitpunkt. Der Handflug bleibt verfügbar. Ein Klick auf das Kreuz entfernt den Auftrag. Beim Aufsetzen bleibt der Korb am Ort. Die fehlende Temperatur bis zum Schweben ist ablesbar. Neu beginnen geht ausdrücklich mit R.

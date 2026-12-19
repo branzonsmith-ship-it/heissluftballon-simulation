@@ -1,8 +1,11 @@
 async function playPass(createWindField,music){
  'use strict';
- const K=PassSettings,$=s=>document.getElementById(s);
- const stage=$('stage'),canvas=$('world'),view=$('eye'),launch=$('launch');
+ const K=PassSettings,G=K.graph,$=id=>document.getElementById(id);
+ const stage=$('stage'),canvas=$('world'),plot=$('plot'),forecast=$('forecast');
  const set=(el,text)=>{if(el.textContent!==text)el.textContent=text};
+ const flag=(name,on)=>{if(stage.dataset[name]!==String(on))stage.dataset[name]=String(on)};
+ const pressed=(el,on)=>{if(el.getAttribute('aria-pressed')!==String(on))el.setAttribute('aria-pressed',String(on))};
+ const say=msg=>set($('talk'),msg),num=(n,d=1)=>n.toFixed(d).replace('.',',');
  const images={},field=createWindField(studioData.profile);
  try{
    await Promise.all(Object.entries(studioData.pictures).map(async([id,url])=>{
@@ -13,124 +16,226 @@ async function playPass(createWindField,music){
  }
  Object.assign(TakeSettings.sound,K.audio);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const render=passView(canvas,images,field),audio=openingFoley();
- const asMetres=n=>n.toFixed(1).replace('.',',')+' m';
- const pressed=(el,on)=>{if(el.getAttribute('aria-pressed')!==String(on))el.setAttribute('aria-pressed',String(on))};
- const touch=matchMedia('(pointer:coarse)').matches;
- let sim,request=0,last=null,retry=false,clean=false,phase='',won=false;
- let width,height;
- const announce=msg=>set($('talk'),msg);
- function clear(on){
-   clean=on;stage.dataset.clear=String(on);pressed(view,on);
- }
- function explain(f){
-   const last=f.commands.at(-1),start=last.tick*HB.abq.tune.clock.step/K.rate;
-   if(f.phase==='complete')return 'Die ganze Strecke unter '+K.limit+' m.';
-   if(f.phase==='high'){
-     if(last.action==='vent')return 'Das Ventil war schon offen. Der Korb stieg noch '+asMetres(f.h-last.h)+'.';
-     const at=f.history.find(p=>p.t>=start*K.rate+K[last.action]);
-     return at?'Nach dem Heizstoß stieg der Korb noch '+asMetres(f.h-at.h)+'.':'Der Korb stieg beim Heizen über die Grenze.';
+ const render=passView(canvas,images,field),audio=openingFoley(),graph=passPlot(plot);
+ let sim=lowPass(field),request=0,last=null,wide=reduced,paused=false,clean=false,edit=null;
+ let width,height,cache=null;
+ const stopped=()=>paused||edit!==null||document.hidden;
+ const visible=()=>!clean&&!forecast.hidden;
+ const timeText=t=>num(t,t%1===0?0:1)+' s';
+ plot.setAttribute('aria-valuemax',G.future-G.step);
+
+ function instrument(f){
+   const rest=f.phase==='rest',inside=f.phase==='ready'||!wide;
+   const deficit=f.balance-f.temp;
+   const label=rest?(f.landings?'Aufgesetzt':'Am Boden'):inside?'Abheben':num(f.temp)+' °C';
+   set($('title'),label);
+   $('unit').hidden=rest||inside;
+   set($('unit'),'in der Hülle');
+   let note;
+   if(rest){
+     note=num(f.temp)+' °C in der Hülle. Zum Schweben fehlen '+(deficit<.05?'< 0,1':num(deficit))+' °C.';
+   }else if(inside)note='Wie lange trägt dich ein Heizstoß?';
+   else if(paused){
+     note=num(f.outside)+' °C draußen · '+num(f.balance)+' °C zum Schweben';
+   }else if(f.overheat)note='Die Hülle hat ihre Temperaturgrenze erreicht.';
+   else if(f.burning)note=f.vy<0?'Die Luft wird wärmer. Der Korb sinkt noch.':'Die Luft in der Hülle wird leichter.';
+   else if(f.venting)note='Oben entweicht warme Luft.';
+   else if(f.grounded)note='Die Flamme ist aus.';
+   else if(f.vy>0)note='Die Luft kühlt ab. Der Korb steigt weiter.';
+   else if(f.net>0)note='Der Auftrieb überwiegt. Der Korb sinkt noch.';
+   else note='Die Luft kühlt ab. Der Korb sinkt.';
+   set($('note'),note);
+   $('reason').hidden=!paused;
+   if(paused){
+     const less=num(f.displaced-f.insideMass);
+     set($('reason'),'Die Luft in der Hülle wiegt '+less+' kg weniger als dasselbe Volumen Außenluft. Zu tragen sind '+num(f.load,0)+' kg.');
    }
-   if(last.action==='start')return 'Nach dem Erlöschen der Flamme stieg der Korb noch bis auf '+asMetres(Math.max(...f.history.map(p=>p.h)))+'.';
-   if(last.action==='vent')return 'Beim Öffnen des Ventils war der Korb '+asMetres(last.h)+' hoch.';
-   const peak=Math.max(last.h,...f.history.filter(p=>p.t>start*K.rate).map(p=>p.h));
-   if(peak-last.h<.05)return 'Letzter Heizstoß bei '+asMetres(last.h)+'. Der Korb sank weiter.';
-   return 'Nach dem letzten Heizstoß stieg der Korb noch um '+asMetres(peak-last.h)+'.';
  }
- function draw(){
-   const f=sim.read(),ready=f.phase==='ready',live=f.phase==='flying',end=!live&&!ready;
+ function updateCurve(f){
+   if(!visible())return;
+   const t=edit?edit.t:f.scheduled;
+   if(cache&&cache.edit===edit&&cache.time===f.time&&cache.t===t)return;
+   if(!edit&&cache&&!cache.edit&&f.time-cache.time<G.refresh&&(t===null)===(cache.t===null))return;
+   const base=edit?.base||sim.trace(),other=t!==null?sim.trace(t):null;
+   if(other&&!other.fired&&!edit){
+     sim.schedule(null);cache=null;say('Vor dem geplanten Heizstoß setzt der Korb auf.');
+     updateCurve(sim.read());return;
+   }
+   cache={edit,time:f.time,t};
+   const valid=!!other?.fired;
+   flag('plan',valid);
+   const name=t===null?'+ Heizstoß planen':!valid?'Vorher aufgesetzt':
+     edit&&edit.id===null?'In '+timeText(t)+' heizen ✓':'Heizstoß in '+timeText(t);
+   set($('key'),valid?'Ohne Stoß':'Flughöhe');
+   set($('plan'),name);
+   $('cancel').hidden=t===null;
+   $('cancel').setAttribute('aria-label',edit?'Vorschau verwerfen':'Geplanten Heizstoß löschen');
+   plot.setAttribute('aria-valuenow',t===null?0:Number(t.toFixed(2)));
+   plot.setAttribute('aria-valuetext',t===null?'Kein Heizstoß geplant':name);
+   graph.paint(base,other,t,edit?.range||0);
+ }
+ function draw(redraw=true){
+   const f=sim.read(),live=f.phase==='live';
+   if(f.time/K.rate>=K.cut||f.phase==='rest')wide=true;
    if(live&&!f.grounded)music?.lift();
-   const inside=!retry&&!reduced&&!end&&f.time/K.rate<K.cut;
-   if(stage.dataset.view!==(inside?'inside':'field'))stage.dataset.view=inside?'inside':'field';
-   if(f.phase!==phase){
-     phase=stage.dataset.phase=f.phase;
-     launch.hidden=live;$('heat').hidden=$('vent').hidden=!live;
-     $('reason').hidden=!end;$('again').hidden=!live;
-     set(launch.lastElementChild,ready?'Abheben':'Noch einmal');
-     if(end){
-       clear(false);audio.stop();
-       if(f.phase==='landed')audio.sound('touch');
-       const result=f.phase==='complete'?'Angekommen':f.phase==='high'?'Zu hoch':'Aufgesetzt';
-       set($('title'),f.phase==='complete'?K.finish+' m geschafft':asMetres(-f.x));
-       const note=f.wonAt!==null?(f.phase==='complete'?result:result+'. '+K.goal+' m geschafft.'):
-         result+'. Zum Ziel fehlten '+asMetres(K.goal+f.x)+'.';
-       set($('note'),note);set($('reason'),explain(f));
-       announce($('title').textContent+'. '+note+' Noch einmal mit der Leertaste.');
-     }else{
-       set($('note'),'Bleib unter '+K.limit+' m, ohne aufzusetzen.');
-       if(live)announce('Heizstoß mit Pfeil hoch. Ventil mit Pfeil runter.');
-     }
-   }
-   if(ready||inside)set($('title'),K.goal+' m im Tiefflug');
-   if(live&&!inside){
-     if(!won&&f.wonAt!==null){
-       won=true;stage.dataset.won='yes';announce(K.goal+' Meter geschafft. Weiterflug bis '+K.finish+' Meter.');
-       set($('note'),K.goal+' m geschafft. Bleib unter '+K.limit+' m.');
-     }
-     set($('title'),Math.floor(-f.x)+' von '+(won?K.finish:K.goal)+' m');
-   }
+   flag('view',wide?'field':'inside');flag('phase',f.phase);
+   flag('paused',paused);flag('editing',!!edit);flag('clear',clean);
+   pressed($('pause'),paused);pressed($('eye'),clean);
+   $('pause').disabled=!live||!wide;
+   $('pause').setAttribute('aria-label',paused?'Weiterfliegen':'Pause');
    pressed($('heat'),f.burning);pressed($('vent'),f.venting);
-   render(f,reduced,clean,width,height,!inside);
+   forecast.hidden=!live||!wide;
+   if(forecast.hidden)flag('plan',false);
+   instrument(f);
+   if(redraw)render(f,reduced,clean,width,height,wide);
+   updateCurve(f);
  }
  function fit(){
    const box=canvas.getBoundingClientRect();
    width=Math.max(1,box.width);height=Math.max(1,box.height);
    const ratio=Math.min(devicePixelRatio,K.maxPixels/Math.max(width,height));
    canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
-   draw();
+   cache=null;draw();
+ }
+ function run(){
+   if(request||stopped()||sim.read().phase!=='live')return;
+   if(last===null)last=performance.now();
+   request=requestAnimationFrame(tick);
+ }
+ function clock(){
+   cancelAnimationFrame(request);request=0;last=null;
+   if(stopped())audio.stop();
+   music?.hidden(stopped());
+   run();
  }
  function tick(now){
    request=0;
-   if(document.hidden)return;
+   if(stopped())return;
    const dt=last===null?0:Math.min(K.maxFrame,Math.max(0,(now-last)/1000));
-   last=now;sim.advance(dt);draw();
-   if(phase==='flying')request=requestAnimationFrame(tick);
- }
- function fresh(quick){
-   cancelAnimationFrame(request);request=0;last=null;audio.stop();clear(false);
-   sim=lowPass(field);won=false;stage.dataset.won='no';retry=quick;
+   last=now;
+   const before=sim.read();sim.advance(dt);
+   const f=sim.read();
+   if(f.ignitions!==before.ignitions){
+     audio.stop();audio.sound('fire',f.pulse/K.rate);cache=null;
+     say('Geplanter Heizstoß.');
+   }
+   if(f.landings>before.landings){audio.sound('touch');say('Aufgesetzt.')}
+   if(f.phase==='rest'){last=null;cache=null}
+   draw();run();
  }
  function act(key){
+   const idle=sim.read().phase!=='live';
    if(!sim.press(key))return;
    const context=audio.unlock();
    if(context)music?.prepare(context);
-   audio.sound(key==='vent'?'vent':'fire',K[key]/K.rate);
-   draw();if(!request)request=requestAnimationFrame(tick);
+   audio.stop();
+   if(edit||paused){edit=null;paused=false;clock()}
+   audio.sound(key==='heat'?'fire':'vent',K[key]/K.rate);
+   if(idle)last=performance.now();
+   cache=null;draw();run();
  }
- function begin(){
-   if(phase==='flying')return;
-   if(phase!=='ready')fresh(true);
-   act('start');
+ function reset(){
+   sim=lowPass(field);edit=null;cache=null;wide=reduced;paused=false;clean=false;
+   audio.stop();clock();draw();
  }
- function again(){fresh(true);act('start')}
+ function hide(){
+   edit=null;clean=!clean;cache=null;
+   if(clean)paused=false;
+   clock();draw();
+ }
+ function pause(){
+   if($('pause').disabled)return;
+   clean=false;edit=null;paused=!paused;cache=null;
+   clock();draw();
+ }
  function mute(){
    const muted=audio.mute();
    pressed($('mute'),muted);
-   if(music&&!muted&&phase!=='ready')music.prepare(audio.unlock());
+   if(music&&!muted&&sim.read().phase!=='ready')music.prepare(audio.unlock());
    music?.mute(muted);
  }
- function hide(){clear(!clean);draw()}
- launch.onclick=begin;$('heat').onclick=()=>act('heat');$('vent').onclick=()=>act('vent');
- $('again').onclick=again;$('mute').onclick=mute;view.onclick=hide;
- canvas.onclick=()=>{if(phase==='ready')begin();else if(touch&&clean)hide()};
+ function preview(t,id=null){
+   if(!visible())return;
+   if(!edit){
+     const f=sim.read(),base=sim.trace();
+     // Beim Schieben bleibt die Höhe der Achse fest. Der frühestmögliche volle Stoß
+     // ergibt den oberen Vergleichswert, auch während eines laufenden Stoßes.
+     const range=graph.peak(sim.trace(f.burning?f.pulse:0));
+     edit={id,t,base,range};clock();
+   }else{edit.id=id;edit.t=t}
+   cache=null;draw(false);
+ }
+ function finish(apply){
+   if(!edit)return;
+   if(apply){
+     const ok=sim.schedule(edit.t);
+     say(ok?'Heizstoß in '+timeText(edit.t)+' geplant.':'Der Korb setzt vorher auf.');
+   }
+   edit=null;cache=null;draw(false);clock();
+ }
+ function remove(){
+   if(edit){finish(false);return}
+   sim.schedule(null);cache=null;draw(false);say('Heizstoß gelöscht.');
+ }
+ function initial(){
+   const f=sim.read();
+   return f.scheduled??Math.min(G.grid,Math.floor(sim.trace().points.at(-1).t/2));
+ }
+ function togglePlan(){
+   if(edit){finish(true);return}
+   preview(initial());plot.focus({preventScroll:true});
+ }
+ function outside(e){
+   const box=plot.getBoundingClientRect(),m=G.cancelMargin;
+   return e.clientY<box.top-m||e.clientY>box.bottom+m||e.clientX<box.left-m||e.clientX>box.right+m;
+ }
+ plot.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return;
+   e.preventDefault();plot.setPointerCapture(e.pointerId);
+   preview(graph.position(e.clientX),e.pointerId);
+ };
+ plot.onpointermove=e=>{
+   if(e.pointerId!==edit?.id)return;
+   const t=graph.position(e.clientX);
+   if(t!==edit.t)preview(t,e.pointerId);
+ };
+ plot.onpointerup=e=>{
+   if(e.pointerId!==edit?.id)return;
+   edit.t=graph.position(e.clientX);finish(!outside(e));
+ };
+ plot.onlostpointercapture=plot.onpointercancel=e=>{if(e.pointerId===edit?.id)finish(false)};
+ plot.onblur=()=>{if(edit?.id===null&&!document.hasFocus())finish(false)};
+ $('plan').onclick=togglePlan;$('cancel').onclick=remove;
+ $('pause').onclick=pause;$('mute').onclick=mute;$('eye').onclick=hide;
+ for(const id of ['heat','vent']){
+   $(id).onpointerdown=e=>{if(e.button===0)act(id)};
+   $(id).onclick=e=>{if(!e.detail)act(id)};
+ }
+ canvas.onclick=()=>{if(clean)hide();else if(edit)finish(false);else if(sim.read().phase==='ready')act('heat')};
  addEventListener('keydown',e=>{
    if(e.altKey||e.ctrlKey||e.metaKey)return;
    if(e.code==='Enter'&&e.target.tagName==='BUTTON')return;
+   if(visible()&&(e.target===plot||edit?.id===null)){
+     if(e.code==='ArrowLeft'||e.code==='ArrowRight'){
+       e.preventDefault();
+       const t=(edit?.t??initial())+(e.code==='ArrowLeft'?-1:1)*G.keyStep;
+       preview(Math.max(0,Math.min(G.future-G.step,t)));return;
+     }
+     if(e.code==='Enter'){e.preventDefault();if(!e.repeat)togglePlan();return}
+     if(e.code==='Delete'||e.code==='Backspace'){e.preventDefault();remove();return}
+   }
    const fn={
-     Space:()=>phase==='flying'?act('heat'):begin(),
-     ArrowUp:()=>phase==='flying'?act('heat'):begin(),
-     ArrowDown:()=>act('vent'),KeyV:()=>act('vent'),Enter:begin,
-     KeyR:again,KeyH:hide,KeyM:mute,Escape:()=>{clear(false);draw()}
+     Space:()=>act('heat'),ArrowUp:()=>act('heat'),ArrowDown:()=>act('vent'),KeyV:()=>act('vent'),
+     Enter:()=>act('heat'),KeyR:reset,KeyH:hide,KeyM:mute,KeyP:pause,
+     Escape:()=>{if(edit)finish(false);else if(clean)hide();else if(paused)pause();else if(sim.read().scheduled!==null)remove()}
    }[e.code];
    if(fn){e.preventDefault();if(!e.repeat)fn()}
  });
  addEventListener('resize',fit);
  document.addEventListener('visibilitychange',()=>{
-   last=null;
-   music?.hidden(document.hidden);
-   if(document.hidden){cancelAnimationFrame(request);request=0;audio.stop()}
-   else if(phase==='flying'&&!request)request=requestAnimationFrame(tick);
+   if(document.hidden&&edit)finish(false);
+   clock();
  });
  document.querySelector('nav').hidden=false;document.querySelector('footer').hidden=false;
- fresh(false);fit();
+ fit();
 }

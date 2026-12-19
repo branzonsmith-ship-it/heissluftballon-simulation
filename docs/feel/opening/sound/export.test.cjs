@@ -76,7 +76,7 @@ function wav(){
    const play=()=>page.goto(pathToFileURL(dest).href);
    const count=()=>page.evaluate(()=>window.takes.length);
    const key=s=>page.keyboard.press(s);
-   await play();await page.locator('#launch').click();
+   await play();await page.locator('#heat').click();
    await page.locator('main[data-view=field]').waitFor();
    assert.equal(await count(),0);
    await page.waitForFunction(()=>window.takes.length===1);
@@ -93,10 +93,13 @@ function wav(){
    };
    await visibility(true);await visibility(false);
    for(let j=0;j<40;j++)await key('r');
-   await page.waitForFunction(()=>document.querySelector('h1').textContent.startsWith('4 von'));
+   await key('ArrowUp');
+   await page.locator('main[data-view=field]').waitFor();
+   await page.waitForFunction(()=>document.querySelector('#note').textContent.includes('steigt'));
    assert.equal(await count(),1);
    await page.reload();await page.locator('#mute').click();await key('ArrowUp');
-   await page.waitForFunction(()=>document.querySelector('h1').textContent.startsWith('4 von'));
+   await page.locator('main[data-view=field]').waitFor();
+   await page.waitForFunction(()=>document.querySelector('#note').textContent.includes('steigt'));
    assert.equal(await count(),0);
    await key('m');await page.waitForFunction(()=>window.takes.length===1);
    assert.deepEqual(failures,[]);

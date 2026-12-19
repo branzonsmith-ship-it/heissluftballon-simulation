@@ -15,7 +15,7 @@ function player(music=''){
   ...local([root+'src/state',root+'src/physics/constants',root+'src/physics/atmosphere','../tuning','../air/column','../air/site']),
   ...local([root+'src/physics/balloon',game+'wind',game+'tuning',game+'level']),
   script('Object.assign(HB.abq.tune.envelope3d,{pixels:TakeSettings.fabricPixels,panels:TakeSettings.gores});'),
-  ...local([game+'envelope','../art/material','../art/cloth','../art/lift','../sound/foley','flight','view','play']),
+  ...local([game+'envelope','../art/material','../art/cloth','../art/lift','../sound/foley','flight','view','graph','play']),
   ...(music?local(['../sound/score']):[]),
   script(read(root+'wind/index.js')+'\nplayPass(createWindField'+
     (music?',flightScore("'+music+'",PassSettings.music)':'')+');',true)];
@@ -23,7 +23,7 @@ function player(music=''){
 }
 module.exports=player;
 if(require.main===module){
- const output=path.resolve(process.argv[2]||'Tiefflug-11.html');
+ const output=path.resolve(process.argv[2]||'Abheben-12.html');
  fs.mkdirSync(path.dirname(output),{recursive:true});
  fs.writeFileSync(output,player());
  console.log(output);
