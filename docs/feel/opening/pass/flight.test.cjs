@@ -61,6 +61,12 @@ assert(trip.points.some(f=>f.net<0&&f.vy>.1));
 for(const p of trip.points)assert(p.t<=trip.duration);
 replay.trace(10);assert.deepEqual(replay.read(),rest);
 replay.press('heat');replay.advance(2);assert.equal(replay.lastFlight(),trip);
+for(let j=0;j<3;j++){replay.press('heat');replay.advance(1.2)}
+replay.advance(180);
+assert.equal(replay.read().landings,2);
+assert.equal(replay.lastFlight().heat,4*K.heat);
+assert.equal(replay.lastFlight().points[0].x,rest.x);
+assert.equal(replay.lastFlight().points[0].temp,rest.temp);
 const repeat=launch();repeat.advance(.5);repeat.press('heat');repeat.advance(1.05);
 repeat.press('vent');repeat.advance(100);
 assert.equal(repeat.lastFlight().heat,1.55);

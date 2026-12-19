@@ -23,11 +23,12 @@
        record.points=a.filter((_,i)=>!(i%2));record.stride*=2;
      }
      const point={...read(),t:(live.tick-record.start)*dt};
-     if(record.last===live.tick)record.points.pop();
+     if(record.points.at(-1)?.tick===live.tick)record.points.pop();
      record.points.push(point);record.last=live.tick;
    }
    function command(key){
      if(!press(live,key))return false;
+     // Die nächste Messung zählt auch die Stöße zum Aufwärmen am Boden.
      if(!record)record={points:[],start:live.tick,last:-1,stride:ticks(G.recordStep),heatTicks:0};
      sample(true);return true;
    }
@@ -83,7 +84,6 @@
          lastFlight={points:record.points,duration:(live.tick-record.start)*dt,heat:record.heatTicks*dt};
          record=null;
        }
-       if(live.phase==='rest')record=null;
      }
      if(live.phase==='rest')acc=0;
    }

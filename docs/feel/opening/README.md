@@ -1,14 +1,36 @@
-# Tiefflug · 11
+# Abheben · 12
 
-Das erste Ziel ist eine Strecke von 50 m. Der Korb muss in der Luft und unter den roten Bändern bleiben. Wer die erste Zielfahne erreicht, kann bis 200 m weiterfahren. Der Start bleibt im selben physikalischen Zustand, wenn die Kamera von der Hülle auf die Ebene schneidet.
+Wie lange trägt ein einziger Heizstoß? Die erste Fahrt beginnt mit einer schon warmen Hülle knapp unter der Schwebetemperatur. Der Versuch spielt auf einer ebenen Fläche in Albuquerque. Die Modelluhr läuft in Echtzeit. Der Korb kann steigen, sinken, aufsetzen und am selben Ort wieder abheben. Keine Streckenwertung und keine automatische Wiederholung.
+
+Im Projektstamm mit Node 24 bauen, dann die fertige Datei im Browser öffnen. Zum Spielen sind weder Server noch Netz nötig.
 
 ```sh
-node docs/feel/opening/pass/build.cjs Tiefflug-11.html
+node docs/feel/opening/pass/build.cjs Abheben-12.html
 ```
 
-Die Datei öffnet sich per Doppelklick ohne Netz. ↑ oder die Leertaste startet und gibt danach je einen kurzen Heizstoß. ↓ öffnet das Ventil kurz. Ein Druck löst einen Impuls aus. Der nächste ist nach Erlöschen der Flamme oder nach Schließen des Ventils möglich. Die Schaltflächen reagieren auch auf Berührung. R wiederholt sofort in der Außenansicht, H blendet alle Anzeigen bis auf das Auge aus, M schaltet stumm.
+| Eingabe | Wirkung |
+| --- | --- |
+| ↑ oder Leertaste | Brenner 1,1 s öffnen |
+| ↓ oder V | Ventil 0,45 s öffnen |
+| In der Kurve ziehen | Zeit anhalten und einen zweiten Heizstoß verschieben |
+| Loslassen | Gültigen Zeitpunkt übernehmen. Außerhalb loslassen verwirft den Entwurf |
+| Kreuz | Entwurf verwerfen oder gesetzten Heizstoß löschen |
+| P | Anhalten und Luftmassen vergleichen |
+| H oder Auge | Instrumente ausblenden und wieder einblenden |
+| M | Ton umschalten |
+| R | Ausdrücklich an den Anfang zurückkehren |
 
-Die Höhe neben dem Korb bezieht sich auf den Boden. Der feine Pfeil zeigt, wohin sich der Korb in fünf Modellsekunden bewegen würde, wenn man den laufenden Stoß ausklingen lässt. Die gemeinsame Physik berechnet die Vorschau auf einem separaten Zustand. Der Wind ist das handgebaute Albuquerque-Profil. Der Versuchsaufbau nutzt nur dessen waagerechte Komponente. Die Flaggen hängen in einer zweiten Reihe knapp hinter der Flugbahn.
+Die beiden Flugtasten wirken schon im ersten Bild. Erneutes Drücken verlängert ab jetzt. Die Gegentaste übernimmt sofort. Die physikalische Verzögerung bleibt. Der Pfeil am Höhenmaß zeigt die gegenwärtige Bewegung. Das Band am Mast reagiert auf die waagerechte Luftbewegung am Mast. In der Luft reagiert das Band am Korb auf den Wind relativ zum Korb.
+
+Die Vorschau reicht bis zu 50 Sekunden voraus. Auf der waagerechten Achse liegt die Zeit, auf der senkrechten die Höhe über Grund. Eine gestrichelte Kurve zeigt, was ohne weiteren Eingriff geschehen würde. Rot zeigt die Wirkung genau eines zusätzlichen Heizstoßes. Ein neuer Plan ersetzt den alten. Weitere Eingriffe ändern die Prognose. Das Windprofil ist vorgegeben, die Vorschau kennt dessen Verlauf. Die Funktion ist ein kontrolliertes Experiment mit der gemeinsamen Physik. Reales Wetter wäre unsicherer.
+
+Mit Tab das Diagramm anwählen, mit ← und → den Zeitpunkt verschieben, mit Eingabe übernehmen oder mit Escape verwerfen. Nach der Landung lässt sich auf derselben Achse die eigene Fahrt untersuchen. Finger oder Maus loslassen kehrt zum aktuellen Zustand zurück. Die gespeicherten Messpunkte verbleiben bis zum nächsten Aufsetzen oder zum Neustart im Arbeitsspeicher. Am Boden ruht die Modelluhr zwischen den Handgriffen. Ist die Luft abgekühlt, braucht der Korb zum erneuten Abheben mehrere Stöße.
+
+## Entwicklung
+
+[Flug](pass/flight.js), [Darstellung](pass/view.js), [Kurven](pass/graph.js) und [Bedienung](pass/play.js) sind getrennt. Laufzeiten, Projektion, Messraster und Bildstärken liegen in [tuning.js](tuning.js). Das vorgegebene Windprofil liefert die horizontale Komponente. Die vertikale Bewegung folgt der gemeinsamen Ballonphysik mit dem örtlichen Höhenbezug. Die Standortdaten liegen in [air](air/README.md). Die erste Flanke und ihr Schatten bleiben auf derselben Bildebene. Für sehr lange Flüge wiederholen sich die Ränder der Platten gespiegelt.
+
+[Vergleich mit der vorigen Fassung](../LOG.md) · [Stand 11](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/tree/d82f0178b102690f7bbf3d5567b6f5706d760eb2/docs/feel/opening)
 
 ## Prüfen
 
@@ -17,7 +39,7 @@ Im Projektstamm mit Node 24 ausführen. Für die letzte Zeile sind Playwright un
 ```sh
 node docs/feel/opening/pass/flight.test.cjs
 node docs/feel/opening/pass/view.test.cjs
-node docs/feel/opening/pass/play.test.cjs Tiefflug-11.html
+node docs/feel/opening/pass/play.test.cjs Abheben-12.html
 ```
 
 Der [Prüflauf](../../../.github/workflows/opening-check.yml) testet die erzeugte Datei auf dem Arbeitszweig und hinterlegt sie für sieben Tage. Er veröffentlicht keine Website. Ein Testlauf belegt die Steuerbarkeit. Die Verständlichkeit für Neulinge muss im Spielversuch geprüft werden.
@@ -28,7 +50,7 @@ Das Spiel 07 und die Aufnahmen 08 bis 10 bleiben eigenständige Fassungen. Die F
 
 Für den Schnitt erzeugt `node docs/feel/opening/sound/export.cjs` die lokale Arbeitsdatei `dist/Tonspur.html`. Die 14 Titel von Brian Enos *Another Green World* sind nach Ort und Einsatz geordnet. Jeder Titel verlinkt auf die Albumfassung bei YouTube. Erst ein Klick öffnet den externen Dienst. „Album laden“ ordnet mehrere Dateien anhand des Titels oder einer einzelnen Titelnummer zu. „Lokal anhören“ spielt die gewählte Aufnahme im Werkzeug.
 
-Der Probeflug zeigt ausschließlich den Tiefflug. Ohne Musikdatei bleiben die Fluggeräusche. Ist das Titelstück geladen, lässt sich eine private `Flug.html` mit genau diesem Stück speichern. „The Big Ship“ ist für die letzte Langstrecke reserviert und gelangt beim Import des ganzen Albums nicht in den Tiefflug. Die Einteilung der übrigen Stücke ist ein Schnittvorschlag. Die geplanten späteren Flüge sind keine Spielstände in dieser Datei.
+Der Probeflug zeigt das Abheben in Albuquerque. Ohne Musikdatei bleiben die Fluggeräusche. Ist das Titelstück geladen, lässt sich eine private `Flug.html` mit genau diesem Stück speichern. „The Big Ship“ ist für die letzte Langstrecke reserviert und gelangt beim Import des ganzen Albums nicht in den ersten Flug. Die Einteilung der übrigen Stücke ist ein Schnittvorschlag. Die geplanten späteren Flüge sind keine Spielstände in dieser Datei.
 
 Der normale Bau enthält ausschließlich die Spielgeräusche. Die Browserprüfung nutzt eine temporäre WAV-Datei mit Stille. Nur der normale Spielbau wird als Prüfergebnis abgelegt. Einzelheiten stehen im [Tonprotokoll](sound/SESSION.md).
 

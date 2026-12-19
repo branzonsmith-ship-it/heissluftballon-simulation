@@ -21,7 +21,7 @@ async function playPass(createWindField,music){
  let width,height,cache=null;
  const stopped=()=>paused||edit!==null||document.hidden;
  const visible=()=>!clean&&!forecast.hidden;
- const review=()=>stage.dataset.phase==='rest'?sim.lastFlight():null;
+ const review=()=>sim.read().phase==='rest'?sim.lastFlight():null;
  const timeText=t=>num(t,t%1===0?0:1)+' s';
  const instructions=$('hint').textContent;
 
@@ -60,7 +60,7 @@ async function playPass(createWindField,music){
  }
  function updateCurve(f){
    if(!visible())return;
-   const trip=review();
+   const trip=f.phase==='rest'?sim.lastFlight():null;
    if(!trip&&!edit&&cache&&!cache.edit&&f.time-cache.time<G.refresh&&(f.scheduled===null)===(cache.t===null))return;
    plot.setAttribute('aria-label',trip?'Flugverlauf in Sekunden':'Heizstoß in Sekunden');
    plot.setAttribute('aria-valuemax',trip?trip.duration:G.future-G.step);
@@ -79,13 +79,12 @@ async function playPass(createWindField,music){
    $('plan').title='Zeitpunkt auf der Kurve wählen';
    set($('hint'),instructions);
    const t=edit?edit.t:f.scheduled;
-   if(cache&&cache.edit===edit&&cache.time===f.time&&cache.t===t)return;
    const base=edit?.base||sim.trace(),other=t!==null?sim.trace(t):null;
    if(other&&!other.fired&&!edit){
      sim.schedule(null);cache=null;say('Vor dem geplanten Heizstoß setzt der Korb auf.');
      updateCurve(sim.read());return;
    }
-   cache={edit,time:f.time,t};
+   cache={edit:!!edit,time:f.time,t};
    const valid=!!other?.fired;
    flag('plan',valid);
    const name=t===null?'+ Heizstoß planen':!valid?'Vorher aufgesetzt':
@@ -107,8 +106,9 @@ async function playPass(createWindField,music){
    pressed($('pause'),paused);pressed($('eye'),clean);
    $('pause').disabled=!live||!wide;
    $('pause').setAttribute('aria-label',paused?'Weiterfliegen':'Pause');
+   $('pause').title=paused?'Weiterfliegen (P)':'Pause (P)';
    pressed($('heat'),f.burning);pressed($('vent'),f.venting);
-   forecast.hidden=(!live&&!review())||!wide;
+   forecast.hidden=(!live&&!sim.lastFlight())||!wide;
    if(forecast.hidden)flag('plan',false);
    const frame=edit?.sample||f;
    instrument(frame);
@@ -165,7 +165,6 @@ async function playPass(createWindField,music){
  }
  function hide(){
    edit=null;clean=!clean;cache=null;
-   if(clean)paused=false;
    clock();draw();
  }
  function pause(){
@@ -184,6 +183,7 @@ async function playPass(createWindField,music){
    const trip=review();
    if(trip){
      const sample=trip.points.reduce((a,b)=>Math.abs(a.t-t)<=Math.abs(b.t-t)?a:b);
+     if(edit?.sample===sample&&edit.id===id)return;
      edit={id,t,sample};draw();return;
    }
    if(!edit){
