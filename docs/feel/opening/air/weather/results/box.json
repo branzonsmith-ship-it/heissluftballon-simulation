@@ -1,0 +1,4494 @@
+{
+ "summary": {
+  "generated_by": "tools/box_analysis.js",
+  "n": 80,
+  "counts": {
+   "box": 25,
+   "unten-still": 15,
+   "durchgehend-sued": 20,
+   "box-umgekehrt": 6,
+   "durchgehend-nord": 14
+  },
+  "inversion": {
+   "medianK": 2.1261510091816263,
+   "shareAbove2K": 0.5
+  },
+  "pibalWindows": [
+   {
+    "window": 10,
+    "resolution": 25,
+    "sigmaU": 1.131370849898476,
+    "rmsDriftError": 1308.456519048486
+   },
+   {
+    "window": 30,
+    "resolution": 50,
+    "sigmaU": 0.565685424949238,
+    "rmsDriftError": 980.1557102319157
+   },
+   {
+    "window": 60,
+    "resolution": 150,
+    "sigmaU": 0.15118578920369088,
+    "rmsDriftError": 186.87521151050703
+   },
+   {
+    "window": 120,
+    "resolution": 300,
+    "sigmaU": 0.05929994533288809,
+    "rmsDriftError": 395.81424978864965
+   },
+   {
+    "window": 240,
+    "resolution": 600,
+    "sigmaU": 0.022188007849009164,
+    "rmsDriftError": 748.7744578290976
+   }
+  ],
+  "fixedFlight": {
+   "plan": {
+    "h1": 150,
+    "t1": 600,
+    "h2": 600
+   },
+   "rmsErrPersistence": 9086.895742372148,
+   "rmsErrPibal": 186.87521151050703,
+   "worstPibal": "2022-10-11"
+  },
+  "returnTask": {
+   "landingRadius": 400,
+   "horizon": 2400,
+   "solvableWithTruth": 47,
+   "solvedWithPibalMedian": 26,
+   "solvedWithPibalP90": 2,
+   "solvedWithPersistence": 3
+  },
+  "pairs": [
+   {
+    "a": "2021-10-17",
+    "b": "2023-10-14",
+    "dSurfaceWind": 0.2218066210592749,
+    "dSurfaceT": 1.11907958984375,
+    "dLowBand": 0.22566252200887904,
+    "dKabqWind": 1.3361145450025878,
+    "aPlanOnB": -1992.9532674394375,
+    "bPlanOnA": 3474.733658956316,
+    "regret": 5276.570195014106,
+    "typeA": "box",
+    "typeB": "box",
+    "planA": {
+     "plan": {
+      "h1": 50,
+      "t1": 900,
+      "h2": 700
+     },
+     "x": 32.831935396214774
+    },
+    "planB": {
+     "plan": {
+      "h1": 150,
+      "t1": 600,
+      "h2": 900
+     },
+     "x": -158.28479598543274
+    }
+   },
+   {
+    "a": "2022-10-13",
+    "b": "2023-10-19",
+    "dSurfaceWind": 0.5972804164670252,
+    "dSurfaceT": 2.1917724609375,
+    "dLowBand": 0.5016360429035465,
+    "dKabqWind": 0.8601956109215957,
+    "aPlanOnB": -4527.756051977418,
+    "bPlanOnA": -5989.756867120677,
+    "regret": 4921.343664214541,
+    "typeA": "durchgehend-sued",
+    "typeB": "durchgehend-sued",
+    "planA": {
+     "plan": {
+      "h1": 50,
+      "t1": 1500,
+      "h2": 1400
+     },
+     "x": -5478.916109300286
+    },
+    "planB": {
+     "plan": {
+      "h1": 250,
+      "t1": 300,
+      "h2": 400
+     },
+     "x": -117.2531455832687
+    }
+   },
+   {
+    "a": "2022-10-15",
+    "b": "2022-10-20",
+    "dSurfaceWind": 0.4980499523822049,
+    "dSurfaceT": 1.456298828125,
+    "dLowBand": 0.4458419344936413,
+    "dKabqWind": 0.9999999999999991,
+    "aPlanOnB": -5063.376063473524,
+    "bPlanOnA": 1469.8860367988013,
+    "regret": 4725.15566979263,
+    "typeA": "box",
+    "typeB": "durchgehend-sued",
+    "planA": {
+     "plan": {
+      "h1": 250,
+      "t1": 1500,
+      "h2": 400
+     },
+     "x": 56.40929034161657
+    },
+    "planB": {
+     "plan": {
+      "h1": 250,
+      "t1": 300,
+      "h2": 500
+     },
+     "x": -1751.6971401380779
+    }
+   },
+   {
+    "a": "2023-10-14",
+    "b": "2023-10-16",
+    "dSurfaceWind": 0.6390623750164917,
+    "dSurfaceT": 1.636688232421875,
+    "dLowBand": 0.6147496805737891,
+    "dKabqWind": 0.7034905979778305,
+    "aPlanOnB": -1935.4149330846892,
+    "bPlanOnA": -2563.9901876852664,
+    "regret": 4318.981046187976,
+    "typeA": "box",
+    "typeB": "box",
+    "planA": {
+     "plan": {
+      "h1": 150,
+      "t1": 600,
+      "h2": 900
+     },
+     "x": -158.28479598543274
+    },
+    "planB": {
+     "plan": {
+      "h1": 50,
+      "t1": 300,
+      "h2": 400
+     },
+     "x": 22.139278596546728
+    }
+   },
+   {
+    "a": "2021-10-04",
+    "b": "2023-10-06",
+    "dSurfaceWind": 0.3632976912088063,
+    "dSurfaceT": 0.3470458984375,
+    "dLowBand": 0.12116831461422617,
+    "dKabqWind": 0.6449025795472438,
+    "aPlanOnB": -7.615357414165722,
+    "bPlanOnA": -4312.584002417631,
+    "regret": 3224.972956589703,
+    "typeA": "durchgehend-sued",
+    "typeB": "box",
+    "planA": {
+     "plan": {
+      "h1": 250,
+      "t1": 300,
+      "h2": 600
+     },
+     "x": -1094.154609558505
+    },
+    "planB": {
+     "plan": {
+      "h1": 250,
+      "t1": 900,
+      "h2": 900
+     },
+     "x": 1.0717936835892345
+    }
+   }
+  ],
+  "pairCount": 5,
+  "chosen": {
+   "a": {
+    "date": "2021-10-17",
+    "type": "box",
+    "low": -3.9106336289508596,
+    "upMax": 5.113871922475006,
+    "hUpMax": 1020,
+    "reversal": 340,
+    "inversionK": 7.168401713144817,
+    "sfcAlong": -1.844088888571632,
+    "sfcT": 277.38177490234375,
+    "kabq": {
+     "utc": "2021-10-17T12:52:00Z",
+     "dir": 30,
+     "speed": 2.1,
+     "T": 278.15,
+     "type": "N",
+     "kind": "measured"
+    },
+    "driftTruth": 1611.7018548365024,
+    "errPersistence": -6037.515187408393,
+    "errPibal": 61.86587585095572,
+    "bestPlan": {
+     "h1": 50,
+     "t1": 900,
+     "h2": 700
+    },
+    "bestMiss": 32.831935396214774,
+    "top": 1202,
+    "optimalMiss": 32.831935396214774,
+    "optimalPlan": {
+     "h1": 50,
+     "t1": 900,
+     "h2": 700
+    },
+    "persistenceMiss": 10480.547476658907,
+    "persistencePlan": {
+     "h1": 50,
+     "t1": 300,
+     "h2": 100
+    },
+    "pibalMissMedian": 562.5630734674645,
+    "pibalMissP90": 1861.4438162081003,
+    "pibalMissMax": 2710.9390288819422,
+    "pibalPlans": [
+     300,
+     400,
+     500,
+     600,
+     700,
+     800,
+     900,
+     1000,
+     1100,
+     1300
+    ]
+   },
+   "b": {
+    "date": "2023-10-14",
+    "type": "box",
+    "low": -3.6849711069419806,
+    "upMax": 3.96355965542109,
+    "hUpMax": 1200,
+    "reversal": 440,
+    "inversionK": 6.421323999911692,
+    "sfcAlong": -1.694904487569017,
+    "sfcT": 278.5008544921875,
+    "kabq": {
+     "utc": "2023-10-14T12:52:00Z",
+     "dir": 10,
+     "speed": 3.1,
+     "T": 281.45,
+     "type": "N",
+     "kind": "measured"
+    },
+    "driftTruth": -1182.3073400921332,
+    "errPersistence": -2885.463430073549,
+    "errPibal": -118.2834432236773,
+    "bestPlan": {
+     "h1": 150,
+     "t1": 600,
+     "h2": 900
+    },
+    "bestMiss": 158.28479598543274,
+    "top": 1202,
+    "optimalMiss": 158.28479598543274,
+    "optimalPlan": {
+     "h1": 150,
+     "t1": 600,
+     "h2": 900
+    },
+    "persistenceMiss": 9787.601315838923,
+    "persistencePlan": {
+     "h1": 50,
+     "t1": 300,
+     "h2": 100
+    },
+    "pibalMissMedian": 661.5380896538929,
+    "pibalMissP90": 1658.5400471139562,
+    "pibalMissMax": 1933.0114146182107,
+    "pibalPlans": [
+     500,
+     600,
+     700,
+     800,
+     900,
+     1000,
+     1100,
+     1200
+    ]
+   },
+   "dSurfaceWind": 0.2218066210592749,
+   "dSurfaceT": 1.11907958984375,
+   "dLowBand": 0.22566252200887904,
+   "dKabqWind": 1.3361145450025878,
+   "aPlanOnB": -1992.9532674394375,
+   "bPlanOnA": 3474.733658956316,
+   "regret": 5276.570195014106,
+   "distinguishable": {
+    "t": 100,
+    "h": 252,
+    "dx": 35.948916992854436,
+    "limit": 33.941125496954285
+   },
+   "profileA": [
+    [
+     10,
+     -1.84,
+     -1.69
+    ],
+    [
+     50,
+     -3.61,
+     -3
+    ],
+    [
+     100,
+     -4.51,
+     -4.27
+    ],
+    [
+     150,
+     -3.91,
+     -4.47
+    ],
+    [
+     200,
+     -2.81,
+     -4.04
+    ],
+    [
+     300,
+     -0.4,
+     -2.54
+    ],
+    [
+     400,
+     1.63,
+     -0.36
+    ],
+    [
+     500,
+     2.52,
+     0.81
+    ],
+    [
+     600,
+     3.04,
+     1.66
+    ],
+    [
+     800,
+     4.15,
+     1.64
+    ],
+    [
+     1000,
+     5.05,
+     3.55
+    ],
+    [
+     1200,
+     4.94,
+     3.96
+    ],
+    [
+     1400,
+     4.37,
+     2.67
+    ]
+   ]
+  }
+ },
+ "table": [
+  {
+   "date": "2021-10-01",
+   "type": "box",
+   "low": -1.3548925137588717,
+   "upMax": 5.751009865019781,
+   "hUpMax": 1200,
+   "reversal": 240,
+   "inversionK": 0.5592482845078166,
+   "sfcAlong": -0.8917484079890359,
+   "sfcT": 282.6165771484375,
+   "kabq": {
+    "utc": "2021-10-01T12:52:00Z",
+    "dir": null,
+    "speed": 1.5,
+    "T": 282.55,
+    "type": "V",
+    "kind": "measured"
+   },
+   "driftTruth": 2531.8457580600852,
+   "errPersistence": -4672.041937233791,
+   "errPibal": -7.706503373671239,
+   "bestPlan": {
+    "h1": 150,
+    "t1": 1500,
+    "h2": 600
+   },
+   "bestMiss": 3.24746616045887,
+   "top": 1202,
+   "optimalMiss": 3.24746616045887,
+   "optimalPlan": {
+    "h1": 150,
+    "t1": 1500,
+    "h2": 600
+   },
+   "persistenceMiss": 3667.303176371627,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 330.6367321870421,
+   "pibalMissP90": 815.289547870648,
+   "pibalMissMax": 1153.528588407797,
+   "pibalPlans": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100
+   ]
+  },
+  {
+   "date": "2021-10-02",
+   "type": "unten-still",
+   "low": -0.27651589734246507,
+   "upMax": -0.10851593982429275,
+   "hUpMax": 200,
+   "reversal": null,
+   "inversionK": 0.5217373467268658,
+   "sfcAlong": -0.4257337116507807,
+   "sfcT": 282.8788146972656,
+   "kabq": {
+    "utc": "2021-10-02T12:52:00Z",
+    "dir": 70,
+    "speed": 1.5,
+    "T": 282.55,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -6590.4256463196625,
+   "errPersistence": 5568.664738357784,
+   "errPibal": 59.51360562890295,
+   "bestPlan": {
+    "h1": 150,
+    "t1": 1500,
+    "h2": 200
+   },
+   "bestMiss": 173.24916637721242,
+   "top": 1202,
+   "optimalMiss": 173.24916637721242,
+   "optimalPlan": {
+    "h1": 150,
+    "t1": 1500,
+    "h2": 200
+   },
+   "persistenceMiss": 639.2949020282031,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 316.7238645374876,
+   "pibalMissP90": 592.8952443033791,
+   "pibalMissMax": 838.150577991732,
+   "pibalPlans": [
+    100,
+    200,
+    300
+   ]
+  },
+  {
+   "date": "2021-10-03",
+   "type": "box",
+   "low": -2.062069206395727,
+   "upMax": 3.8787804413723044,
+   "hUpMax": 810,
+   "reversal": 480,
+   "inversionK": 2.845456096430155,
+   "sfcAlong": -1.452392866093683,
+   "sfcT": 283.8277587890625,
+   "kabq": {
+    "utc": "2021-10-03T12:52:00Z",
+    "dir": 10,
+    "speed": 3.1,
+    "T": 284.85,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 783.6039278404998,
+   "errPersistence": -4269.346806465318,
+   "errPibal": -79.35016910799345,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 1200,
+    "h2": 1200
+   },
+   "bestMiss": 40.3166083634387,
+   "top": 1202,
+   "optimalMiss": 40.3166083634387,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 1200,
+    "h2": 1200
+   },
+   "persistenceMiss": 5312.355002048539,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 420.1876733895555,
+   "pibalMissP90": 1090.2965318228446,
+   "pibalMissMax": 1888.7685639902143,
+   "pibalPlans": [
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2021-10-04",
+   "type": "durchgehend-sued",
+   "low": -4.819318654649469,
+   "upMax": 0.4136776486342549,
+   "hUpMax": 610,
+   "reversal": 470,
+   "inversionK": 6.262146121689,
+   "sfcAlong": -2.558621303691533,
+   "sfcT": 283.017578125,
+   "kabq": {
+    "utc": "2021-10-04T12:52:00Z",
+    "dir": 350,
+    "speed": 2.1,
+    "T": 284.25,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -3295.302327592592,
+   "errPersistence": -2845.3888012670527,
+   "errPibal": -45.58711446260622,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 600
+   },
+   "bestMiss": 1094.154609558505,
+   "top": 1202,
+   "optimalMiss": 1094.154609558505,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 600
+   },
+   "persistenceMiss": 12641.3269247938,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 1229.2624300829987,
+   "pibalMissP90": 1886.3158237353096,
+   "pibalMissMax": 2407.0678503155177,
+   "pibalPlans": [
+    400,
+    500,
+    600,
+    700
+   ]
+  },
+  {
+   "date": "2021-10-05",
+   "type": "box",
+   "low": -2.7184427766861634,
+   "upMax": 4.050445237736565,
+   "hUpMax": 1030,
+   "reversal": 280,
+   "inversionK": 5.651294151852426,
+   "sfcAlong": -1.5400626346681525,
+   "sfcT": 284.66778564453125,
+   "kabq": {
+    "utc": "2021-10-05T12:52:00Z",
+    "dir": 310,
+    "speed": 2.1,
+    "T": 285.35,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 1353.1085173321821,
+   "errPersistence": -5049.2588405357865,
+   "errPibal": 29.820932790645656,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 1500,
+    "h2": 1400
+   },
+   "bestMiss": 9.467943603740455,
+   "top": 1202,
+   "optimalMiss": 9.467943603740455,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 1500,
+    "h2": 1400
+   },
+   "persistenceMiss": 7227.792469390595,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 489.2767927768395,
+   "pibalMissP90": 1266.5240659297824,
+   "pibalMissMax": 1766.5370987987787,
+   "pibalPlans": [
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100
+   ]
+  },
+  {
+   "date": "2021-10-06",
+   "type": "box",
+   "low": -1.483960063846956,
+   "upMax": 3.1140047859356317,
+   "hUpMax": 1200,
+   "reversal": 880,
+   "inversionK": 0.2594326983396513,
+   "sfcAlong": -1.255988542232508,
+   "sfcT": 288.21478271484375,
+   "kabq": {
+    "utc": "2021-10-06T12:52:00Z",
+    "dir": 30,
+    "speed": 2.6,
+    "T": 287.05,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -6457.746342350538,
+   "errPersistence": 3443.3738409925104,
+   "errPibal": 69.05673670362194,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 600,
+    "h2": 1100
+   },
+   "bestMiss": 45.489841552543545,
+   "top": 1202,
+   "optimalMiss": 45.489841552543545,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 600,
+    "h2": 1100
+   },
+   "persistenceMiss": 3577.779970401746,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 338.85297606172225,
+   "pibalMissP90": 1908.4956249595007,
+   "pibalMissMax": 2062.929344387182,
+   "pibalPlans": [
+    900,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2021-10-07",
+   "type": "unten-still",
+   "low": -0.662335487249406,
+   "upMax": -1.7253702622046538,
+   "hUpMax": 200,
+   "reversal": null,
+   "inversionK": 1.4551168548187547,
+   "sfcAlong": -0.23444074831257408,
+   "sfcT": 285.91741943359375,
+   "kabq": {
+    "utc": "2021-10-07T12:52:00Z",
+    "dir": 260,
+    "speed": 1.5,
+    "T": 286.45,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -7644.191941809138,
+   "errPersistence": 7081.534145858956,
+   "errPibal": -69.49028079757773,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 100
+   },
+   "bestMiss": 1215.8640094838474,
+   "top": 1202,
+   "optimalMiss": 1215.8640094838474,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 100
+   },
+   "persistenceMiss": 1544.7192530737204,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 1215.8640094838474,
+   "pibalMissP90": 1215.8640094838474,
+   "pibalMissMax": 1621.4521432446916,
+   "pibalPlans": [
+    100
+   ]
+  },
+  {
+   "date": "2021-10-08",
+   "type": "box-umgekehrt",
+   "low": 1.7972542002886305,
+   "upMax": 3.792413707084021,
+   "hUpMax": 280,
+   "reversal": 630,
+   "inversionK": 3.344442913202556,
+   "sfcAlong": 0.9485897862660161,
+   "sfcT": 285.4849548339844,
+   "kabq": {
+    "utc": "2021-10-08T12:52:00Z",
+    "dir": 110,
+    "speed": 2.6,
+    "T": 285.35,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 2920.8900358576166,
+   "errPersistence": -644.2745488191754,
+   "errPibal": -223.21270774819823,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 600,
+    "h2": 900
+   },
+   "bestMiss": 1.8833500683447513,
+   "top": 1202,
+   "optimalMiss": 1.8833500683447513,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 600,
+    "h2": 900
+   },
+   "persistenceMiss": 4325.541381476463,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 202.2441379446713,
+   "pibalMissP90": 1281.3305705816776,
+   "pibalMissMax": 2293.672931777091,
+   "pibalPlans": [
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2021-10-09",
+   "type": "durchgehend-nord",
+   "low": 3.5940176603699645,
+   "upMax": 7.8387946760632365,
+   "hUpMax": 1200,
+   "reversal": null,
+   "inversionK": 1.523189986024306,
+   "sfcAlong": 2.226602163016685,
+   "sfcT": 289.19818115234375,
+   "kabq": {
+    "utc": "2021-10-09T12:52:00Z",
+    "dir": 140,
+    "speed": 2.6,
+    "T": 285.95,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 14537.62914360121,
+   "errPersistence": -9193.78395236121,
+   "errPibal": -327.90823217773504,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1400
+   },
+   "bestMiss": 6866.671105846698,
+   "top": 1202,
+   "optimalMiss": 6866.671105846698,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1400
+   },
+   "persistenceMiss": 9090.387981145355,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 8114.13833148941,
+   "pibalMissP90": 8114.13833148941,
+   "pibalMissMax": 8114.13833148941,
+   "pibalPlans": [
+    100,
+    1300
+   ]
+  },
+  {
+   "date": "2021-10-10",
+   "type": "durchgehend-sued",
+   "low": -2.8238118198761377,
+   "upMax": 0.8845749387770253,
+   "hUpMax": 800,
+   "reversal": 710,
+   "inversionK": 0.44217572841893116,
+   "sfcAlong": -2.1925537823321153,
+   "sfcT": 284.8892822265625,
+   "kabq": {
+    "utc": "2021-10-10T12:52:00Z",
+    "dir": 10,
+    "speed": 4.1,
+    "T": 286.45,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -3173.8756547580133,
+   "errPersistence": -2088.253422839045,
+   "errPibal": -199.83022728685046,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 800
+   },
+   "bestMiss": 441.2320446231015,
+   "top": 1202,
+   "optimalMiss": 441.2320446231015,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 800
+   },
+   "persistenceMiss": 6793.144690588555,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 1050.8883226852738,
+   "pibalMissP90": 1425.247851999568,
+   "pibalMissMax": 1622.308318499633,
+   "pibalPlans": [
+    700,
+    800,
+    900,
+    1000
+   ]
+  },
+  {
+   "date": "2021-10-11",
+   "type": "durchgehend-nord",
+   "low": 1.2000918727852123,
+   "upMax": 4.536931096340715,
+   "hUpMax": 280,
+   "reversal": null,
+   "inversionK": 3.383485275128919,
+   "sfcAlong": 0.41676611346996517,
+   "sfcT": 279.0602111816406,
+   "kabq": {
+    "utc": "2021-10-11T12:52:00Z",
+    "dir": 140,
+    "speed": 2.1,
+    "T": 279.25,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 4328.630694061087,
+   "errPersistence": -3328.392021733159,
+   "errPibal": -22.52842216132194,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 800
+   },
+   "bestMiss": 1770.3104276023594,
+   "top": 1202,
+   "optimalMiss": 1770.3104276023594,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 800
+   },
+   "persistenceMiss": 3031.812747606642,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 2016.3877337573658,
+   "pibalMissP90": 2515.4308338446363,
+   "pibalMissMax": 3502.6148414260165,
+   "pibalPlans": [
+    100,
+    600,
+    700,
+    800,
+    900
+   ]
+  },
+  {
+   "date": "2021-10-12",
+   "type": "durchgehend-nord",
+   "low": 12.972271089335186,
+   "upMax": 19.689916420906073,
+   "hUpMax": 800,
+   "reversal": null,
+   "inversionK": 0,
+   "sfcAlong": 8.18280198927058,
+   "sfcT": 288.9249267578125,
+   "kabq": {
+    "utc": "2021-10-12T12:52:00Z",
+    "dir": 190,
+    "speed": 10.8,
+    "T": 287.55,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 42323.83142327095,
+   "errPersistence": -22685.10664902168,
+   "errPibal": -375.51493430437404,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1400
+   },
+   "bestMiss": 25892.685711997565,
+   "top": 1202,
+   "optimalMiss": 25892.685711997565,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1400
+   },
+   "persistenceMiss": 32152.22680822371,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 30299.452308167874,
+   "pibalMissP90": 30299.452308167874,
+   "pibalMissMax": 30299.452308167874,
+   "pibalPlans": [
+    100,
+    1200,
+    1300
+   ]
+  },
+  {
+   "date": "2021-10-13",
+   "type": "unten-still",
+   "low": -0.3108993759573,
+   "upMax": 1.3267280720751147,
+   "hUpMax": 270,
+   "reversal": 180,
+   "inversionK": 0.49614804359100617,
+   "sfcAlong": -0.3521291107963694,
+   "sfcT": 276.5935363769531,
+   "kabq": {
+    "utc": "2021-10-13T12:52:00Z",
+    "dir": null,
+    "speed": 0,
+    "T": 276.45,
+    "type": "C",
+    "kind": "measured"
+   },
+   "driftTruth": -5320.771675817358,
+   "errPersistence": 4475.661809906073,
+   "errPibal": 21.143368926915173,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 300
+   },
+   "bestMiss": 5.437719433590193,
+   "top": 1202,
+   "optimalMiss": 5.437719433590193,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 300
+   },
+   "persistenceMiss": 823.4760329229135,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 404.2631338764395,
+   "pibalMissP90": 702.4933513327993,
+   "pibalMissMax": 930.152253915755,
+   "pibalPlans": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600
+   ]
+  },
+  {
+   "date": "2021-10-14",
+   "type": "durchgehend-sued",
+   "low": -3.943644216837877,
+   "upMax": 0.6294597377521232,
+   "hUpMax": 420,
+   "reversal": 390,
+   "inversionK": 2.286125010730018,
+   "sfcAlong": -3.0442974361424415,
+   "sfcT": 277.7951965332031,
+   "kabq": {
+    "utc": "2021-10-14T12:52:00Z",
+    "dir": 160,
+    "speed": 1.5,
+    "T": 276.45,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -3032.3026225511853,
+   "errPersistence": -4274.011224190617,
+   "errPibal": 79.17250103070955,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 400
+   },
+   "bestMiss": 189.4287572268242,
+   "top": 1202,
+   "optimalMiss": 189.4287572268242,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 400
+   },
+   "persistenceMiss": 9834.408848584972,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 189.4287572268242,
+   "pibalMissP90": 680.1646920397629,
+   "pibalMissMax": 1916.3134680699625,
+   "pibalPlans": [
+    300,
+    400,
+    500
+   ]
+  },
+  {
+   "date": "2021-10-15",
+   "type": "durchgehend-sued",
+   "low": -3.570673093017765,
+   "upMax": -6.636487110516856,
+   "hUpMax": 200,
+   "reversal": null,
+   "inversionK": 0.7278688557388477,
+   "sfcAlong": -1.684174849072094,
+   "sfcT": 277.7769470214844,
+   "kabq": {
+    "utc": "2021-10-15T12:52:00Z",
+    "dir": 330,
+    "speed": 3.6,
+    "T": 278.15,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -20116.955459382465,
+   "errPersistence": 16074.935821609399,
+   "errPibal": 30.644659598750877,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 100
+   },
+   "bestMiss": 7435.674205248787,
+   "top": 1202,
+   "optimalMiss": 7435.674205248787,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 100
+   },
+   "persistenceMiss": 8711.113895461438,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 7435.674205248787,
+   "pibalMissP90": 7435.674205248787,
+   "pibalMissMax": 7435.674205248787,
+   "pibalPlans": [
+    100
+   ]
+  },
+  {
+   "date": "2021-10-16",
+   "type": "box",
+   "low": -5.0223293414944745,
+   "upMax": 1.195155328479955,
+   "hUpMax": 420,
+   "reversal": 360,
+   "inversionK": 6.582263305700167,
+   "sfcAlong": -2.2058374385541715,
+   "sfcT": 275.2074890136719,
+   "kabq": {
+    "utc": "2021-10-16T12:52:00Z",
+    "dir": 20,
+    "speed": 2.1,
+    "T": 276.45,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -3676.919993326962,
+   "errPersistence": -1617.0898592030526,
+   "errPibal": 263.64232387285847,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 500
+   },
+   "bestMiss": 88.73947234240023,
+   "top": 1202,
+   "optimalMiss": 88.73947234240023,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 500
+   },
+   "persistenceMiss": 13326.385493375596,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 88.73947234240023,
+   "pibalMissP90": 565.581978558845,
+   "pibalMissMax": 565.581978558845,
+   "pibalPlans": [
+    400,
+    500
+   ]
+  },
+  {
+   "date": "2021-10-17",
+   "type": "box",
+   "low": -3.9106336289508596,
+   "upMax": 5.113871922475006,
+   "hUpMax": 1020,
+   "reversal": 340,
+   "inversionK": 7.168401713144817,
+   "sfcAlong": -1.844088888571632,
+   "sfcT": 277.38177490234375,
+   "kabq": {
+    "utc": "2021-10-17T12:52:00Z",
+    "dir": 30,
+    "speed": 2.1,
+    "T": 278.15,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 1611.7018548365024,
+   "errPersistence": -6037.515187408393,
+   "errPibal": 61.86587585095572,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 900,
+    "h2": 700
+   },
+   "bestMiss": 32.831935396214774,
+   "top": 1202,
+   "optimalMiss": 32.831935396214774,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 900,
+    "h2": 700
+   },
+   "persistenceMiss": 10480.547476658907,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 562.5630734674645,
+   "pibalMissP90": 1861.4438162081003,
+   "pibalMissMax": 2710.9390288819422,
+   "pibalPlans": [
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1300
+   ]
+  },
+  {
+   "date": "2021-10-18",
+   "type": "unten-still",
+   "low": 0.10333483902243334,
+   "upMax": 8.445238657537361,
+   "hUpMax": 610,
+   "reversal": 30,
+   "inversionK": 3.942270533896476,
+   "sfcAlong": -1.4817953167337043,
+   "sfcT": 283.57904052734375,
+   "kabq": {
+    "utc": "2021-10-18T12:52:00Z",
+    "dir": null,
+    "speed": 0,
+    "T": 284.85,
+    "type": "C",
+    "kind": "measured"
+   },
+   "driftTruth": 13237.737144892148,
+   "errPersistence": -16794.045905053023,
+   "errPibal": -548.2418857474786,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 900,
+    "h2": 100
+   },
+   "bestMiss": 49.10966711359913,
+   "top": 1202,
+   "optimalMiss": 49.10966711359913,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 900,
+    "h2": 100
+   },
+   "persistenceMiss": 762.2971817192271,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 369.4538737980648,
+   "pibalMissP90": 762.2971817192271,
+   "pibalMissMax": 1095.1180218685222,
+   "pibalPlans": [
+    100,
+    200,
+    300
+   ]
+  },
+  {
+   "date": "2021-10-19",
+   "type": "durchgehend-nord",
+   "low": 1.2062214117345866,
+   "upMax": 2.1362663508369875,
+   "hUpMax": 1200,
+   "reversal": null,
+   "inversionK": 0.6736103231444304,
+   "sfcAlong": 0.7634047675739657,
+   "sfcT": 286.5072326660156,
+   "kabq": {
+    "utc": "2021-10-19T12:52:00Z",
+    "dir": 150,
+    "speed": 2.1,
+    "T": 284.25,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 3577.847515612245,
+   "errPersistence": -1745.6760734347417,
+   "errPibal": -88.62627281879395,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1400
+   },
+   "bestMiss": 2262.255337190078,
+   "top": 1202,
+   "optimalMiss": 2262.255337190078,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1400
+   },
+   "persistenceMiss": 3091.295594154811,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 2725.176073692996,
+   "pibalMissP90": 3112.1102617286238,
+   "pibalMissMax": 3331.003510825172,
+   "pibalPlans": [
+    100,
+    200,
+    300,
+    1100,
+    1200,
+    1300
+   ]
+  },
+  {
+   "date": "2021-10-20",
+   "type": "durchgehend-sued",
+   "low": -4.9636205581905175,
+   "upMax": -3.028731712288317,
+   "hUpMax": 420,
+   "reversal": null,
+   "inversionK": 4.611671977851188,
+   "sfcAlong": -2.703657857696099,
+   "sfcT": 277.6959228515625,
+   "kabq": {
+    "utc": "2021-10-20T12:52:00Z",
+    "dir": 90,
+    "speed": 1.5,
+    "T": 277.55,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -10323.866344384496,
+   "errPersistence": 3835.0874859138794,
+   "errPibal": -47.013477136733854,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 400
+   },
+   "bestMiss": 8769.501993143074,
+   "top": 1202,
+   "optimalMiss": 8769.501993143074,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 400
+   },
+   "persistenceMiss": 12510.166613515625,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 8771.762156209168,
+   "pibalMissP90": 8791.612161431605,
+   "pibalMissMax": 8794.592006955303,
+   "pibalPlans": [
+    400,
+    500
+   ]
+  },
+  {
+   "date": "2022-10-01",
+   "type": "box",
+   "low": -2.44042525255671,
+   "upMax": 5.616039059645863,
+   "hUpMax": 1030,
+   "reversal": 200,
+   "inversionK": 4.208639680632984,
+   "sfcAlong": -2.009448604235325,
+   "sfcT": 285.1130065917969,
+   "kabq": {
+    "utc": "2022-10-01T12:52:00Z",
+    "dir": null,
+    "speed": 0,
+    "T": 286.45,
+    "type": "C",
+    "kind": "measured"
+   },
+   "driftTruth": 7046.031301901064,
+   "errPersistence": -11868.707952065855,
+   "errPibal": -58.396774404238386,
+   "bestPlan": {
+    "h1": 150,
+    "t1": 600,
+    "h2": 200
+   },
+   "bestMiss": 10.43437342018978,
+   "top": 1202,
+   "optimalMiss": 10.43437342018978,
+   "optimalPlan": {
+    "h1": 150,
+    "t1": 600,
+    "h2": 200
+   },
+   "persistenceMiss": 6366.617175059802,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 741.3981038772541,
+   "pibalMissP90": 1726.5349032327517,
+   "pibalMissMax": 2103.645138122782,
+   "pibalPlans": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    700,
+    800,
+    900,
+    1000,
+    1100
+   ]
+  },
+  {
+   "date": "2022-10-02",
+   "type": "box",
+   "low": -1.5425990518776904,
+   "upMax": 4.584575454812154,
+   "hUpMax": 1200,
+   "reversal": 490,
+   "inversionK": 1.5055329422187356,
+   "sfcAlong": 0.7577529345562246,
+   "sfcT": 287.7250061035156,
+   "kabq": {
+    "utc": "2022-10-02T12:52:00Z",
+    "dir": 10,
+    "speed": 4.1,
+    "T": 288.75,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 437.51481129317006,
+   "errPersistence": 1381.092231641759,
+   "errPibal": -66.74796156151973,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1000
+   },
+   "bestMiss": 0.9634332599382249,
+   "top": 1202,
+   "optimalMiss": 0.9634332599382249,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1000
+   },
+   "persistenceMiss": 4503.387938584062,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 410.356980660377,
+   "pibalMissP90": 1233.4384761633771,
+   "pibalMissMax": 2108.468098749722,
+   "pibalPlans": [
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2022-10-03",
+   "type": "durchgehend-sued",
+   "low": -4.150187444987252,
+   "upMax": -4.890205528421496,
+   "hUpMax": 1200,
+   "reversal": null,
+   "inversionK": 0,
+   "sfcAlong": -2.091458837996176,
+   "sfcT": 287.36456298828125,
+   "kabq": {
+    "utc": "2022-10-03T12:52:00Z",
+    "dir": 320,
+    "speed": 3.1,
+    "T": 288.15,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -17636.001680000063,
+   "errPersistence": 12616.500468809241,
+   "errPibal": 79.94769671420727,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1400
+   },
+   "bestMiss": 8240.069890989942,
+   "top": 1202,
+   "optimalMiss": 8240.069890989942,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1400
+   },
+   "persistenceMiss": 10614.11381784046,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 9360.639932238653,
+   "pibalMissP90": 9360.639932238653,
+   "pibalMissMax": 9360.639932238653,
+   "pibalPlans": [
+    100,
+    1300
+   ]
+  },
+  {
+   "date": "2022-10-04",
+   "type": "durchgehend-nord",
+   "low": 2.780533486934083,
+   "upMax": 4.541346351288305,
+   "hUpMax": 1200,
+   "reversal": null,
+   "inversionK": 0,
+   "sfcAlong": 1.2622957902730865,
+   "sfcT": 286.6141662597656,
+   "kabq": {
+    "utc": "2022-10-04T12:52:00Z",
+    "dir": null,
+    "speed": 0,
+    "T": 286.45,
+    "type": "C",
+    "kind": "measured"
+   },
+   "driftTruth": 7303.225279228326,
+   "errPersistence": -4273.71538257289,
+   "errPibal": -32.206614349369374,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1400
+   },
+   "bestMiss": 5008.553327337718,
+   "top": 1202,
+   "optimalMiss": 5008.553327337718,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1400
+   },
+   "persistenceMiss": 7130.264790094883,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 6106.736089234564,
+   "pibalMissP90": 6108.059131969437,
+   "pibalMissMax": 6142.717119281098,
+   "pibalPlans": [
+    100,
+    600,
+    1100,
+    1200,
+    1300
+   ]
+  },
+  {
+   "date": "2022-10-05",
+   "type": "box",
+   "low": -2.485571610958059,
+   "upMax": 2.8912073768184787,
+   "hUpMax": 1200,
+   "reversal": 430,
+   "inversionK": 0,
+   "sfcAlong": -1.625836260996895,
+   "sfcT": 285.907958984375,
+   "kabq": {
+    "utc": "2022-10-05T12:52:00Z",
+    "dir": 10,
+    "speed": 3.1,
+    "T": 285.95,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -318.31410502094536,
+   "errPersistence": -3583.6929213715657,
+   "errPibal": -37.28967530978025,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 900,
+    "h2": 900
+   },
+   "bestMiss": 6.586528850726271,
+   "top": 1202,
+   "optimalMiss": 6.586528850726271,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 900,
+    "h2": 900
+   },
+   "persistenceMiss": 6180.375930220285,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 318.31410502094536,
+   "pibalMissP90": 848.8481567425839,
+   "pibalMissMax": 1326.6847453873297,
+   "pibalPlans": [
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2022-10-06",
+   "type": "durchgehend-nord",
+   "low": 1.1093868532594653,
+   "upMax": 2.007747523771102,
+   "hUpMax": 200,
+   "reversal": 970,
+   "inversionK": 0,
+   "sfcAlong": 1.744583014940789,
+   "sfcT": 286.3284912109375,
+   "kabq": {
+    "utc": "2022-10-06T12:52:00Z",
+    "dir": 100,
+    "speed": 7.7,
+    "T": 286.45,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 1970.2274182116528,
+   "errPersistence": 2216.7718176462295,
+   "errPibal": -189.76576646392778,
+   "bestPlan": {
+    "h1": 100,
+    "t1": 300,
+    "h2": 1000
+   },
+   "bestMiss": 317.0783320729747,
+   "top": 1202,
+   "optimalMiss": 317.0783320729747,
+   "optimalPlan": {
+    "h1": 100,
+    "t1": 300,
+    "h2": 1000
+   },
+   "persistenceMiss": 1494.5262794478238,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 450.70999704737255,
+   "pibalMissP90": 926.8715949218695,
+   "pibalMissMax": 1271.2940439416268,
+   "pibalPlans": [
+    800,
+    900,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2022-10-07",
+   "type": "box",
+   "low": -3.506693093247459,
+   "upMax": 2.461345042746235,
+   "hUpMax": 810,
+   "reversal": 540,
+   "inversionK": 0.40723271331495425,
+   "sfcAlong": -2.4980060876951766,
+   "sfcT": 285.6830139160156,
+   "kabq": {
+    "utc": "2022-10-07T12:52:00Z",
+    "dir": 90,
+    "speed": 3.6,
+    "T": 286.45,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -1230.84484213585,
+   "errPersistence": -4764.369768332537,
+   "errPibal": -163.13456191837122,
+   "bestPlan": {
+    "h1": 100,
+    "t1": 300,
+    "h2": 1000
+   },
+   "bestMiss": 2.5336809454000253,
+   "top": 1202,
+   "optimalMiss": 2.5336809454000253,
+   "optimalPlan": {
+    "h1": 100,
+    "t1": 300,
+    "h2": 1000
+   },
+   "persistenceMiss": 8824.432843291224,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 363.697593524029,
+   "pibalMissP90": 1139.5528063023667,
+   "pibalMissMax": 1942.8674269090368,
+   "pibalPlans": [
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100
+   ]
+  },
+  {
+   "date": "2022-10-08",
+   "type": "box",
+   "low": -2.606989776026853,
+   "upMax": 4.066950720904032,
+   "hUpMax": 1200,
+   "reversal": 430,
+   "inversionK": 0,
+   "sfcAlong": -1.21829433804471,
+   "sfcT": 284.76690673828125,
+   "kabq": {
+    "utc": "2022-10-08T12:52:00Z",
+    "dir": 90,
+    "speed": 5.7,
+    "T": 285.95,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 734.0673032105192,
+   "errPersistence": -3657.973714517791,
+   "errPibal": -29.11664854639662,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 600,
+    "h2": 500
+   },
+   "bestMiss": 48.309548740969326,
+   "top": 1202,
+   "optimalMiss": 48.309548740969326,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 600,
+    "h2": 500
+   },
+   "persistenceMiss": 6829.807150636569,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 532.8071774432634,
+   "pibalMissP90": 1457.8390471817952,
+   "pibalMissMax": 1653.3684539293515,
+   "pibalPlans": [
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100
+   ]
+  },
+  {
+   "date": "2022-10-09",
+   "type": "durchgehend-sued",
+   "low": -3.2837598923457287,
+   "upMax": 0.8428470267551025,
+   "hUpMax": 1200,
+   "reversal": 900,
+   "inversionK": 1.132502714899033,
+   "sfcAlong": -1.2619081716652654,
+   "sfcT": 282.8946838378906,
+   "kabq": {
+    "utc": "2022-10-09T12:52:00Z",
+    "dir": 330,
+    "speed": 3.6,
+    "T": 283.75,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -4090.866930004679,
+   "errPersistence": 1062.2873180080637,
+   "errPibal": 7.840765124484733,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 1400
+   },
+   "bestMiss": 671.4267058211426,
+   "top": 1202,
+   "optimalMiss": 671.4267058211426,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 1400
+   },
+   "persistenceMiss": 8676.633855911201,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 1014.2517314501156,
+   "pibalMissP90": 1014.2517314501156,
+   "pibalMissMax": 1453.1678168753217,
+   "pibalPlans": [
+    900,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2022-10-10",
+   "type": "durchgehend-sued",
+   "low": -1.9046319826798896,
+   "upMax": 0.08483504370528781,
+   "hUpMax": 1200,
+   "reversal": null,
+   "inversionK": 1.7204021326949146,
+   "sfcAlong": -0.46155944417064276,
+   "sfcT": 281.5901184082031,
+   "kabq": {
+    "utc": "2022-10-10T12:52:00Z",
+    "dir": 10,
+    "speed": 2.6,
+    "T": 282.05,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -5415.656554357931,
+   "errPersistence": 4307.9138883483865,
+   "errPibal": 91.56972075450085,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 1400
+   },
+   "bestMiss": 1772.9821715235762,
+   "top": 1202,
+   "optimalMiss": 1772.9821715235762,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 1400
+   },
+   "persistenceMiss": 5119.334506280602,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 2047.7533101272643,
+   "pibalMissP90": 2047.7533101272643,
+   "pibalMissMax": 2414.744955923154,
+   "pibalPlans": [
+    900,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2022-10-11",
+   "type": "box-umgekehrt",
+   "low": 3.492527490423132,
+   "upMax": 3.9641938221080677,
+   "hUpMax": 430,
+   "reversal": 730,
+   "inversionK": 1.5962318662161579,
+   "sfcAlong": 2.23513495027663,
+   "sfcT": 283.0439453125,
+   "kabq": {
+    "utc": "2022-10-11T12:52:00Z",
+    "dir": 130,
+    "speed": 2.1,
+    "T": 281.45,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 8508.17094743429,
+   "errPersistence": -3143.8470667704078,
+   "errPibal": -676.6815951356775,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 600,
+    "h2": 900
+   },
+   "bestMiss": 13.921418957282421,
+   "top": 1202,
+   "optimalMiss": 13.921418957282421,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 600,
+    "h2": 900
+   },
+   "persistenceMiss": 8897.037027176284,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 830.7936070051768,
+   "pibalMissP90": 1676.4948569446638,
+   "pibalMissMax": 4508.409819654772,
+   "pibalPlans": [
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2022-10-12",
+   "type": "box-umgekehrt",
+   "low": 3.089742711612701,
+   "upMax": 3.467298876246701,
+   "hUpMax": 280,
+   "reversal": 640,
+   "inversionK": 2.2772036038661554,
+   "sfcAlong": 3.1970632063304616,
+   "sfcT": 284.3426513671875,
+   "kabq": {
+    "utc": "2022-10-12T12:52:00Z",
+    "dir": 70,
+    "speed": 1.5,
+    "T": 283.75,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 3414.2526944365236,
+   "errPersistence": 4258.69900075664,
+   "errPibal": -206.08208238521456,
+   "bestPlan": {
+    "h1": 100,
+    "t1": 900,
+    "h2": 1000
+   },
+   "bestMiss": 15.33998070354868,
+   "top": 1202,
+   "optimalMiss": 15.33998070354868,
+   "optimalPlan": {
+    "h1": 100,
+    "t1": 900,
+    "h2": 1000
+   },
+   "persistenceMiss": 7183.159369105917,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 1127.573075678496,
+   "pibalMissP90": 1945.7842675979584,
+   "pibalMissMax": 2747.3267706237916,
+   "pibalPlans": [
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100
+   ]
+  },
+  {
+   "date": "2022-10-13",
+   "type": "durchgehend-sued",
+   "low": -3.2445511505175384,
+   "upMax": -2.2030288610803312,
+   "hUpMax": 430,
+   "reversal": null,
+   "inversionK": 5.33021750746002,
+   "sfcAlong": -1.5228718986455212,
+   "sfcT": 281.70758056640625,
+   "kabq": {
+    "utc": "2022-10-13T12:52:00Z",
+    "dir": 70,
+    "speed": 1.5,
+    "T": 281.45,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -8480.371094104838,
+   "errPersistence": 4825.478537355559,
+   "errPibal": 31.332639559186646,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1400
+   },
+   "bestMiss": 5478.916109300286,
+   "top": 1202,
+   "optimalMiss": 5478.916109300286,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1400
+   },
+   "persistenceMiss": 8623.11826121401,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 5946.611232544505,
+   "pibalMissP90": 6816.294991667513,
+   "pibalMissMax": 6832.735798886495,
+   "pibalPlans": [
+    300,
+    400,
+    500,
+    1200,
+    1300
+   ]
+  },
+  {
+   "date": "2022-10-14",
+   "type": "box",
+   "low": -2.5415336943050018,
+   "upMax": 2.7519165594672623,
+   "hUpMax": 610,
+   "reversal": 220,
+   "inversionK": 7.233396718518065,
+   "sfcAlong": -2.013715047449667,
+   "sfcT": 280.77178955078125,
+   "kabq": {
+    "utc": "2022-10-14T12:52:00Z",
+    "dir": 360,
+    "speed": 3.6,
+    "T": 282.55,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 3240.7376892718244,
+   "errPersistence": -8073.65380315101,
+   "errPibal": -260.64751616641524,
+   "bestPlan": {
+    "h1": 100,
+    "t1": 900,
+    "h2": 700
+   },
+   "bestMiss": 16.706684563342094,
+   "top": 1202,
+   "optimalMiss": 16.706684563342094,
+   "optimalPlan": {
+    "h1": 100,
+    "t1": 900,
+    "h2": 700
+   },
+   "persistenceMiss": 6652.947961796213,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 358.2253678491724,
+   "pibalMissP90": 1094.9160177776591,
+   "pibalMissMax": 1670.5547787589392,
+   "pibalPlans": [
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100
+   ]
+  },
+  {
+   "date": "2022-10-15",
+   "type": "box",
+   "low": -3.3787909889825607,
+   "upMax": 1.885397659361451,
+   "hUpMax": 430,
+   "reversal": 280,
+   "inversionK": 5.1968560764090626,
+   "sfcAlong": -2.0810325669614427,
+   "sfcT": 282.660888671875,
+   "kabq": {
+    "utc": "2022-10-15T12:52:00Z",
+    "dir": 10,
+    "speed": 4.6,
+    "T": 284.25,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -1938.21094248408,
+   "errPersistence": -3056.267218223332,
+   "errPibal": -50.49892743668306,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 1500,
+    "h2": 400
+   },
+   "bestMiss": 56.40929034161657,
+   "top": 1202,
+   "optimalMiss": 56.40929034161657,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 1500,
+    "h2": 400
+   },
+   "persistenceMiss": 8838.696812647942,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 264.6373679756501,
+   "pibalMissP90": 1079.510829639803,
+   "pibalMissMax": 1727.9658314841763,
+   "pibalPlans": [
+    300,
+    400,
+    500,
+    600
+   ]
+  },
+  {
+   "date": "2022-10-16",
+   "type": "unten-still",
+   "low": -0.12692371664439822,
+   "upMax": 0.12302619656405478,
+   "hUpMax": 1200,
+   "reversal": 30,
+   "inversionK": 1.5074251889745938,
+   "sfcAlong": 1.344461323199264,
+   "sfcT": 284.1370544433594,
+   "kabq": {
+    "utc": "2022-10-16T12:52:00Z",
+    "dir": 330,
+    "speed": 5.1,
+    "T": 284.25,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -3237.7708919621045,
+   "errPersistence": 6464.4780676403425,
+   "errPibal": -91.40102309895929,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1200
+   },
+   "bestMiss": 6.099877204325545,
+   "top": 1202,
+   "optimalMiss": 6.099877204325545,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1200
+   },
+   "persistenceMiss": 1004.8723825724156,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 254.83966179999675,
+   "pibalMissP90": 629.8560221862089,
+   "pibalMissMax": 1004.8723825724156,
+   "pibalPlans": [
+    100,
+    500,
+    700,
+    900,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2022-10-17",
+   "type": "durchgehend-nord",
+   "low": 2.0956798834159414,
+   "upMax": 6.102164657708317,
+   "hUpMax": 1200,
+   "reversal": null,
+   "inversionK": 0,
+   "sfcAlong": 1.6471605274634646,
+   "sfcT": 281.74609375,
+   "kabq": {
+    "utc": "2022-10-17T12:52:00Z",
+    "dir": 130,
+    "speed": 7.7,
+    "T": 281.45,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 4168.670760653795,
+   "errPersistence": -215.48549474149922,
+   "errPibal": -19.150430570510252,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 400
+   },
+   "bestMiss": 3354.6767721094457,
+   "top": 1202,
+   "optimalMiss": 3354.6767721094457,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 400
+   },
+   "persistenceMiss": 5204.582850034969,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 3593.57644862725,
+   "pibalMissP90": 3751.4906362542733,
+   "pibalMissMax": 4643.152736069713,
+   "pibalPlans": [
+    300,
+    400,
+    500
+   ]
+  },
+  {
+   "date": "2022-10-18",
+   "type": "durchgehend-sued",
+   "low": -1.202775218832976,
+   "upMax": -3.3840441686112452,
+   "hUpMax": 1200,
+   "reversal": null,
+   "inversionK": 0,
+   "sfcAlong": 0.22062209757643284,
+   "sfcT": 280.0729675292969,
+   "kabq": {
+    "utc": "2022-10-18T12:52:00Z",
+    "dir": null,
+    "speed": 0,
+    "T": 279.85,
+    "type": "C",
+    "kind": "measured"
+   },
+   "driftTruth": -9988.10428290745,
+   "errPersistence": 10517.597317090895,
+   "errPibal": 66.84507784985544,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 100
+   },
+   "bestMiss": 1761.4728792807073,
+   "top": 1202,
+   "optimalMiss": 1761.4728792807073,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 100
+   },
+   "persistenceMiss": 3024.2924782572914,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 1761.4728792807073,
+   "pibalMissP90": 1761.4728792807073,
+   "pibalMissMax": 1761.4728792807073,
+   "pibalPlans": [
+    100
+   ]
+  },
+  {
+   "date": "2022-10-19",
+   "type": "box",
+   "low": -3.1749293481560428,
+   "upMax": 2.7893571830338697,
+   "hUpMax": 430,
+   "reversal": 260,
+   "inversionK": 3.6250342906596416,
+   "sfcAlong": -2.3659048870346475,
+   "sfcT": 279.2254638671875,
+   "kabq": {
+    "utc": "2022-10-19T12:52:00Z",
+    "dir": 330,
+    "speed": 1.5,
+    "T": 280.35,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 815.7335706351312,
+   "errPersistence": -6493.905299518277,
+   "errPibal": -60.53532307119269,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 700
+   },
+   "bestMiss": 13.990496243462395,
+   "top": 1202,
+   "optimalMiss": 13.990496243462395,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 700
+   },
+   "persistenceMiss": 8277.675631499898,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 447.9160192731461,
+   "pibalMissP90": 1415.9108105948792,
+   "pibalMissMax": 1769.0738918593338,
+   "pibalPlans": [
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1100
+   ]
+  },
+  {
+   "date": "2022-10-20",
+   "type": "durchgehend-sued",
+   "low": -3.824632923476202,
+   "upMax": 0.09934233428905319,
+   "hUpMax": 430,
+   "reversal": null,
+   "inversionK": 3.753992446117195,
+   "sfcAlong": -2.497367528520471,
+   "sfcT": 281.20458984375,
+   "kabq": {
+    "utc": "2022-10-20T12:52:00Z",
+    "dir": 10,
+    "speed": 3.6,
+    "T": 282.05,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -3762.484167983363,
+   "errPersistence": -2231.1979004657373,
+   "errPibal": -69.99561339028878,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 500
+   },
+   "bestMiss": 1751.6971401380779,
+   "top": 1202,
+   "optimalMiss": 1751.6971401380779,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 500
+   },
+   "persistenceMiss": 9736.030249147132,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 1751.6971401380779,
+   "pibalMissP90": 2213.629708345071,
+   "pibalMissMax": 2252.2781996354433,
+   "pibalPlans": [
+    400,
+    500,
+    600
+   ]
+  },
+  {
+   "date": "2023-10-01",
+   "type": "durchgehend-nord",
+   "low": 4.644626027399769,
+   "upMax": 16.769174878864774,
+   "hUpMax": 1040,
+   "reversal": null,
+   "inversionK": 0.9230440384708345,
+   "sfcAlong": 0.3078264822270413,
+   "sfcT": 291.83837890625,
+   "kabq": {
+    "utc": "2023-10-01T12:52:00Z",
+    "dir": 110,
+    "speed": 4.1,
+    "T": 290.35,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 29720.920782901678,
+   "errPersistence": -28982.137225556773,
+   "errPibal": -160.59122734966513,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 100
+   },
+   "bestMiss": 9399.278368489504,
+   "top": 1202,
+   "optimalMiss": 9399.278368489504,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 100
+   },
+   "persistenceMiss": 12535.900115369079,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 9399.278368489504,
+   "pibalMissP90": 9399.278368489504,
+   "pibalMissMax": 9399.278368489504,
+   "pibalPlans": [
+    100
+   ]
+  },
+  {
+   "date": "2023-10-02",
+   "type": "durchgehend-nord",
+   "low": 2.44359448564751,
+   "upMax": 13.969967577215876,
+   "hUpMax": 1040,
+   "reversal": null,
+   "inversionK": 0.006265019244040104,
+   "sfcAlong": 0.6396744128852477,
+   "sfcT": 292.1347961425781,
+   "kabq": {
+    "utc": "2023-10-02T12:52:00Z",
+    "dir": 190,
+    "speed": 4.1,
+    "T": 293.75,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 19774.768124445767,
+   "errPersistence": -18239.549533521178,
+   "errPibal": -130.53567255846065,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 100
+   },
+   "bestMiss": 4938.804005041867,
+   "top": 1202,
+   "optimalMiss": 4938.804005041867,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 100
+   },
+   "persistenceMiss": 6291.139520757605,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 4938.804005041867,
+   "pibalMissP90": 4938.804005041867,
+   "pibalMissMax": 4938.804005041867,
+   "pibalPlans": [
+    100
+   ]
+  },
+  {
+   "date": "2023-10-03",
+   "type": "box-umgekehrt",
+   "low": 4.333969261665122,
+   "upMax": 2.8282346048769322,
+   "hUpMax": 200,
+   "reversal": 520,
+   "inversionK": 1.6308503799739924,
+   "sfcAlong": 2.9764548788546876,
+   "sfcT": 285.3006286621094,
+   "kabq": {
+    "utc": "2023-10-03T12:52:00Z",
+    "dir": 140,
+    "speed": 2.6,
+    "T": 282.55,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 1549.0580985005624,
+   "errPersistence": 5594.433610750731,
+   "errPibal": 8.876886779856022,
+   "bestPlan": {
+    "h1": 150,
+    "t1": 300,
+    "h2": 700
+   },
+   "bestMiss": 29.531318348139447,
+   "top": 1202,
+   "optimalMiss": 29.531318348139447,
+   "optimalPlan": {
+    "h1": 150,
+    "t1": 300,
+    "h2": 700
+   },
+   "persistenceMiss": 11180.334042785664,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 339.86354666171417,
+   "pibalMissP90": 584.5689539709879,
+   "pibalMissMax": 670.2428065982106,
+   "pibalPlans": [
+    600,
+    700,
+    800,
+    900
+   ]
+  },
+  {
+   "date": "2023-10-04",
+   "type": "durchgehend-sued",
+   "low": -6.533005041582696,
+   "upMax": -0.18729769593650436,
+   "hUpMax": 1200,
+   "reversal": null,
+   "inversionK": 2.1261510091816263,
+   "sfcAlong": -3.734136364409489,
+   "sfcT": 283.1360168457031,
+   "kabq": {
+    "utc": "2023-10-04T12:52:00Z",
+    "dir": 10,
+    "speed": 4.6,
+    "T": 283.75,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -10399.764957320587,
+   "errPersistence": 1437.8376827378252,
+   "errPibal": -82.47351033416089,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 1300
+   },
+   "bestMiss": 5332.9658613869415,
+   "top": 1202,
+   "optimalMiss": 5332.9658613869415,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 1300
+   },
+   "persistenceMiss": 16483.083313557836,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 6083.879531283361,
+   "pibalMissP90": 6555.221708275689,
+   "pibalMissMax": 6765.149728919998,
+   "pibalPlans": [
+    900,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2023-10-05",
+   "type": "durchgehend-sued",
+   "low": -5.514581608769055,
+   "upMax": -1.383559641939818,
+   "hUpMax": 610,
+   "reversal": null,
+   "inversionK": 4.23686448663392,
+   "sfcAlong": -2.4472773814965865,
+   "sfcT": 282.1600646972656,
+   "kabq": {
+    "utc": "2023-10-05T12:52:00Z",
+    "dir": 350,
+    "speed": 4.6,
+    "T": 283.75,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -7200.514173596225,
+   "errPersistence": 1327.0484580044813,
+   "errPibal": 14.356407281040447,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 600
+   },
+   "bestMiss": 5179.390034012168,
+   "top": 1202,
+   "optimalMiss": 5179.390034012168,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 600
+   },
+   "persistenceMiss": 14433.076068314718,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 5430.900901355677,
+   "pibalMissP90": 5788.838903829499,
+   "pibalMissMax": 5788.838903829499,
+   "pibalPlans": [
+    500,
+    600,
+    700,
+    800,
+    900,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2023-10-06",
+   "type": "box",
+   "low": -4.940486969263695,
+   "upMax": 4.017647161265057,
+   "hUpMax": 810,
+   "reversal": 510,
+   "inversionK": 5.078037592199792,
+   "sfcAlong": -2.621176727981938,
+   "sfcT": 283.3646240234375,
+   "kabq": {
+    "utc": "2023-10-06T12:52:00Z",
+    "dir": 360,
+    "speed": 2.6,
+    "T": 285.35,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -2471.5178868020093,
+   "errPersistence": -3819.3062603546605,
+   "errPibal": 155.42801234968738,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 900,
+    "h2": 900
+   },
+   "bestMiss": 1.0717936835892345,
+   "top": 1202,
+   "optimalMiss": 1.0717936835892345,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 900,
+    "h2": 900
+   },
+   "persistenceMiss": 12876.110514881226,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 436.4499749680477,
+   "pibalMissP90": 1205.3418938380519,
+   "pibalMissMax": 1639.113126799894,
+   "pibalPlans": [
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2023-10-07",
+   "type": "box",
+   "low": -2.024756590939807,
+   "upMax": 6.781308292833415,
+   "hUpMax": 1200,
+   "reversal": 390,
+   "inversionK": 1.5808202222329442,
+   "sfcAlong": 0.0015969161605016633,
+   "sfcT": 281.99365234375,
+   "kabq": {
+    "utc": "2023-10-07T12:52:00Z",
+    "dir": 310,
+    "speed": 1.5,
+    "T": 283.15,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -1680.7193833981396,
+   "errPersistence": 1684.5519821833436,
+   "errPibal": 179.71104265256645,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 1200,
+    "h2": 900
+   },
+   "bestMiss": 36.12790792735114,
+   "top": 1202,
+   "optimalMiss": 36.12790792735114,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 1200,
+    "h2": 900
+   },
+   "persistenceMiss": 5760.434415197071,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 354.56424334346417,
+   "pibalMissP90": 1609.1401551915678,
+   "pibalMissMax": 2086.3776360799716,
+   "pibalPlans": [
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100
+   ]
+  },
+  {
+   "date": "2023-10-08",
+   "type": "unten-still",
+   "low": 0.7760936791598123,
+   "upMax": 3.6673691492854155,
+   "hUpMax": 440,
+   "reversal": 1000,
+   "inversionK": 1.5424848831366944,
+   "sfcAlong": 0.41320450123207975,
+   "sfcT": 285.67279052734375,
+   "kabq": {
+    "utc": "2023-10-08T12:52:00Z",
+    "dir": 40,
+    "speed": 2.1,
+    "T": 286.45,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 6253.539419439798,
+   "errPersistence": -5261.848616482813,
+   "errPibal": -207.69113561153063,
+   "bestPlan": {
+    "h1": 100,
+    "t1": 600,
+    "h2": 1400
+   },
+   "bestMiss": 40.11119743142037,
+   "top": 1202,
+   "optimalMiss": 40.11119743142037,
+   "optimalPlan": {
+    "h1": 100,
+    "t1": 600,
+    "h2": 1400
+   },
+   "persistenceMiss": 1993.3404685372848,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 1139.1491183977025,
+   "pibalMissP90": 1678.3622729413871,
+   "pibalMissMax": 2106.024856914879,
+   "pibalPlans": [
+    100,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2023-10-09",
+   "type": "unten-still",
+   "low": 0.8278341986463399,
+   "upMax": 2.3189993488023655,
+   "hUpMax": 280,
+   "reversal": 490,
+   "inversionK": 1.776394613735647,
+   "sfcAlong": 0.7830463276768888,
+   "sfcT": 285.3796691894531,
+   "kabq": {
+    "utc": "2023-10-09T12:52:00Z",
+    "dir": 140,
+    "speed": 2.1,
+    "T": 284.25,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -2740.290870287885,
+   "errPersistence": 4619.602056712428,
+   "errPibal": -53.406179939046524,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 500
+   },
+   "bestMiss": 78.18602054062377,
+   "top": 1202,
+   "optimalMiss": 78.18602054062377,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 500
+   },
+   "persistenceMiss": 1807.5100305555172,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 467.9797074769055,
+   "pibalMissP90": 1367.8842053644212,
+   "pibalMissMax": 2448.8737734155893,
+   "pibalPlans": [
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2023-10-10",
+   "type": "unten-still",
+   "low": 0.2340821513422507,
+   "upMax": 4.098090997093291,
+   "hUpMax": 290,
+   "reversal": 40,
+   "inversionK": 3.2376543299529317,
+   "sfcAlong": 0.08223147710697194,
+   "sfcT": 284.49737548828125,
+   "kabq": {
+    "utc": "2023-10-10T12:52:00Z",
+    "dir": 130,
+    "speed": 3.1,
+    "T": 283.75,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 5518.940230816067,
+   "errPersistence": -5321.584685759333,
+   "errPibal": 84.34067442648757,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 900,
+    "h2": 100
+   },
+   "bestMiss": 20.576272615534137,
+   "top": 1202,
+   "optimalMiss": 20.576272615534137,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 900,
+    "h2": 100
+   },
+   "persistenceMiss": 314.75317638536734,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 273.6006311542986,
+   "pibalMissP90": 273.6006311542986,
+   "pibalMissMax": 452.03573147795646,
+   "pibalPlans": [
+    100
+   ]
+  },
+  {
+   "date": "2023-10-11",
+   "type": "box-umgekehrt",
+   "low": 1.7316208075795902,
+   "upMax": 6.7941770827064065,
+   "hUpMax": 430,
+   "reversal": 790,
+   "inversionK": 2.420548158206941,
+   "sfcAlong": 0.36249058319675936,
+   "sfcT": 286.0652160644531,
+   "kabq": {
+    "utc": "2023-10-11T12:52:00Z",
+    "dir": null,
+    "speed": 0,
+    "T": 285.95,
+    "type": "C",
+    "kind": "measured"
+   },
+   "driftTruth": 8389.411567341149,
+   "errPersistence": -7519.43416766892,
+   "errPibal": -104.18409557328596,
+   "bestPlan": {
+    "h1": 150,
+    "t1": 300,
+    "h2": 1100
+   },
+   "bestMiss": 24.186759924749722,
+   "top": 1202,
+   "optimalMiss": 24.186759924749722,
+   "optimalPlan": {
+    "h1": 150,
+    "t1": 300,
+    "h2": 1100
+   },
+   "persistenceMiss": 4812.298500561591,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 267.4934696358885,
+   "pibalMissP90": 1227.1605314015358,
+   "pibalMissMax": 2366.2655652100716,
+   "pibalPlans": [
+    800,
+    900,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2023-10-12",
+   "type": "unten-still",
+   "low": 0.11772695764733478,
+   "upMax": 2.201865673573768,
+   "hUpMax": 1200,
+   "reversal": 110,
+   "inversionK": 0,
+   "sfcAlong": 1.3829144569741356,
+   "sfcT": 286.68658447265625,
+   "kabq": {
+    "utc": "2023-10-12T12:52:00Z",
+    "dir": 260,
+    "speed": 2.1,
+    "T": 285.95,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -3986.326094516908,
+   "errPersistence": 7305.320791254843,
+   "errPibal": 44.03356844142445,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "bestMiss": 0.4985400502522488,
+   "top": 1202,
+   "optimalMiss": 0.4985400502522488,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "persistenceMiss": 0.4985400502522488,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 375.3183164408255,
+   "pibalMissP90": 1195.5270488428673,
+   "pibalMissMax": 2199.636596132353,
+   "pibalPlans": [
+    100,
+    200,
+    700,
+    800,
+    900,
+    1000,
+    1100
+   ]
+  },
+  {
+   "date": "2023-10-13",
+   "type": "unten-still",
+   "low": 0.08108039947882677,
+   "upMax": -0.6464629451774522,
+   "hUpMax": 200,
+   "reversal": 180,
+   "inversionK": 1.1716100352992385,
+   "sfcAlong": 0.4228066689571603,
+   "sfcT": 279.8544006347656,
+   "kabq": {
+    "utc": "2023-10-13T12:52:00Z",
+    "dir": null,
+    "speed": 0,
+    "T": 278.75,
+    "type": "C",
+    "kind": "measured"
+   },
+   "driftTruth": -8952.073678581968,
+   "errPersistence": 9966.809684079142,
+   "errPibal": 108.1262230561988,
+   "bestPlan": {
+    "h1": 100,
+    "t1": 300,
+    "h2": 100
+   },
+   "bestMiss": 16.65180752793685,
+   "top": 1202,
+   "optimalMiss": 16.65180752793685,
+   "optimalPlan": {
+    "h1": 100,
+    "t1": 300,
+    "h2": 100
+   },
+   "persistenceMiss": 82.90875094997288,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 131.02767181899145,
+   "pibalMissP90": 395.3548596457255,
+   "pibalMissMax": 1044.634908155176,
+   "pibalPlans": [
+    100,
+    200,
+    300
+   ]
+  },
+  {
+   "date": "2023-10-14",
+   "type": "box",
+   "low": -3.6849711069419806,
+   "upMax": 3.96355965542109,
+   "hUpMax": 1200,
+   "reversal": 440,
+   "inversionK": 6.421323999911692,
+   "sfcAlong": -1.694904487569017,
+   "sfcT": 278.5008544921875,
+   "kabq": {
+    "utc": "2023-10-14T12:52:00Z",
+    "dir": 10,
+    "speed": 3.1,
+    "T": 281.45,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -1182.3073400921332,
+   "errPersistence": -2885.463430073549,
+   "errPibal": -118.2834432236773,
+   "bestPlan": {
+    "h1": 150,
+    "t1": 600,
+    "h2": 900
+   },
+   "bestMiss": 158.28479598543274,
+   "top": 1202,
+   "optimalMiss": 158.28479598543274,
+   "optimalPlan": {
+    "h1": 150,
+    "t1": 600,
+    "h2": 900
+   },
+   "persistenceMiss": 9787.601315838923,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 661.5380896538929,
+   "pibalMissP90": 1658.5400471139562,
+   "pibalMissMax": 1933.0114146182107,
+   "pibalPlans": [
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2023-10-15",
+   "type": "durchgehend-sued",
+   "low": -4.906354823895373,
+   "upMax": -3.532962006122184,
+   "hUpMax": 1200,
+   "reversal": null,
+   "inversionK": 7.899827892744781,
+   "sfcAlong": -1.202769878021858,
+   "sfcT": 279.0228576660156,
+   "kabq": {
+    "utc": "2023-10-15T12:52:00Z",
+    "dir": 350,
+    "speed": 4.6,
+    "T": 280.35,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -13598.807384366772,
+   "errPersistence": 10712.159677114289,
+   "errPibal": 108.8757770648499,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1400
+   },
+   "bestMiss": 7941.161718731675,
+   "top": 1202,
+   "optimalMiss": 7941.161718731675,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1400
+   },
+   "persistenceMiss": 13287.37689406961,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 9728.197290847058,
+   "pibalMissP90": 10433.024555612132,
+   "pibalMissMax": 10433.024555612132,
+   "pibalPlans": [
+    100,
+    1100,
+    1200,
+    1300
+   ]
+  },
+  {
+   "date": "2023-10-16",
+   "type": "box",
+   "low": -3.0702214263681915,
+   "upMax": 2.104346554555902,
+   "hUpMax": 600,
+   "reversal": 380,
+   "inversionK": 5.130394126164731,
+   "sfcAlong": -1.4290043037547988,
+   "sfcT": 280.1375427246094,
+   "kabq": {
+    "utc": "2023-10-16T12:52:00Z",
+    "dir": 20,
+    "speed": 2.6,
+    "T": 282.05,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 263.24516620941387,
+   "errPersistence": -3692.8554952208906,
+   "errPibal": -107.50156916901321,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 400
+   },
+   "bestMiss": 22.139278596546728,
+   "top": 1202,
+   "optimalMiss": 22.139278596546728,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 400
+   },
+   "persistenceMiss": 8127.595064898758,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 354.2205922633111,
+   "pibalMissP90": 1001.7623072395386,
+   "pibalMissMax": 1876.1073920432837,
+   "pibalPlans": [
+    400,
+    500,
+    600,
+    700,
+    800,
+    900
+   ]
+  },
+  {
+   "date": "2023-10-17",
+   "type": "box",
+   "low": -2.7778629690369914,
+   "upMax": 4.917295740198974,
+   "hUpMax": 610,
+   "reversal": 200,
+   "inversionK": 4.603607878637433,
+   "sfcAlong": -2.2414359416727003,
+   "sfcT": 282.9223937988281,
+   "kabq": {
+    "utc": "2023-10-17T12:52:00Z",
+    "dir": 40,
+    "speed": 1.5,
+    "T": 283.75,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 6754.818306446936,
+   "errPersistence": -12134.264566461447,
+   "errPibal": -209.73311929476768,
+   "bestPlan": {
+    "h1": 150,
+    "t1": 300,
+    "h2": 200
+   },
+   "bestMiss": 7.433737145802382,
+   "top": 1202,
+   "optimalMiss": 7.433737145802382,
+   "optimalPlan": {
+    "h1": 150,
+    "t1": 300,
+    "h2": 200
+   },
+   "persistenceMiss": 7228.511613364994,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 452.6741409772668,
+   "pibalMissP90": 1522.990450808752,
+   "pibalMissMax": 1800.1678927323921,
+   "pibalPlans": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2023-10-18",
+   "type": "unten-still",
+   "low": 0.35244096139457454,
+   "upMax": -1.6960953984837028,
+   "hUpMax": 200,
+   "reversal": 130,
+   "inversionK": 1.9577729788118745,
+   "sfcAlong": 1.2421430558172368,
+   "sfcT": 286.4885559082031,
+   "kabq": {
+    "utc": "2023-10-18T12:52:00Z",
+    "dir": null,
+    "speed": 0,
+    "T": 285.35,
+    "type": "C",
+    "kind": "measured"
+   },
+   "driftTruth": -4990.991463768385,
+   "errPersistence": 7972.13479772977,
+   "errPibal": -317.9443033723519,
+   "bestPlan": {
+    "h1": 150,
+    "t1": 600,
+    "h2": 100
+   },
+   "bestMiss": 6.8659984277241275,
+   "top": 1202,
+   "optimalMiss": 6.8659984277241275,
+   "optimalPlan": {
+    "h1": 150,
+    "t1": 600,
+    "h2": 100
+   },
+   "persistenceMiss": 931.3570405792949,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 392.974682415564,
+   "pibalMissP90": 1133.3446431784141,
+   "pibalMissMax": 1335.3322457775223,
+   "pibalPlans": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600
+   ]
+  },
+  {
+   "date": "2023-10-19",
+   "type": "durchgehend-sued",
+   "low": -2.742915107613992,
+   "upMax": 0.7495038282121056,
+   "hUpMax": 430,
+   "reversal": 390,
+   "inversionK": 4.252750141723254,
+   "sfcAlong": -1.6620952656522798,
+   "sfcT": 283.89935302734375,
+   "kabq": {
+    "utc": "2023-10-19T12:52:00Z",
+    "dir": 50,
+    "speed": 2.1,
+    "T": 284.85,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -2763.1806384297506,
+   "errPersistence": -1225.847999135688,
+   "errPibal": -121.98487584748818,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 400
+   },
+   "bestMiss": 117.2531455832687,
+   "top": 1202,
+   "optimalMiss": 117.2531455832687,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 400
+   },
+   "persistenceMiss": 6955.508676468912,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 393.4261217784639,
+   "pibalMissP90": 663.8270584372796,
+   "pibalMissMax": 663.8270584372796,
+   "pibalPlans": [
+    400,
+    500
+   ]
+  },
+  {
+   "date": "2023-10-20",
+   "type": "durchgehend-sued",
+   "low": -5.210080449689608,
+   "upMax": 0.16892198841242714,
+   "hUpMax": 440,
+   "reversal": null,
+   "inversionK": 7.212461063477974,
+   "sfcAlong": -3.3461814243023187,
+   "sfcT": 283.16571044921875,
+   "kabq": {
+    "utc": "2023-10-20T12:52:00Z",
+    "dir": 10,
+    "speed": 5.7,
+    "T": 284.85,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -3727.9740096345017,
+   "errPersistence": -4302.861408691024,
+   "errPibal": -73.05387780462434,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 500
+   },
+   "bestMiss": 1402.4261735670457,
+   "top": 1202,
+   "optimalMiss": 1402.4261735670457,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 500
+   },
+   "persistenceMiss": 13339.817558670926,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 1402.4261735670457,
+   "pibalMissP90": 1861.7708161771302,
+   "pibalMissMax": 1861.7708161771302,
+   "pibalPlans": [
+    400,
+    500,
+    600
+   ]
+  },
+  {
+   "date": "2024-10-01",
+   "type": "durchgehend-nord",
+   "low": 3.016028568753707,
+   "upMax": 5.94972423120184,
+   "hUpMax": 440,
+   "reversal": null,
+   "inversionK": 1.420392169844888,
+   "sfcAlong": 2.1325190701753467,
+   "sfcT": 290.6955871582031,
+   "kabq": {
+    "utc": "2024-10-01T12:52:00Z",
+    "dir": 110,
+    "speed": 11.8,
+    "T": 291.45,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 11467.17447978604,
+   "errPersistence": -6349.128711365199,
+   "errPibal": -137.61479295073696,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 1400
+   },
+   "bestMiss": 5943.093108453542,
+   "top": 1202,
+   "optimalMiss": 5943.093108453542,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 1400
+   },
+   "persistenceMiss": 7587.041976377841,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 7222.120727634691,
+   "pibalMissP90": 7735.568239289042,
+   "pibalMissMax": 8427.843315541664,
+   "pibalPlans": [
+    100,
+    200,
+    1000,
+    1100,
+    1200,
+    1300
+   ]
+  },
+  {
+   "date": "2024-10-02",
+   "type": "unten-still",
+   "low": -0.7222625236783624,
+   "upMax": 7.796685004895707,
+   "hUpMax": 610,
+   "reversal": 130,
+   "inversionK": 2.9305138960841077,
+   "sfcAlong": -1.2891033152552052,
+   "sfcT": 287.54217529296875,
+   "kabq": {
+    "utc": "2024-10-02T12:52:00Z",
+    "dir": null,
+    "speed": 0,
+    "T": 288.75,
+    "type": "C",
+    "kind": "measured"
+   },
+   "driftTruth": 12970.60936243733,
+   "errPersistence": -16064.457319049841,
+   "errPibal": -365.03843353093544,
+   "bestPlan": {
+    "h1": 150,
+    "t1": 900,
+    "h2": 100
+   },
+   "bestMiss": 11.93239809283568,
+   "top": 1202,
+   "optimalMiss": 11.93239809283568,
+   "optimalPlan": {
+    "h1": 150,
+    "t1": 900,
+    "h2": 100
+   },
+   "persistenceMiss": 1941.9297680042284,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 622.3965256644381,
+   "pibalMissP90": 1659.1283818117306,
+   "pibalMissMax": 1941.9297680042284,
+   "pibalPlans": [
+    100,
+    200,
+    300
+   ]
+  },
+  {
+   "date": "2024-10-03",
+   "type": "box-umgekehrt",
+   "low": 2.29397188229946,
+   "upMax": 5.324605349946686,
+   "hUpMax": 440,
+   "reversal": 890,
+   "inversionK": 2.969654038797728,
+   "sfcAlong": 1.6221875606957756,
+   "sfcT": 288.9652404785156,
+   "kabq": {
+    "utc": "2024-10-03T12:52:00Z",
+    "dir": 100,
+    "speed": 2.6,
+    "T": 287.55,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 8337.027943688368,
+   "errPersistence": -4443.777798018491,
+   "errPibal": -127.20236380441202,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 900,
+    "h2": 1400
+   },
+   "bestMiss": 219.09619188682387,
+   "top": 1202,
+   "optimalMiss": 219.09619188682387,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 900,
+    "h2": 1400
+   },
+   "persistenceMiss": 5739.311702923671,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 766.260410943003,
+   "pibalMissP90": 3351.9855400849488,
+   "pibalMissMax": 4941.351857352407,
+   "pibalPlans": [
+    800,
+    900,
+    1000,
+    1100
+   ]
+  },
+  {
+   "date": "2024-10-04",
+   "type": "unten-still",
+   "low": 0.9350586384110188,
+   "upMax": 2.490283063263868,
+   "hUpMax": 1200,
+   "reversal": 530,
+   "inversionK": 1.974462348015095,
+   "sfcAlong": 1.0991156512352198,
+   "sfcT": 290.559326171875,
+   "kabq": {
+    "utc": "2024-10-04T12:52:00Z",
+    "dir": 80,
+    "speed": 9.3,
+    "T": 292.05,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -130.4604820324261,
+   "errPersistence": 2768.3380449969377,
+   "errPibal": -23.259231273161646,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 900,
+    "h2": 600
+   },
+   "bestMiss": 17.855901306893152,
+   "top": 1202,
+   "optimalMiss": 17.855901306893152,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 900,
+    "h2": 600
+   },
+   "persistenceMiss": 1992.211943321834,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 283.48327372928594,
+   "pibalMissP90": 516.3762884679394,
+   "pibalMissMax": 737.1425808243858,
+   "pibalPlans": [
+    400,
+    500,
+    600,
+    700,
+    800
+   ]
+  },
+  {
+   "date": "2024-10-05",
+   "type": "durchgehend-nord",
+   "low": 4.667945128795336,
+   "upMax": 11.483529741373248,
+   "hUpMax": 620,
+   "reversal": null,
+   "inversionK": 1.1827689241084727,
+   "sfcAlong": 2.1941674838857534,
+   "sfcT": 291.39111328125,
+   "kabq": {
+    "utc": "2024-10-05T12:52:00Z",
+    "dir": 140,
+    "speed": 2.1,
+    "T": 289.25,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 22171.213078097986,
+   "errPersistence": -16905.211116772167,
+   "errPibal": -446.7378739020096,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1400
+   },
+   "bestMiss": 9317.717126827014,
+   "top": 1202,
+   "optimalMiss": 9317.717126827014,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 1400
+   },
+   "persistenceMiss": 12003.209119279602,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 10424.34876276253,
+   "pibalMissP90": 10424.34876276253,
+   "pibalMissMax": 10568.6802088082,
+   "pibalPlans": [
+    100,
+    1300
+   ]
+  },
+  {
+   "date": "2024-10-06",
+   "type": "durchgehend-sued",
+   "low": -7.730111267865498,
+   "upMax": -3.3791555071191177,
+   "hUpMax": 1200,
+   "reversal": 1470,
+   "inversionK": 5.058691226609426,
+   "sfcAlong": -3.589886148370355,
+   "sfcT": 286.864990234375,
+   "kabq": {
+    "utc": "2024-10-06T12:52:00Z",
+    "dir": null,
+    "speed": 0,
+    "T": 287.55,
+    "type": "C",
+    "kind": "measured"
+   },
+   "driftTruth": -22761.99444791583,
+   "errPersistence": 14146.267691826984,
+   "errPibal": 32.10474768000495,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 1400
+   },
+   "bestMiss": 11928.34664337794,
+   "top": 1202,
+   "optimalMiss": 11928.34664337794,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 1400
+   },
+   "persistenceMiss": 19727.225602631508,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 17020.080278031724,
+   "pibalMissP90": 17968.352701357162,
+   "pibalMissMax": 19214.348639926517,
+   "pibalPlans": [
+    100,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2024-10-07",
+   "type": "box",
+   "low": -5.635558482104364,
+   "upMax": 2.5617739336732845,
+   "hUpMax": 1200,
+   "reversal": 610,
+   "inversionK": 6.3028173880273926,
+   "sfcAlong": -2.2424097905186264,
+   "sfcT": 285.1841125488281,
+   "kabq": {
+    "utc": "2024-10-07T12:52:00Z",
+    "dir": 330,
+    "speed": 3.6,
+    "T": 287.55,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -5056.977134764693,
+   "errPersistence": -324.8063624800352,
+   "errPibal": -1.5651184714533883,
+   "bestPlan": {
+    "h1": 100,
+    "t1": 300,
+    "h2": 1200
+   },
+   "bestMiss": 9.578229899555339,
+   "top": 1202,
+   "optimalMiss": 9.578229899555339,
+   "optimalPlan": {
+    "h1": 100,
+    "t1": 300,
+    "h2": 1200
+   },
+   "persistenceMiss": 14977.66860039688,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 322.56384028585455,
+   "pibalMissP90": 1099.0561642166679,
+   "pibalMissMax": 1475.9949090679058,
+   "pibalPlans": [
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2024-10-08",
+   "type": "durchgehend-nord",
+   "low": 1.4369282920614543,
+   "upMax": 8.82608591235405,
+   "hUpMax": 620,
+   "reversal": 30,
+   "inversionK": 4.607263209649716,
+   "sfcAlong": -1.5373929966253737,
+   "sfcT": 286.7795715332031,
+   "kabq": {
+    "utc": "2024-10-08T12:52:00Z",
+    "dir": 300,
+    "speed": 3.1,
+    "T": 287.05,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 16316.439444877307,
+   "errPersistence": -20006.18263677822,
+   "errPibal": -470.67495882789444,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 100
+   },
+   "bestMiss": 1522.4569734380775,
+   "top": 1202,
+   "optimalMiss": 1522.4569734380775,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 100
+   },
+   "persistenceMiss": 4526.627980472206,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 1522.4569734380775,
+   "pibalMissP90": 1522.4569734380775,
+   "pibalMissMax": 2273.4997251966124,
+   "pibalPlans": [
+    100
+   ]
+  },
+  {
+   "date": "2024-10-09",
+   "type": "box",
+   "low": -3.61048931011531,
+   "upMax": 4.346578444615801,
+   "hUpMax": 440,
+   "reversal": 220,
+   "inversionK": 5.490577825241701,
+   "sfcAlong": -2.3513023916420592,
+   "sfcT": 285.3598327636719,
+   "kabq": {
+    "utc": "2024-10-09T12:52:00Z",
+    "dir": 350,
+    "speed": 2.6,
+    "T": 287.05,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 5214.9091719361295,
+   "errPersistence": -10858.034911877116,
+   "errPibal": -189.87881283809566,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 600,
+    "h2": 900
+   },
+   "bestMiss": 33.21117807739854,
+   "top": 1202,
+   "optimalMiss": 33.21117807739854,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 600,
+    "h2": 900
+   },
+   "persistenceMiss": 9611.613328705585,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 315.9539214844726,
+   "pibalMissP90": 1373.8720359202896,
+   "pibalMissMax": 2117.738948728512,
+   "pibalPlans": [
+    200,
+    300,
+    400,
+    500,
+    800,
+    900,
+    1000,
+    1100
+   ]
+  },
+  {
+   "date": "2024-10-10",
+   "type": "durchgehend-sued",
+   "low": -3.388698346268921,
+   "upMax": -1.6325947111930614,
+   "hUpMax": 620,
+   "reversal": null,
+   "inversionK": 5.488297192402911,
+   "sfcAlong": -1.495298990813762,
+   "sfcT": 286.156494140625,
+   "kabq": {
+    "utc": "2024-10-10T12:52:00Z",
+    "dir": 360,
+    "speed": 6.2,
+    "T": 287.55,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -6399.58754043988,
+   "errPersistence": 2810.8699624868977,
+   "errPibal": -94.63659736199315,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 600
+   },
+   "bestMiss": 5269.945080110494,
+   "top": 1202,
+   "optimalMiss": 5269.945080110494,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 600
+   },
+   "persistenceMiss": 8485.88661015772,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 5764.286816522796,
+   "pibalMissP90": 6367.142223680986,
+   "pibalMissMax": 6476.120702600206,
+   "pibalPlans": [
+    500,
+    600,
+    700,
+    800
+   ]
+  },
+  {
+   "date": "2024-10-11",
+   "type": "durchgehend-sued",
+   "low": -3.105389680706188,
+   "upMax": -1.39205051088406,
+   "hUpMax": 620,
+   "reversal": null,
+   "inversionK": 5.666888979976761,
+   "sfcAlong": -2.3081740215842896,
+   "sfcT": 285.49310302734375,
+   "kabq": {
+    "utc": "2024-10-11T12:52:00Z",
+    "dir": 10,
+    "speed": 5.1,
+    "T": 286.45,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -5181.278995408829,
+   "errPersistence": -358.33865639343367,
+   "errPibal": -113.72128504432476,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 600
+   },
+   "bestMiss": 4430.933806127872,
+   "top": 1202,
+   "optimalMiss": 4430.933806127872,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 600
+   },
+   "persistenceMiss": 8001.1105635817285,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 4713.097320309399,
+   "pibalMissP90": 5312.25078377402,
+   "pibalMissMax": 5316.263123950885,
+   "pibalPlans": [
+    500,
+    600,
+    700,
+    800
+   ]
+  },
+  {
+   "date": "2024-10-12",
+   "type": "box",
+   "low": -4.426214866634466,
+   "upMax": 4.691706169332261,
+   "hUpMax": 610,
+   "reversal": 250,
+   "inversionK": 5.589545082715347,
+   "sfcAlong": -2.7147308671574413,
+   "sfcT": 286.29541015625,
+   "kabq": {
+    "utc": "2024-10-12T12:52:00Z",
+    "dir": 300,
+    "speed": 3.6,
+    "T": 287.05,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 4813.154133831981,
+   "errPersistence": -11328.5082150098,
+   "errPibal": -171.57334546208494,
+   "bestPlan": {
+    "h1": 100,
+    "t1": 600,
+    "h2": 900
+   },
+   "bestMiss": 4.0254897032816,
+   "top": 1202,
+   "optimalMiss": 4.0254897032816,
+   "optimalPlan": {
+    "h1": 100,
+    "t1": 600,
+    "h2": 900
+   },
+   "persistenceMiss": 11897.368155061908,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 341.23886409902235,
+   "pibalMissP90": 2372.668520735445,
+   "pibalMissMax": 2799.5255698066167,
+   "pibalPlans": [
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100
+   ]
+  },
+  {
+   "date": "2024-10-13",
+   "type": "box",
+   "low": -5.859745813251571,
+   "upMax": 6.09456192616126,
+   "hUpMax": 610,
+   "reversal": 270,
+   "inversionK": 5.286975220877366,
+   "sfcAlong": -3.093505434396375,
+   "sfcT": 286.99273681640625,
+   "kabq": {
+    "utc": "2024-10-13T12:52:00Z",
+    "dir": null,
+    "speed": 0,
+    "T": 288.15,
+    "type": "C",
+    "kind": "measured"
+   },
+   "driftTruth": 5447.4992101645485,
+   "errPersistence": -12871.912252715809,
+   "errPibal": 78.58607497457433,
+   "bestPlan": {
+    "h1": 150,
+    "t1": 900,
+    "h2": 900
+   },
+   "bestMiss": 11.267128857502486,
+   "top": 1202,
+   "optimalMiss": 11.267128857502486,
+   "optimalPlan": {
+    "h1": 150,
+    "t1": 900,
+    "h2": 900
+   },
+   "persistenceMiss": 15637.026721033018,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 695.5027931795801,
+   "pibalMissP90": 2804.456965000706,
+   "pibalMissMax": 3225.305273167952,
+   "pibalPlans": [
+    300,
+    400,
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2024-10-14",
+   "type": "box",
+   "low": -2.924030416935967,
+   "upMax": 6.237488781141592,
+   "hUpMax": 820,
+   "reversal": 360,
+   "inversionK": 3.7646013980967723,
+   "sfcAlong": -2.017895366599963,
+   "sfcT": 286.91876220703125,
+   "kabq": {
+    "utc": "2024-10-14T12:52:00Z",
+    "dir": 350,
+    "speed": 3.6,
+    "T": 288.15,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 4715.224674888561,
+   "errPersistence": -9558.173554728495,
+   "errPibal": -66.92317851262942,
+   "bestPlan": {
+    "h1": 100,
+    "t1": 1200,
+    "h2": 700
+   },
+   "bestMiss": 0.017048589588801732,
+   "top": 1202,
+   "optimalMiss": 0.017048589588801732,
+   "optimalPlan": {
+    "h1": 100,
+    "t1": 1200,
+    "h2": 700
+   },
+   "persistenceMiss": 7660.143537757811,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 738.5507325485702,
+   "pibalMissP90": 1541.3323443579577,
+   "pibalMissMax": 2703.980245978056,
+   "pibalPlans": [
+    400,
+    500,
+    600,
+    700,
+    800,
+    900,
+    1100,
+    1200
+   ]
+  },
+  {
+   "date": "2024-10-15",
+   "type": "durchgehend-sued",
+   "low": -5.056282287080802,
+   "upMax": 0.3617056385863604,
+   "hUpMax": 610,
+   "reversal": 610,
+   "inversionK": 3.75568691229455,
+   "sfcAlong": -2.4676515987453773,
+   "sfcT": 285.5390625,
+   "kabq": {
+    "utc": "2024-10-15T12:52:00Z",
+    "dir": 20,
+    "speed": 4.6,
+    "T": 286.45,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -4874.563232461574,
+   "errPersistence": -1047.8006045273687,
+   "errPibal": -121.89027290443846,
+   "bestPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 600
+   },
+   "bestMiss": 2623.2706474719507,
+   "top": 1202,
+   "optimalMiss": 2623.2706474719507,
+   "optimalPlan": {
+    "h1": 250,
+    "t1": 300,
+    "h2": 600
+   },
+   "persistenceMiss": 13037.366683564032,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 2815.411940388336,
+   "pibalMissP90": 2916.3226887361498,
+   "pibalMissMax": 3327.926492081201,
+   "pibalPlans": [
+    600,
+    700,
+    800
+   ]
+  },
+  {
+   "date": "2024-10-16",
+   "type": "unten-still",
+   "low": 0.5183274884713238,
+   "upMax": 2.9264014530357887,
+   "hUpMax": 800,
+   "reversal": 150,
+   "inversionK": 0.20099911635679746,
+   "sfcAlong": 1.4442448147573548,
+   "sfcT": 284.1485900878906,
+   "kabq": {
+    "utc": "2024-10-16T12:52:00Z",
+    "dir": 80,
+    "speed": 11.3,
+    "T": 284.25,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 3736.4973646745957,
+   "errPersistence": -270.30980925695576,
+   "errPibal": -189.5277532908276,
+   "bestPlan": {
+    "h1": 100,
+    "t1": 1500,
+    "h2": 200
+   },
+   "bestMiss": 9.526699237561058,
+   "top": 1202,
+   "optimalMiss": 9.526699237561058,
+   "optimalPlan": {
+    "h1": 100,
+    "t1": 1500,
+    "h2": 200
+   },
+   "persistenceMiss": 1044.9244142071777,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 215.55904963248562,
+   "pibalMissP90": 749.58274475591,
+   "pibalMissMax": 1357.1432486862477,
+   "pibalPlans": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    700,
+    1200
+   ]
+  },
+  {
+   "date": "2024-10-17",
+   "type": "durchgehend-nord",
+   "low": 1.4357005262923936,
+   "upMax": 11.864805638386832,
+   "hUpMax": 1020,
+   "reversal": null,
+   "inversionK": 1.9531131113652123,
+   "sfcAlong": 0.35784535348904756,
+   "sfcT": 285.88818359375,
+   "kabq": {
+    "utc": "2024-10-17T12:52:00Z",
+    "dir": 310,
+    "speed": 2.6,
+    "T": 285.35,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 14063.200041670967,
+   "errPersistence": -13204.371193297247,
+   "errPibal": -145.64961049117846,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 100
+   },
+   "bestMiss": 2578.875298603518,
+   "top": 1202,
+   "optimalMiss": 2578.875298603518,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 100
+   },
+   "persistenceMiss": 3719.9801841846183,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 2578.875298603518,
+   "pibalMissP90": 2578.875298603518,
+   "pibalMissMax": 2578.875298603518,
+   "pibalPlans": [
+    100
+   ]
+  },
+  {
+   "date": "2024-10-18",
+   "type": "durchgehend-nord",
+   "low": 3.5235461688489464,
+   "upMax": 15.613377567540622,
+   "hUpMax": 610,
+   "reversal": null,
+   "inversionK": 0.04947661549607574,
+   "sfcAlong": 2.0827639947246714,
+   "sfcT": 287.0902404785156,
+   "kabq": {
+    "utc": "2024-10-18T12:52:00Z",
+    "dir": 200,
+    "speed": 4.1,
+    "T": 286.45,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 27395.996130820953,
+   "errPersistence": -22397.362543481708,
+   "errPibal": -419.9142160744195,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 100
+   },
+   "bestMiss": 8060.818362078519,
+   "top": 1202,
+   "optimalMiss": 8060.818362078519,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 100
+   },
+   "persistenceMiss": 8764.686698354466,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 8060.818362078519,
+   "pibalMissP90": 8060.818362078519,
+   "pibalMissMax": 8060.818362078519,
+   "pibalPlans": [
+    100
+   ]
+  },
+  {
+   "date": "2024-10-19",
+   "type": "box",
+   "low": -7.857313037026553,
+   "upMax": 8.33613525748541,
+   "hUpMax": 1200,
+   "reversal": 570,
+   "inversionK": 0.0005430267948440815,
+   "sfcAlong": -4.87643364131197,
+   "sfcT": 281.6149597167969,
+   "kabq": {
+    "utc": "2024-10-19T12:52:00Z",
+    "dir": 30,
+    "speed": 5.7,
+    "T": 282.05,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": -5920.561507777856,
+   "errPersistence": -5782.87923137079,
+   "errPibal": -162.2597601956786,
+   "bestPlan": {
+    "h1": 150,
+    "t1": 600,
+    "h2": 1000
+   },
+   "bestMiss": 9.282642313196177,
+   "top": 1202,
+   "optimalMiss": 9.282642313196177,
+   "optimalPlan": {
+    "h1": 150,
+    "t1": 600,
+    "h2": 1000
+   },
+   "persistenceMiss": 19822.862031968943,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 1053.8425775396474,
+   "pibalMissP90": 2962.712489914837,
+   "pibalMissMax": 3325.043406943593,
+   "pibalPlans": [
+    600,
+    700,
+    800,
+    900,
+    1000,
+    1100
+   ]
+  },
+  {
+   "date": "2024-10-20",
+   "type": "unten-still",
+   "low": 0.8969632629668188,
+   "upMax": 10.368972750865572,
+   "hUpMax": 1200,
+   "reversal": null,
+   "inversionK": 0.0010055183144572766,
+   "sfcAlong": -0.28531006988741053,
+   "sfcT": 286.9283142089844,
+   "kabq": {
+    "utc": "2024-10-20T12:52:00Z",
+    "dir": 100,
+    "speed": 3.1,
+    "T": 287.55,
+    "type": "N",
+    "kind": "measured"
+   },
+   "driftTruth": 11807.817914404197,
+   "errPersistence": -12492.562082133985,
+   "errPibal": -91.22133516951726,
+   "bestPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 100
+   },
+   "bestMiss": 1880.1597202945647,
+   "top": 1202,
+   "optimalMiss": 1880.1597202945647,
+   "optimalPlan": {
+    "h1": 50,
+    "t1": 1500,
+    "h2": 100
+   },
+   "persistenceMiss": 2430.694455336157,
+   "persistencePlan": {
+    "h1": 50,
+    "t1": 300,
+    "h2": 100
+   },
+   "pibalMissMedian": 1880.1597202945647,
+   "pibalMissP90": 1880.1597202945647,
+   "pibalMissMax": 2559.1525601791936,
+   "pibalPlans": [
+    100
+   ]
+  }
+ ]
+}

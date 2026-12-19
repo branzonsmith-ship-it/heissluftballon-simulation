@@ -1,0 +1,1 @@
+{ "type": "module", "private": true, "description": "Headless atmosphere research library. No dependencies. Node >= 20 and browsers." }
