@@ -529,3 +529,14 @@ Im Test mit 25, 30, 60 und 120 Bildern pro Sekunde treffen zwei mit der Höhenhi
 [Anflug mit Messwerten vor der Änderung](field/sinkweg-vor.webp) · Auf Anregung der [Flugstudie](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/blob/ac96980f20b6e38efe4ea86207f69fe5abb8c945/docs/feel/opening/research/STAGES.md) berechnet die Messansicht den tiefsten Punkt bei sofort laufendem Brenner, geschlossenem Ventil und gleichbleibender Last. Ein kurzer Strich links der Skala markiert diese Höhe. Die Rechnung arbeitet mit einer Kopie des aktuellen Zustands und der gemeinsamen Physik. Sie braucht keine Winddaten aus der Zukunft. Im normalen Blick und bei ausgeblendeten Instrumenten gibt es keine Zusatzanzeige.
 
 Im Prüffall bei 176 m, 55,2 °C und 1,6 m/s Sinkgeschwindigkeit liegen die Tiefpunkte vor und nach Abwurf eines 15-kg-Sacks bei 155,98 m und 159,33 m. Die Geschwindigkeit beim Abwurf bleibt gleich. Fünf Ausgangslagen mit je drei Beladungen ergeben mit voller Flamme im wirklichen Flug denselben Tiefpunkt wie im Instrument. Die beiden Archivflüge prüfen zusätzlich das Abfangen mit der bisherigen Höhenhilfe bei unveränderter Zeitraffung.
+
+[Anflug mit Tiefpunkt](field/sinkweg-nach.webp) · [Prüflauf der ausgelieferten Datei](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50498776451). Der Testpilot unterbricht jetzt den Sinkflug anhand des Instruments. Der Spieler entscheidet weiterhin selbst. Beide Flüge verwenden wie zuvor einen Sack und treffen dasselbe X.
+
+| Profil | Durchgehend zur Landung | Mit Abfangen | Flugdauer mit Abfangen |
+| --- | --- | --- | --- |
+| 17.10.2023 | 3,71 m/s | 1,24 m/s | 74,7 s |
+| 13.10.2024 | 3,94 m/s | 1,23 m/s | 82,0 s |
+
+Die beiden Manöver unterscheiden sich in Höhenwahl und Zeitpunkt des Sackabwurfs im Endanflug. Es sind Beispiele für erreichbare Landungen. Die Prüfungen ersetzen keinen Spieltest mit einem Menschen. Die Datenquelle, Projektion und Modellgrenzen stehen in der [Anleitung](../../prototypes/d-albuquerque/README.md#windarchiv).
+
+[Alle fünf Bildvergleiche](field/README.md) · SHA-256 der Einzeldatei im Browserlauf und im lokalen Export `d2876b632238ac95a81b278d13f31ee98f93f255b8f1f0d962d52ffb5acfdd66`.
