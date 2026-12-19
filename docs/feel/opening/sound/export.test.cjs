@@ -3,6 +3,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const path=require('node:path'),fs=require('node:fs'),os=require('node:os');
 const {pathToFileURL}=require('node:url');
 const player=require('../pass/build.cjs');
+const {plan,url}=require('./album.cjs');
 function wav(){
  // 12 Sekunden Stille. An der Dauer von allen kurzen Geräuschen unterscheidbar.
  const size=12*8000*2,b=Buffer.alloc(44+size);
@@ -23,12 +24,29 @@ function wav(){
    const dev=await ctx.newPage();
    await dev.goto(pathToFileURL(path.resolve(process.argv[2])).href);
    const input=dev.locator('#file');
-   const setAudio=buffer=>input.setInputFiles({name:'lokales-original.wav',mimeType:'audio/wav',buffer});
+   const track=(name,buffer)=>({name,mimeType:'audio/wav',buffer});
+   const setAudio=buffer=>input.setInputFiles(track('07 Another Green World.wav',buffer));
+   const links=await dev.locator('#list a').evaluateAll(all=>all.map(a=>a.href));
+   assert.deepEqual(links,plan.map(url));
+   const [plain]=await Promise.all([ctx.waitForEvent('page'),dev.locator('#try').click()]);
+   await plain.locator('main[data-phase=ready]').waitFor();
+   assert.equal(await plain.evaluate(()=>typeof flightScore),'undefined');
+   await plain.close();
+   const finale=wav();finale[100]=17;
+   await input.setInputFiles(track('Brian Eno - Another Green World - 05 The Big Ship.wav',finale));
+   await dev.locator('#final button').waitFor();
+   assert(await dev.locator('#save').isHidden());
    await setAudio(Buffer.from('kein Ton'));
    await dev.locator('output').filter({hasText:'nicht abspielen'}).waitFor();
    assert(await dev.locator('#save').isHidden());
-   const audio=wav();await setAudio(audio);
+   const audio=wav();
+   await input.setInputFiles(plan.map(t=>track(t.number+' '+t.title.replace('/','-')+' (2004 Remaster).wav',
+     t.number===7?audio:finale)));
    await dev.locator('#save').waitFor();
+   assert.equal(await dev.locator('#list button:visible').count(),14);
+   await dev.locator('#final button').click();
+   await dev.waitForFunction(()=>!document.querySelector('audio').paused);
+   assert.equal(await dev.locator('#playing').textContent(),'The Big Ship');
    for(const width of [320,390,1440]){
      await dev.setViewportSize({width,height:800});
      assert(await dev.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Überbreite bei '+width);
@@ -39,7 +57,7 @@ function wav(){
    const dest=path.join(dir,download.suggestedFilename());await download.saveAs(dest);
    const html=fs.readFileSync(dest,'utf8');
    assert(html===player(audio.toString('base64')),'Spiel und Export weichen ab');
-   assert(!/lokales-original|Audiodatei wählen|FileReader|<input\b|\bEntwicklung\b/.test(html));
+   assert(!/The Big Ship|Another Green World|youtube\.com|FileReader|<input\b|\bEntwicklung\b/.test(html));
    await dev.close();
    const page=await ctx.newPage();
    await page.addInitScript(()=>{

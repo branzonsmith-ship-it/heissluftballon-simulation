@@ -26,7 +26,9 @@ Das Spiel 07 und die Aufnahmen 08 bis 10 bleiben eigenständige Fassungen. Die F
 
 ## Musik
 
-Für den Schnitt erzeugt `node docs/feel/opening/sound/export.cjs` die lokale Arbeitsdatei `dist/Tonspur.html`. Öffnen, „The Big Ship“ von Brian Eno als Audiodatei wählen und den Einsatz im Probeflug prüfen. „Spiel speichern“ schreibt eine eigenständige `Flug.html` mit der gesamten Aufnahme. Die Auswahl und der Dateiname bleiben im Werkzeug. Die vertonte Fassung bleibt lokal.
+Für den Schnitt erzeugt `node docs/feel/opening/sound/export.cjs` die lokale Arbeitsdatei `dist/Tonspur.html`. Die 14 Titel von Brian Enos *Another Green World* sind nach Ort und Einsatz geordnet. Jeder Titel verlinkt auf die Albumfassung bei YouTube. Erst ein Klick öffnet den externen Dienst. „Album laden“ ordnet mehrere Dateien anhand des Titels oder einer einzelnen Titelnummer zu. „Lokal anhören“ spielt die gewählte Aufnahme im Werkzeug.
+
+Der Probeflug zeigt ausschließlich den Tiefflug. Ohne Musikdatei bleiben die Fluggeräusche. Ist das Titelstück geladen, lässt sich eine private `Flug.html` mit genau diesem Stück speichern. „The Big Ship“ ist für die letzte Langstrecke reserviert und gelangt beim Import des ganzen Albums nicht in den Tiefflug. Die Einteilung der übrigen Stücke ist ein Schnittvorschlag. Die geplanten späteren Flüge sind keine Spielstände in dieser Datei.
 
 Der normale Bau enthält ausschließlich die Spielgeräusche. Die Browserprüfung nutzt eine temporäre WAV-Datei mit Stille. Nur der normale Spielbau wird als Prüfergebnis abgelegt. Einzelheiten stehen im [Tonprotokoll](sound/SESSION.md).
 
