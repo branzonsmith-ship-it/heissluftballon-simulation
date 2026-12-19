@@ -24,6 +24,12 @@ Der [Prüflauf](../../../.github/workflows/opening-check.yml) testet die erzeugt
 
 Das Spiel 07 und die Aufnahmen 08 bis 10 bleiben eigenständige Fassungen. Die Forschung zu Puzzles, Wetter und Veröffentlichung ist getrennt von dieser Spielprobe.
 
+## Musik
+
+Für den Schnitt erzeugt `node docs/feel/opening/sound/export.cjs` die lokale Arbeitsdatei `dist/Tonspur.html`. Öffnen, „The Big Ship“ von Brian Eno als Audiodatei wählen und den Einsatz im Probeflug prüfen. „Spiel speichern“ schreibt eine eigenständige `Flug.html` mit der gesamten Aufnahme. Die Auswahl und der Dateiname bleiben im Werkzeug. Die vertonte Fassung bleibt lokal.
+
+Der normale Bau enthält ausschließlich die Spielgeräusche. Die Browserprüfung nutzt eine temporäre WAV-Datei mit Stille. Nur der normale Spielbau wird als Prüfergebnis abgelegt. Einzelheiten stehen im [Tonprotokoll](sound/SESSION.md).
+
 ## Archiv 10 · Abheben und Messfahrt
 
 Im Projektstamm mit Node 22 oder neuer ausführen.

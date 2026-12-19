@@ -426,3 +426,5 @@ Der nächste Lauf prüft alle 17 Dateien und verzichtet auf Bilddaten im Protoko
 [Vorher und nachher](11/tonspur.csv) bei 60 Bildern pro Sekunde. Die Spalten rechts zählen die Einsätze im Modelltest mit einer Testquelle. Bislang waren nur die Geräusche zu hören. In der vertonten Fassung endet das erste Brennen bei Bild 59. Die Musik setzt im ersten freien Bild des Korbs ein, hier bei Bild 98. Ein langsamer Decoder kann den Einsatz verschieben. Weder der Schnitt noch ein Tastendruck lösen ihn aus.
 
 Der [Tontest](opening/sound/score.test.cjs) prüft 40 Neustarts, die Stummschaltung, den Tabwechsel und die Trennung von Test und Spiel. Die Originalaufnahme liegt außerhalb des Projekts. Ihre Mischung steht noch aus. Bild, Steuerung und Physik bleiben unverändert.
+
+Der [lokale Export](opening/sound/export.cjs) hält die Auswahl der Aufnahme aus dem Spiel heraus. Der [Browsertest](opening/sound/export.test.cjs) prüft die Vorschau und öffnet anschließend den tatsächlich gespeicherten Flug ohne Netz. Der direkte Bau und der Export mit derselben Testaufnahme müssen bytegleich sein.

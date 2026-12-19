@@ -4,6 +4,10 @@
 
 Vier kurze Klänge für Zündung, Flamme, Ventil und Bodenkontakt. Bei verborgenem Tab verstummen die Quellen. Kein Klang für eine Zahl auf dem Bildschirm.
 
+Für eine private Hörprobe mit Brian Enos „The Big Ship“ aus *Another Green World* erzeugt `export.cjs` einen eigenen lokalen Schnittplatz. Das Werkzeug prüft die gewählte Datei im Browser und speichert die Aufnahme unverändert in einer Kopie des Spiels. Keine Übertragung, keine nachträgliche Auswahl im Spiel. Die Freigabe und die Mischung sind offen.
+
+Die Aufnahme beginnt am Anfang des Stücks, sobald das Flugmodell zum ersten Mal den Bodenkontakt verliert. Ein einziger Durchlauf trägt über kurze Versuche hinweg. M schaltet Musik und Geräusche gemeinsam stumm. Tabwechsel halten die Tonuhr an. Pegel und Blenden stehen in `PassSettings.music` in `tuning.js`. Die Tests prüfen den Signalweg mit einer stummen WAV-Datei. Sie beurteilen weder Lautheit noch musikalischen Einsatz der Originalaufnahme.
+
 ## Archiv 10 · Steigversuch
 
 Der neue Export verwendet nur den kurzen Zündkontakt und das Brennerrauschen. Der Schnitt erfolgt im Geräusch. Der erste deutlich sichtbare Luftspalt unter dem Korb folgt in der Stille.
