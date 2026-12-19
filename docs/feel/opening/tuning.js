@@ -53,3 +53,11 @@ globalThis.RiseSettings={
     crown:31,cables:10,lines:480,wrinkle:.13},
   sound:{level:.35,fire:.24,burnHz:178,seat:.07,tail:.11},
 };
+
+// 11 · Eine einzige niedrige Fahrt über die Salzebene. Alle Abstände ab Start in m.
+// Der erste Stoß löst den Korb, jede weitere Eingabe öffnet genau ein Ventil.
+globalThis.PassSettings={
+  temp:63.2, tanks:1, start:2.30, heat:1.10, vent:.45, rate:2.35,
+  limit:5, first:16, goal:50, spacing:25, finish:200, historyStep:.20,
+  forecast:5, maxFrame:.10, cut:.87, maxPixels:3000,
+};
