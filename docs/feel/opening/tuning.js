@@ -60,4 +60,10 @@ globalThis.PassSettings={
   temp:63.2, tanks:1, start:2.30, heat:1.10, vent:.45, rate:2.35,
   limit:5, first:16, goal:50, spacing:25, finish:200, historyStep:.20,
   forecast:5, maxFrame:.10, cut:.87, maxPixels:3000,
+  lens:{minSpan:40, minHeight:48, floor:.766, seat:.67, horizon:.616, lag:.29,
+    foreground:1.55, farDepth:105, slopeDepth:43, peakX:.195, peakUV:.327,
+    minWidth:.78,maxWidth:1.95, farCover:1.11, fieldMarks:2480, saltContrast:.19,
+    grain:.62, backRow:.092},
+  silk:{red:'#d33517',dark:'#8c1813',lit:'#ff6a30',width:3.3,band:.68,folds:28,flutter:3.25},
+  dial:{offset:3.6,minGap:24,inks:['#16203a','#ac3116']},
 };

@@ -1,7 +1,7 @@
 // Ein gemeinsamer Blickpunkt für Boden, Korb, Himmel und Hülle. Keine Zoomfahrt.
-globalThis.launchView=function(c,imgs){
+globalThis.launchView=function(c,imgs,project){
  const R=RidgeSettings,K=RiseSettings,L=K.light,W=R.width;
- const {line,poly,ellipse,local,grad}=openingTools(c),land=ridgeView(c,imgs);
+ const {line,poly,ellipse,local,grad}=openingTools(c),land=project?null:ridgeView(c,imgs);
  const E=HB.abq.envelope,volume=HB.abq.level.volume,mesh=E.geometry(volume);
  const D=HB.abq.tune.envelope3d,B=HB.abq.tune.world.envelope;
  const sun={side:1,run:L.shadow,warmth:1};
@@ -10,9 +10,13 @@ globalThis.launchView=function(c,imgs){
    shadow.push(-L.shadow*v.h,a*v.r*mesh.factor*L.flatten);
  }
  const shade='#21182e',ink='#171222';
- function outside(f,glow,reduce){
+ function original(f,reduce){
    const dx=reduce?0:f.x*R.track,eye=reduce?0:f.h*R.crane;
-   const {k,floor}=land.draw(dx,eye),u=R.seat*W+(f.x-dx)*k;
+   const {k,floor}=land.draw(dx,eye);
+   return {dx,eye,k,floor,u:R.seat*W+(f.x-dx)*k};
+ }
+ function outside(f,glow,reduce){
+   const {dx,eye,k,floor,u}=(project||original)(f,reduce);
    const pitch=L.pitch-L.lower*(f.h-eye),yaw=L.yaw-L.heading*(f.x-dx);
    const fabric=E.render(volume,yaw,pitch,glow,sun,f.h);
    local(u,floor,0,()=>{
