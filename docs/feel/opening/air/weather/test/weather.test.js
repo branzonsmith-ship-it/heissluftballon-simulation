@@ -101,7 +101,7 @@ test('Windfeld: Schnittstelle, Determinismus, Boden, divergenzfreie Böen', () =
   assert.deepEqual(f.wind(0, 0, p.t0), { u: 0, w: 0 });
   let maxDiv = 0, maxW = 0;
   for (let i = 0; i < 400; i++) {
-    const x = (i * 97) % 3000, h = 42.5 + 5 * ((i * 53) % 210), t = p.t0 + i, e = 0.5; // Abschnittsmitten der 5-m-Tabelle
+    const x = (i * 97) % 3000, h = 42.5 + 5 * ((i * 53) % 210), t = p.t0 + i, e = 0.05; // Abschnittsmitten der 5-m-Tabelle
     const du = (f.sample(x + e, h, t).gust.u - f.sample(x - e, h, t).gust.u) / (2 * e);
     const dw = (f.sample(x, h + e, t).gust.w - f.sample(x, h - e, t).gust.w) / (2 * e);
     maxDiv = Math.max(maxDiv, Math.abs(du + dw)); maxW = Math.max(maxW, Math.abs(f.sample(x, h, t).w));

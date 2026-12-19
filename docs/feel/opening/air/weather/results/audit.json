@@ -1,0 +1,88 @@
+{
+ "generated_by": "tools/audit.js",
+ "balloon": {
+  "volume": 2800,
+  "mass": 590,
+  "maxInnerTemp": 393.15
+ },
+ "site": {
+  "medianSurfacePressurePa": 84619,
+  "medianSurfaceTempK": 284.89,
+  "medianSpecificHumidity": 0.005,
+  "n": 80,
+  "kind": "analysis"
+ },
+ "density": {
+  "game": 1.239,
+  "albuquerqueDry": 1.0347,
+  "albuquerqueMoist": 1.0316
+ },
+ "hoverTempK": {
+  "gameSeaLevel": 343.3,
+  "albuquerque": 357.7
+ },
+ "maxLoadKg": {
+  "gameSeaLevel": 955,
+  "albuquerque": 798,
+  "albuquerqueAt303K": 623
+ },
+ "hoverTempByMorningK": {
+  "at268K": 331.7,
+  "at283K": 355,
+  "at303K": 387
+ },
+ "humidityLiftLossKg": 8.9,
+ "lapseRates50to300m": {
+  "median": -0.0048,
+  "min": -0.0241,
+  "max": 0.0097,
+  "gameAssumes": 0.0065
+ },
+ "staticStiffnessKgPer100m": {
+  "game_ISA_fixedInnerTemp": -0.47,
+  "realMedianLapse_fixedInnerTemp": -11.98,
+  "strongestInversion_fixedInnerTemp": -31.55,
+  "dryAdiabatic_fixedInnerTemp": 2.89,
+  "ISA_adiabaticInnerAir": -8.37,
+  "dryAdiabatic_adiabaticInnerAir": -5.02
+ },
+ "inversionLiftLossKgPerK": 10.1,
+ "innerAirAdiabaticCoolingKPer100m": 1.23,
+ "heat": {
+  "innerAirMassKg": 2307,
+  "burnerKPerS": 1.29,
+  "gameLossAtHoverKW": 270,
+  "burnerDutyAtHover": 0.09,
+  "propaneKgPerHourAtHover_LHV46MJ": 21
+ },
+ "samePulseColdWarm_gameModelSeaLevel": {
+  "seconds": 30,
+  "cold268K": {
+   "maxAltitude": 304.05,
+   "landed": {
+    "t": 306.55,
+    "x": 0,
+    "speed": 3.78
+   }
+  },
+  "mild283K": {
+   "maxAltitude": 89.13,
+   "landed": {
+    "t": 177.067,
+    "x": 0,
+    "speed": 2.732
+   }
+  },
+  "warm303K": {
+   "maxAltitude": 0,
+   "landed": null
+  }
+ },
+ "drag": {
+  "area": 240,
+  "terminalClimb50kgExcess": {
+   "cd03": 3.63,
+   "cd05": 2.81
+  }
+ }
+}
