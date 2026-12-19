@@ -434,3 +434,13 @@ Die erste Musikprobe sah „The Big Ship“ bereits beim Abheben vor. Im [Entwur
 Vorher musste vor der Vorschau eine einzelne Datei gewählt werden. Jetzt öffnet der Schnittplatz den Flug auch ohne Musik. Die Titel verweisen auf die Albumfassungen und können gesammelt lokal geladen werden. Der Browsertest zeichnet den Unterschied mit zwei unterscheidbaren WAV-Dateien nach. Die exportierte Fassung muss bytegleich mit dem alleinigen Einbau von Stück 7 sein, auch wenn Stück 5 zuerst geladen wurde.
 
 [Lokale Referenzen](opening/sound/references.cjs) · Vor dem Test fehlen alle Aufnahmen. Der erste Testlauf lässt absichtlich Stück 7 aus. Trotz der 13 vorhandenen Stücke entsteht keine vertonte Spielkopie. Der zweite Lauf ergänzt allein Stück 7 und prüft das Ergebnis gegen den direkten Bau. Der Abruf der Originalaufnahmen war in der Arbeitsumgebung nicht möglich.
+
+## 12 · Ein Flug, eine Bedienung
+
+Ausgangsstand ist [11](11/flug-nach.jpg). Die [erste Fahrt ohne zweite Eingabe](12/vorher.csv) endet nach 44 m. Die fünf Probleme in Reihenfolge der Wirkung beim Spielen sind
+
+1. Nach 50 m springt das Ziel auf 200 m. Nach einer Landung wird Heizen zum Neustart.
+2. Während der Zündung bleiben beide Tasten fast eine Sekunde ohne Wirkung. Auch das Ventil ist gesperrt.
+3. Der erste Stoß ist mehr als doppelt so lang wie jeder weitere. Das erschwert das Abschätzen.
+4. Über 5 m endet die Fahrt, auch wenn der Korb in der nächsten Sekunde wieder sänke. Rote Bänder lesen sich als Ziellinien.
+5. Die Flugbahn nach Brennschluss bleibt unsichtbar. Der Pfeil zeigt nur eine einzelne Höhe voraus. Zwei Vermutungen lassen sich nicht vergleichen.
