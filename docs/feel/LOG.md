@@ -456,3 +456,7 @@ Die Vorschau kopiert den Zustand einschließlich Restlaufzeit und rechnet bis zu
 [Vorher](11/abheben.webp) · [Nachher](12/abheben.webp). Im Bildvergleich ohne Bedienleiste läuft die neue Innenansicht in Echtzeit. Ab dem Schnitt sind je zwei Flugsekunden auf 0,2 s verkürzt. Ein einziger Heizstoß. Korb und Schatten entfernen sich voneinander. Die Kamera lässt den Korb im Bild steigen und folgt erst mit zunehmender Höhe. Die Flanke bleibt mit ihrem Schatten verbunden. Für beide Bergplatten ist die Unterkante identisch, auch bei hoher Fahrt.
 
 Statt einer Höhenbegrenzung zeigen die Bänder zwei Bezugssysteme. Das Band am Mast reagiert auf die horizontale Luftbewegung am Mast. In der Luft reagiert das Band am Korb auf den Unterschied zwischen Wind und eigener Fahrt. Boden, Flanke und Ferne ziehen unterschiedlich schnell vorbei. [Projektionstest](opening/pass/view.test.cjs) über sechs Formate, auch oberhalb der bisherigen 5 m.
+
+### Mit und ohne Heizstoß
+
+[Vorher](11/flug-nach.jpg) · [Ausschnitt aus dem Kurventest](12/heizstoss.webp). Ausgangspunkt ist die fünfte Sekunde desselben Flugs. Die Zeit steht für den Vergleich still. Der Eingriff wandert auf der Zeitachse. Dunkel gestrichelt bleibt der Verlauf ohne Eingriff sichtbar. Rot zeigt die zweite Rechnung ab der Zündung. Ein Versuch hinter dem Aufsetzpunkt erzeugt keine erfundene Fortsetzung. Die vertikale Skala bleibt beim Ziehen für beide Verläufe gleich. Die Beschriftung im Film stammt aus dem Testaufbau.
