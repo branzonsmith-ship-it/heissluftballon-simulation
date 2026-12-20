@@ -7,10 +7,14 @@
   const dec=n=>Math.abs(n).toFixed(1).replace('.',',');
   const ids=Object.keys(K.flights);
   function create(id) {
-    const low=K.flights[id];
+    const low=id==='hover'?K.hover:K.flights[id];
     const scene={...level.scene,offset:low.offset,trees:[],close:true};
+    if(low.duration){
+      const place=T.evening.places.bluff;
+      Object.assign(scene,{evening:place,horizon:place.horizon,fore:{...scene.fore,dye:place.bank}});
+    }
     const L={...level,low,id,label:low.label,scene,target:null,river:null,lines:[],
-      field:{x0:-low.far,x1:-low.near},timeScale:low.rate,sandbags:low.approach?1:3};
+      field:low.duration?level.field:{x0:-low.far,x1:-low.near},timeScale:low.rate,sandbags:low.approach?1:3};
     const g=S.create(L),b=g.st.balloon;
     if(low.approach) {
       Object.assign(b,low.approach,{onGround:false,maxAltitude:low.approach.altitude});
@@ -19,9 +23,10 @@
     b.innerTemp=g.st.derived.equilibriumTemp+low.gap;
     g.st.params.windLayers[0].speed=S.windAt(g,b.x,b.altitude);
     HB.physics.balloon.computeDerived(g.st,0);
-    g.low={tick:0,carry:0,when:null,schedule:null,coast:null,apex:0,
-      samples:[],start:low.approach?0:ticks(K.launch),
-      first:low.approach?0:ticks(K.launch+(low.action==='heat'?K.minHeatGap:0))};
+    const launch=low.launch??K.launch;
+    g.low={tick:0,carry:0,when:null,schedule:null,coast:null,apex:0,burns:[],queue:[],
+      samples:[],start:low.approach?0:ticks(launch),
+      first:low.approach?0:ticks(launch+(low.action==='heat'?K.minHeatGap:0))};
     sample(g);
     return g;
   }
@@ -38,21 +43,38 @@
   }
   function setTime(g,seconds) {
     const p=g.low;
+    if(g.L.low.duration) {
+      if(g.phase!=='fly' || p.burns.length>=g.L.low.count-1)return false;
+      const times=Array.isArray(seconds)?seconds.slice(p.burns.length):[seconds];
+      if(!times.length || !times.every(Number.isFinite))return false;
+      p.queue=times.slice(0,g.L.low.count-1-p.burns.length).map(ticks);
+      p.schedule=Math.max(p.first,p.tick,p.queue.shift());
+      return true;
+    }
     if(g.phase!=='fly'||p.when!=null||!Number.isFinite(seconds))return false;
     p.schedule=Math.max(p.first,p.tick,ticks(seconds));
     return true;
   }
-  function act(g) {return setTime(g,g.low.tick*DT);}
+  function act(g) {
+    if(g.L.low.duration && (!g.tookOff || g.low.tick<g.low.first))return false;
+    return setTime(g,g.low.tick*DT);
+  }
   function step(g) {
     const {low:p,L}=g, b=g.st.balloon, def=L.low;
+    if(def.duration && !g.tookOff && p.schedule===p.tick)p.schedule++;
     if(p.schedule===p.tick) {
       p.when=p.tick;p.schedule=null;
+      if(def.duration){
+        p.burns.push(p.tick);
+        p.first=p.tick+ticks(def.heat+K.minHeatGap);
+        if(p.queue.length)p.schedule=Math.max(p.first,p.queue.shift());
+      }
       if(def.action==='bag')S.dropSandbag(g);
       else g.events.push({type:def.action});
       p.atAction={alt:b.altitude,x:b.x,vy:b.vy};
     }
     const a=p.when==null?Infinity:p.tick-p.when;
-    g.ctl.burner=p.tick<p.start || (def.action==='heat' && a<ticks(K.heat));
+    g.ctl.burner=p.tick<p.start || (def.action==='heat' && a<ticks(def.heat??K.heat));
     g.ctl.vent=def.action==='vent' && a<ticks(K.vent);
     frame(g,DT/L.timeScale);
     p.tick++;
@@ -72,10 +94,11 @@
     const g=create(id);
     start(g,seconds);
     while(g.phase==='fly' && g.low.tick<ticks(120)){step(g);g.events.length=0;}
-    return {points:g.low.samples,duration:g.low.tick*DT,
+    return {points:g.low.samples,duration:g.low.tick*DT,burns:g.low.burns.map(n=>n*DT),
       at:g.low.when==null?null:g.low.when*DT,result:g.result,peak:g.st.balloon.maxAltitude};
   }
   function experiment(g) {
+    if(g.L.low.duration)return HB.abq.hover.experiment(g);
     const bare=trace(g.L.id);
     const review=g.phase==='done' || g.low.when!=null, live=g.phase==='fly' && !review;
     const current=g.low.when??g.low.schedule;
@@ -89,7 +112,9 @@
   }
   function refresh(e) {
     if(e.cache===e.at)return;
-    e.cache=e.at;e.preview=trace(e.g.L.id,e.at);
+    e.cache=e.at;
+    if(e.times)e.times[e.index]=e.at;
+    e.preview=trace(e.g.L.id,e.times??e.at);
   }
   function move(e,t) {
     e.at=Math.max(e.min,Math.min(e.max,Math.round(t/K.step)*K.step));
@@ -99,6 +124,7 @@
     const def=g.L.low,p=g.low,b=g.st.balloon;
     if(g.phase==='scout')return def.task;
     if(g.phase==='done')return '';
+    if(def.duration)return HB.abq.hover.hint(g);
     if(def.limit && b.maxAltitude>def.limit)return 'Über 5 m gestiegen.';
     if(p.clearance!=null && p.when!=null && b.x>def.bank.x-def.bank.r)
       return dec(p.clearance)+' m über dem Wall.';
@@ -115,6 +141,7 @@
     return b.vy>0?'Die Luft kühlt ab. Der Korb steigt noch.':'Jetzt sinkt der Korb.';
   }
   function report(g) {
+    if(g.L.low.duration)return HB.abq.hover.report(g);
     const r=g.result,p=g.low,def=g.L.low;
     const short=-r.x<def.near;
     const miss=short?def.near+r.x:-r.x-def.far;

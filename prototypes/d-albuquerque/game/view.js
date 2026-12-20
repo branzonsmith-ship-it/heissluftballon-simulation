@@ -291,6 +291,16 @@
     const sun=scene.light;
     const size=V.playerScale(g,W,H);
     cast(c,g,X(b.x),y,k,size);
+    if(L.low?.duration){
+      for(let j=0;j<20;j++){
+        const x=X(1.95-j*12);
+        if(x<0 || x>W+9*k)continue;
+        const h=j?3:1;
+        stroke(c,sun.shadow,1,x,y,x+h*sun.castX*k,y+h*sun.skew*k);
+        for(let i=0;i<h*2;i++)stroke(c,i%2?'#fff5ce':'#a02e13',Math.max(1.6,k*.11),x,y-k*i*.5,x,y-k*(i+1)*.5);
+      }
+      return;
+    }
     if(L.lesson || L.free)return;
     for(const wire of L.lines){
       for(const wx of [wire.x0,wire.x1]){

@@ -4,3 +4,9 @@ dist/
 .env
 *.log
 screenshots/
+/Albuquerque*.html
+/Albuquerque*.zip
+/Motive.jpg
+/Abendflug.jpg
+/Wolkenfahrt.jpg
+*.m4a

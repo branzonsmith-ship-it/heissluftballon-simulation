@@ -35,6 +35,9 @@
     evening:{
       depth:.964,start:62,duration:146,stars:184,seed:501,
       places:{
+        bluff:{art:'bluff',axis:.786,cut:.94,center:.602,horizon:.565,side:1,
+          zenith:'#132544',sky:'#939678',foot:['#eca74a','#e79844','#eeab63'],
+          stones:['#56241b','#b54f1d','#ffec7e'],bank:['#5c3227','#211823','#1e1629']},
         albuquerque:{art:'rock',axis:.745,cut:.855,center:.551,horizon:.581,side:1,
           zenith:'#132f55',sky:'#669796',foot:['#ec5a13','#f28c39','#ffbd5b'],
           stones:['#87331f','#ba481b','#ffd46f'],bank:['#94321c','#451d27','#201927']},
@@ -77,6 +80,10 @@
     // und die Flugkurve verwenden dieselben 60 Physikschritte pro Modellsekunde.
     low: {
       launch:1.30, heat:1.10, vent:.45, sample:6, step:.10, minHeatGap:.65,
+      hover:{label:'Schwebeflug',task:'60 Sekunden in der Luft.\nUnter 3 m mit drei Heizstößen.',
+        duration:60,limit:3,count:3,launch:.95,heat:1.45,gap:-.1,rate:2,
+        span:42,height:57,offset:8,action:'heat',key:'↑',tool:'Heizstoß',graph:4,
+        design:[12,43],range:66},
       flights:{
         salt:{label:'Am Salzsee', task:'Lande zwischen den Windsäcken.', action:'vent', key:'↓',
           tool:'Ventil öffnen', cue:'Wann lässt du heiße Luft ab?', near:14, far:25, rate:2.55,
@@ -202,6 +209,7 @@
       hz:.81, lag:.49, sweep:.235, bob:.054, opacity:.58, ink:'#19243a',stroke:.146,minimum:.58,
     },
     localPlates: {
+      bluff:'game/art/bluff.webp',
       rock:'game/art/rock.webp',arch:'game/art/arch.webp',valley:'game/art/valley.webp',
       windsock:'game/art/windsock.webp',fire:'game/art/fire.webp',sand:'game/art/sand.webp',
       pickup:'game/art/pickup.webp',propane:'game/art/propane.webp',sleeve:'game/art/sleeve.webp',

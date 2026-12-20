@@ -1,4 +1,4 @@
-// Luft, Gas, Stoff, Metall. Die Richtung der Luft öffnet beim Rückweg einmal die Musik.
+// Luft, Gas, Stoff, Metall. Die lokale Hörfassung hat eine separate Albumspur.
 (function(HB) {
   'use strict';
   const cfg=HB.abq.tune, T=cfg.sound, $=id=>document.getElementById(id);
@@ -77,9 +77,13 @@
   const A={
     get muted(){return muted;},
     get music(){return music;},
-    mute(){muted=!muted;save();volume();return muted;},
+    get track(){return score?.track||'';},
+    get album(){return !!globalThis.HB_PACKAGE?.album;},
+    get playing(){return score?.playing??false;},
+    mute(){muted=!muted;save();volume();score?.enable(music&&!muted);return muted;},
+    compare(){score?.compare();},
     toggleMusic(){
-      music=!music;save();score?.enable(music);
+      music=!music;save();score?.enable(music&&!muted);
       if(!music){stopMusic(false);played=false;}
       return music;
     },
@@ -101,7 +105,7 @@
       const C=window.AudioContext||window.webkitAudioContext;
       if(!C)return;
       ac=new C();master=gain(ac.destination,muted||!focused?0:T.master);
-      score=HB.abq.score.create(ac,master);score.enable(music);score.focus(focused && !paused);
+      score=HB.abq.score.create(ac,master);score.enable(music&&!muted);score.focus(focused && !paused);
       noise=ac.createBuffer(1,ac.sampleRate*T.buffer,ac.sampleRate);
       const samples=noise.getChannelData(0);
       for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;

@@ -4,7 +4,8 @@ const fs = require('node:fs'), path = require('node:path');
 const dir = path.join(__dirname, '..'), root = path.join(dir, '..', '..');
 const args=process.argv.slice(2);
 const studio=args.includes('--studio');
-const out = args.find(arg=>arg!=='--studio') || path.join(dir, 'dist', studio?'studio.html':'d-albuquerque.html');
+const album=args.includes('--album');
+const out = args.find(arg=>!arg.startsWith('--')) || path.join(dir, 'dist', album?'private.html':studio?'studio.html':'d-albuquerque.html');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const moduleURL = code => 'data:text/javascript;base64,' + Buffer.from(code).toString('base64');
 const geometry = moduleURL(read('parallax/geometry.js'));
@@ -13,6 +14,20 @@ const pack = {
   'wind/index.js': moduleURL(read('wind/index.js')),
   'parallax/index.js': moduleURL(read('parallax/index.js').replaceAll("'./geometry.js'", JSON.stringify(geometry))),
 };
+// Nur auf ausdrücklichen Wunsch. Die normale HTML-Datei und CI enthalten keine
+// Aufnahmen. Es gibt weder Netzwerkzugriffe noch eine Musikauswahl im Spiel.
+if(album){
+  if(studio)throw Error('Die private Hörfassung und die Werkstatt sind getrennt.');
+  const {tracks}=require('../../../docs/feel/opening/sound/album.cjs');
+  const {filename}=require('../../../docs/feel/opening/sound/references.cjs');
+  pack.album={};
+  for(const t of tracks){
+    const file=path.join(root,'dist','tonspur','album',filename(t));
+    const data=fs.readFileSync(file);
+    if(data.toString('ascii',4,8)!=='ftyp' || data.length<500000)throw Error('Aufnahme prüfen: '+t.title);
+    pack.album[t.number]={title:t.title,data:data.toString('base64')};
+  }
+}
 for(const file of require('./plates.cjs')) {
   pack[file]='data:image/png;base64,'+fs.readFileSync(path.join(root,file),'base64');
 }

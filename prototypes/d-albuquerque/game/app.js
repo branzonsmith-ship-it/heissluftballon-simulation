@@ -25,6 +25,7 @@
     $('sound').setAttribute('aria-pressed', muted);
     $('sound').setAttribute('aria-label', muted ? 'Ton einschalten' : 'Stummschalten');
     $('music').setAttribute('aria-pressed',AU.music);
+    $('music').hidden=!AU.album && !$('studio');
     $('music').textContent=AU.music?'Musik an':'Musik aus';
   }
   function toggleSound() {
@@ -44,7 +45,7 @@
   const previousFlights=new Map(), completed=new Set();
   const legs=['box',...Object.keys(T.itinerary)];
   const Log=HB.abq.log, journeys=Log.route,Guide=HB.abq.guide;
-  const routes=[...Lessons.order,...legs.slice(1),...Low.ids];
+  const routes=[...Lessons.order,...legs.slice(1),...Low.ids,'hover'];
   const logKey='hb.albuquerque.completed.v1';
   try {
     const saved=JSON.parse(localStorage.getItem(logKey));
@@ -127,7 +128,7 @@
       if(route==='free')$('go-free').setAttribute('aria-current','step');
       else $('go-free').removeAttribute('aria-current');
       $('next-weather').textContent=T.mornings[(day+1)%T.mornings.length].label;
-      showPanel(exercise?'practice':'chapters',false);
+      showPanel(exercise || route==='hover'?'practice':'chapters',false);
       $('back').focus({preventScroll:true});
     } else {
       setQuiet(beforeMenu);
@@ -213,6 +214,8 @@
     document.body.classList.toggle('suspended',on);
     $('resume').hidden=!on;
     $('rest').hidden=!on;
+    $('recording').hidden=!on || !AU.track;
+    if(on && AU.track)$('recording').textContent='Brian Eno · '+AU.track;
     if(on)$('rest-hint').textContent=Guide.explain(route,g,assist);
     $('save-photo').innerHTML='<kbd>C</kbd>Foto speichern';
     if(on){redraw=true;$('resume').focus();}
@@ -261,7 +264,7 @@
     AU.loops(false, false, 0);
     ignition = pulse = messageTime = 0; keys = {}; pad.burn = pad.vent = false;
     $('info').hidden = false;
-    const opening=Low.ids.includes(route)?Low.create(route):null;
+    const opening=Low.ids.includes(route)||route==='hover'?Low.create(route):null;
     const level=opening?opening.L:route==='free'?freeLevel:T.itinerary[route]?HB.abq.regions.leg(route):route==='box'?HB.abq.regions.morning(day):HB.abq.level;
     exercise=level.low || level.free || level.leg || route==='box'?null:Lessons.create(route,level);
     g=opening || exercise?.g || S.create(level);
@@ -314,16 +317,20 @@
 
   // Im Nahflug wird genau ein weiterer Handgriff ausgelöst oder geplant.
   function pulseControls() {
-    const p=g.low,d=g.L.low,ready=g.phase==='scout',used=p.when!=null;
+    const p=g.low,d=g.L.low,ready=g.phase==='scout';
+    const left=d.duration?d.count-1-p.burns.length:0;
+    const used=d.duration?!left:p.when!=null;
     const set=(id,txt)=>{if($(id).textContent!==txt)$(id).textContent=txt;};
     set('pulse-key',ready?'↑':d.key);
-    set('pulse-label',ready?(d.approach?'Anflug starten':'Abheben'):d.tool);
+    set('pulse-label',ready?(d.approach?'Anflug starten':'Abheben'):d.duration?
+      left+(left===1?' Heizstoß':' Heizstöße'):d.tool);
+    $('pulse-button').disabled=!!d.duration && !ready && (!g.tookOff || p.tick<p.first);
     set('pulse-plan-label',ready?'Flug planen':'Flugkurve');
     $('pulse-button').hidden=used;
     $('pulse-clock').hidden=ready;
-    if(!ready)set('pulse-clock',Low.dec(p.tick*S.DT)+' s');
+    if(!ready)set('pulse-clock',d.duration?Low.dec(g.airtime||0)+(W<520?' s':' / 60 s'):Low.dec(p.tick*S.DT)+' s');
     $('pulse-note').hidden=!used;
-    if(used)set('pulse-note',({vent:'Ventil',heat:'Heizstoß',bag:'Abwurf'})[d.action]+' bei '+Low.dec(p.when*S.DT)+' s');
+    if(used)set('pulse-note',d.duration?'3 von 3 Heizstößen':({vent:'Ventil',heat:'Heizstoß',bag:'Abwurf'})[d.action]+' bei '+Low.dec(p.when*S.DT)+' s');
     set('caption',Low.hint(g));
   }
   function pulseStart(at=null) {
@@ -341,13 +348,15 @@
     V.updateCamera(g,W,H,0);V.draw(ctx,g,W,H,0,true,true);
     Curve.draw(ctx,curve,W,H);
     const slider=$('pulse-time');
+    slider.min=curve.min;slider.max=curve.max;
     slider.value=curve.at;
     slider.setAttribute('aria-valuetext',Curve.title(curve));
     $('curve-title').textContent=Curve.title(curve);
     $('curve-result').textContent=Curve.result(curve);
     $('curve-result').toggleAttribute('data-hit',curve.preview.result.success);
-    $('curve-reference').hidden=!curve.canCompare;
-    $('curve-reference').textContent=curve.original===curve.bare?'Mit eigenem Flug vergleichen':'Ohne Eingriff vergleichen';
+    $('curve-reference').hidden=curve.times?curve.live && g.low.burns.length>0:!curve.canCompare;
+    $('curve-reference').textContent=curve.times?(curve.index?'2. Heizstoß wählen':'3. Heizstoß wählen'):
+      curve.original===curve.bare?'Mit eigenem Flug vergleichen':'Ohne Eingriff vergleichen';
   }
   function openCurve() {
     if(!g?.L.low || curve || menu || player || paused)return;
@@ -356,15 +365,17 @@
     curve.actual=curve.original;
     setQuiet(false);
     AU.loops(false,false,0); AU.menu(true);
+    if(g.result)AU.compare();
     document.body.classList.add('curve');
-    $('pulse-time').min=curve.min;$('pulse-time').max=curve.max;
+    $('curve-tip').textContent=curve.times?'Verschiebe die beiden Heizstöße. Die Zeit zählt ab dem Abheben.':
+      'Verschiebe den Zeitpunkt und beobachte die Landung.';
     $('curve').hidden=false;$('curve-commit').textContent=curve.live?'Übernehmen':
       curve.review && g.phase==='fly'?'Neu fliegen':'So fliegen';
     drawCurve();$('pulse-time').focus({preventScroll:true});
   }
   function closeCurve(fly) {
     if(!curve)return;
-    const {at,review,live}=curve;curve=null;
+    const {review,live}=curve,at=curve.times??curve.at;curve=null;
     $('curve').hidden=true;document.body.classList.remove('curve');
     keys={};AU.menu(false);cv.focus();
     if(!fly)return;
@@ -384,7 +395,8 @@
   $('curve-back').onclick=()=>closeCurve(false);
   $('curve-use').onclick=()=>closeCurve(true);
   $('curve-reference').onclick=()=>{
-    curve.original=curve.original===curve.bare?curve.actual:curve.bare;
+    if(curve.times)HB.abq.hover.switchTo(curve,1-curve.index);
+    else curve.original=curve.original===curve.bare?curve.actual:curve.bare;
     drawCurve();$('pulse-time').focus({preventScroll:true});
   };
   $('pulse-time').oninput=e=>{Low.move(curve,Number(e.target.value));drawCurve();};
@@ -643,7 +655,7 @@
         return;
       }
     }
-    if (weighing && ['arrowleft','arrowright'].includes(k))e.preventDefault();
+    if ((weighing || player) && ['arrowleft','arrowright'].includes(k))e.preventDefault();
     if (chart && ['backspace','arrowleft','arrowright'].includes(k))e.preventDefault();
     if ([' ', 'arrowup', 'arrowdown'].includes(k)) e.preventDefault();
     if (!g) return;
@@ -812,7 +824,7 @@
     const shortReport=close?`<p class="lead">${close.title}</p><p class="insight">${close.note}</p><p class="facts">${close.details}</p>`:'';
 
     const finale=route===journeys.at(-1) && !ap && r.success && journeys.every(id=>completed.has(id));
-    const stage=ap?'Vorführung':g.L.free?'Freiflug · '+g.L.label:'Etappe '+(journeys.indexOf(route)+1)+' von '+journeys.length;
+    const stage=ap?'Vorführung':g.L.low?.duration?'Schwebeflug':g.L.free?'Freiflug · '+g.L.label:'Etappe '+(journeys.indexOf(route)+1)+' von '+journeys.length;
     const best=g.record?.better && !g.record.first?' · Persönlicher Rekord':'';
     const kicker=finale?'Alle sechs Etappen geschafft':stage+best;
     el.innerHTML = `<div class="report"><p class="kicker">${kicker}</p>${close?shortReport:g.L.free ? freeReport : `

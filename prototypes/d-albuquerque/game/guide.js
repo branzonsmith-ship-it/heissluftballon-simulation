@@ -4,6 +4,10 @@
   'use strict';
   const {sim:S,tune:T}=HB.abq;
   const list={
+    hover:[
+      'Sobald der Korb abhebt, startet die Uhr. Bleib 60 Flugsekunden unter der Drei-Meter-Linie, ohne aufzusetzen.',
+      'Der Start zählt als erster Heizstoß. Den zweiten und dritten kannst du selbst auslösen oder beide in der Flugkurve planen.',
+    ],
     salt:[
       'Abheben zündet den Brenner einmal. Das Ventil lässt heiße Luft oben aus der Hülle.',
       'Auch mit offenem Ventil steigt der Korb noch ein Stück. Entscheidend ist, wann du es öffnest.',

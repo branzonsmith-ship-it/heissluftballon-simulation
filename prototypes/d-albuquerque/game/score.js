@@ -1,127 +1,116 @@
-// Eigenes kleines Instrument für die Fahrt. Keine Audiodateien, keine Netzabrufe.
-// In jedem Takt bleibt Platz für Gas, Stoff und das Aufsetzen des Korbs.
-(function(HB) {
+// Brian Eno · Another Green World. Das Paket der privaten Hörfassung
+// enthält die Aufnahmen. Ohne Paket bleibt allein das Geräusch der Fahrt.
+(function(HB){
   'use strict';
-  const T=HB.abq.tune;
-  const pieces={
-    salt:{beat:1.04,key:0,turns:[0,1,3,2],line:[[1,2],[4.5,3],[6,1]]},
-    skim:{beat:.88,key:0,turns:[1,3,2,0],line:[[.5,2],[3,4],[5,3],[7,1]]},
-    rescue:{beat:1,key:-2,turns:[3,0],line:[[1,4],[3.5,2],[5,2],[6.5,1]]},
-    albuquerque:{beat:.99,key:0,turns:[0,1,3,2,0,4,1,5],line:[[1,3],[3.5,1],[5,2],[6,4]]},
-    coast:{beat:.8,key:5,turns:[4,3,2,1,0,5,3,2],line:[[.5,1],[1.5,3],[3,2],[4.5,1],[5.5,4],[7,3]]},
-    cappadocia:{beat:1.13,key:-2,turns:[3,1,0,5,4,3,2,0],line:[[.25,2],[2,4],[3.5,3],[6,1]]},
-    evening:{beat:1.02,key:0,turns:[0,4,1,3,2,5,0,4,3,1,5,2,4,1,3,0],
-      line:[[.5,1],[2,3],[3.5,2],[5,4],[6,3],[7.5,1]]},
-  };
-  // Lage des Basses, zwei Mittelstimmen, zwei offene Oberstimmen.
-  const harmony=[
-    [38,57,62,64,69],[31,55,59,62,69],[33,52,59,64,69],
-    [35,54,57,62,66],[42,52,57,61,69],[40,55,59,62,66],
-  ];
-  const hz=n=>440*Math.pow(2,(n-69)/12);
-  const tiny=.00002;
-  function create(ac,master) {
-    const level=ac.createGain();
-    level.gain.value=0;level.connect(master);
-    const wave=partials=>ac.createPeriodicWave(new Float32Array(partials.length),Float32Array.from(partials));
-    const felt=wave([0,1,.34,.15,.057,.024,.016,.006,.003]);
-    const air=wave([0,1,.143,.044,.023,.006]);
-    const wood=wave([0,1,.45,.28,.071,.04,.008]);
-    let active=null,index=0,start=0,notes=[],position=0,playing=false,off=false,gate=false;
-    const toSide=(node,pan,out)=>{
-      if(!ac.createStereoPanner){node.connect(out);return;}
-      const p=ac.createStereoPanner();p.pan.value=pan;node.connect(p);p.connect(out);
-    };
-    // Zwei unterschiedlich lange, gedämpfte Nachklänge. Ein leiser Rest
-    // der angeschlagenen Saite wandert auf die gegenüberliegende Seite.
-    const send=ac.createGain();send.gain.value=.29;
-    for(const [seconds,pan] of [[.391,-.65],[.617,.65]]){
-      const echo=ac.createDelay(1),low=ac.createBiquadFilter(),feedback=ac.createGain();
-      echo.delayTime.value=seconds;low.type='lowpass';low.frequency.value=1470;
-      feedback.gain.value=.32;
-      send.connect(echo).connect(low);low.connect(feedback).connect(echo);
-      toSide(low,pan,level);
+  function cue(g) {
+    const {L,phase,st:{balloon:b}}=g;
+    if(g.replay || L.lesson)return;
+    if(L.low)return g.tookOff?7:null;
+    if(L.pass){
+      if(g.summitAt!=null)return 5;
+      if(L.id==='bhutan')return g.tookOff?14:13;
+      return g.tookOff?12:13;
     }
-    function tone(pitch,when,length,volume,pan,bow=false) {
-      const env=ac.createGain();
-      const t=Math.max(ac.currentTime+.006,when);
-      const attack=bow?Math.min(length*.37,1.58):.013;
-      env.gain.setValueAtTime(tiny,t);
-      env.gain.linearRampToValueAtTime(volume,t+attack);
-      env.gain.exponentialRampToValueAtTime(volume*(bow?.57:.25),t+length*.56);
-      env.gain.exponentialRampToValueAtTime(tiny,t+length);
-      toSide(env,pan,level);env.connect(send);
-      const pair=bow?[[-3.8,1,air],[3.8,.66,air]]:[[0,1,pitch<49?wood:felt],[3.4,.08,air]];
-      for(const [cents,gain,wave] of pair){
-        const src=ac.createOscillator(),amp=ac.createGain();
-        src.setPeriodicWave(wave);
-        src.frequency.value=hz(pitch)*(bow||cents===0?1:2);
-        src.detune.value=cents;amp.gain.value=gain;
-        src.connect(amp).connect(env);src.start(t);src.stop(t+length+.02);
-        notes.push({src,end:t+length});
-      }
+    if(L.free)return g.tookOff?({coast:11,cappadocia:14,albuquerque:7})[L.id]:null;
+    if(L.id==='coast'){
+      if(g.result?.success)return 10;
+      if(b.x>925)return 11;
+      if(b.x>430)return 2;
+      if(g.pibals.length || g.tookOff)return 9;
     }
-    function hush() {
-      if(!playing)return;
-      const now=ac.currentTime;
-      level.gain.cancelScheduledValues(now);
-      level.gain.setTargetAtTime(0,now,.095);
-      for(const note of notes)if(note.end>now+.54)note.src.stop(now+.54);
-      notes=[];playing=false;
+    if(L.id==='cappadocia'){
+      if(g.result?.success)return 3;
+      if(b.x>470)return 14;
+      if(b.altitude>215 || b.maxAltitude>215)return 12;
+      if(g.tookOff)return 4;
     }
-    function open(){
-      if(playing)return;
-      level.gain.cancelScheduledValues(ac.currentTime);
-      // Nach sehr kurzem Öffnen des Menüs nicht die alte Note neu einblenden.
-      level.gain.setTargetAtTime(0,ac.currentTime,.075);
-      level.gain.setTargetAtTime(.88,ac.currentTime+.3,.56);
-      playing=true;
+    if(L.id==='albuquerque'){
+      if(g.result?.success)return 6;
+      if(phase==='fly' || g.tookOff)return 8;
     }
-    function phrase(piece,g){
-      const bar=piece.turns[index%piece.turns.length],chord=harmony[bar],step=piece.beat;
-      const solo=!!g.L.low,evening=g.L.free;
-      const air=g.st.balloon.altitude;
-      const openSky=evening || air>=T.trim.windChange || g.returning;
-      const time=position;
-      const add=(beat,n,duration,vol,pan,swell=false,octave=0)=>queue.push({t:time+beat*step,pitch:chord[n]+piece.key+octave*12,length:duration*step,vol,pan,swell});
-      add(0,0,9.5,solo?.021:.03,-.1,true);
-      add(.22,1,7,.017,.32,true);
-      if(openSky && index%2===0)add(.43,3,8.85,.012,-.29,true);
-      const lift=evening?Math.min(1,g.distance/1100):openSky?.86:.33;
-      for(let j=0;j<piece.line.length;j++){
-        if(j%2 && lift<.5)continue;
-        if(index%3===2 && j===0)continue;
-        const [beat,v]=piece.line[j];
-        const high=piece===pieces.coast || j===1 || (j===3 && index%2===0);
-        add(beat,v,3.8,.042*(.68+lift*.48),j%2?.28:-.36,false,high?1:0);
-      }
-      if(evening && (index%4===1 || index%4===2)){
-        add(2.92,2,6,.012*lift,.43,true);
-        add(6.75,4,4,.013*lift,-.4);
-      }
-      queue.sort((a,b)=>a.t-b.t);
-      position+=step*8;index++;
-    }
-    let queue=[];
-    function tick(g,override) {
-      if(gate || off || override || g.L.lesson || g.phase!=='fly' || !g.tookOff || g.replay){
-        hush();return;
-      }
-      const piece=pieces[g.L.free?'evening':g.L.id]||pieces.albuquerque;
-      const t=ac.currentTime;
-      if(active!==piece || !playing) {
-        active=piece;queue=[];start=t+.38;position=0;open();
-      }
-      const elapsed=t-start;
-      if(position<=elapsed+.28)phrase(piece,g);
-      if(queue[0]?.t<=elapsed+.28)notes=notes.filter(x=>x.end>t);
-      while(queue.length && queue[0].t<=elapsed+.28){
-        const q=queue.shift();
-        if(q.t>elapsed-.25)tone(q.pitch,start+q.t,q.length,q.vol,q.pan,q.swell);
-      }
-    }
-    function reset(){hush();active=null;index=0;queue=[];}
-    return {tick,reset,focus(on){gate=!on;if(gate)hush();},enable(on){off=!on;if(off)hush();}};
   }
-  HB.abq.score={create};
+  function create(ac,master){
+    const album=globalThis.HB_PACKAGE?.album;
+    const none=()=>{};
+    if(!album)return {tick:none,reset:none,enable:none,focus:none,compare:none};
+    let current=null, pending=null, requested=null, position=0,ended=false,enabled=true,focused=true;
+    let last=null;
+    const loading=new Map();
+    function load(n){
+      if(!loading.has(n)){
+        const encoded=album[n].data;
+        const bytes=typeof Uint8Array.fromBase64==='function'?Uint8Array.fromBase64(encoded):
+          Uint8Array.from(atob(encoded),ch=>ch.charCodeAt(0));
+        const promise=ac.decodeAudioData(bytes.buffer).catch(error=>{
+          loading.delete(n);console.warn('Aufnahme konnte nicht gelesen werden',n,error);return null;
+        });
+        loading.set(n,promise);
+        while(loading.size>2)loading.delete(loading.keys().next().value);
+      }
+      return loading.get(n);
+    }
+    function stop(hold=false){
+      pending=null;
+      const old=current;current=null;
+      if(!old)return;
+      const now=ac.currentTime,param=old.bus.gain,tau=hold?.024:.36;
+      if(hold)position=Math.max(0,now-old.since);
+      param.cancelScheduledValues(now);
+      param.setTargetAtTime(0,now,tau);
+      old.src.stop(now+tau*6);
+    }
+    function run(){
+      if(!enabled || !focused || !requested || ended || pending || current)return;
+      const n=requested,ticket=pending=Symbol();
+      load(n).then(buffer=>{
+        if(ticket!==pending)return;
+        pending=null;
+        if(!buffer || position>=buffer.duration){ended=true;return;}
+        const src=ac.createBufferSource(), bus=ac.createGain(),now=ac.currentTime;
+        src.buffer=buffer;src.connect(bus).connect(master);
+        bus.gain.value=0;
+        const level=[0,.37,.62,.41,.42,.67,.36,.61,.38,.85,.39,.69,.43,.42,.51][n];
+        bus.gain.setTargetAtTime(level,now,position?.055:n===7?.13:.49);
+        current={src,bus,since:now-position};
+        src.onended=()=>{
+          if(current?.src===src){ended=true;current=null;}
+          src.disconnect();bus.disconnect();
+        };
+        src.start(now,position);
+      });
+    }
+    function pick(n){
+      if(requested===n)return;
+      stop();requested=n;position=0;ended=false;run();
+    }
+    function apply(){
+      if(enabled && focused)run();
+      else stop(true);
+    }
+    return {
+      get track(){return requested?album[requested].title:'';},
+      get playing(){return !!current;},
+      enable(on){enabled=on;apply();},
+      focus(on){focused=on;apply();},
+      compare(){
+        if(last?.result && last.L.low && !last.result.success){
+          pick(1);focused=!document.hidden && document.hasFocus();apply();
+        }
+      },
+      reset(){last=null;},
+      tick(g,override){
+        if(override || g.L.lesson){pick(null);return;}
+        if(g.replay)return;
+        if(last!==g && !g.L.low && !g.L.pass && !g.L.free && g.phase==='scout' && !g.pibals.length) {
+          if(![6,10,3].includes(requested))pick(null);
+        }
+        last=g;
+        const n=cue(g);
+        if(n)pick(n);
+        else if(g.L.low && requested!==7 && requested!==1)pick(null);
+        else if(g.L.free && g.phase==='scout' && requested===5)pick(null);
+      }
+    };
+  }
+  HB.abq.score={create,cue};
 })(globalThis.HB);

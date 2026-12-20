@@ -209,7 +209,7 @@
       c.fillStyle=light?white:ink;c.fillText(label,u,v);
     };
     const fx=V.toScreen(-d.far,0,W,H)[0],nx=V.toScreen(-d.near,0,W,H)[0];
-    if(nx<18 || fx>W-18) {
+    if(!d.duration && (nx<18 || fx>W-18)) {
       const after=fx>W-18;
       const gap=after?d.far+b.x:d.near+b.x;
       const word='Feld · '+Math.ceil(Math.abs(gap))+' m';
@@ -235,7 +235,7 @@
       c.setLineDash([5,6]);c.lineWidth=1;c.strokeStyle='#5e382d93';
       line(c,0,band,x-5*k,band);line(c,x+5*k,band,W,band);
       c.setLineDash([]);
-      txt('5 m',W-18,band-11,'right',band<V.horizon());
+      txt(d.limit+' m',W-18,band-11,'right',band<V.horizon());
     }
     if(details) {
       const n=g.st.derived;

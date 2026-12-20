@@ -22,6 +22,7 @@
     return {x,y,left,right,top,floor,max,maxY,small,short};
   }
   function drag(e,event) {
+    if(e.times)return HB.abq.hover.drag(e,event);
     const d=e.chart;if(!d)return;
     const x=event.clientX;
     let closest=e.bare.points[0];
@@ -31,10 +32,12 @@
     low.move(e,closest.t);
   }
   function title(e) {
+    if(e.times)return HB.abq.hover.title(e);
     const term={vent:'Ventil',heat:'Zweiter Heizstoß',bag:'Abwurf'}[e.g.L.low.action];
     return term+' nach '+low.dec(e.at)+' s';
   }
   function result(e) {
+    if(e.times)return HB.abq.hover.result(e);
     const def=e.g.L.low,r=e.preview.result;
     if(r.reason==='bank')return 'Auf dem Wall';
     if(def.limit && e.preview.peak>def.limit)return 'Zu hoch · '+low.dec(e.preview.peak)+' m';
@@ -45,6 +48,7 @@
   }
   function draw(c,e,W,H) {
     low.refresh(e);
+    if(e.times)return HB.abq.hover.draw(c,e,W,H);
     const d=e.chart=geometry(e,W,H);
     const {x,y,left,right,top,floor,max,maxY,small,short}=d;
     const g=e.g,def=g.L.low;

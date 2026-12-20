@@ -6,11 +6,11 @@
   const route=[...Low.ids,'box',...Object.keys(T.itinerary)];
   const destinations=Object.keys(T.regions.places);
   const free=destinations.map(id=>'free-'+id);
-  const all=[...route,...free];
+  const all=[...route,'hover',...free];
   const key='hb.albuquerque.book.v1';
   const limit=1e9;
   const valid=x=>Number.isFinite(x) && x>=0 && x<=limit;
-  const name=id=>id==='box'?'Albuquerque':(T.low.flights[id] || T.itinerary[id])?.label ??
+  const name=id=>id==='hover'?T.low.hover.label:id==='box'?'Albuquerque':(T.low.flights[id] || T.itinerary[id])?.label ??
     T.regions.places[id.slice(5)]?.name;
   function read() {
     const records=Object.create(null);
@@ -41,9 +41,9 @@
     if(good) {
       row.wins++;
       const error=Math.abs(r.x-(g.L.field.x0+g.L.field.x1)/2);
-      const measurement=g.L.free?g.distance:g.L.target?r.marker:error;
+      const measurement=id==='hover'?g.st.balloon.maxAltitude:g.L.free?g.distance:g.L.target?r.marker:error;
       better=row.best==null || (g.L.free?measurement>row.best:measurement<row.best);
-      if(better){row.best=measurement;row.speed=r.speed;}
+      if(better){row.best=measurement;row.speed=r.speed??0;}
       row.farthest=Math.max(row.farthest,g.distance);
     }
     try{localStorage.setItem(key,JSON.stringify(book));}catch{}
@@ -55,7 +55,7 @@
     const row=book[id];
     if(!row?.count)return '';
     if(row.best==null)return row.count===1?'Ein Versuch':row.count+' Versuche';
-    const title=free.includes(id)?'Weiteste Fahrt':id==='coast'||id==='box'?'Abstand zum X':'Abstand zur Feldmitte';
+    const title=id==='hover'?'Niedrigste Gipfelhöhe':free.includes(id)?'Weiteste Fahrt':id==='coast'||id==='box'?'Abstand zum X':'Abstand zur Feldmitte';
     return title+'  '+distance(row.best);
   }
   function total() {
@@ -71,7 +71,7 @@
       distance(stats.distance)+' gefahren  ·  '+distance(stats.peak)+' Gipfelhöhe':
       'Hier erscheinen deine besten Landungen.';
     const contents=$('log-entries');contents.replaceChildren();
-    const ids=[...route,...free.filter(id=>book[id]?.count)];
+    const ids=[...route,...['hover',...free].filter(id=>book[id]?.count)];
     for(const id of ids){
       const el=document.createElement('button'), title=document.createElement('span'), info=document.createElement('small');
       const freeFlight=free.includes(id);

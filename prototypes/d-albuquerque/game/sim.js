@@ -206,6 +206,13 @@
     const r = g.result, scores = E.score;
     r.success=!L.free && !L.lesson && r.home && (!L.target || r.markerHit)
       && (!L.low?.limit || b.maxAltitude<=L.low.limit);
+    if(L.low?.duration){
+      r.air=g.airtime??0;
+      r.pulses=g.low.burns.length+1;
+      r.home=false;
+      r.success=reason==='time' && r.air>=L.low.duration && r.pulses<=L.low.count && b.maxAltitude<L.low.limit;
+      r.stars=Number(r.success);
+    }
     const aim = r.markerHit ? scores.marker * (1 - r.marker / L.target.r) : 0;
     const center = r.home ? scores.landing * (1 - Math.abs(2*b.x-L.field.x0-L.field.x1) / (L.field.x1-L.field.x0)) : 0;
     r.points = Math.round(r.stars * scores.objective + aim + center
@@ -240,8 +247,13 @@
     pend.velocity+=dt*(restoring-rig.damping*pend.velocity);
     pend.angle+=dt*pend.velocity;
     for (const e of st.events) {
-      if (e.type === 'liftoff') { g.tookOff = true; g.events.push({ type: 'liftoff' }); }
+      if (e.type === 'liftoff') {
+        g.tookOff = true;
+        if(L.low?.duration)g.airStart=g.simT;
+        g.events.push({ type: 'liftoff' });
+      }
       if (e.type === 'touchdown' && g.tookOff) {
+        if(L.low?.duration)g.airtime=g.simT-g.airStart;
         g.lastTouch = e.speed;
         g.events.push({ type: 'touchdown', speed: e.speed });
         if (L.river && !L.free && !L.lesson && b.x > L.river.x0 && b.x < L.river.x1) return finish(g, 'river');
@@ -250,6 +262,14 @@
       }
     }
     st.events.length = 0;
+    if(L.low?.duration && g.tookOff) {
+      g.airtime=g.simT-g.airStart;
+      if(b.altitude>=L.low.limit)return finish(g,'ceiling');
+      if(g.airtime>=L.low.duration-1e-8){
+        g.airtime=L.low.duration;
+        return finish(g,'time');
+      }
+    }
 
     if (g.tookOff && b.onGround && !g.ctl.burner) { g.groundT += dt; if (g.groundT > L.settle) return finish(g, 'landed'); }
     else g.groundT = 0;

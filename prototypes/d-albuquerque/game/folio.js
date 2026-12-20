@@ -5,6 +5,7 @@
   const {tune:T,images}=HB.abq;
   const $=id=>document.getElementById(id);
   const sources={
+    hover:['bluff'],
     salt:['windsock','albuquerque'],skim:['fire','propane'],rescue:['sand','pickup'],
     box:['rock','albuquerque'],coast:['arch','coast'],cappadocia:['valley','cappadocia'],
     heat:['propane'],wind:['windsock','albuquerque'],weight:['sand','pickup'],'weigh-air':['sleeve'],

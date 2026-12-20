@@ -43,6 +43,7 @@
     #resume kbd {font-size:.58em;vertical-align:middle}
     #rest {position:fixed;z-index:1;top:calc(45% + 33px);inset-inline:0;display:flex;justify-content:center;gap:2vw}
     #rest button {color:#ffdc94}
+    #recording {position:absolute;bottom:calc(100% + clamp(63px,11vh,120px));width:93%;text-align:center;letter-spacing:.04em;color:#ffdc94;font-size:clamp(12px,1vw,17px)}
     #rest-hint {position:absolute;width:min(87vw,46ch);top:calc(100% + 1.8vh);text-align:center;
       margin:0 auto;text-wrap:balance;color:#f0f3f9;font-size:clamp(15px,1.3vw,21px);line-height:1.45;text-shadow:0 1px 5px #071422}
     @media(max-width:500px){
@@ -483,6 +484,7 @@
         <button id="go-free" aria-keyshortcuts="7"><span>Freiflug</span><small>Wähle deinen Startort. Lande, wo du willst.</small></button>
       </section>
       <section id="practice" class="list" aria-label="Übungen" hidden>
+        <button id="go-hover"><span>Schwebeflug</span><small>Eine Minute unter drei Metern.</small></button>
         <button id="weigh-air"><span>Luftwaage</span><small>Wie viel kann warme Luft tragen?</small></button>
         <button id="go-heat" aria-keyshortcuts="1"><span>Auftrieb</span><small>Wie lange wirkt ein Heizstoß?</small></button>
         <button id="go-wind" aria-keyshortcuts="2"><span>Windwechsel</span><small>In welcher Höhe dreht der Wind?</small></button>
@@ -524,6 +526,7 @@
     <button id="lab-open"><kbd>U</kbd>Luftwaage</button>
     <button id="save-photo"><kbd>C</kbd>Foto speichern</button>
     <button id="music" aria-pressed="true">Musik an</button>
+    <small id="recording" hidden></small>
     <p id="rest-hint"></p>
   </div>
   <section id="lab" role="dialog" aria-modal="true" aria-labelledby="lab-heading" hidden>
@@ -556,6 +559,7 @@
   <script src="game/level.js"></script>
   <script src="game/sim.js"></script>
   <script src="game/low.js"></script>
+  <script src="game/hover.js"></script>
   <script src="game/log.js"></script>
   <script src="game/curve.js"></script>
   <script src="game/trim.js"></script>
