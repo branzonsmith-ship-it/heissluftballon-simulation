@@ -19,7 +19,7 @@
   function createScene(canvas,def){
     const c=canvas.getContext('2d'),L=def.area,cache=new Map();
     const light=HB.abq.daylight.at(def,0,{...T.light,run:2.9,warmth:1.04});
-    let X=0,A=0,k=1,W=1,H=1,ground=0,t=0,horizon=0,wide=0,age=-1,alt=0,rise=0,bank=0,lens=0;
+    let X=0,A=0,k=1,W=1,H=1,ground=0,t=0,horizon=0,wide=0,age=-1,alt=0,rise=0,bank=0,lens=0,expression=.5;
     const x=(u,d=1)=>W*.5+(u-X)*k*d,y=h=>ground-h*k;
     const noise=P.rng(19571),paper=raster(277,277),g=paper.getContext('2d');
     const grain=g.createImageData(277,277);
@@ -38,11 +38,30 @@
     function ridge(id){
       if(cache.has(id))return cache.get(id);
       const img=I[id];if(!img?.ready)return null;
-      const w=Math.min(img.width,Math.max(2304,Math.min(5120,Math.ceil(Math.max(W*1.72,H*2.35)*devicePixelRatio))));
+      const w=Math.min(img.width,Math.floor(Math.sqrt(16000000*img.width/img.height)));
       const h=Math.round(w*img.height/img.width);
       const strip=raster(w,h),p=strip.getContext('2d');
       const cloud=id.startsWith('cloud'),f=cloud?7:2.1;
       p.imageSmoothingQuality='high';p.drawImage(img,0,0,w,h);
+      // Das diffuse Licht im Schnee bleibt kühl. Im Alpenglühen
+      // behalten nur die Grate und die hellen Wolken ihr warmes Licht.
+      const photo=p.getImageData(0,0,w,h),d=photo.data;
+      const strength=cloud?.37:id==='tibet'?.79:id==='ice'?.77:.69;
+      for(let j=0;j<d.length;j+=4){
+        const R=d[j],G=d[j+1],B=d[j+2],Y=(R*5+G*9+B*2)*.0625;
+        if(id==='ochre'){
+          const a=smooth((R*.73+G*.27-14)/217);
+          d[j]=17+230*a;d[j+1]=44+198*a;d[j+2]=92+143*a;
+          d[j+3]=255*smooth((j/(w*h*4)-.344)/.088);
+        }else{
+          const hot=smooth((R-B-5)/84)*smooth((Y-(cloud?41:85))/99)*strength;
+          d[j]=R+(255-R)*hot;
+          d[j+1]=G+(249-G)*hot;
+          d[j+2]=B+(246-B)*hot;
+        }
+      }
+      p.putImageData(photo,0,0);
+      if(!edges[id]){cache.set(id,strip);return strip;}
       p.globalCompositeOperation='destination-in';
       p.scale(w/650,h/218);p.beginPath();p.moveTo(-50,300);
       p.lineTo(-50,edges[id][0][1]+f);
@@ -52,7 +71,7 @@
       cache.set(id,strip);return strip;
     }
     function chain(id,width,center,distance,focus,pan=0){
-      const img=id==='tibet'?I.tibet:ridge(id);
+      const img=ridge(id);
       if(!img?.width)return;
       const w=Math.max(W*width,H*width*1.69),h=w*img.height/img.width;
       const free=(w-W)*.5;
@@ -79,30 +98,29 @@
       horizon=H*(.51+.116*rise+.116*wide);
       chain('tibet',1.68-.45*wide,.326+.102*rise+.141*wide,.022,.105);
       chain('pass',1.65-.22*wide,.567+.224*rise+.57*wide,.085,.38,.28);
-      chain('ice',1.93-.25*wide,.645+.32*rise+.73*wide,.172,.685,-.15);
+      chain('ice',1.78-.25*wide,.702+.38*rise+.73*wide,.172,.685,.61);
     }
-    // Ein Stück des Gletscherbodens aus der Originalaufnahme. Die
-    // Startfläche sinkt gemeinsam mit dem Marker und dem Wagen aus dem Bild.
+    // Das Firnfeld ist eine dritte, flachere Projektion vor dem Tal.
+    // Es liegt unter beiden Pässen und verschwindet beim Aufstieg.
     function glacier(){
-      const height=Math.max(H*.52,152*k),top=ground-height*.264;
-      if(top>H)return;
-      const img=I.westPass;
+      const at=ground-H*.064;
+      if(at>H*1.24)return;
+      const snow=ridge('ochre');
+      if(!snow)return;
+      const w=W*1.68,h=w*.294,left=(W-w)*(.5+.47*Math.sin((X-180)/880));
+      const top=at-h*.48;
       c.save();
-      const depth=Math.max(1,H-top);
-      const wash=gradient(top,top+height,'#344e7600','#8c9ebccc','#f3d9b8','#bdd1e2','#6b80a3','#263e64','#0c1833');
-      c.fillStyle=wash;c.fillRect(0,top,W,depth);
-      if(img?.ready){
-        const w=Math.max(W*1.4,H*2.4);
-        const dx=(W-w)*.5-Math.sin(X*k/w)*.18*w;
-        c.globalAlpha=.38;c.globalCompositeOperation='soft-light';
-        c.drawImage(img,0,img.height*.735,img.width,img.height*.26,dx,top+.08*height,w,height*.91);
+      c.translate(left+w,top);c.scale(-1,1);
+      c.drawImage(snow,0,0,w,h);
+      if(h+top<H){
+        c.fillStyle='#132e57';c.fillRect(0,h-1,w,H-top-h+1);
       }
       c.restore();
     }
     function pass(q){
       const a=x(q.x-q.r),w=q.r*2*k,h=k*q.h;
       if(a>W||a+w<0||y(q.h)>H+6)return;
-      const img=I[q.art];if(!img?.ready)return;
+      const img=ridge(q.art);if(!img?.width)return;
       const [left,foot]=q.contour[0],right=q.contour.at(-1)[0];
       const px=w/(right-left),py=h/(foot-q.crest);
       c.save();c.beginPath();c.moveTo(a,ground+.4);
@@ -140,7 +158,7 @@
     }
     function draw(w,h,g){
       W=w;H=h;ground=H*.5+A*k;lens=HB.abq.projection.lens(W,H);
-      alt=g?.st.balloon.altitude??0;
+      alt=g?.st.balloon.altitude??0;expression=g?.expression??.5;
       age=g?HB.abq.score.evening(g):-1;
       wide=age<0?0:smooth(age/(reduced?1:13.6))*smooth((alt-180)/295);
       rise=smooth((alt-45)/480);
@@ -150,13 +168,13 @@
       // Sobald die Decke geschlossen ist, kann der Kamerarückzug keine
       // am Talboden stehenden Objekte wieder vor den Horizont holen.
       if(bank<.997)glacier();
-      dusk.sky(c,W,H,age,bank);
+      dusk.sky(c,W,H,age,bank,expression);
       if(bank<.997)for(const q of L.hills)pass(q);
       clouds(false);c.restore();
     }
     function drawFront(){
       c.save();clouds(true);
-      const top=ground+Math.max(.09*H,Math.min(.123*H,26*k));
+      const top=ground+.03*H;
       if(top<H && bank<.997){
         c.fillStyle=gradient(top,H,'#1d305000','#25396298','#060f23');c.fillRect(0,top,W,H-top);
       }

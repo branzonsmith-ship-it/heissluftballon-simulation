@@ -14,7 +14,7 @@
     const img=I[name];if(!img?.ready)return null;
     // Die Projektion im Zwischenspeicher folgt der Ausgabedichte. Auch
     // auf kleinen Geräten bleibt die Quelldatei unverändert verfügbar.
-    const w=Math.min(img.width,Math.max(2560,Math.min(5120,Math.ceil(innerWidth*Math.min(devicePixelRatio,2)*1.5))));
+    const w=Math.min(img.width,Math.floor(Math.sqrt(16000000*img.width/img.height)));
     const plate=buffer(w,Math.round(w*img.height/img.width)),p=plate.getContext('2d',{willReadFrequently:true});
     p.imageSmoothingQuality='high';p.drawImage(img,0,0,w,plate.height);
     paint(p,plate.width,plate.height);
@@ -136,13 +136,23 @@
     shade.addColorStop(0,'#09162a00');shade.addColorStop(.62,'#03091653');shade.addColorStop(1,'#071024');
     p.globalCompositeOperation='source-atop';p.fillStyle=shade;p.fillRect(0,0,width,height);
     const fade=p.createLinearGradient(0,0,width,0);
-    fade.addColorStop(0,'#0000');fade.addColorStop(.019,'#000');fade.addColorStop(.982,'#000');fade.addColorStop(1,'#0000');
+    fade.addColorStop(0,'#0000');fade.addColorStop(.041,'#000');fade.addColorStop(.943,'#000');fade.addColorStop(1,'#0000');
     p.globalCompositeOperation='destination-in';p.fillStyle=fade;p.fillRect(0,0,width,height);
     // Am Fuß sieht man durch die Baumstämme das Gras. Die Unterkante
     // der Aufnahme liegt immer unterhalb dieses Schattens.
-    const bottom=p.createLinearGradient(0,lip-4,0,height-.15);
-    bottom.addColorStop(0,'#000');bottom.addColorStop(.24,'#000d');bottom.addColorStop(.73,'#0003');bottom.addColorStop(1,'#0000');
-    p.fillStyle=bottom;p.fillRect(0,0,width,height);
+    const field=p.getImageData(0,0,w,h);
+    for(let n=0;n<w;n++){
+      const u=n/w;
+      const toe=lip+Math.min(1,Math.min(u,1-u)*7)*(.29+.30*Math.sin(5.3*u+i*5)+.055*Math.cos(23*u))*skirt;
+      const seal=Math.min(1,Math.min(u,1-u)*11);
+      for(let y=Math.max(0,Math.floor((lip-3)*scale));y<h;y++){
+        const d=y/scale;
+        const bright=smooth((d-lip+3)/5);
+        const edge=smooth((toe-d+skirt*.18+seed()*1.8)/Math.max(1,skirt*.36));
+        field.data[(y*w+n)*4+3]*=1-bright+bright*edge*seal;
+      }
+    }
+    p.putImageData(field,0,0);
     const r={stand,width,height,lip};stands.set(q,r);return r;
   }
   function createScene(canvas,def){
@@ -171,7 +181,7 @@
       const w=Math.max(W*span,H*2.15,W+k*d*(L.world.x1-L.world.x0+145)),h=w*img.height/img.width;
       const center=(L.world.x0+L.world.x1)/2;
       const x=px(center,d)-w*.5+w*dx,top=py(v,d)-h*anchor;
-      if(top>0)c.drawImage(img,0,0,img.width,3,x,0,w,top+.5);
+      if(top>0)c.drawImage(img,0,0,img.width,3,x,0,w,top+1);
       c.drawImage(img,x,top,w,h);
       if(top+h<H)c.drawImage(img,0,img.height-3,img.width,3,x,top+h-.6,w,H-(top+h)+1);
     }
@@ -209,7 +219,7 @@
         const t=fir();
         if(t){
           const fw=Math.max(W*1.12,1580*k*.29),fh=fw*t.height/t.width;
-          const a=W+Math.max(0,1420-X)*k*.205-fw,b=py(.71,.29)-fh*.47;
+          const a=W+Math.max(0,1460-X)*k*.158-fw,b=py(.693,.29)-fh*.513;
           c.save();
           // Leichte, nebelblaue Staffelung in der Tiefe der Lichtung.
           c.translate(a+fw,b);c.scale(-1,1);

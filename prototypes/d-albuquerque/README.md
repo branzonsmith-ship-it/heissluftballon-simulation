@@ -12,21 +12,21 @@ Die Einzeldatei **Albuquerque.html** im Browser öffnen. Zum Bauen aus dem Proje
 node prototypes/d-albuquerque/tools/bundle.js Albuquerque.html
 ```
 
-Die Datei enthält die Bilder, die Schrift, die Simulation und die Fluggeräusche. Sie läuft offline. Im selben Browser bleiben das Flugbuch und die erledigten Etappen erhalten, sofern lokaler Speicher verfügbar ist.
+Die Datei enthält die Bilder, die Simulation und die Fluggeräusche. Sie läuft offline. Im selben Browser bleiben das Flugbuch und die erledigten Etappen erhalten, sofern lokaler Speicher verfügbar ist.
 
 ## Ein Tag, neun Fahrten
 
 1. **Salzsee** · Lande mit einem Ventilstoß zwischen den Windsäcken.
 2. **Tiefflug** · Überquere den Salzwall mit einem zweiten Heizstoß. Die gestrichelte Linie liegt bei fünf Metern.
 3. **Anflug** · Mitten im Sinken kannst du einen Sack abwerfen. Die Masse fällt sofort um 15 kg, die Sinkgeschwindigkeit ändert sich allmählich.
-4. **Albuquerque** · Markiere das Kreuz. Suche für die Rückkehr eine Gegenströmung.
-5. **Kalifornien** · Der Seewind trägt den Marker im Fallen weiter. Hinter der Bucht wartet der Wagen.
+4. **Albuquerque** · Wirf den Marker beim türkisfarbenen Wagen ab. Suche für die Rückkehr eine Gegenströmung.
+5. **Kalifornien** · Der Seewind trägt den Marker im Fallen weiter. Lande in der nächsten Bucht.
 6. **Neckartal** · Hinter den Buchen bei Tübingen öffnet sich die Waldwiese.
 7. **Kappadokien** · Wechsle zwischen Talwind und Höhenwind, um die Landestelle zu erreichen.
 8. **Bhutan** · Die Lichtung liegt zwischen zwei bewaldeten Graten.
-9. **Tibet** · Triff das X im Tal und steige über beide Pässe. Ab 510 m hinter dem zweiten Pass öffnet sich der Blick. Du kannst im Wolkenmeer weiterfahren, die Windrichtung über die Höhe wechseln und selbst entscheiden, wann du landest.
+9. **Tibet** · Triff den Bereich um den Wagen im Tal und steige über beide Pässe. Ab 510 m hinter dem zweiten Pass öffnet sich der Blick. Du kannst im Wolkenmeer weiterfahren, die Windrichtung über die Höhe wechseln und selbst entscheiden, wann du landest.
 
-**F** öffnet die Reise. Dort wählen **1–9** die Etappen. Unter Übungen gibt es auch den Schwebeflug. Nach einem Erfolg führt **↵** weiter. Bei reduzierter Bewegung entfällt der seitliche Bildwechsel. **R** wiederholt sofort.
+**F** öffnet die Reise. Dort wählen **1–9** die Etappen. Unter Übungen gibt es auch den Schwebeflug. Nach einem Erfolg folgt automatisch eine langsame Schwarzblende. **R** wiederholt sofort.
 
 **K** zeigt am Salzsee die Flugkurve, später die Windkarte. **I** blendet Messwerte ein. **↑ ↓** ändern mit Höhenhilfe die Zielhöhe. Vor dem Start schaltet **T** auf Handsteuerung. **P** schickt eine Sonde hoch, **S** wirft Ballast ab, **M** den Marker. **?** erklärt die aktuelle Fahrt. **H** blendet die Bedienung aus, **Q** schaltet den Ton um.
 
@@ -34,9 +34,9 @@ Die Datei enthält die Bilder, die Schrift, die Simulation und die Fluggeräusch
 
 ## Ton und Bild
 
-Die optionale private Hörfassung verwendet *Another Green World* von Brian Eno. Die Aufnahmen liegen außerhalb des Repositories. Wer die 14 lokalen M4A-Dateien besitzt, legt sie mit den Namen aus [references.cjs](../../docs/feel/opening/sound/references.cjs) unter `dist/tonspur/album/` im Projektstamm ab und baut mit `node prototypes/d-albuquerque/tools/bundle.js --album Albuquerque.html`. [Die Musikwechsel](game/score.js) folgen dem Flug. Ein Blick in die Pause zeigt den aktuellen Titel. Die normale Fassung lädt keine Aufnahmen aus dem Netz.
+Die optionale private Hörfassung verwendet *Another Green World* von Brian Eno. Die Aufnahmen liegen außerhalb des Repositories. Wer die 14 lokalen M4A-Dateien besitzt, legt sie mit den Namen aus [references.cjs](../../docs/feel/opening/sound/references.cjs) unter `dist/tonspur/album/` im Projektstamm ab und baut mit `node prototypes/d-albuquerque/tools/bundle.js --album Albuquerque.html`. Die feste Reihenfolge beginnt mit dem Titelstück. [Die Bildregie](game/score.js) legt die Blenden, den Kamerarückzug und den Mondaufgang auf Einsätze und Ruhepunkte der laufenden Aufnahme. Ein Blick in die Pause zeigt den aktuellen Titel. Die normale Fassung lädt keine Aufnahmen aus dem Netz.
 
-Die Landschaften verbinden die vorhandenen und die neu ausgewählten Midjourney-Motive mit eigens angelegten Tiefenebenen. Die Mondoberfläche verwendet die Farbkarte des [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/) von Ernie Wright, NASA Scientific Visualization Studio, NASA/GSFC und Arizona State University. Die Ortsnamen sind in Fraunces gesetzt, [SIL Open Font License](game/type/OFL.txt).
+Die Landschaften verbinden die vorhandenen und die neu ausgewählten Midjourney-Motive mit eigens angelegten Tiefenebenen. Die Mondoberfläche verwendet die Farbkarte des [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/) von Ernie Wright, NASA Scientific Visualization Studio, NASA/GSFC und Arizona State University. Das Flugbild bleibt bei 21:9. Ortsnamen und Hinweise erscheinen in weißer Helvetica mit Arial als Ersatz.
 
 ## Tests
 

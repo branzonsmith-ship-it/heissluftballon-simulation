@@ -30,7 +30,7 @@
     for(const [t,col] of [[0,tint],[.28,glow],[1,'#ffb17000']])a.addColorStop(t,col);
     c.fillStyle=a;c.fillRect(x-r,y-r,2*r,2*r);
   }
-  function sky(c,W,H,age,level){
+  function sky(c,W,H,age,level,expression=.5){
     if(age<0)return;
     const night=smooth((age-9)/52),after=Math.sin(night*Math.PI);
     const rise=smooth((age-27)/54),set=smooth(age/32);
@@ -45,7 +45,7 @@
     if(set<1 && level>.1){
       c.globalAlpha=(1-smooth((set-.58)/.24))*smooth(age/11)*level;
       const r=H*.022;
-      haze(c,x,y,r*10,'#fff7ddda','#ff9c4a71');
+      haze(c,x,y,r*(7+6*expression),'#fff7ddda','#ff9c4a71');
       c.fillStyle='#ffedd2';c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fill();
     }
     if(night>0){
@@ -64,7 +64,7 @@
       const size=Math.min(W*.135,H*.096);
       const px=W*(.241+.05*rise),py=H*(.565-.352*rise);
       c.globalAlpha=smooth(rise/.21)*level;
-      haze(c,px,py,size*3.1,'#e1dbfcc0','#c7d9ff44');
+      haze(c,px,py,size*(2.5+1.2*expression),'#e1dbfcc0','#c7d9ff44');
       const globe=moon();
       if(globe){
         c.translate(px,py);c.rotate(-.16);

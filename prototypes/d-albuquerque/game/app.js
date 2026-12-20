@@ -220,11 +220,12 @@
   }
 
   function resize() {
-    const dpr = Math.min(T.camera.pixelRatio, window.devicePixelRatio || 1);
+    const nativeRatio=window.devicePixelRatio || 1;
     refreshHall=redraw=true;
     const body=document.body, panel=body.matches('.planning,.curve,.weighing');
     const frame=HB.abq.projection.aperture(innerWidth,innerHeight,panel);
     W=frame.W;H=frame.H;
+    const dpr=Math.min(nativeRatio,Math.sqrt(15000000/(frame.w*frame.h)));
     for(const key of ['x','y','w','h'])body.style.setProperty('--film-'+key,frame[key]+'px');
     body.classList.toggle('matte',frame.y>=58);
     body.classList.toggle('tall-matte',frame.y>=122);
