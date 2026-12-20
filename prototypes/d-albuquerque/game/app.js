@@ -58,12 +58,15 @@
     hover:['Salzsee','60 s   ·   h < 3 m   ·   3 Heizstöße'],
   };
   const transition=$('change'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let dissolve=0,slideDirection=1;
-  function depart(){
-    if(still || !g || g.phase!=='done' || !g.result.success)return;
+  let dissolve=0,slideDirection=1,slideTime=1.54;
+  function depart(id){
+    if(still || !g || (id===route && id!=='free'))return;
+    const local=Low.ids.includes(route) && Low.ids.includes(id);
+    slideTime=local?1.72:1.54;
     transition.width=cv.width;transition.height=cv.height;
     transition.getContext('2d').drawImage(cv,0,0);
-    slideDirection=g.L.low?-1:1;
+    const reverse=journeys.includes(id) && journeys.includes(route) && journeys.indexOf(id)<journeys.indexOf(route);
+    slideDirection=(local?-1:1)*(reverse?-1:1);
     transition.style.opacity=1;transition.hidden=false;dissolve=1;
   }
   const routes=[...Lessons.order,...legs.slice(1),...Object.keys(T.crossings),...Low.ids,'hover'];
@@ -180,7 +183,7 @@
   function select(id,level) {
     if((T.itinerary[id] || id==='free') && !HB.abq.profiles)return;
     if(id==='free')freeLevel=level??HB.abq.regions.roam('albuquerque',HB.abq.level,null,null);
-    if(!menu && id===nextLeg())depart();
+    if(menu || id===nextLeg())depart(id);
     if(menu)showMenu(false);
     $('cv').focus();
     route=id;
@@ -1029,15 +1032,17 @@
   function loop(now) {
     const real = Math.min(T.clock.maxFrame, Math.max(0,(now-last)/1000));last=now;
     if(dissolve>0){
-      dissolve=menu || g.phase!=='scout' || chart || curve?0:Math.max(0,dissolve-real/1.54);
+      dissolve=menu || g.phase!=='scout' || chart || curve?0:Math.max(0,dissolve-real/slideTime);
       const u=dissolve*dissolve*(3-2*dissolve);
       const shift=slideDirection*W;
+      document.body.style.setProperty('--arriving',String(Math.max(0,1-2.8*u)));
       transition.style.transform='translate3d('+Math.round(shift*(u-1))+'px,0,0)';
       cv.style.transform='translate3d('+Math.round(shift*u)+'px,0,0)';
       $('caption').style.transform='translateX(calc(-50% + '+Math.round(shift*u)+'px))';
       $('caption').style.opacity=String(1-u);
       if(!dissolve){
         transition.hidden=true;transition.width=transition.height=1;
+        document.body.style.removeProperty('--arriving');
         cv.style.transform=$('caption').style.transform=$('caption').style.opacity='';
       }
     }

@@ -225,7 +225,7 @@
       hz:.81, lag:.49, sweep:.235, bob:.054, opacity:.58, ink:'#19243a',stroke:.146,minimum:.58,
     },
     localPlates: {
-      bluff:'game/art/bluff.webp',bhutan:'game/art/bhutan.webp',tibet:'game/art/tibet.webp',tuebingen:'game/art/tuebingen.webp',
+      pass:'game/art/pass.webp',bluff:'game/art/bluff.webp',bhutan:'game/art/bhutan.webp',tibet:'game/art/tibet.webp',tuebingen:'game/art/tuebingen.webp',
       lunar:'game/art/lunar.webp',canopy:'game/art/canopy.webp',sandia:'game/art/sandia.webp',hill:'game/art/hill.webp',needles:'game/art/needles.webp',
       cloud1:'game/art/cloud1.webp',cloud2:'game/art/cloud2.webp',cloud3:'game/art/cloud3.webp',
       rock:'game/art/rock.webp',arch:'game/art/arch.webp',valley:'game/art/valley.webp',

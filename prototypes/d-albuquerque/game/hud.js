@@ -51,7 +51,7 @@
   function ladder(c,g,W,H,V,trim,details) {
     const b=g.st.balloon;
     const {x,y,k,small,top,lower,pos,step}=geometry(g,W,H,V);
-    const horizon=g.L.scene.evening && (g.simT/g.L.timeScale>T.evening.start+T.evening.duration*.48)?H:V.horizon()+C.shoreGap;
+    const horizon=g.L.pass || g.L.scene.evening && (g.simT/g.L.timeScale>T.evening.start+T.evening.duration*.48)?H:V.horizon()+C.shoreGap;
     function contrast(row,hot=false) {
       const sand=row>horizon;
       c.shadowColor=sand?C.lightShadow:'#081025ed';
@@ -160,7 +160,7 @@
     if(onScreen && drop)return;
     const label=drop?'Marker':'Landefeld';
     c.save(); c.textAlign='center'; c.font='500 '+(small?12:14)+'px'+font;
-    const light=(onScreen?py-8:Math.min(H*.68,py))<V.horizon();
+    const light=!!L.pass || (onScreen?py-8:Math.min(H*.68,py))<V.horizon();
     if(onScreen && !light && py-8<V.horizon()+6) {
       // Am Ufer liegt die Schrift auf dem hellen Sand.
       c.translate(0,6);

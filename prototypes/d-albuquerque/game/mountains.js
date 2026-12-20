@@ -36,20 +36,30 @@
       const sky=town?'#58867e':forest?'#306177':'#2661a0';
       c.fillStyle=gradient(0,Math.max(12,top+.18*ph),snow?'#0c234d':'#102e46',sky,sky);
       c.fillRect(0,0,W,H);
-      if(img?.ready)c.drawImage(img,left,top,pw,ph);
+      if(img?.ready){
+        c.drawImage(img,left,top,pw,ph);
+        if(snow && bottom<H){
+          const dy=bottom-1;
+          c.drawImage(img,0,img.height*.987,img.width,img.height*.013,left,dy,pw,H-dy);
+        }
+      }
       // Das Wolkenmeer kommt erst hoch über dem zweiten Grat in Sicht.
       if(snow && high<1){
         c.save();c.globalAlpha=1-high;
-        const valley=I.mesas;
-        if(valley?.ready)c.drawImage(valley,-W*.4,H*-.26,W*2,H*1.17);
-        c.fillStyle=gradient(H*.44,H*.88,'#913c3300','#e7905f','#432741');
-        c.fillRect(0,H*.44,W,H);
-        const ice=I.flanke;
-        if(ice?.ready){
-          const w=Math.max(W*1.24,H*2.15),hh=w*ice.height/ice.width;
-          c.drawImage(ice,(W-w)*.5-W*.1*Math.tanh(X/1900),H*(.626+.18*mist)-hh,w,hh);
+        const rock=I.pass;
+        const w=Math.max(W*1.08,H*1.46),hh=w*rock.height/rock.width;
+        const base=H*(.789+.19*mist),edge=base-hh;
+        c.fillStyle=gradient(0,base,'#142d52','#82a4c4','#f8935f','#28243b');c.fillRect(0,0,W,H);
+        if(rock?.ready){
+          const u=(W-w)*.5-(w-W)*.44*Math.tanh(X/1900);
+          if(edge>0)c.drawImage(rock,0,0,rock.width,4,u,0,w,edge+1);
+          c.drawImage(rock,u,edge,w,hh);
         }
-        c.fillStyle=gradient(H*.596,H*.8,'#262c4900','#423147','#1a2636');c.fillRect(0,H*.596,W,H);
+        const zenith=Math.max(H*.32,edge+hh*.085);
+        c.fillStyle=gradient(0,zenith,'#0c244e','#375788','#82a1c8','#a3bdd800');
+        c.fillRect(0,0,W,zenith);
+        c.fillStyle=gradient(base-hh*.51,base,'#3b2b4500','#3f2a418f','#1a2035');
+        c.fillRect(0,base-hh*.51,W,H);
         c.restore();
       }
       c.fillStyle=gradient(0,Math.max(H*.23,top+ph*.14),'#0a1a36ae',sky+'00');
@@ -61,12 +71,9 @@
       }
       {
         const fill=snow?'#273657':'#142b2e';
-        if(snow && bottom<H && img.ready){
-          const dy=bottom-1;
-          c.drawImage(img,0,img.height*.905,img.width,img.height*.095,left,dy,pw,H-dy);
-        }
-        c.fillStyle=gradient(bottom-ph*.14,Math.max(bottom,H),fill+'00',fill+'e6');
-        c.fillRect(0,bottom-ph*.14,W,H);
+        const blend=bottom-ph*(snow?.14:.19);
+        c.fillStyle=gradient(blend,snow?Math.max(bottom,H):bottom,fill+'00',snow?fill+'e6':fill);
+        c.fillRect(0,blend,W,H);
       }
     }
     function fir(u,v,h,shade,s){
@@ -120,12 +127,12 @@
         c.lineTo(x(wx),y(S.terrain(L,wx)));
       }
       c.lineTo(b,ground+2);c.closePath();c.clip();
-      const art=forest?I.bhutan:j?I.flanke:I.sandia;
+      const art=forest?I.bhutan:j?I.tibet:I.pass;
       c.fillStyle=gradient(ground-h,ground,forest?'#142e2f':'#e68151',forest?'#152626':'#2b2740');
       c.fillRect(a,ground-h*1.3,w,h*1.4);
       if(art.ready){
         if(forest)c.drawImage(art,0,art.height*.715,art.width,art.height*.28,a,ground-h*1.05,w,h*1.05);
-        else c.drawImage(art,a-w*.35,ground-h*1.14,w*1.9,h*1.15);
+        else c.drawImage(art,0,art.height*(j?.39:.35),art.width,art.height*(j?.31:.64),a-w*.35,ground-h*1.14,w*1.9,h*1.15);
       }
       if(!forest) {
         for(let i=0;i<86;i++){
@@ -202,8 +209,7 @@
         const y0=H*(.74+.11*high);
         c.globalAlpha=(1-wide)*(1-high*.83);
         c.fillStyle=gradient(y0-H*.1,H,'#151c3800','#242841','#282837');c.fillRect(0,y0-H*.1,W,H);
-        const z=I.sandia;
-        if(z?.ready)c.drawImage(z,-W*.4-W*.21*Math.tanh(X/1900),y0-H*.105,W*1.88,H*.46);
+
       }
       if(forest){
         const start=Math.floor((X-W/k)/320);

@@ -53,6 +53,7 @@ async function check(browser) {
   };
   const snap=async name=>{
     assert.deepEqual(failures,[]);
+    await page.evaluate(()=>document.getAnimations().filter(a=>a.animationName==='arrive').forEach(a=>a.finish()));
     await page.screenshot({path:path.join(out,name+'.jpg'),quality:90});
   };
   const resize=async(width,height)=>{
@@ -75,7 +76,15 @@ async function check(browser) {
     return r;
   };
   const next=async id=>{
-    await tap('b-forward');await time(1800);
+    await tap('b-forward');await time(780);
+    const slide=await page.evaluate(()=>{
+      const pos=id=>document.getElementById(id).getBoundingClientRect().left;
+      return [pos('cv'),pos('change'),innerWidth];
+    });
+    assert.ok(Math.abs(slide[0])>slide[2]*.32 && Math.abs(slide[0]-slide[1])===slide[2],id+' '+slide);
+    if(['skim','tuebingen','tibet'].includes(id))await snap('slide-'+id);
+    await time(1020);
+    assert.ok(await get('change').isHidden());
     assert.equal(await current(),id);
   };
   const setTime=async seconds=>{
@@ -206,10 +215,14 @@ async function check(browser) {
   await cross(1690);await snap('09-ascent');await cross(2110);await snap('09-mist');
   await time(16000);await key('h');await time(100);await snap('09-clouds');
   assert.ok(await page.evaluate(()=>flight.summitAt>0 && flight.st.balloon.altitude>510 && HB.abq.view.cam().ppm<.3));
-  await key('h');await press('ArrowUp',2);await time(39400);
+  await time(48000);await key('h');await press('ArrowUp',2);await time(39400);
   assert.ok(await page.evaluate(()=>flight.st.balloon.vx<0 && flight.st.balloon.altitude>690));
   await key('h');await time(25000);await snap('09-moon');await key('h');
-  await press('ArrowDown',10);await end('09-result');
+  // Erst die Anflughöhe halten, dann das Ventil zur Landung öffnen.
+  await press('ArrowDown',9);await time(87000);
+  assert.ok(await page.evaluate(()=>flight.phase==='fly' && flight.st.balloon.altitude<70));
+  await press('ArrowDown');await waitFor('brake',320);await tap('b-bag');
+  assert.equal((await end('09-result')).reason,'landed');
   assert.match(await get('result').innerText(),/ALLE NEUN ETAPPEN/i);
   await next('albuquerque');assert.ok(await page.evaluate(()=>flight.L.free));
   await key('Space');await time(18000);await snap('evening');
@@ -233,7 +246,7 @@ async function check(browser) {
   assert.match(await get('log-count').innerText(),/9 VON 9/i);
   await tap('journey');await key('1');await time(100);assert.equal(await current(),'salt');
   await resize(320,568);await key('f');await snap('small-menu');await tap('go-free');await tap('free-coast');
-  await time(250);await snap('small-coast');
+  await time(1800);await snap('small-coast');
   assert.deepEqual(failures,[]);
   console.log('Neun Etappen, drei Freiflüge, Flugbuch und erneutes Öffnen ohne Netzabrufe bestanden.');
   await page.close();
