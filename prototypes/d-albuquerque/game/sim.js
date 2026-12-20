@@ -206,6 +206,10 @@
     const r = g.result, scores = E.score;
     r.success=!L.free && !L.lesson && r.home && (!L.target || r.markerHit)
       && (!L.low?.limit || b.maxAltitude<=L.low.limit);
+    if(L.crest) {
+      r.success=g.summitAt!=null;
+      r.home=false;r.stars=Number(r.markerHit)+Number(r.success);
+    }
     if(L.low?.duration){
       r.air=g.airtime??0;
       r.pulses=g.low.burns.length+1;
@@ -222,6 +226,21 @@
   }
 
   function terrain(L,x) {
+    if(L.hills) {
+      let floor=0;
+      for(const q of L.hills){
+        const u=Math.abs(x-q.x)/q.r;
+        if(u>=1)continue;
+        if(q.kind==='oak'){
+          const a=T.canopy,v=(a.length-1)*(.5+(x-q.x)/(2*q.r)),i=Math.min(a.length-2,Math.floor(v));
+          return q.h*(a[i]+(a[i+1]-a[i])*(v-i))*.01;
+        }
+        const wave=.042*Math.sin(x*.116)+.028*Math.cos(x*.256)+.013*Math.sin(x*1.231);
+        const shape=q.kind==='fir'?1-u*u:Math.pow(1-u,1.08);
+        floor=Math.max(floor,q.h*shape*(1+wave*Math.min(1,u*7)));
+      }
+      return floor;
+    }
     const bank=L.low?.bank;
     if(!bank || Math.abs(x-bank.x)>=bank.r)return 0;
     const d=Math.abs(x-bank.x)/bank.r;
@@ -234,7 +253,7 @@
     st.params.windLayers[0].speed = windAt(g, b.x, b.altitude);
     const oldX=b.x;
     // Die Bodenhöhe am Ende dieses kurzen Schritts. Keine neue Flugphysik.
-    const floor=L.low?.bank?terrain(L,b.x+b.vx*dt):0;
+    const floor=L.low?.bank || L.hills?terrain(L,b.x+b.vx*dt):0;
     PH.balloon.step(st, dt, floor);
     g.distance+=Math.abs(b.x-oldX);
     if(b.altitude>=b.maxAltitude)g.lastDescent=b.x;
@@ -256,12 +275,20 @@
         if(L.low?.duration)g.airtime=g.simT-g.airStart;
         g.lastTouch = e.speed;
         g.events.push({ type: 'touchdown', speed: e.speed });
+        if(L.hills && floor>0)return finish(g,'ridge');
         if (L.river && !L.free && !L.lesson && b.x > L.river.x0 && b.x < L.river.x1) return finish(g, 'river');
         if (!L.lesson && e.speed>=L.impact)return finish(g,'impact');
         if (L.low)return finish(g,floor>0?'bank':'landed');
       }
     }
     st.events.length = 0;
+    if(L.crest && g.tookOff && g.summitAt==null && b.x>=L.crest){
+      if(!hit(g))return finish(g,'missed');
+      if(b.altitude>=L.cloudBase){
+      g.summitAt=g.simT;
+      g.events.push({type:'summit'});
+      }
+    }
     if(L.low?.duration && g.tookOff) {
       g.airtime=g.simT-g.airStart;
       if(b.altitude>=L.low.limit)return finish(g,'ceiling');
@@ -274,7 +301,7 @@
     if (g.tookOff && b.onGround && !g.ctl.burner) { g.groundT += dt; if (g.groundT > L.settle) return finish(g, 'landed'); }
     else g.groundT = 0;
 
-    if (L.free && !L.world)return;
+    if ((L.free && !L.world) || g.summitAt!=null || (L.crest && hit(g) && b.x>=L.crest))return;
     if (L.free || L.lesson || L.leg || L.low) {
       if (b.x>L.world.x1 || b.x<L.world.x0)finish(g,'weg');
       return;
@@ -300,7 +327,8 @@
     const wire = L.lines.reduce((a, w) => Math.max(a, 1 - Math.max(
       (w.x0 - b.x) / E.near, (b.x - w.x1) / E.near, Math.abs(w.h - b.altitude) / E.wire)), 0);
     const air = !p ? 0 : 1 - Math.hypot((p.x - b.x) / E.near, (p.alt - b.altitude - ENVELOPE_TOP/2) / E.air);
-    const value = Math.max(0, ground, wire, air);
+    const ridge=L.hills?1-(b.altitude-terrain(L,b.x+b.vx*7))/25:0;
+    const value = Math.max(0, ground, wire, air, ridge);
     if (value > 0 && !g.tension) g.events.push({ type: 'danger' });
     g.tension = value;
   }

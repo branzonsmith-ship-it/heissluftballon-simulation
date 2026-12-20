@@ -13,6 +13,7 @@
   }
   function choose(trim,direction,time) {
     const stops=[T.land,T.approach,T.lower,...T.steps];
+    if(trim.ceiling>500)stops.push(435,565,675);
     if(trim.ceiling>T.limit)stops.push(trim.ceiling);
     const next=direction>0?stops.find(h=>h>trim.target):stops.findLast(h=>h<trim.target);
     if(next!=null)set(trim,next,time);

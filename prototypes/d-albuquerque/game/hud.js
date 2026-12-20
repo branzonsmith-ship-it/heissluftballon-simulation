@@ -44,7 +44,7 @@
     const top=small?C.smallTop:C.top,lower=Math.max(top+1,H-T.camera.shortFloor);
     const full=Math.max((g.L.probeBands??S.BANDS)*S.BAND,b.altitude);
     const space=Math.max(1,Math.min(lower,V.launchY(W,H))-top);
-    const k=Math.min(V.cam().ppm,space/full);
+    const k=g.summitAt!=null?space/full:Math.min(V.cam().ppm,space/full);
     const y=clamp(V.toScreen(b.x,b.altitude,W,H)[1]+b.altitude*k,top+full*k,lower);
     return {x,y,k,small,top,lower:y,pos:y-b.altitude*k,step:k*S.BAND};
   }
@@ -253,7 +253,7 @@
     c.save(); c.textBaseline='middle'; c.textAlign='left';
     ladder(c,g,W,H,V,trim,details);
     if(g.phase==='fly')motion(c,g,W,H,V);
-    if(!g.L.lesson && !g.L.free)destination(c,g,W,H,V,aim);
+    if(!g.L.lesson && !g.L.free && (!g.L.crest || S.needsMarker(g)))destination(c,g,W,H,V,aim);
     if(aim)sight(c,g,W,H,V,aim);
     c.restore();
   }

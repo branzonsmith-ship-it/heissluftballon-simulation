@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Heißluftballon · Albuquerque</title>
   <meta name="theme-color" content="#0e2141">
-  <meta name="description" content="Sechs Ballonfahrten vom Salzsee bis Kappadokien. Finde deinen Weg mit Wärme, Ballast und Wind.">
+  <meta name="description" content="Neun Ballonfahrten vom Salzsee bis über die Wolken. Finde deinen Weg mit Wärme, Ballast und Wind.">
   <style>
+    @font-face {font-family:Fraunces;src:url('game/type/fraunces.woff2') format('woff2');font-display:swap}
     * {box-sizing:border-box}
     body {margin:0; background:#0b2558; color:#f8f6ec; overflow:hidden; user-select:none;
       -webkit-user-select:none; -webkit-tap-highlight-color:transparent; touch-action:none;
@@ -373,6 +374,79 @@
       #curve .legend {font-size:12px}
       #curve input {height:26px}
     }
+    /* Ortsnamen stehen im freien Himmel. Messungen bleiben gleich breit. */
+    :root {--book:Fraunces,Georgia,serif;--meter:"SFMono-Regular",Menlo,Consolas,monospace}
+    #caption {font-size:clamp(14px,1.08vw,20px);line-height:1.42;letter-spacing:0;text-shadow:0 1px 5px #071628,0 1px 14px #06153188}
+    #caption[data-place] {display:block;top:clamp(69px,12.9vh,155px);width:min(68vw,50ch);
+      font:400 clamp(15px,1.27vw,22px)/1.44 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.006em}
+    #caption[data-place]::before {content:attr(data-place);font:400 clamp(18px,1.52vw,28px)/1.12 var(--book);
+      text-transform:none;letter-spacing:-.018em;color:#fff4d9;margin-bottom:1.12em}
+    #caption[data-place]::after {content:attr(data-record);font:400 clamp(11px,.89vw,16px)/1.45 var(--meter);
+      display:block;position:static;background:none;color:#f7ecdb;letter-spacing:.025em;margin-top:.62em;text-transform:none}
+    #caption:not([data-place]) {top:calc(var(--top) + 12px);max-width:40vw}
+    #caption[data-measure]::after {content:attr(data-measure);display:block;text-align:center;margin-top:8px;
+      font:400 clamp(11px,.9vw,15px)/1.45 var(--meter);color:#fff3d4}
+    .tools button,.corner button {font-weight:400;letter-spacing:.001em}
+    .tools kbd,.corner kbd,#pulse-clock,#pulse-note,#replay-time,.order {font:400 .86em/1.2 var(--meter);letter-spacing:0}
+    .tools kbd,.corner kbd {opacity:.76;color:#ffe8b6}
+    .corner {font-size:clamp(13px,1vw,17px)}
+    #scout,#pulses,#pad {font-size:clamp(14px,1.08vw,20px);bottom:max(2.4vh,env(safe-area-inset-bottom))}
+    #scout::before,#pulses::before,#pad::before {background:linear-gradient(transparent,#0b15298c 55%,#060f22bf)}
+    #result {background:linear-gradient(#0b152640,#061126b8 37%,#07142bbc 63%,#09142388);animation:arrive .65s ease-out}
+    .report .lead {font:400 clamp(31px,3.8vw,61px)/1.1 var(--book);letter-spacing:-.035em;margin-bottom:.6em}
+    .report .kicker {letter-spacing:.09em;font:400 clamp(11px,.91vw,16px)/1.4 var(--meter);margin:0 auto 1.65em}
+    .report .facts {font:400 clamp(12px,.98vw,17px)/1.8 var(--meter)}
+    .report .insight {font-size:clamp(16px,1.29vw,23px);line-height:1.46}
+    #flights #chapters button {min-height:clamp(44px,7.44vh,99px);font-size:clamp(18px,2.77vh,29px);line-height:1.08;padding-block:4px}
+    #chapters button span:not(.order) {font-family:var(--book);letter-spacing:-.014em}
+    #flights #chapters small {margin-top:3px;font-size:clamp(12px,1vw,16px)}
+    #flights:has(#chapters:not([hidden])) .sheet {padding-top:clamp(54px,8vh,92px);padding-bottom:2vh}
+    #flights:has(#chapters:not([hidden])) nav {margin-bottom:1.4vh}
+    #flights .order {font:400 12px/1.3 var(--meter)}
+    #folio img[data-art=tibet],#folio img[data-art=bhutan] {object-position:67% center}
+    #change {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+    @keyframes arrive {from {opacity:0}to {opacity:1}}
+    @media(max-width:930px){
+      #caption:not([data-place]) {top:max(49px,7vh);max-width:84vw;font-size:14px}
+      #caption[data-place] {width:min(89vw,44ch);top:clamp(57px,13.8vh,140px)}
+      #caption[data-place]::before{margin-bottom:.82em}
+      #caption[data-place]::after {font-size:11px;letter-spacing:0}
+      #scout,#pulses,#pad {font-size:14px;gap:clamp(3px,1.7vw,20px)}
+    }
+    @media(max-width:700px) and (orientation:portrait),(max-width:540px){
+      #flights {--photo:clamp(94px,21vh,210px)}
+      #flights:has(#chapters:not([hidden])) .sheet {padding-top:1vh}
+      #flights #chapters button {min-height:clamp(39px,6.52vh,66px);font-size:clamp(16px,2.34vh,23px)}
+      #flights #chapters button small {font-size:12px}
+      #result .report {padding-bottom:10vh}
+      #caption[data-place] {top:16.5vh}
+      #caption:not([data-place]) {top:9.5vh}
+      #pulses #pulse-note {font-size:11px;max-width:12ch}
+      .report .lead {font-size:clamp(26px,7.4vw,36px)}
+      .report .insight {font-size:15px;max-width:32ch}
+    }
+    @media(max-height:710px) {
+      #flights #chapters small {display:none}
+      #flights #chapters button {min-height:clamp(32px,7.38vh,51px)}
+      #flights:has(#chapters:not([hidden])) nav {margin-bottom:4px}
+    }
+    @media(max-height:475px) {
+      #caption[data-place] {top:47px;font-size:14px}
+      #caption[data-place]::before {font-size:16px;margin-bottom:5px}
+      #caption[data-place]::after {margin-top:4px}
+      #caption:not([data-place]) {top:42px}
+      #caption[data-measure]::after {margin-top:3px}
+      #scout,#pad,#pulses {bottom:0}
+      .report .kicker {margin-bottom:.6em}
+      .report .lead {font-size:26px;margin-bottom:.32em}
+      .report .insight {max-width:61ch;margin-bottom:.5em;font-size:14px}
+      #flights:has(#chapters:not([hidden])) .sheet {padding-top:0}
+    }
+    @media(prefers-reduced-motion:reduce) {#result{animation:none}}
+    @media(max-width:540px) and (max-height:651px) {
+      #flights:has(#chapters:not([hidden])) {--photo:16vh}
+      #flights #chapters button {min-height:6.93vh}
+    }
   </style>
 </head>
 <body>
@@ -480,8 +554,11 @@
         <button id="go-rescue" aria-keyshortcuts="3"><span>Ein Sandsack</span><small>Im Sinken den Korb leichter machen.</small></button>
         <button id="go-box" aria-keyshortcuts="4"><span>Albuquerque</span><small>Das X treffen und zum Start zurückkehren.</small></button>
         <button id="go-coast" aria-keyshortcuts="5"><span>Kalifornien</span><small>Vom Meer über das X ins Landesinnere.</small></button>
-        <button id="go-cappadocia" aria-keyshortcuts="6"><span>Kappadokien</span><small>Auf der anderen Talseite landen.</small></button>
-        <button id="go-free" aria-keyshortcuts="7"><span>Freiflug</span><small>Wähle deinen Startort. Lande, wo du willst.</small></button>
+        <button id="go-tuebingen" aria-keyshortcuts="6"><span>Tübingen</span><small>Über den Buchenwald zur Talwiese.</small></button>
+        <button id="go-cappadocia" aria-keyshortcuts="7"><span>Kappadokien</span><small>Den Wind über dem Tal finden.</small></button>
+        <button id="go-bhutan" aria-keyshortcuts="8"><span>Bhutan</span><small>Eine Lichtung zwischen zwei bewaldeten Graten.</small></button>
+        <button id="go-tibet" aria-keyshortcuts="9"><span>Tibet</span><small>Hinter dem letzten Pass beginnen die Wolken.</small></button>
+        <button id="go-free" aria-keyshortcuts="0"><span>Freiflug</span><small>Wähle deinen Startort. Lande, wo du willst.</small></button>
       </section>
       <section id="practice" class="list" aria-label="Übungen" hidden>
         <button id="go-hover"><span>Schwebeflug</span><small>Eine Minute unter drei Metern.</small></button>
@@ -548,6 +625,7 @@
     </article>
   </section>
   <div id="caption" role="status"></div>
+  <canvas id="change" aria-hidden="true" hidden></canvas>
   <div id="result" role="region" aria-label="Flugauswertung" aria-live="polite" hidden></div>
 
   <script src="../../src/state.js"></script>
@@ -572,6 +650,8 @@
   <script src="game/daylight.js"></script>
   <script src="game/flock.js"></script>
   <script src="game/vista.js"></script>
+  <script src="game/dusk.js"></script>
+  <script src="game/mountains.js"></script>
   <script src="game/scene.js"></script>
   <script src="game/envelope.js"></script>
   <script src="game/loadout.js"></script>

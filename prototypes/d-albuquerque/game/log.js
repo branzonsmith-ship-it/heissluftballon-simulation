@@ -3,14 +3,14 @@
 (function(HB) {
   'use strict';
   const {tune:T,low:Low}=HB.abq;
-  const route=[...Low.ids,'box',...Object.keys(T.itinerary)];
+  const route=[...Low.ids,'box','coast','tuebingen','cappadocia','bhutan','tibet'];
   const destinations=Object.keys(T.regions.places);
   const free=destinations.map(id=>'free-'+id);
   const all=[...route,'hover',...free];
   const key='hb.albuquerque.book.v1';
   const limit=1e9;
   const valid=x=>Number.isFinite(x) && x>=0 && x<=limit;
-  const name=id=>id==='hover'?T.low.hover.label:id==='box'?'Albuquerque':(T.low.flights[id] || T.itinerary[id])?.label ??
+  const name=id=>id==='hover'?T.low.hover.label:id==='box'?'Albuquerque':(T.low.flights[id] || T.itinerary[id] || T.crossings[id])?.label ??
     T.regions.places[id.slice(5)]?.name;
   function read() {
     const records=Object.create(null);
@@ -55,7 +55,7 @@
     const row=book[id];
     if(!row?.count)return '';
     if(row.best==null)return row.count===1?'Ein Versuch':row.count+' Versuche';
-    const title=id==='hover'?'Niedrigste Gipfelhöhe':free.includes(id)?'Weiteste Fahrt':id==='coast'||id==='box'?'Abstand zum X':'Abstand zur Feldmitte';
+    const title=id==='hover'?'Niedrigste Gipfelhöhe':free.includes(id)?'Weiteste Fahrt':id==='coast'||id==='box'||id==='tibet'?'Abstand zum X':'Abstand zur Feldmitte';
     return title+'  '+distance(row.best);
   }
   function total() {

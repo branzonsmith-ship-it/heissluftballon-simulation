@@ -8,6 +8,7 @@
     if(L.low)return g.tookOff?7:null;
     if(L.pass){
       if(g.summitAt!=null)return 5;
+      if(L.id==='tuebingen')return g.tookOff?11:null;
       if(L.id==='bhutan')return g.tookOff?14:13;
       return g.tookOff?12:13;
     }

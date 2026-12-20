@@ -100,6 +100,18 @@
         line(c,a,row,end,row);line(c,end-h,row-K.head*.74,end,row);line(c,end-h,row+K.head*.74,end,row);
       }
     }
+    if(L.hills){
+      c.fillStyle='#849ab0';c.globalAlpha=.53;
+      for(const q of L.hills){
+        c.beginPath();c.moveTo(x(q.x-q.r),floor);
+        for(let i=0;i<=150;i++){
+          const u=q.x-q.r+q.r*i/75;
+          c.lineTo(x(u),y(HB.abq.sim.terrain(L,u)));
+        }
+        c.lineTo(x(q.x+q.r),floor);c.fill();
+      }
+      c.globalAlpha=1;
+    }
     c.strokeStyle=gold;c.globalAlpha=.52;c.setLineDash(K.dash);
     if(g.plane && g.plane.gap==null) {
       const row=y(g.plane.alt);
@@ -121,7 +133,7 @@
       const {x0,x1}=L.field;
       const mid=x((x0+x1)/2);
       c.lineWidth=3;c.strokeStyle=field;line(c,x(x0),floor,x(x1),floor);
-      label('Wagen',mid,floor+15,field,12,'center');
+      label(L.crest?'Pass':L.pass?'Feld':'Wagen',mid,floor+15,field,12,'center');
       if(L.target){
         const X=x(L.target.x);
         c.strokeStyle=gold;c.lineWidth=1.75;

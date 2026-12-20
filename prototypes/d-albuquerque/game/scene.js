@@ -21,6 +21,7 @@
   }
 
   function createScene(canvas, def) {
+    if(def.area)return HB.abq.mountains.createScene(canvas,def);
     const c = canvas.getContext('2d');
     const light=HB.abq.daylight,base={...HB.abq.tune.light,...def.lighting};
     const sun=light.at(def,0,base);

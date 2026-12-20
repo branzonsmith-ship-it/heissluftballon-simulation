@@ -41,6 +41,8 @@ for (const id of Object.keys(HB.abq.tune.regions.places)) {
 
 const escape = source => source.replace(/<\/script/gi, '<\\/script');
 let html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+html=html.replace('game/type/fraunces.woff2','data:font/woff2;base64,'+fs.readFileSync(path.join(dir,'game/type/fraunces.woff2'),'base64'))
+  .replace('</head>',()=>'<!---->\n<!-- '+fs.readFileSync(path.join(dir,'game/type/OFL.txt'),'utf8').replaceAll('--','—')+' -->\n</head>');
 if(studio) {
   const panel=fs.readFileSync(path.join(__dirname,'studio.html'),'utf8');
   html=html.replace('</nav>','<button data-panel="studio">Werkstatt</button></nav>')

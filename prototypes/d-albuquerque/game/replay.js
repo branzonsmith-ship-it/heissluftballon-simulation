@@ -15,7 +15,7 @@
     const change=dir && tape.direction && dir!==tape.direction;
     if(dir)tape.direction=dir;
     const off=!tape.cut && !g.ctl.burner && b.vy>T.instruments.coast;
-    const event=g.events.find(e=>['marker','turn','sandbag','touchdown','heat','vent'].includes(e.type))
+    const event=g.events.find(e=>['marker','turn','sandbag','touchdown','heat','vent','summit'].includes(e.type))
       ||g.events.find(e=>e.type==='launch');
     const label=event?.type==='launch' && g.L.low?.approach?'approach':
       event?.type || (change?'wind':off?'coast':null);
@@ -30,7 +30,7 @@
     }
     tape.next=t+tape.step;
     tape.frames.push({
-      t,label,simT:g.simT,phaseT:g.simT/g.L.timeScale,phase:'fly',replay:true,trackLength:g.track.length,
+      t,label,simT:g.simT,phaseT:g.simT/g.L.timeScale,phase:'fly',replay:true,trackLength:g.track.length,summitAt:g.summitAt,
       st:{balloon:{...b},derived:{outsideTemp:g.st.derived.outsideTemp}},
       swing:{...g.swing},ctl:{...g.ctl},trimming:g.trimming,sandbags:g.sandbags,returning:g.returning,returnAt:g.returnAt,
       marker:g.marker && {...g.marker},drops:g.drops.map(d=>({...d})),
@@ -63,6 +63,7 @@
     const label=mark && player.at-mark.t<K.note ? mark.label : '';
     const b=frame.st.balloon;
     const observations={
+      summit:'Die letzte Kuppe liegt hinter dir.',
       launch:'Der Brenner erwärmt die Luft.',
       approach:'Der Korb sinkt schon beim Anflug.',
       heat:'Ein zweiter Heizstoß.',

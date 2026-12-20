@@ -11,7 +11,7 @@
     return (known[a]??known[row])*(1-f)+(known[a+1]??known[row])*f;
   }
   function origin(g,trim,impulse) {
-    return {st:structuredClone(g.st),trim:{...trim},time:g.phase==='scout'?0:g.phaseT,
+    return {st:structuredClone(g.st),trim:{...trim},hills:g.L.hills,time:g.phase==='scout'?0:g.phaseT,
       impulse:g.phase==='scout'?T.start.impulse:impulse,ground:!g.tookOff && g.st.balloon.onGround};
   }
   function project(start,known,scale,target,seconds) {
@@ -32,7 +32,8 @@
         const wind=measured(known,b.altitude);
         if(wind==null){unknown=true;break;}
         st.params.windLayers[0].speed=wind;
-        HB.physics.balloon.step(st,step,0);
+        const floor=state.hills?HB.abq.sim.terrain(state,b.x+b.vx*step):0;
+        HB.physics.balloon.step(st,step,floor);
         st.events.length=0;
         elapsed+=step/scale;
         state.time+=step/scale;

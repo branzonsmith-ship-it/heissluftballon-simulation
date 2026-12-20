@@ -45,7 +45,28 @@
   const previousFlights=new Map(), completed=new Set();
   const legs=['box',...Object.keys(T.itinerary)];
   const Log=HB.abq.log, journeys=Log.route,Guide=HB.abq.guide;
-  const routes=[...Lessons.order,...legs.slice(1),...Low.ids,'hover'];
+  const stages={
+    salt:['Salzsee','06.08   /   Versuch 01   ·   Feld 14–25 m'],
+    skim:['Salzsee','06.37   /   Versuch 02   ·   h ≤ 5 m'],
+    rescue:['Salzsee','07.12   /   Versuch 03   ·   Δm = −15 kg'],
+    box:['Albuquerque','08.20   /   Marker   ·   Rückkehr'],
+    coast:['Kalifornische Küste','11.35   /   Seewind   ·   Abdrift'],
+    tuebingen:['Tübingen','14.15   /   Neckartal   ·   Wipfel 42 m'],
+    cappadocia:['Kappadokien','16.10   /   Talwind   ·   Schichtwechsel'],
+    bhutan:['Bhutan','17.25   /   Grathöhe 83 m'],
+    tibet:['Tibet','18.06   /   Pässe 148 m und 331 m'],
+    hover:['Salzsee','60 s   ·   h < 3 m   ·   3 Heizstöße'],
+  };
+  const transition=$('change'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let dissolve=0,slideDirection=1;
+  function depart(){
+    if(still || !g || g.phase!=='done' || !g.result.success)return;
+    transition.width=cv.width;transition.height=cv.height;
+    transition.getContext('2d').drawImage(cv,0,0);
+    slideDirection=g.L.low?-1:1;
+    transition.style.opacity=1;transition.hidden=false;dissolve=1;
+  }
+  const routes=[...Lessons.order,...legs.slice(1),...Object.keys(T.crossings),...Low.ids,'hover'];
   const logKey='hb.albuquerque.completed.v1';
   try {
     const saved=JSON.parse(localStorage.getItem(logKey));
@@ -159,6 +180,7 @@
   function select(id,level) {
     if((T.itinerary[id] || id==='free') && !HB.abq.profiles)return;
     if(id==='free')freeLevel=level??HB.abq.regions.roam('albuquerque',HB.abq.level,null,null);
+    if(!menu && id===nextLeg())depart();
     if(menu)showMenu(false);
     $('cv').focus();
     route=id;
@@ -265,7 +287,7 @@
     ignition = pulse = messageTime = 0; keys = {}; pad.burn = pad.vent = false;
     $('info').hidden = false;
     const opening=Low.ids.includes(route)||route==='hover'?Low.create(route):null;
-    const level=opening?opening.L:route==='free'?freeLevel:T.itinerary[route]?HB.abq.regions.leg(route):route==='box'?HB.abq.regions.morning(day):HB.abq.level;
+    const level=opening?opening.L:route==='free'?freeLevel:T.itinerary[route]||T.crossings[route]?HB.abq.regions.leg(route):route==='box'?HB.abq.regions.morning(day):HB.abq.level;
     exercise=level.low || level.free || level.leg || route==='box'?null:Lessons.create(route,level);
     g=opening || exercise?.g || S.create(level);
     if(!exercise && !auto && !opening) {
@@ -292,7 +314,11 @@
     $('caption').setAttribute('aria-live','polite');
     delete $('caption').dataset.place;
     const label=level.free || level.leg || opening ? level.label : 'Albuquerque';
-    if(!exercise && !auto)$('caption').dataset.place=label+(day && route==='box'?' · '+T.mornings[day].label:'');
+    const tag=stages[route];
+    delete $('caption').dataset.measure;
+    $('caption').dataset.record=tag?.[1]??'';
+    if(!exercise && !auto)$('caption').dataset.place=(tag?.[0]??label)+(day && route==='box'?' · '+T.mornings[day].label:'');
+    document.body.dataset.route=route;
     cv.setAttribute('aria-label',exercise?Lessons.prompt(exercise):briefing(g).replace('\n',' '));
     cv.setAttribute('aria-description',opening?'Die Flugkurve zeigt den Einfluss des gewählten Zeitpunkts.':
       exercise?'Benutze die angezeigte Taste.':'Klicken oder ziehen, um eine Höhe zu wählen.');
@@ -332,6 +358,11 @@
     $('pulse-note').hidden=!used;
     if(used)set('pulse-note',d.duration?'3 von 3 Heizstößen':({vent:'Ventil',heat:'Heizstoß',bag:'Abwurf'})[d.action]+' bei '+Low.dec(p.when*S.DT)+' s');
     set('caption',Low.hint(g));
+    if(g.phase==='fly' && !d.duration && g.tookOff && p.tick*S.DT>3.9){
+      const b=g.st.balloon;
+      const value='T  '+Low.dec(b.innerTemp-273.15)+' °C     vᵧ  '+(b.vy<0?'−':'+')+Low.dec(b.vy)+' m/s';
+      if($('caption').dataset.measure!==value)$('caption').dataset.measure=value;
+    }else if($('caption').hasAttribute('data-measure'))delete $('caption').dataset.measure;
   }
   function pulseStart(at=null) {
     Low.start(g,at);delete $('caption').dataset.place;
@@ -581,9 +612,11 @@
     if(k==='k')return g.L.low?openCurve():showChart();
     if(k==='f')return showMenu(!menu);
     if(menu && k==='escape')return back();
-    if(k==='7' && (menu || (!player && g.phase!=='fly')))return select('free');
-    if((menu || (g.phase!=='fly' && !player)) && /^[1-6]$/.test(k))
-      return select((menu && panel!=='practice'?journeys:routes)[Number(k)-1]);
+    if((k==='0'||(!menu && k==='7')) && (menu || (!player && g.phase!=='fly')))return select('free');
+    if((menu || (g.phase!=='fly' && !player)) && /^[1-9]$/.test(k)){
+      const id=(menu && panel!=='practice'?journeys:routes)[Number(k)-1];
+      if(id)return select(id);
+    }
     if(k==='n' && (menu || (route==='box' && !player && g.phase!=='fly')))return changeWind();
     if(menu)return;
     if (k === 'r') return newGame(false);
@@ -717,6 +750,10 @@
         $('scout').hidden = true; $('pad').hidden = !!ap; $('reset').hidden = false;
         break;
       case 'danger': AU.blip('danger'); break;
+      case 'summit':
+        complete(route);
+        notice('Über dem Pass. Du hast freie Fahrt.');
+        break;
       case 'sandbag':
         AU.blip('sandbag'); V.burst(b.x, b.altitude, 'sand', E.dust);
         notice('−' + L.sandbagKg + ' kg    ·    Die Gewichtskraft sinkt sofort.');
@@ -756,7 +793,9 @@
     $('suspend').hidden=true;
     $('pulses').hidden=true;
     $('pad').hidden = true; $('info').hidden = true; setQuiet(false);
-    if(reason==='bank') {
+    if(reason==='ridge') {
+      AU.blip('crash');V.bump(.91);V.burst(b.x,b.altitude,'sand',E.dust);
+    }else if(reason==='bank') {
       AU.blip('bump');V.bump(.44);V.burst(b.x,b.altitude,'sand',E.dust);
     }else if(reason==='impact'){
       AU.blip('crash');V.bump(1);V.burst(b.x,0,'sand',E.sparks);
@@ -770,12 +809,15 @@
   }
 
   function observation(r) {
+    if(r.reason==='ridge')return ({tuebingen:'Die Buchen sind bis zu 42 m hoch. Warte mit dem Sinken, bis der Waldrand unter dir liegt.',bhutan:'Die erste Kuppe ist 83 m hoch. Über den Wipfeln dreht der Wind.',tibet:'Steig früher. In der mittleren Schicht weht der Wind zurück. Ein Sandsack gibt dir zusätzlichen Auftrieb.'})[route];
+    if(r.reason==='missed')return 'Triff zuerst das X im Tal. Der mittlere Wind bringt dich zurück, solange du noch vor dem Pass bist.';
+    if(g.L.crest && g.summitAt!=null)return 'Vom X bis über den Pass. '+distance(g.distance)+' in der Luft.';
     if(r.reason==='impact')return 'Zum Abfangen braucht der Brenner Zeit. Ein Sandsack weniger bremst den Fall zusätzlich.';
     if(r.reason==='river')return 'Weiter oben trägt dich der Wind zurück. Bis der Korb wendet, fährst du in der alten Richtung weiter.';
     if(['weg','berge'].includes(r.reason))return g.L.leg?'Beim Sinken fährt der Korb weiter. Beginne den Anflug früher.':
       'Die Pfeile links zeigen, in welcher Höhe du zurückfahren kannst.';
     if(route===journeys.at(-1) && r.success && journeys.every(id=>completed.has(id)))return 'Die nächste Fahrt beginnt im Abendlicht. Im Freiflug wählst du selbst, wo du landest.';
-    if(route===journeys.at(-1) && r.success && legs.every(id=>completed.has(id)))return 'Alle drei Etappen geschafft.';
+    if(route==='cappadocia' && r.success)return 'Die Strömung über dem Tal hat dich bis zur anderen Seite getragen.';
     const dir=dx=>metres(dx)+(dx<0?' nach links':' nach rechts');
     if(g.marker?.landed && (!r.markerHit || g.L.leg))return 'Im Fall trieb der Marker '+dir(g.marker.x-g.marker.releaseX)+'.';
     if(!r.home && r.reason==='landed' && g.lastDescent!=null)return 'Im Sinkflug fuhr der Korb noch '+dir(r.x-g.lastDescent)+'.';
@@ -804,7 +846,7 @@
       '　·　'+Math.abs(delta).toFixed(2).replace('.',',')+' m/s '+(delta<0?'langsamer':'schneller')+' aufgesetzt als zuvor':'';
     const ending={
       river:'Im Fluss aufgesetzt.', strom:'Stromleitung berührt.', impact:'Der Aufprall war zu heftig.',
-      weg:'Fluggebiet verlassen.', berge:'Fluggebiet verlassen.',
+      ridge:'Den Grat berührt.',missed:'Das X im Tal blieb frei.',weg:'Fluggebiet verlassen.', berge:'Fluggebiet verlassen.',
     };
     const status=ending[r.reason] || (r.success
       ? (g.L.leg?g.L.label+' erreicht.':'Treffer. Wieder am Start.')
@@ -818,7 +860,7 @@
       '<p>'+(r.soft?'Sanft':'Hart')+' aufgesetzt mit '+metres(r.speed)+'/s</p>';
     const onward=nextLeg();
     const variation=g.L.low?'<button id="b-curve"><kbd>K</kbd>Flugkurve</button>':route==='box'?'<button id="b-wind-day"><kbd>N</kbd>Neuer Wind</button>':'';
-    const label=onward==='free'?'Freiflug':onward==='box'?'Albuquerque':(T.low.flights[onward]||T.itinerary[onward])?.label;
+    const label=onward==='free'?'Freiflug':onward?Log.name(onward):'';
     const forward=onward?'<button id="b-forward"><kbd>↵</kbd>'+label+' →</button>':'';
     const close=g.L.low?Low.report(g):null;
     const shortReport=close?`<p class="lead">${close.title}</p><p class="insight">${close.note}</p><p class="facts">${close.details}</p>`:'';
@@ -826,11 +868,11 @@
     const finale=route===journeys.at(-1) && !ap && r.success && journeys.every(id=>completed.has(id));
     const stage=ap?'Vorführung':g.L.low?.duration?'Schwebeflug':g.L.free?'Freiflug · '+g.L.label:'Etappe '+(journeys.indexOf(route)+1)+' von '+journeys.length;
     const best=g.record?.better && !g.record.first?' · Persönlicher Rekord':'';
-    const kicker=finale?'Alle sechs Etappen geschafft':stage+best;
+    const kicker=finale?'Alle neun Etappen geschafft':stage+best;
     el.innerHTML = `<div class="report"><p class="kicker">${kicker}</p>${close?shortReport:g.L.free ? freeReport : `
-        <p class="lead">${finale?'Vom Salzsee bis Kappadokien.':status}</p>
+        <p class="lead">${finale?'Vom Salzsee bis in die Wolken.':status}</p>
         <p class="insight">${observation(r)}</p>
-        <p class="facts">${g.L.target?marker+'　·　':''}${landing}${touchdown}</p>
+        <p class="facts">${g.L.target?marker+'　·　':''}${g.L.crest?metres(g.st.balloon.maxAltitude)+' Gipfelhöhe':landing}${touchdown}</p>
         <p class="facts">${finale?'Gesamtstrecke im Flugbuch  '+Log.distance(Log.total().distance):reserve+comparison}</p>
 `}
       </div>
@@ -882,10 +924,12 @@
       else if(g.plane?.warning)note='Flugzeug von rechts · '+g.plane.alt+' m';
       else if(messageTime>0)note=message;
       else if(guidance)note=guidance;
+      else if(g.summitAt!=null)note='';
       else if(observation)note=observation;
       else if(g.phase==='scout')note=briefing(g);
       else if(L.free)note=distance(g.distance)+' geflogen';
       else if(g.marker && !g.marker.landed)note='Marker unterwegs';
+      else if(L.crest && S.hit(g))note='';
       else if(S.needsMarker(g))note=aim?.hit?'Abwurfkreis auf dem X':'Marker aufs X';
       else note=S.hit(g)?'Treffer · Zwischen den Windsäcken landen':'Zwischen den Windsäcken landen';
     }
@@ -973,7 +1017,7 @@
     }
     g.events.length=0;
     pulseControls();
-    if(g.phase==='done' && g.phaseT>=E.resultDelay && $('result').hidden)showResult();
+    if(g.phase==='done' && g.phaseT>=(g.result.success?2.45:E.resultDelay) && $('result').hidden)showResult();
     AU.sky(g);AU.loops(focused && g.ctl.burner,focused && g.ctl.vent,0);
     V.respond(g,dt);V.updateCamera(g,W,H,dt);
     V.draw(ctx,g,W,H,dt,quiet,false,details);
@@ -984,6 +1028,19 @@
   let last = performance.now();
   function loop(now) {
     const real = Math.min(T.clock.maxFrame, Math.max(0,(now-last)/1000));last=now;
+    if(dissolve>0){
+      dissolve=menu || g.phase!=='scout' || chart || curve?0:Math.max(0,dissolve-real/1.54);
+      const u=dissolve*dissolve*(3-2*dissolve);
+      const shift=slideDirection*W;
+      transition.style.transform='translate3d('+Math.round(shift*(u-1))+'px,0,0)';
+      cv.style.transform='translate3d('+Math.round(shift*u)+'px,0,0)';
+      $('caption').style.transform='translateX(calc(-50% + '+Math.round(shift*u)+'px))';
+      $('caption').style.opacity=String(1-u);
+      if(!dissolve){
+        transition.hidden=true;transition.width=transition.height=1;
+        cv.style.transform=$('caption').style.transform=$('caption').style.opacity='';
+      }
+    }
     if (menu) {
       if(redraw) {
         V.updateCamera(g,W,H,0);
@@ -1036,7 +1093,7 @@
     g.events.length = 0;
 
     cues(g,b,real);
-    if (g.phase === 'done' && g.phaseT >= E.resultDelay && $('result').hidden) showResult();
+    if (g.phase === 'done' && g.phaseT >= (g.result.success?2.45:E.resultDelay) && $('result').hidden) showResult();
     const planeNear = !g.plane ? 0 : Math.max(0, 1 - Math.abs(g.plane.x - b.x) / T.sound.plane.range);
     const flying = g.phase === 'fly';
     const fire = flying && g.ctl.burner && !g.trimming;

@@ -26,6 +26,6 @@ assert.ok(log.total().peak>1 && log.total().distance>50);
 globalThis.localStorage={getItem:()=>{throw Error();},setItem:()=>{throw Error();}};
 const transient=reload();
 assert.equal(transient.total().count,0);
-const g=L.create('rescue');L.start(g,6);L.advance(g,16);
+const g=L.create('rescue');L.start(g,6);L.advance(g,36);
 assert.equal(transient.record('rescue',g).first,true);
 console.log('Flugbuch mit und ohne Browserspeicher geprüft.');

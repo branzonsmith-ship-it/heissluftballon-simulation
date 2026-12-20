@@ -83,6 +83,14 @@
     return {...source,world:null,target:null,river:null,initialHeight,scene};
   }
   function leg(id) {
+    const area=T.crossings[id];
+    if(area) {
+      const {winds,...data}=area;
+      const layers=winds.map(([to,speed],i)=>({from:i?winds[i-1][0]:-100,to,speed}));
+      return {...HB.abq.level,...data,id,free:false,leg:true,lines:[],
+        scene:{...T.landscape,kind:'pass',area,id,trees:[],layers:[]},
+        windProfile:{layers,blend:21,t0:7,axisDeg:0}};
+    }
     const level=make(id,HB.abq.level,null,null);
     return {...level,...T.itinerary[id],free:false,leg:true,river:null};
   }

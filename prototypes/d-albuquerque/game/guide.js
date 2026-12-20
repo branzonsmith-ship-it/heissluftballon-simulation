@@ -29,6 +29,19 @@
       'Der Kreis zeigt, wo der Marker aufkommt. Auch im Fallen trägt ihn der Wind.',
       'Die Windsäcke stehen hinter dem X. Im Landeanflug zählt die Strecke, die der Korb beim Sinken zurücklegt.',
     ],
+    tuebingen:[
+      'Der erste Buchenwald ist 42 m hoch. Die helle Wiese dahinter ist dein Landefeld. Halte den Korb bis zur letzten Baumkrone über den Wipfeln.',
+      'Im Neckartal weht der Wind nach rechts. Oberhalb von 82 m kannst du in der Gegenströmung zurückfahren.',
+    ],
+    bhutan:[
+      'Die Lichtung liegt zwischen zwei Graten. Der erste ist 83 m hoch. In der Windkarte siehst du die Konturen.',
+      'Etwas über den Wipfeln dreht der Wind. Sink rechtzeitig wieder in die untere Schicht.',
+    ],
+    tibet:[
+      'Triff das X im Tal. Die beiden Pässe sind 148 und 331 m hoch. Die Karte zeigt dir die Form beider Hänge.',
+      'In der mittleren Schicht trägt dich der Wind zurück. Wenn du höher steigst, kommst du über den letzten Pass. Ein Sandsack hilft beim Steigen.',
+      'Hinter dem Pass beginnt bei 510 m die Wolkenschicht. Darüber kannst du so weit fliegen, wie du willst. Der höchste Wind trägt dich wieder zurück.',
+    ],
     cappadocia:[
       'Im Tal bewegt sich die Luft kaum. Suche mit der Windsonde eine Strömung nach rechts.',
       'Auf der anderen Seite trägt die tiefere Luft dich zurück. Beim Sinken darfst du also zunächst am Feld vorbeifahren.',
@@ -52,6 +65,7 @@
     return text;
   }
   function explain(route,g,assist) {
+    if(g.L.pass)return list[route][g.summitAt!=null?2:g.st.balloon.altitude>100?1:0];
     if(g.L.low || g.L.lesson)return lines(route,g,assist)[g.L.low && g.low.when==null?1:0];
     if(!assist)return 'Der Brenner erwärmt die Luft. Das Ventil lässt heiße Luft ab. Beides wirkt verzögert.';
     if(g.st.balloon.vy<-1.2)return 'Ein abgeworfener Sandsack macht den Korb leichter. Die Sinkgeschwindigkeit ändert sich erst danach.';
@@ -64,6 +78,19 @@
   function observation(g,aim,trim) {
     if(!g.tookOff || g.phase!=='fly' || g.L.free)return '';
     const b=g.st.balloon,L=g.L;
+    if(L.pass){
+      if(g.summitAt!=null)return '';
+      if(L.crest && b.x>=L.crest)return 'Wolkenbasis 510 m   ·   Steig weiter.';
+      if(S.needsMarker(g))return aim?.hit?'Jetzt liegt der Abwurfkreis auf dem X.':b.x>390?'Auf 196 m trägt dich der Wind zum X zurück.':'Marker aufs X im Tal.';
+      const next=L.hills.find(q=>q.x>b.x-5);
+      if(next && b.altitude<next.h+5 && b.x<next.x){
+        if(L.crest)return 'Passhöhe '+next.h+' m   ·   Steig über die Gegenströmung.';
+        if(L.pass==='wood')return next===L.hills[0]?'Der erste Grat liegt auf 83 m.':'Vor dem zweiten Grat liegt die Lichtung.';
+        return next===L.hills[0]?'Baumkronen auf 42 m.':'Lande vor dem zweiten Waldstück.';
+      }
+      if(!L.crest && b.x>L.hills[0].x+20)return 'Zwischen den Windsäcken landen.';
+      return '';
+    }
     if(b.vy<=-L.impact && b.altitude<75)return 'Zu schnell für eine sichere Landung.';
     if(g.marker && !g.marker.landed)return '';
     if(S.needsMarker(g)) {

@@ -109,7 +109,8 @@
     const d=g.L.low, b=g.st.balloon;
     const portrait=W<H, narrow=W<570, short=H<440;
     const span=d.span;
-    const ppm=Math.min(W/span,H/d.height);
+    const reveal=g.L.id==='salt' && !reduced?ease(g.simT/27):0;
+    const ppm=Math.min(W/span,H/(d.height+reveal*7));
     const flight=d.approach?(portrait?.81:.79):d.limit?.78:portrait?.71:.696;
     const floor=short?H-72:H*(portrait?.725:.773);
     const first=(.5-flight)*W/ppm;
@@ -124,6 +125,22 @@
       cam=nearCamera(g,W,H);lastW=W;lastH=H;
       shake=Math.max(0,shake-dt*K.decay);
       return cam;
+    }
+    if(g.L.pass && g.phase!=='done'){
+      const b=g.st.balloon,L=g.L;
+      const close=L.pass==='grove'?1.91:L.pass==='wood'?1.29:1.04;
+      const start=lens(W,H)*close;
+      const progress=ease((b.altitude-26)/(L.crest?426:180));
+      const high=start*(1-progress*(L.crest?.485:.34));
+      const wide=g.summitAt==null?0:ease((g.simT-g.summitAt)/L.timeScale/(reduced?1:13.6));
+      const height=ease((b.altitude-180)/295);
+      const ppm=high*Math.pow(.19,wide*height);
+      const lead=(W/ppm)*(.151*(1-ease(g.phaseT/9))+.095*Math.tanh(b.vx/3));
+      const lift=Math.max((H*.5-floor(W,H))/ppm,b.altitude+(.11*H)/ppm);
+      const next={ppm,x:b.x+lead,alt:lift+(b.altitude-.083*H/ppm-lift)*wide*height};
+      if(!cam || g.phase==='scout'||lastW!==W||lastH!==H)cam=next;
+      else cam=lerpCam(cam,next,1-Math.exp(-dt*3.1));
+      lastW=W;lastH=H;shake=Math.max(0,shake-dt*K.decay);return cam;
     }
     const ov = overviewCam(W, H);
     if(g.L.leg)ov.x=-ov.x;
@@ -210,7 +227,7 @@
   }
   function balloon(c,x,y,s,g,W,H,quiet) {
     const age=g.phaseT,r=g.result;
-    const bad=r && (['strom','river','impact'].includes(r.reason) || (r.reason==='landed' && !r.soft && !r.home));
+    const bad=r && (['strom','river','impact','ridge'].includes(r.reason) || (r.reason==='landed' && !r.soft && !r.home));
     const fall=bad?E.flop*ease(age/Q.ring):0;
     const bounce=reduced?0:intensity*Math.exp(-bumpAge*E.settle)*Math.sin(Math.min(bumpAge,1)*E.spring);
     const heat=Math.max(0,Math.min(1,(g.st.balloon.innerTemp-g.st.derived.outsideTemp-F.hot)/F.range));
@@ -314,6 +331,7 @@
       const h=r*A.crossSlope;
       for(const d of [-1,1])stroke(c,T.instruments.targetColor,Math.max(1.2,r*A.crossStroke),tx+d*r,y-h,tx-d*r,y+h);
     }
+    if(L.crest)return;
     const left=X(L.field.x0), right=X(L.field.x1);
     if(L.low) {
       const ridge=L.low.bank;
@@ -361,7 +379,7 @@
     }
     const D=T.silk;
     for(const wx of [L.field.x0,L.field.x1]){
-      const pole=L.low?.pole??D.pole;
+      const pole=L.low?.pole??(L.pass?11:D.pole);
       const x=X(wx),height=pole*k,span=L.low?Math.max(13,k*2.15):Math.min(D.max,Math.max(D.min,D.width*k));
       c.save();c.globalAlpha=sun.cast;
       stroke(c,sun.shadow,1,x,y,x+height*sun.castX,y+height*sun.skew);c.restore();
@@ -496,6 +514,10 @@
   // Die Gondel bleibt auch am oberen Umkehrpunkt erkennbar.
   V.playerScale = function(g,W,H,ppm=cam?.ppm || 1) {
     if(g.L.low)return ppm;
+    if(g.L.pass){
+      const zoom=ppm/lens(W,H);
+      return Math.max(24,Math.min(W*.25,H*.253,194,Math.max(108,H*.182)*Math.pow(zoom,.77)))/24;
+    }
     const normal=lens(W,H);
     const flight=Math.min(A.maxHeight,W*A.flightWidth,Math.max(normal*VIS*24,Math.min(H*A.flightHeight,A.minHeight*1.45)));
     return Math.max(A.heroEnd,flight*ppm/normal)/24;
@@ -512,10 +534,10 @@
       scene.setCamera(cam.x,cam.alt*cam.ppm/far,far);
     } else scene.setCamera(cam.x,cam.alt,cam.ppm);
     scene.setTime(g.simT/g.L.timeScale);
-    scene.update(dt); scene.draw(W,H);
+    scene.update(dt); scene.draw(W,H,g);
     if(landscapeOnly){scene.drawFront();cam=base;return;}
     field(c,g,W,H,quiet);
-    if(!g.L.lesson && !g.L.free && !g.L.low)wagon(c,g,W,H);
+    if(!g.L.lesson && !g.L.free && !g.L.low && !g.L.pass)wagon(c,g,W,H);
     if(!quiet && g.plan)HB.abq.chart.drawOnRoute(c,g,W,H,V);
     if(!quiet && !g.L.low && (g.replay || g.phase==='done')){
       const R=T.replay;
@@ -524,7 +546,7 @@
       drawLine(c,g.track,W,H,{...style,color:R.stroke});
     }
     if(!quiet && !g.L.low) {
-      if(g.phase==='fly' && !g.L.lesson && !g.replay && !g.scan)history(c,g,W,H);
+      if(g.phase==='fly' && !g.L.lesson && !g.replay && !g.scan && g.summitAt==null)history(c,g,W,H);
       if(details && !g.scan)HB.abq.survey.currents(c,g,W,H,V);
       HB.abq.survey.draw(c,g,W,H,V);
       if(details || g.lookAhead || g.requested==null)ghost(c,g,W,H);

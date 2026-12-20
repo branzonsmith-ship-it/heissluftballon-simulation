@@ -75,7 +75,7 @@ async function check(browser) {
     return r;
   };
   const next=async id=>{
-    await tap('b-forward');await time(200);
+    await tap('b-forward');await time(1800);
     assert.equal(await current(),id);
   };
   const setTime=async seconds=>{
@@ -123,7 +123,7 @@ async function check(browser) {
   await tap('curve-reference');await tap('curve-reference');
   await resize(1280,800);await setTime(10);await snap('01-compare');
   assert.ok(await get('curve-result').getAttribute('data-hit')!==null);
-  await key('Enter');await time(3700);await snap('01-ascent');
+  await key('Enter');await time(7100);await snap('01-ascent');
   const first=await end('01-result');
   const expected=await page.evaluate(()=>HB.abq.low.trace('salt',10).result);
   assert.deepEqual(first,expected);
@@ -137,10 +137,10 @@ async function check(browser) {
   await next('skim');await snap('02-start');await key('ArrowUp');
   assert.equal((await end('02-wall',false)).reason,'bank');
   await key('k');await snap('02-graph');await key('Escape');await key('r');
-  await key('ArrowUp');await time(6400);await key('ArrowUp');await time(5800);await snap('02-wall-pass');
+  await key('ArrowUp');await time(9200);await key('ArrowUp');await time(8200);await snap('02-wall-pass');
   await end('02-result');
   await next('rescue');await snap('03-start');
-  await resize(844,390);await tap('pulse-button');await time(2760);await tap('pulse-button');
+  await resize(844,390);await tap('pulse-button');await time(4900);await tap('pulse-button');
   await time(540);await snap('03-drop');await resize(1280,800);
   const rescue=await end('03-result');assert.equal(rescue.sandbagsLeft,0);
   await next('albuquerque');
@@ -167,7 +167,14 @@ async function check(browser) {
     for(let i=0;i<count;i++)await key(k);
     await time(240);
   }
-  for(const [id,heading] of [['albuquerque','04'],['coast','05'],['cappadocia','06']]) {
+  const cross=async x=>{
+    await page.evaluate(x=>{
+      for(let i=0;i<3200 && flight.phase==='fly' && flight.st.balloon.x<x;i++)stepClock(40,false);
+      stepClock(40);
+    },x);
+    assert.ok(await page.evaluate(()=>flight.phase==='fly'));
+  };
+  for(const [id,heading] of [['albuquerque','04'],['coast','05'],['cappadocia','07']]) {
     const box=id==='albuquerque',coast=id==='coast';
     if(!box){await next(id);await time(2800);await snap(heading+'-start');}
     await tap('b-go');await time(610);
@@ -182,8 +189,28 @@ async function check(browser) {
     await waitFor('land',635);await snap(heading+'-approach');await press('ArrowDown');
     await waitFor('brake',320);await tap('b-bag');
     await end(heading+'-result');
+    if(coast) {
+      await next('tuebingen');await snap('06-start');
+      await key('ArrowUp');await cross(124);await snap('06-canopy');
+      await cross(217);await press('ArrowDown',2);await end('06-result');
+    }
   }
-  assert.match(await get('result').innerText(),/ALLE SECHS ETAPPEN/i);
+  await next('bhutan');await snap('08-start');await press('ArrowUp');await time(5200);
+  assert.equal((await end('08-trees',false)).reason,'ridge');
+  await key('r');await time(100);await press('ArrowUp');await time(5200);await press('ArrowUp');
+  await cross(310);await snap('08-treetops');await cross(430);await press('ArrowDown',3);await end('08-result');
+  await next('tibet');await time(4400);await snap('09-start');
+  await key('k');await time(110);await snap('09-map');await key('Escape');
+  await press('ArrowUp');await cross(259);await snap('09-marker');await key('m');
+  await cross(341);await press('ArrowUp',6);await cross(801);await snap('09-ridge');
+  await cross(1690);await snap('09-ascent');await cross(2110);await snap('09-mist');
+  await time(16000);await key('h');await time(100);await snap('09-clouds');
+  assert.ok(await page.evaluate(()=>flight.summitAt>0 && flight.st.balloon.altitude>510 && HB.abq.view.cam().ppm<.3));
+  await key('h');await press('ArrowUp',2);await time(39400);
+  assert.ok(await page.evaluate(()=>flight.st.balloon.vx<0 && flight.st.balloon.altitude>690));
+  await key('h');await time(25000);await snap('09-moon');await key('h');
+  await press('ArrowDown',10);await end('09-result');
+  assert.match(await get('result').innerText(),/ALLE NEUN ETAPPEN/i);
   await next('albuquerque');assert.ok(await page.evaluate(()=>flight.L.free));
   await key('Space');await time(18000);await snap('evening');
   await key('h');await time(199000);await snap('night');
@@ -191,7 +218,7 @@ async function check(browser) {
   await key('h');await press('ArrowDown',2);await end('free-result',false);
   assert.equal((await result()).reason,'landed');
   await tap('menu');await snap('completed');await tap('journal');await snap('log');
-  assert.match(await get('log-count').innerText(),/6 VON 6/i);
+  assert.match(await get('log-count').innerText(),/9 VON 9/i);
   await tap('journey');
   for(const place of ['coast','cappadocia']){
     await tap('go-free');await tap('free-'+place);await time(160);
@@ -203,12 +230,12 @@ async function check(browser) {
   await load();
   assert.ok(await page.evaluate(()=>flight.L.free && HB.abq.audio.muted));
   await key('q');await key('f');await tap('journal');await snap('log-restored');
-  assert.match(await get('log-count').innerText(),/6 VON 6/i);
+  assert.match(await get('log-count').innerText(),/9 VON 9/i);
   await tap('journey');await key('1');await time(100);assert.equal(await current(),'salt');
   await resize(320,568);await key('f');await snap('small-menu');await tap('go-free');await tap('free-coast');
   await time(250);await snap('small-coast');
   assert.deepEqual(failures,[]);
-  console.log('Sechs Etappen, drei Freiflüge, Flugbuch und erneutes Öffnen ohne Netzabrufe bestanden.');
+  console.log('Neun Etappen, drei Freiflüge, Flugbuch und erneutes Öffnen ohne Netzabrufe bestanden.');
   await page.close();
 }
 (async()=>{

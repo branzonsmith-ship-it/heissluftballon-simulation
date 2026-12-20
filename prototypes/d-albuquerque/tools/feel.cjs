@@ -426,13 +426,17 @@ fs.mkdirSync(out, { recursive: true });
       console.log('RESULT',id,JSON.stringify(report));
       if(!report.success)throw Error('Landung '+id);
       if(id==='coast') {
-        await k.press('Enter');await advance(1300);
-      } else if(!await page.locator('#result').innerText().then(x=>x.includes('Alle drei Etappen geschafft.')))throw Error('Reise fehlt');
+        await k.press('Enter');await advance(1800);
+        if(!await page.evaluate(()=>flight.L.id==='tuebingen'))throw Error('Neckartal fehlt');
+        await k.press('6');await advance(160);
+      } else if(!await page.locator('#b-forward').innerText().then(x=>x.includes('Bhutan')))throw Error('Reise fehlt');
     }
     if(!await page.locator('#menu').isVisible())throw Error('Flugbuch am Reiseende fehlt');
     await snap('finale');
     await tap('b-forward');await advance(160);
-    if(!await page.evaluate(()=>flight.L.free && !flight.L.target && flight.phase==='scout'))throw Error('Freiflug nach Kappadokien fehlt');
+    if(!await page.evaluate(()=>flight.L.id==='bhutan' && flight.phase==='scout'))throw Error('Bhutan nach Kappadokien fehlt');
+    await k.press('7');await advance(1800);
+    if(!await page.evaluate(()=>flight.L.free && !flight.L.target && flight.phase==='scout'))throw Error('Freiflug fehlt');
     await k.press('k');await advance(240);
     if(!await page.locator('#map-controls').isVisible())throw Error('Flugplanung fehlt');
     await k.press('Escape');await k.press('Space');await advance(24000);
