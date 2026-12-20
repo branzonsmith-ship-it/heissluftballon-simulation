@@ -17,7 +17,7 @@ fs.mkdirSync(path.join(out, 'game'), { recursive: true });
 fs.copyFileSync(path.join(dir, 'game', 'modules.mjs'), path.join(out, 'game', 'modules.mjs'));
 for (const f of ['wind/index.js', 'wind/importer.js', 'parallax/index.js', 'parallax/geometry.js']) copy(f);
 for (const file of require('./plates.cjs')) copy(file);
-for(const file of Object.values(HB.abq.tune.localPlates)) {
+for(const file of [...Object.values(HB.abq.tune.localPlates),'game/type/fraunces.woff2','game/type/OFL.txt']) {
   const dest=path.join(out,file);
   fs.mkdirSync(path.dirname(dest),{recursive:true});
   fs.copyFileSync(path.join(dir,file),dest);

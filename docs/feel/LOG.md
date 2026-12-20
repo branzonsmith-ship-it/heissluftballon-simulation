@@ -1,5 +1,19 @@
 # Albuquerque · Flugbuch
 
+## Vom Salzsee bis in die Wolken
+
+**20. Dezember 2026 · [Neun Etappen und Freiflug](../../prototypes/d-albuquerque/README.md)** · Der [frühere Einstieg](finale/before.jpg) führte direkt nach Albuquerque. [Am Salzsee](finale/salt.jpg) sind jetzt Korb, Schatten und beide Windsäcke im Bild. Ein Ventilstoß genügt, um den ersten Versuch zu verändern. Mit K lassen sich zwei Zeitpunkte am selben Flug vergleichen. Beim zweiten Versuch kommt der Wall hinzu, beim dritten der Abwurf aus dem sinkenden Korb.
+
+Die drei Versuche führen in den alten Rundflug. Danach folgen Küste, [Neckartal](finale/wings.jpg), Kappadokien, Bhutan und Tibet. Die Karte und die Kollisionen benutzen dasselbe Höhenprofil. Eine kurze Pause nach der Landung lässt den Korb zur Ruhe kommen. Erst auf Eingabe [schiebt sich das nächste Bild ins Fenster](finale/slide.jpg). Bei einem neuen Versuch bleibt die Kamera am Ort.
+
+Im letzten Tal prüft der Flug zuerst den Markerwurf und die Wahl der Windschicht. Hinter dem zweiten Grat öffnet sich in mindestens 510 m Höhe der Blick [über die Wolken](finale/clouds.jpg). Die Kamera fährt in knapp 14 Sekunden zurück. [Beim Mondaufgang](finale/moon.jpg) kann die höhere Gegenströmung den Ballon wieder zurücktragen. Die Überquerung zählt bereits am Pass. Wer weiterfährt, bestimmt das Ende selbst.
+
+**Bildquellen** · Die ungeteilte Flanke der ersten Aufnahme bleibt erhalten. Aus den Midjourney-Studien stammen [Fels A4 und A2](https://www.midjourney.com/jobs/3595f730-64ae-4c56-98db-5c5063475ba4), [Felsbogen B1](https://www.midjourney.com/jobs/da01da23-dd9f-4ace-a0b1-60505755d4f3), [Tal C3 und Vorberge C4](https://www.midjourney.com/jobs/6bd5c748-983f-4195-b1ef-979e29698ff6), [Windsack D3](https://www.midjourney.com/jobs/da9d715c-c73b-471c-abf3-7a419102a3c1), [Brenner E4](https://www.midjourney.com/jobs/3bdc8d15-5c51-4d8d-be5a-6022e946f696) und [Ballast F3](https://www.midjourney.com/jobs/394b0fb7-2030-4d1b-8b52-a028ac48fe50). Zusätzliche Bildplatten für Neckartal, Bhutan und Himalaya sowie die freigestellten Buchen entstanden mit ImageGen nach den Midjourney-Vorlagen. Die Wolken ziehen in mehreren Tiefen vorbei. Die Kugelprojektion des Mondes verwendet die [LROC-Farbkarte](https://svs.gsfc.nasa.gov/4720/) von NASA/GSFC und Arizona State University.
+
+**Prüfung** · [Browserfahrt](../../prototypes/d-albuquerque/tools/finale.cjs) mit beschleunigter Spieluhr und echten Tasten und Berührungen in Chromium. Geprüft wurden erfolgreiche Flüge, Fehlversuche, Vergleichskurve, Wiederholung, Seitenwechsel, drei freie Landschaften, erneutes Öffnen, kleines Hochformat und ausbleibende Netzabrufe. [Modellproben](../../prototypes/d-albuquerque/test/passes.test.mjs) prüfen die drei zusätzlichen Etappen bei 20, 30, 60 und 120 Bildern pro Sekunde. Die Aufnahmen zeigen das Spiel im Browser. Ein Test mit Erstspielern steht noch aus.
+
+## Frühere Stände
+
 **[Einstieg für eine neue Sitzung](START-HERE.md)** · Stand 07 enthält die Reise. 08 bis 12 sind getrennte Versuche zum Auftakt. Die Übersicht trennt Spielbares, Entscheidungen und Vorschläge.
 
 Ausgangspunkt [6d9ff8e](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/commit/6d9ff8eb9a6ec5c603b62c5df44de2a3bbfed15f). [Playwright in Chromium](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/actions/runs/50343881506), 960 × 540, echtes Windfeld und Parallaxe. P, 3,2 s warten, 1,84 s heizen, 2,3 s ausrollen, S, Ventil. Zweiter Versuch mit kurzem Startimpuls im lokalen Canvas. Screenshots zeigen einzelne Momente der Eingabefolge.

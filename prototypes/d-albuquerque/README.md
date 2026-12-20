@@ -1,4 +1,53 @@
-# Prototyp D · Albuquerque
+# Albuquerque · Vom Salzsee bis in die Wolken
+
+![Der zweite Pass liegt unter dem Korb](../../docs/feel/finale/clouds.jpg)
+
+Am Salzsee genügt ein Heizstoß. Schau auf den Korb, während die Luft in der Hülle wärmer wird. Öffne das Ventil mit ↓. Wann hört der Korb auf zu steigen?
+
+## Das Spiel öffnen
+
+Die Einzeldatei **Albuquerque.html** im Browser öffnen. Zum Bauen aus dem Projektverzeichnis genügt Node.js.
+
+```sh
+node prototypes/d-albuquerque/tools/bundle.js Albuquerque.html
+```
+
+Die Datei enthält die Bilder, die Schrift, die Simulation und die Fluggeräusche. Sie läuft offline. Im selben Browser bleiben das Flugbuch und die erledigten Etappen erhalten, sofern lokaler Speicher verfügbar ist.
+
+## Ein Tag, neun Fahrten
+
+1. **Salzsee** · Lande mit einem Ventilstoß zwischen den Windsäcken.
+2. **Tiefflug** · Überquere den Salzwall mit einem zweiten Heizstoß. Die gestrichelte Linie liegt bei fünf Metern.
+3. **Anflug** · Mitten im Sinken kannst du einen Sack abwerfen. Die Masse fällt sofort um 15 kg, die Sinkgeschwindigkeit ändert sich allmählich.
+4. **Albuquerque** · Markiere das Kreuz. Suche für die Rückkehr eine Gegenströmung.
+5. **Kalifornien** · Der Seewind trägt den Marker im Fallen weiter. Hinter der Bucht wartet der Wagen.
+6. **Neckartal** · Hinter den Buchen bei Tübingen öffnet sich die Waldwiese.
+7. **Kappadokien** · Wechsle zwischen Talwind und Höhenwind, um die Landestelle zu erreichen.
+8. **Bhutan** · Die Lichtung liegt zwischen zwei bewaldeten Graten.
+9. **Tibet** · Triff das X im Tal und steige über beide Pässe. Ab 510 m hinter dem zweiten Pass öffnet sich der Blick. Du kannst im Wolkenmeer weiterfahren, die Windrichtung über die Höhe wechseln und selbst entscheiden, wann du landest.
+
+**F** öffnet die Reise. Dort wählen **1–9** die Etappen. Unter Übungen gibt es auch den Schwebeflug. Nach einem Erfolg führt **↵** weiter. Bei reduzierter Bewegung entfällt der seitliche Bildwechsel. **R** wiederholt sofort.
+
+**K** zeigt am Salzsee die Flugkurve, später die Windkarte. **I** blendet Messwerte ein. **↑ ↓** ändern mit Höhenhilfe die Zielhöhe. Vor dem Start schaltet **T** auf Handsteuerung. **P** schickt eine Sonde hoch, **S** wirft Ballast ab, **M** den Marker. **?** erklärt die aktuelle Fahrt. **H** blendet die Bedienung aus, **Q** schaltet den Ton um.
+
+**Esc** hält die Fahrt an. Dort öffnet **U** die Luftwaage und **C** speichert ein Bild. Nach der Landung startet **L** die Wiederholung. Mit **← →** lässt sich darin blättern.
+
+## Ton und Bild
+
+Die optionale private Hörfassung verwendet *Another Green World* von Brian Eno. Die Aufnahmen liegen außerhalb des Repositories. Wer die 14 lokalen M4A-Dateien besitzt, legt sie mit den Namen aus [references.cjs](../../docs/feel/opening/sound/references.cjs) unter `dist/tonspur/album/` im Projektstamm ab und baut mit `node prototypes/d-albuquerque/tools/bundle.js --album Albuquerque.html`. [Die Musikwechsel](game/score.js) folgen dem Flug. Ein Blick in die Pause zeigt den aktuellen Titel. Die normale Fassung lädt keine Aufnahmen aus dem Netz.
+
+Die Landschaften verbinden die vorhandenen und die neu ausgewählten Midjourney-Motive mit eigens angelegten Tiefenebenen. Die Mondoberfläche verwendet die Farbkarte des [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/) von Ernie Wright, NASA Scientific Visualization Studio, NASA/GSFC und Arizona State University. Die Ortsnamen sind in Fraunces gesetzt, [SIL Open Font License](game/type/OFL.txt).
+
+## Tests
+
+Die Modelltests in `test/` laufen mit Node.js. Die Browserproben erwarten Playwright und Chromium. Mit `CHROME` lässt sich ein eigener Browserpfad angeben.
+
+```sh
+node prototypes/d-albuquerque/test/passes.test.mjs
+node prototypes/d-albuquerque/tools/finale.cjs Albuquerque.html
+```
+
+## Die vierte Fahrt im Detail
 
 Wirf den Marker aufs rote Kreuz. Lande wieder zwischen den Windsäcken beim türkisfarbenen Wagen. In der Höhe kann der Wind die Richtung wechseln.
 
@@ -6,9 +55,9 @@ Wirf den Marker aufs rote Kreuz. Lande wieder zwischen den Windsäcken beim tür
 
 [Versuche und Aufnahmen vor und nach jedem Umbau](../../docs/feel/LOG.md)
 
-## Spielen
+### Der Rundflug
 
-**Albuquerque.html** im Browser öffnen. Wer das Spiel selbst baut, öffnet **d-albuquerque.html**. Auf den ersten Metern zieht die Sonde einen Faden durch den Himmel. Nach knapp sieben Sekunden kennt sie die Luft bis 375 m. Du kannst direkt mit ↑ starten oder mit K erst einen Kurs entwerfen.
+Mit **F** und **4** nach Albuquerque wechseln. Auf den ersten Metern zieht die Sonde einen Faden durch den Himmel. Nach knapp sieben Sekunden kennt sie die Luft bis 375 m. Du kannst direkt mit ↑ starten oder mit K erst einen Kurs entwerfen.
 
 Die beiden Windsäcke am Feld zeigen die Luftbewegung über Grund. Das kurze Band am Korb kann trotz schneller Fahrt schlaff hängen. Es zeigt, wie schnell die Luft am Korb vorbeiströmt. Das Auge blendet die Bänder und die Instrumente aus.
 
@@ -24,7 +73,7 @@ Die beiden Windsäcke am Feld zeigen die Luftbewegung über Grund. Das kurze Ban
 
 ### Noch einmal
 
-**F** öffnet die Flugwahl. Während einer Fahrt sind die Zifferntasten erst in der Flugwahl aktiv. **1–3** sind freiwillige Übungen zu Auftrieb, Windwechsel und Ballast. Mit ↵ geht es jeweils weiter. Beim dritten Versuch landet zum Vergleich eine zweite Simulation aus demselben Anfangszustand mit einem zusätzlichen Sack an Bord. **4** startet den Rundflug neu. Mit **5** und **6** lassen sich die beiden weiteren Etappen sofort ausprobieren. Für den direkten Einstieg in einen Versuch gibt es die URL-Parameter `?flug=heat`, `?flug=wind` und `?flug=weight`.
+**F** öffnet die Flugwahl. Im Reiter Reise wählen die Tasten 1–9 die neun Etappen. Unter Übungen sind **1–3** die freiwilligen Versuche zu Auftrieb, Windwechsel und Ballast. Mit ↵ geht es jeweils weiter. Beim dritten Versuch landet zum Vergleich eine zweite Simulation aus demselben Anfangszustand mit einem zusätzlichen Sack an Bord. Für den direkten Einstieg in einen Versuch gibt es die URL-Parameter `?flug=heat`, `?flug=wind` und `?flug=weight`.
 
 **R** wiederholt denselben Morgen. **N** wechselt den Modellwind in Albuquerque vor dem Start oder nach der Landung. Beim zweiten Morgen reicht die Kaltluft höher. Ein einzelnes Flugzeug kreuzt auf 330 m. Bei geringem Abstand zeigt der Flug den Abstand zur Hülle und läuft weiter. Beim dritten liegt ein schmales Band zwischen zwei gleichgerichteten Strömungen. Die Vergleichsspur bleibt an das jeweilige Wetter gebunden. **G** öffnet vor dem Start den Hangar.
 
@@ -48,9 +97,9 @@ Ballon und Korb wiegen im Modell 340 kg. Dazu kommen zwei Personen mit zusammen 
 
 Das Spiel bezieht die Werte direkt vom vorbereiteten Ballon. Der neue Wert erscheint nach jeder Änderung. Die Säcke sind eine vereinfachte Spielmechanik, mit der sich die unmittelbare Wirkung einer Massenänderung beobachten lässt.
 
-## Drei Etappen
+## Die drei Fahrten mit regionalen Windprofilen
 
-Nach einem gelungenen Flug öffnet ↵ den nächsten Ort. R wiederholt die Etappe, L spielt sie ab. Das Flugbuch merkt sich für jeden Ort und Morgen die letzte eigene Spur, solange die Seite offen bleibt. Ein Haken in der Flugwahl zeigt abgeschlossene Übungen und Etappen. Bei verfügbarem Browserspeicher bleiben diese sechs Haken über das Schließen hinaus erhalten. Die Vorführung zeigt nur Albuquerque.
+Nach einem gelungenen Flug öffnet ↵ den nächsten Ort. R wiederholt die Etappe, L spielt sie ab. Das Flugbuch merkt sich für jeden Ort und Morgen die letzte eigene Spur, solange die Seite offen bleibt. Ein Haken in der Flugwahl zeigt abgeschlossene Übungen und Etappen. Bei verfügbarem Browserspeicher bleiben die Haken über das Schließen hinaus erhalten. Die Vorführung zeigt nur Albuquerque.
 
 | Ort | Was der Wind macht | Aufgabe |
 | --- | --- | --- |
@@ -78,11 +127,12 @@ Für die Entwicklung im Hauptverzeichnis `python3 -m http.server 8765 --bind 127
 | --- | --- |
 | Esc | Im Flug anhalten und fortsetzen. Beim Fensterwechsel bleibt die Fahrt bis zur Rückkehr und Bestätigung stehen. |
 | F | Flüge öffnen oder schließen. Die laufende Fahrt pausiert in der Auswahl. |
-| 1, 2, 3 | Auftrieb, Windwechsel oder Ballast ausprobieren. |
-| 4, 5, 6 | Albuquerque, Kalifornien oder Kappadokien wählen. |
-| 7 | Direkt zum Freiflug in Albuquerque. Die Ortswahl liegt unter Flüge → Reise → Freiflug. |
+| 1–9 unter Reise | Die neun Etappen der Reihe nach. |
+| 1, 2, 3 unter Übungen oder außerhalb des Menüs am Boden | Auftrieb, Windwechsel oder Ballast ausprobieren. |
+| 4, 5, 6 außerhalb des Menüs am Boden | Albuquerque, Kalifornien oder Kappadokien wählen. |
+| 0 oder 7 außerhalb des Menüs am Boden | Direkt zum Freiflug in Albuquerque. Die Ortswahl liegt unter Flüge → Reise → Freiflug. |
 | ↵ | Nach einer gelungenen Etappe zum nächsten Startplatz. |
-| K | Windkarte in der Höhenhilfe öffnen oder verwerfen. |
+| K | Am Salzsee die Flugkurve, später mit Höhenhilfe die Windkarte öffnen oder verwerfen. |
 | N | In Albuquerque am Boden den nächsten Morgen laden. Auch in der Flugwahl. |
 | P | Windmessungen auf die Landschaft legen und die vorige Route in Gold einblenden. Am Boden auch eine weitere Sonde starten. Die erste steigt automatisch auf. |
 | G vor dem Start | Hangar öffnen oder schließen. Mit ← und → zwischen 15, 30 und 45 kg Ballast wählen. |
@@ -120,7 +170,7 @@ Im Modell beginnt die Messung 3 m über dem Boden, reicht zunächst bis 25 m und
 
 ## Raum und Licht
 
-Bei fester Brennweite folgen Start, Steigflug und Umkehr einer einzigen Projektion. Erst nach dem Aufsetzen fährt die Kamera zurück. Der Kamm, drei einzelne Bäume, die Tuffwand und drei getrennte Landzungen der Küste besitzen feste Anker. Die Breite jeder Fotografie ist in Metern festgelegt. Aus der Breite und den Quellpixeln folgt die Höhe. Hochformat und Breitbild zeigen verschiedene Ausschnitte. Ein Formatwechsel ersetzt sofort die alte Brennweite. Die Uferkurven werden auf der Bodenebene abgetastet. Der Vordergrund kommt nach der Gondel. Die Motive aus Midjourney und ihre Herkunft sind im [Versuchsprotokoll](../../docs/feel/LOG.md) aufgeführt. Die Ladung des Wagens federt beim Bremsen nach. Der Kranichzug über dem Fluss hat keinen Einfluss auf die Flugbahn.
+In Albuquerque folgen Start, Steigflug und Umkehr einer einzigen Projektion mit fester Brennweite. Dort fährt die Kamera nach dem Aufsetzen zurück. In Tibet beginnt die weite Kamerafahrt über dem zweiten Pass. Der Kamm, drei einzelne Bäume, die Tuffwand und drei getrennte Landzungen der Küste besitzen feste Anker. Die Breite jeder Fotografie ist in Metern festgelegt. Aus der Breite und den Quellpixeln folgt die Höhe. Hochformat und Breitbild zeigen verschiedene Ausschnitte. Ein Formatwechsel ersetzt sofort die alte Brennweite. Die Uferkurven werden auf der Bodenebene abgetastet. Der Vordergrund kommt nach der Gondel. Die Motive aus Midjourney und ihre Herkunft sind im [Versuchsprotokoll](../../docs/feel/LOG.md) aufgeführt. Die Ladung des Wagens federt beim Bremsen nach. Der Kranichzug über dem Fluss hat keinen Einfluss auf die Flugbahn.
 
 In Albuquerque steigt die Sonne in geraffter Zeit. Die dünnen Wolkenbänke liegen hinter der Sonnenscheibe. Der Grat verdeckt anfangs die Scheibe und kann auch den Schwarm verdecken. Die Kappe erreicht das Licht vor dem Korb. Azimut, Schattenrichtung, Reflexion und Durchlicht hängen zusammen. Die Tageszeit ist eine Inszenierung. Der Sonnenstand stammt aus der Spieluhr, das Wetter aus dem Windprofil. An der Küste liegt über dem Meer eine Dunstschicht mit der Dichte der Startstunde im Profil.
 
@@ -128,11 +178,11 @@ Das Hüllenmodell umfasst zwanzig Stoffbahnen. Die Querschnitte sind auf das Vol
 
 ## Freiflug
 
-Mit F eine der drei Kulissen wählen. Albuquerque, die kalifornische Küste und Kappadokien verwenden die handgebauten Windprofile im Repository. Alle drei Orte sind künstlerische Ansichten. Der Boden des Flugmodells bleibt eben. Die Fahrt des Heißluftballons verwendet die horizontale Windkomponente. Die drei Etappen verwenden immer ihre eigenen Profile. Nach Kappadokien führt ↵ zum letzten Startplatz in Albuquerque. Im Freiflug gibt es weder eine Zeitvorgabe noch ein Zielfeld. Der Flug endet mit der Landung. Die angezeigte Strecke summiert alle horizontalen Wege über Grund, auch bei einer Umkehr. Bei der Landung erscheint der Abstand zum Start zusätzlich, wenn er davon abweicht.
+Mit F eine der drei Kulissen wählen. Albuquerque, die kalifornische Küste und Kappadokien verwenden die handgebauten Windprofile im Repository. Alle drei Orte sind künstlerische Ansichten. Der Boden des Flugmodells bleibt eben. Die Fahrt des Heißluftballons verwendet die horizontale Windkomponente. Der Freiflug ist jederzeit über die Reise erreichbar. Nach der Landung in Tibet führt ↵ zum freien Start in Albuquerque. Im Freiflug gibt es weder eine Zeitvorgabe noch ein Zielfeld. Der Flug endet mit der Landung. Die angezeigte Strecke summiert alle horizontalen Wege über Grund, auch bei einer Umkehr. Bei der Landung erscheint der Abstand zum Start zusätzlich, wenn er davon abweicht.
 
 ## Werkstatt für Bild und Ton
 
-Mit `node prototypes/d-albuquerque/tools/bundle.js --studio` entsteht eine separate Datei in `dist/studio.html`. Erst dort enthält das Flugmenü die Werkstatt. Die Spielfassung hat keine Dateiauswahl und enthält keine Musikaufnahme.
+Mit `node prototypes/d-albuquerque/tools/bundle.js --studio` entsteht eine separate Datei in `dist/studio.html`. Erst dort enthält das Flugmenü die Werkstatt. Die normale Fassung ohne die Option `--album` enthält keine Musikaufnahme.
 
 - **Windprofil** liest ein lokales JSON nach dem Schema des Windmoduls oder einen stündlichen Open-Meteo-Export für einen Tag mit Windgeschwindigkeiten in m/s und Richtungen in Grad. Im Wetterexport zeigt rechts nach Osten, im Rundflug nach Norden. Es gibt keinen Abruf vom Wetterdienst.
 - **Panorama** ersetzt den Hintergrund durch ein eigenes JPEG, WebP oder PNG im Querformat. Der Vordergrund bewegt sich separat. Für einen weiteren festen Ort ein Profil unter `wind/profiles/` und in `tuning.js` einen Eintrag unter `regions.places` ergänzen. Die Kennung entspricht dem Dateinamen ohne Endung. Die Ortsauswahl in `index.html` erhält eine weitere Option. Die beiden Bauprogramme nehmen das Profil automatisch auf.
@@ -160,7 +210,9 @@ Mit `node prototypes/d-albuquerque/tools/bundle.js --studio` entsteht eine separ
 | `game/scene.js`, `game/paper.js` | Projektion der Ebenen, Bäume, Ufer, Schatten und Texturen. Die Flanke mit der Schattenseite und die fernen Mesas stammen aus der ersten Aufnahme. |
 | `game/view.js`, `game/hud.js` | Kamera, Ballon, Pickup, Flugspur, Windleiter und Messwerte |
 | `game/replay.js` | Zeitlich abgetastete Flugzustände und Sprungmarken. Beim Sichten bleibt die Simulation stehen. |
-| `game/audio.js`, `game/app.js` | Web Audio, Eingaben, Hinweise und Spielschleife |
+| `game/audio.js`, `game/score.js`, `game/app.js` | Web Audio, Musikeinsätze, Eingaben, Bildwechsel und Spielschleife |
+| `game/mountains.js`, `game/dusk.js` | Neckartal, Bhutan und Tibet, Wolkenebenen, Sonnenuntergang und Mondaufgang |
+| `game/low.js`, `game/curve.js`, `game/lab.js` | Tiefflüge, Messkurve und Luftwaage |
 
 ## Prüfen
 
@@ -185,7 +237,7 @@ Für die Browserprüfung den lokalen Server starten und mit installiertem Playwr
 
 ### Windarchiv
 
-Unter **F → Windarchiv** liegen die Morgen vom 17. Oktober 2023 und 13. Oktober 2024. Die Aufgabe bleibt gleich. **N** durchläuft alle fünf Morgen, **R** wiederholt denselben, **4** öffnet die ursprüngliche Box.
+Unter **F → Übungen → Anderer Wind** liegen die Morgen vom 17. Oktober 2023 und 13. Oktober 2024. Die Aufgabe bleibt gleich. **N** durchläuft alle fünf Morgen, **R** wiederholt denselben, **4** öffnet die ursprüngliche Box.
 
 Für beide Tage verwenden wir die [NOAA-HRRR-Modellanalysen der Atmosphärenstudie](https://github.com/branzonsmith-ship-it/heissluftballon-simulation/tree/57d4c56b90195fb7cb2a1b08b80673c35edd6cf5/docs/feel/opening/air/weather) um 13 UTC am Gitterpunkt des Balloon Fiesta Park. Es sind historische Modellfelder. Der Spielwind bleibt über den Platz und die Zeit der Fahrt konstant bei gleichem Abstand zum Boden. Die Starttemperatur ist durch den tiefsten Modellwert in etwa zehn Metern Höhe angenähert. Für die weitere Temperaturentwicklung gilt das bestehende Atmosphärenmodell. Die Sonnenbahn bleibt künstlerisch gesetzt.
 

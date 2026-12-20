@@ -1,5 +1,9 @@
 # Heißluftballon · What to keep
 
+**20 December · [Playable journey](../../prototypes/d-albuquerque/README.md) · `codex/albuquerque-finale`**
+
+Build with `node prototypes/d-albuquerque/tools/bundle.js Albuquerque.html` from the repository root. Start in side view on the salt flats. **F** opens all nine stages, practice and free flight. **K** shows the measured curve or the flight plan. The older handoff below records the starting point. [New screenshots and verification](LOG.md#vom-salzsee-bis-in-die-wolken).
+
 **Direction handoff · 19 December 2026 · Prototype D · `codex/slow-liftoff`**
 
 The player should be able to predict something about a balloon that surprised them on the previous flight. The pleasure is in making the correction a little earlier each time, watching the basket skim the ground, and knowing why it worked.

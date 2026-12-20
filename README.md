@@ -1,5 +1,7 @@
 # Wie fliegt ein Heißluftballon?
 
+**[Albuquerque · Vom Salzsee bis in die Wolken](prototypes/d-albuquerque/README.md)** ist das eigenständige Ballonspiel mit neun Etappen. Mit `node prototypes/d-albuquerque/tools/bundle.js Albuquerque.html` bauen und die Datei im Browser öffnen. Die folgende Anleitung gehört zum Lehrspiel in `index.html`.
+
 Ein Lehrspiel in acht Tafeln, gestaltet wie ein handkolorierter Kupferstich. Jede Tafel stellt eine
 Idee und ein neues Werkzeug vor – erst wenn man sie gemeistert hat, öffnet sich die nächste:
 Flamme → Gleichgewicht → Ventil → Last → Wetter → Höhe → freie Fahrt → **Parcours**: übers Dorf, unter der Brücke durch, ins Zielfeld – gesteuert nur über Wärme und Windschichten, mit wissenschaftlichen Diagrammen als Cockpit.
