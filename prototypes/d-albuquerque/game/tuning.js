@@ -66,7 +66,7 @@
     ],
     itinerary: {
       coast:{
-        label:'Kalifornien', ceiling:450, probeBands:20, task:'Marker aufs X. Dann zum Wagen.',
+        label:'Kalifornien', ceiling:450, probeBands:20, task:'Abwurf beim Wagen. Lande weiter im Tal.',
         target:{x:470,r:42}, field:{x0:1172,x1:1272}, descentX:635, finalX:1194,
         approachAt:38,
       },
@@ -84,7 +84,7 @@
         target:null,field:{x0:555,x1:744},world:{x0:-650,x1:1250},river:null,
         hills:[{x:269,r:173,h:83,kind:'fir'},{x:930,r:159,h:199,kind:'fir'}],
         winds:[[147,3.75],[228,-3.15],[null,5.6]]},
-      tibet:{label:'Tibet',task:'Triff das X. Steig über beide Pässe.',pass:'summit',timeScale:6.5,ceiling:840,probeBands:35,cloudBase:510,
+      tibet:{label:'Tibet',task:'Abwurf beim Wagen. Über die Pässe.',pass:'summit',timeScale:6.5,ceiling:840,probeBands:35,cloudBase:510,
         target:{x:304,r:59},field:{x0:2040,x1:2210},world:{x0:-1100,x1:4800},river:null,
         hills:[{x:820,r:320,h:148,kind:'slate'},{x:1930,r:553,h:331,kind:'snow'}],
         winds:[[162,4.4],[265,-3.4],[690,7.2],[null,-5.7]],crest:2060},
@@ -226,7 +226,7 @@
     },
     localPlates: {
       pass:'game/art/pass.webp',bluff:'game/art/bluff.webp',bhutan:'game/art/bhutan.webp',tibet:'game/art/tibet.webp',tuebingen:'game/art/tuebingen.webp',
-      lunar:'game/art/lunar.webp',canopy:'game/art/canopy.webp',sandia:'game/art/sandia.webp',hill:'game/art/hill.webp',needles:'game/art/needles.webp',
+      lunar:'game/art/lunar.webp',canopy:'game/art/bosque.webp',neckar:'game/art/neckar.webp',ridge:'game/art/ridge.webp',ice:'game/art/ice.webp',sandia:'game/art/sandia.webp',hill:'game/art/hill.webp',needles:'game/art/needles.webp',
       cloud1:'game/art/cloud1.webp',cloud2:'game/art/cloud2.webp',cloud3:'game/art/cloud3.webp',
       rock:'game/art/rock.webp',arch:'game/art/arch.webp',valley:'game/art/valley.webp',
       windsock:'game/art/windsock.webp',fire:'game/art/fire.webp',sand:'game/art/sand.webp',

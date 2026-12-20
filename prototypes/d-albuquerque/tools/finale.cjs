@@ -53,7 +53,7 @@ async function check(browser) {
   };
   const snap=async name=>{
     assert.deepEqual(failures,[]);
-    await page.evaluate(()=>document.getAnimations().filter(a=>a.animationName==='arrive').forEach(a=>a.finish()));
+    await page.evaluate(()=>document.getAnimations().filter(a=>a.animationName==='arrive'||a.id==='flight-caption').forEach(a=>a.finish()));
     await page.screenshot({path:path.join(out,name+'.jpg'),quality:90});
   };
   const resize=async(width,height)=>{
@@ -77,14 +77,8 @@ async function check(browser) {
   };
   const next=async id=>{
     await tap('b-forward');await time(780);
-    const slide=await page.evaluate(()=>{
-      const pos=id=>document.getElementById(id).getBoundingClientRect().left;
-      return [pos('cv'),pos('change'),innerWidth];
-    });
-    assert.ok(Math.abs(slide[0])>slide[2]*.32 && Math.abs(slide[0]-slide[1])===slide[2],id+' '+slide);
-    if(['skim','tuebingen','tibet'].includes(id))await snap('slide-'+id);
+    assert.equal((await get('cv').boundingBox()).x,0);
     await time(1020);
-    assert.ok(await get('change').isHidden());
     assert.equal(await current(),id);
   };
   const setTime=async seconds=>{

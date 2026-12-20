@@ -3,6 +3,7 @@
   'use strict';
   const T = HB.abq.tune, S = HB.abq.sim, C = T.instruments;
   const white = '#fffdf5', ink = '#151d29', amber = '#ffd36e';
+  const motionOff=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const font = ' "Helvetica Neue",Helvetica,Arial,sans-serif';
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const decimal = x => x.toFixed(1).replace('.', ',');
@@ -173,10 +174,7 @@
       if(x===px) arrow(c,px,Y,0,15,4);
       else arrow(c,px-dir*15,Y,dir*16,0,4);
       const middle=clamp(px-dir*54,55,W-55);
-      if(drop && x!==px) {
-        c.lineWidth=C.targetStroke;c.strokeStyle=C.targetColor;
-        for(const sign of [-1,1])line(c,middle-C.targetWidth,Y-sign*C.targetHeight,middle+C.targetWidth,Y+sign*C.targetHeight);
-      } else c.fillText(label,middle,Y-1);
+      c.fillText(drop?'Wagen':label,middle,Y-1);
     } else {
       if(Math.abs(x-bx)>54 || by<py-20)c.fillText(label,clamp(x,46,W-46),py-8);
       line(c,x,py,x,y-11);
@@ -215,7 +213,7 @@
       const word='Feld · '+Math.ceil(Math.abs(gap))+' m';
       txt(after?word+' →':'← '+word,after?W-20:20,ground-20,after?'right':'left',false);
     }
-    if(g.phase==='scout' && !details) {c.restore();return;}
+    if(!details){c.restore();return;}
     const u=x+Math.max(20,k*2),top=Math.max(y-k*2.35,y-55),bottom=Math.min(ground,y+k*2.1);
     const reading=(more=false)=>{
       c.lineWidth=more?3.25:1.1;
@@ -251,6 +249,34 @@
     if(g.L.low)return closeup(c,g,W,H,V,details);
     if(g.replay) { motion(c,g,W,H,V); return; }
     c.save(); c.textBaseline='middle'; c.textAlign='left';
+    if(!details){
+      if(g.phase==='fly'){
+        const b=g.st.balloon,small=W<600;
+        const x=small?20:W*.041,y=H*(small?.25:.35);
+        const value=Math.round(b.altitude);
+        c.font='400 '+(small?13:15)+'px'+font;
+        c.fillStyle='#fff';c.shadowColor='#081025';c.shadowBlur=4;
+        c.fillText(value+' m',x,y);
+        if(trim){
+          const h=trim.target;
+          if(trim.labelTarget!==h){
+            trim.oldTarget=trim.labelTarget;trim.labelTarget=h;trim.labelTime=g.phaseT;
+          }
+          const age=g.phaseT-trim.labelTime;
+          const t=motionOff?1:clamp(age/.41,0,1),u=1-(1-t)**3;
+          const dir=h>trim.oldTarget?1:-1;
+          const text=n=>n<=0?'Landung':'Ziel  '+Math.round(n)+' m';
+          c.font='400 '+(small?12:13)+'px'+font;
+          c.save();c.beginPath();c.rect(x-6,y+9,122,25);c.clip();
+          if(trim.oldTarget!=null && u<1){
+            c.globalAlpha=(1-u)*.85;c.fillText(text(trim.oldTarget),x,y+22-dir*22*u);
+          }
+          c.globalAlpha=(trim.oldTarget==null?1:u)*.92;
+          c.fillText(text(h),x,y+22+(trim.oldTarget==null?0:dir*22*(1-u)));c.restore();
+        }
+      }
+      c.restore();return;
+    }
     ladder(c,g,W,H,V,trim,details);
     if(g.phase==='fly')motion(c,g,W,H,V);
     if(!g.L.lesson && !g.L.free && (!g.L.crest || S.needsMarker(g)))destination(c,g,W,H,V,aim);

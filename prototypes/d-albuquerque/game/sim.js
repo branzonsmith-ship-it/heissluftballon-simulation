@@ -191,6 +191,7 @@
     if (g.phase === 'done') return;
     const L = g.L, b = g.st.balloon;
     const inField = b.x >= L.field.x0 && b.x <= L.field.x1;
+    g.impactVX=b.vx;
     g.phase = 'done'; g.phaseT = 0;
     g.result = {
       reason,

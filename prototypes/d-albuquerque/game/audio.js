@@ -12,6 +12,7 @@
   function save() {
     try {localStorage.setItem(settings,JSON.stringify({muted,music}));}catch{}
   }
+  let holdMusic=false;
   let firing=false, venting=false, played=false, preview=null, paused=false, cursor=0;
   function gain(out,level=0) {
     const node=ac.createGain();
@@ -87,11 +88,11 @@
       if(!music){stopMusic(false);played=false;}
       return music;
     },
-    focus(on){focused=on;volume();score?.focus(on && !paused);},
+    focus(on){focused=on;volume();score?.focus(on && !holdMusic);},
     reset(){stopMusic(false);played=false;endPreview();score?.reset();},
-    menu(open) {
-      paused=open;
-      score?.focus(focused && !open);
+    menu(open,carry=false) {
+      paused=open;holdMusic=open&&!carry;
+      score?.focus(focused && !holdMusic);
       if(open) {
         stopMusic(true);
         if(ac)aim(native.air,0,T.air.swell);
@@ -105,7 +106,7 @@
       const C=window.AudioContext||window.webkitAudioContext;
       if(!C)return;
       ac=new C();master=gain(ac.destination,muted||!focused?0:T.master);
-      score=HB.abq.score.create(ac,master);score.enable(music&&!muted);score.focus(focused && !paused);
+      score=HB.abq.score.create(ac,master);score.enable(music&&!muted);score.focus(focused && !holdMusic);
       noise=ac.createBuffer(1,ac.sampleRate*T.buffer,ac.sampleRate);
       const samples=noise.getChannelData(0);
       for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;

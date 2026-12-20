@@ -126,7 +126,7 @@
       shake=Math.max(0,shake-dt*K.decay);
       return cam;
     }
-    if(g.L.pass && g.phase!=='done'){
+    if(g.L.pass && (g.phase!=='done' || ['ridge','impact'].includes(g.result?.reason))){
       const b=g.st.balloon,L=g.L;
       const close=L.pass==='grove'?1.91:L.pass==='wood'?1.29:1.04;
       const start=lens(W,H)*close;
@@ -228,7 +228,9 @@
   function balloon(c,x,y,s,g,W,H,quiet) {
     const age=g.phaseT,r=g.result;
     const bad=r && (['strom','river','impact','ridge'].includes(r.reason) || (r.reason==='landed' && !r.soft && !r.home));
-    const fall=bad?E.flop*ease(age/Q.ring):0;
+    const hit=bad&&!reduced?Math.min(1,.34+(r.speed||0)*.106):0;
+    const drift=Math.sign(g.impactVX||g.st.balloon.vx||1);
+    const fall=hit*drift*(.29*Math.sin(3.35*age)*Math.exp(-1.48*age)+.055*ease(age/.95));
     const bounce=reduced?0:intensity*Math.exp(-bumpAge*E.settle)*Math.sin(Math.min(bumpAge,1)*E.spring);
     const heat=Math.max(0,Math.min(1,(g.st.balloon.innerTemp-g.st.derived.outsideTemp-F.hot)/F.range));
     const glow=Math.min(1,heat*F.heatGlow+fire*F.bloom*(1+F.breath*Math.sin(age*F.pulse)));
@@ -238,7 +240,10 @@
     const yaw=(x/W-.5)*D.azimuth;
     const shell=HB.abq.envelope.render(g.L.volume,yaw,pitch,glow,scene.light,g.st.balloon.altitude);
     c.save();c.translate(x,y);c.scale(s,s);
-    c.rotate(angle);c.scale(1+fall*.22,1-E.squash*bounce-fall);
+    c.rotate(angle);
+    // Der Korb hält an, die Hülle pendelt mit der Anfahrt nach.
+    const give=Math.max(0,bounce)*.027;
+    c.translate(0,give*2.7);
     // Aufhängung und Korb laufen vom physikalischen Kontaktpunkt nach oben.
     for(const d of [-1,1]) {
       stroke(c,ink,.114,d*.99,-1,d*1.41,-4.5);
@@ -253,7 +258,7 @@
     c.drawImage(shell,-D.extent*.5,-h-D.margin,D.extent,D.extent);
     stroke(c,'#301d1a',.26,-1,-2.12,1,-2.12);
     stroke(c,'#281e27',.37,-.43,-2.24,.44,-2.24);
-    c.save();c.rotate(-angle);
+    c.save();c.rotate(-angle+hit*drift*.14*Math.sin(age*7.2)*Math.exp(-2.2*age));
     c.fillStyle='#522b21';c.fillRect(-1.04,-1.12,2.08,1.12);
     c.fillStyle=scene.light.day>.5?'#d38b3c':'#946257';c.fillRect(scene.light.side>0 ? .33 : -1.04,-1.12,.71,1.12);
     stroke(c,ink,.22,-1.16,-1.18,1.16,-1.18);
@@ -267,11 +272,11 @@
       }
     }
     c.restore();
-    if(!quiet && !bad) {
+    if(!quiet && !bad && g.phase==='fly' && g.tookOff && g.st.balloon.altitude>2) {
       const b=g.st.balloon,D=T.silk,u=S.windAt(g,b.x,b.altitude)-b.vx;
       const knot=-D.knot;
       silk(c,x+s*(knot*Math.cos(angle)+D.arm*Math.sin(angle)),
-        y+s*(knot*Math.sin(angle)-D.arm*Math.cos(angle)),s*D.basket,u,g.simT/g.L.timeScale,true);
+        y+s*(knot*Math.sin(angle)-D.arm*Math.cos(angle)),s*1.35,u*.7,g.simT/g.L.timeScale,true);
     }
   }
 
@@ -326,11 +331,6 @@
       }
       stroke(c,ink,1,X(wire.x0),y-wire.h*k,X(wire.x1),y-wire.h*k);
     }
-    if(L.target){
-      const tx=X(L.target.x), r=k*L.target.r;
-      const h=r*A.crossSlope;
-      for(const d of [-1,1])stroke(c,T.instruments.targetColor,Math.max(1.2,r*A.crossStroke),tx+d*r,y-h,tx-d*r,y+h);
-    }
     if(L.crest)return;
     const left=X(L.field.x0), right=X(L.field.x1);
     if(L.low) {
@@ -373,9 +373,6 @@
         stroke(c,sun.shadow,1,stake,y,stake+sun.castX*k,y+sun.skew*k);
         for(let i=0;i<4;i++)stroke(c,i%2?'#f85223':'#612d26',Math.max(1.6,k*.095),stake,y-k*i*.25,stake,y-k*(i+1)*.25);
       }
-    } else if(!L.target || S.hit(g) || g.result){
-      c.fillStyle='#bcad58';c.fillRect(left,y-2,right-left,5);
-      stroke(c,'#faf8dd',2,left,y,right,y);
     }
     const D=T.silk;
     for(const wx of [L.field.x0,L.field.x1]){
@@ -394,10 +391,10 @@
   function wagon(c,g,W,H) {
     const D=T.car, photos=HB.abq.images;
     if(!photos.truck?.ready || !photos.freight?.ready)return;
-    const origin=sx(g.L.field.x1+D.park,1,W),y=sy(0,1,H)+D.drop*cam.ppm;
-    const width=cam.ppm*D.width;
+    const origin=sx(g.L.target?.x??(g.L.field.x1+D.park),1,W),y=sy(0,1,H)+D.drop*cam.ppm;
+    const width=Math.max(26,Math.min(89,cam.ppm*D.width));
     const s=width/D.source;
-    const age=g.result?.home&&!reduced?Math.max(0,g.phaseT-D.wait):0;
+    const age=!g.L.target && g.result?.home&&!reduced?Math.max(0,g.phaseT-D.wait):0;
     const f=ease(age/D.drive);
     const shift=Math.min(0,g.st.balloon.x+D.width*D.stop-g.L.field.x1-D.park)*f;
     const x=origin+shift*cam.ppm;
@@ -444,7 +441,7 @@
       stroke(c,'#d84e2a',3,20,-5,22,-9);
       c.restore();
     }
-    if(!quiet && !g.replay && g.phase!=='done') for(const p of g.pibals){
+    if(!quiet && !g.replay && g.phase!=='done' && g.scan) for(const p of g.pibals){
       // Beim Start läuft die Messung weiter. Die Spur verschwindet nach der höchsten Messschicht.
       const above = p.alt - (g.L.probeBands??S.BANDS)*S.BAND;
       const fade = 1 - ease(above/(T.start.probeSpeed*g.L.timeScale*T.start.trailFade));
@@ -537,19 +534,19 @@
     scene.update(dt); scene.draw(W,H,g);
     if(landscapeOnly){scene.drawFront();cam=base;return;}
     field(c,g,W,H,quiet);
-    if(!g.L.lesson && !g.L.free && !g.L.low && !g.L.pass)wagon(c,g,W,H);
+    if(!g.L.lesson && !g.L.free && !g.L.low && (!g.L.pass || g.L.target))wagon(c,g,W,H);
     if(!quiet && g.plan)HB.abq.chart.drawOnRoute(c,g,W,H,V);
-    if(!quiet && !g.L.low && (g.replay || g.phase==='done')){
+    if(!quiet && !g.L.low && (g.replay || (details && g.phase==='done'))){
       const R=T.replay;
       const style=g.replay ? {width:R.path} : {width:R.path*.87,dash:[4,3]};
       drawLine(c,g.track,W,H,{...style,width:style.width+1.25,color:R.shadow,alpha:R.alpha});
       drawLine(c,g.track,W,H,{...style,color:R.stroke});
     }
     if(!quiet && !g.L.low) {
-      if(g.phase==='fly' && !g.L.lesson && !g.replay && !g.scan && g.summitAt==null)history(c,g,W,H);
+      if(details && g.phase==='fly' && !g.L.lesson && !g.replay && !g.scan && g.summitAt==null)history(c,g,W,H);
       if(details && !g.scan)HB.abq.survey.currents(c,g,W,H,V);
       HB.abq.survey.draw(c,g,W,H,V);
-      if(details || g.lookAhead || g.requested==null)ghost(c,g,W,H);
+      if(details)ghost(c,g,W,H);
     }
     objects(c,g,W,H,quiet);
     const b=g.st.balloon;

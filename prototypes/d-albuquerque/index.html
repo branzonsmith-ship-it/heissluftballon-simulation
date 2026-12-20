@@ -7,7 +7,6 @@
   <meta name="theme-color" content="#0e2141">
   <meta name="description" content="Neun Ballonfahrten vom Salzsee bis über die Wolken. Finde deinen Weg mit Wärme, Ballast und Wind.">
   <style>
-    @font-face {font-family:Fraunces;src:url('game/type/fraunces.woff2') format('woff2');font-display:swap}
     * {box-sizing:border-box}
     body {margin:0; background:#0b2558; color:#f8f6ec; overflow:hidden; user-select:none;
       -webkit-user-select:none; -webkit-tap-highlight-color:transparent; touch-action:none;
@@ -375,7 +374,7 @@
       #curve input {height:26px}
     }
     /* Ortsnamen stehen im freien Himmel. Messungen bleiben gleich breit. */
-    :root {--book:Fraunces,Georgia,serif;--meter:"SFMono-Regular",Menlo,Consolas,monospace}
+    :root {--book:Helvetica,"Helvetica Neue",Arial,sans-serif;--meter:var(--book)}
     #caption {font-size:clamp(14px,1.08vw,20px);line-height:1.42;letter-spacing:0;text-shadow:0 1px 5px #071628,0 1px 14px #06153188}
     #caption[data-place] {display:block;top:clamp(69px,12.9vh,155px);width:min(68vw,50ch);
       font:400 clamp(15px,1.27vw,22px)/1.44 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.006em}
@@ -404,8 +403,6 @@
     #flights:has(#chapters:not([hidden])) nav {margin-bottom:1.4vh}
     #flights .order {font:400 12px/1.3 var(--meter)}
     #folio img[data-art=tibet],#folio img[data-art=bhutan] {object-position:67% center}
-    #change {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-    body:has(#change:not([hidden])) > :is(.corner,#scout,#pulses,#pad) {opacity:var(--arriving,0)}
     @keyframes arrive {from {opacity:0}to {opacity:1}}
     @media(max-width:930px){
       #caption:not([data-place]) {top:max(49px,7vh);max-width:84vw;font-size:14px}
@@ -448,10 +445,38 @@
       #flights:has(#chapters:not([hidden])) {--photo:16vh}
       #flights #chapters button {min-height:6.93vh}
     }
+    /* Die Typografie sitzt im freien Himmel, mit einem einzigen Schriftgrad pro Ebene. */
+    body, body :is(button,kbd,output,span,small,p,h2),#caption,#caption::before,#caption::after {
+      font-family:var(--book)!important;font-weight:400!important;color:#fff!important;
+      font-variant-numeric:tabular-nums;letter-spacing:0!important;
+    }
+    #caption,#caption[data-place] {font-size:clamp(14px,1.05vw,18px);line-height:1.55;text-shadow:0 1px 5px #06112499}
+    #caption[data-place] {top:14vh}
+    #caption[data-place]::before {font-size:clamp(16px,1.4vw,23px);margin-bottom:1.45em}
+    #caption[data-place]::after,#caption[data-measure]::after {display:none}
+    .readings #caption:is([data-place],[data-measure])::after {display:block;margin-top:1.5em}
+    .tools button,.corner button {text-shadow:0 1px 4px #071326ae}
+    .tools kbd,.corner kbd {opacity:.68}
+    .corner {font-size:clamp(12px,.97vw,16px)}
+    #scout,#pulses,#pad {font-size:clamp(13px,1vw,17px)}
+    .report .lead {font-size:clamp(22px,2.4vw,40px);margin-bottom:1.2em}
+    .report .kicker {text-transform:none;font-size:13px;margin-bottom:2.5em}
+    .report .insight {font-size:clamp(14px,1.12vw,18px);margin:0 auto 2em}
+    .report .facts {font-size:13px;opacity:.82}
+    #flights #chapters button {font-size:clamp(16px,2.04vh,24px);border:0}
+    #flights #chapters small {display:none}
+    #flights .order {opacity:.58}
+    #flights [aria-current] span:not(.order) {text-decoration:underline;text-underline-offset:5px}
+    #flights button:not(:hover,:focus-visible,[aria-current],[aria-pressed=true]) {opacity:.82}
+    #flights nav button[aria-pressed=true] {box-shadow:inset 0 -1px #fff}
+    #flights .list button[data-done]::after {color:white}
+    #b-marker.over {text-decoration:underline;text-underline-offset:5px}
+    @media (max-width:620px) {#caption[data-place]{top:15vh}#caption[data-place]::before{margin-bottom:1em}}
+    @media (max-height:490px) {#caption[data-place]{top:12vh}#caption[data-place]::before{margin-bottom:.5em}.report .lead,.report .kicker,.report .insight{margin-bottom:.7em}}
   </style>
 </head>
 <body>
-  <canvas id="cv" tabindex="-1" aria-description="Klicken oder ziehen, um eine Höhe zu wählen." aria-label="Wirf den Marker aufs X und lande wieder beim Wagen."></canvas>
+  <canvas id="cv" tabindex="-1" aria-description="Klicken oder ziehen, um eine Höhe zu wählen." aria-label="Wirf den Marker beim Wagen ab und lande am Start."></canvas>
   <div id="scout" class="tools">
     <button id="b-pibal"><kbd>P</kbd>Windsonde</button>
     <button id="b-chart" title="Mit den Messungen der Sonde eine Route entwerfen"><kbd>K</kbd>Flug planen</button>
@@ -553,8 +578,8 @@
         <button id="go-salt" aria-keyshortcuts="1"><span>Am Salzsee</span><small>Zum ersten Mal abheben und landen.</small></button>
         <button id="go-skim" aria-keyshortcuts="2"><span>Tiefflug</span><small>Mit zwei Heizstößen knapp über dem Boden.</small></button>
         <button id="go-rescue" aria-keyshortcuts="3"><span>Ein Sandsack</span><small>Im Sinken den Korb leichter machen.</small></button>
-        <button id="go-box" aria-keyshortcuts="4"><span>Albuquerque</span><small>Das X treffen und zum Start zurückkehren.</small></button>
-        <button id="go-coast" aria-keyshortcuts="5"><span>Kalifornien</span><small>Vom Meer über das X ins Landesinnere.</small></button>
+        <button id="go-box" aria-keyshortcuts="4"><span>Albuquerque</span><small>Abwurf beim Wagen und Rückkehr zum Start.</small></button>
+        <button id="go-coast" aria-keyshortcuts="5"><span>Kalifornien</span><small>Vom Meer am Wagen vorbei ins Landesinnere.</small></button>
         <button id="go-tuebingen" aria-keyshortcuts="6"><span>Tübingen</span><small>Über den Buchenwald zur Talwiese.</small></button>
         <button id="go-cappadocia" aria-keyshortcuts="7"><span>Kappadokien</span><small>Den Wind über dem Tal finden.</small></button>
         <button id="go-bhutan" aria-keyshortcuts="8"><span>Bhutan</span><small>Eine Lichtung zwischen zwei bewaldeten Graten.</small></button>
@@ -626,7 +651,6 @@
     </article>
   </section>
   <div id="caption" role="status"></div>
-  <canvas id="change" aria-hidden="true" hidden></canvas>
   <div id="result" role="region" aria-label="Flugauswertung" aria-live="polite" hidden></div>
 
   <script src="../../src/state.js"></script>

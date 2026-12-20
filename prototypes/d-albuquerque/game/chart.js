@@ -133,13 +133,13 @@
       const {x0,x1}=L.field;
       const mid=x((x0+x1)/2);
       c.lineWidth=3;c.strokeStyle=field;line(c,x(x0),floor,x(x1),floor);
-      label(L.crest?'Pass':L.pass?'Feld':'Wagen',mid,floor+15,field,12,'center');
+      label(L.crest?'Pass':'Feld',mid,floor+15,field,12,'center');
       if(L.target){
         const X=x(L.target.x);
         c.strokeStyle=gold;c.lineWidth=1.75;
         const r=Math.max(5,x(L.target.x+L.target.r)-X);
-        line(c,X-r,floor-4,X+r,floor+4);line(c,X-r,floor+4,X+r,floor-4);
-        label('Marker',X,floor+15,gold,12,'center');
+        line(c,X-r,floor,X+r,floor);
+        label('Wagen',X,floor+15,chalk,12,'center');
       }
     }
     c.shadowColor=K.ink;c.shadowBlur=4;c.lineWidth=K.line;

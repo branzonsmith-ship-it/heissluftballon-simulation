@@ -22,12 +22,12 @@
     ],
     box:[
       'Der kleine weiße Ballon misst den Wind. Die Pfeile links zeigen, wohin er dich in jeder Höhe trägt.',
-      'Der Kreis am Boden zeigt die Landestelle des Markers. Triff das X. Ein Fehlwurf lässt sich wiederholen.',
+      'Wirf den Marker beim türkisfarbenen Wagen ab. Mit I siehst du die Flugbahn. Ein Fehlwurf lässt sich wiederholen.',
       'Für den Rückweg brauchst du Wind in die andere Richtung. Beim Sinken fährst du weiter.',
     ],
     coast:[
-      'Der Kreis zeigt, wo der Marker aufkommt. Auch im Fallen trägt ihn der Wind.',
-      'Die Windsäcke stehen hinter dem X. Im Landeanflug zählt die Strecke, die der Korb beim Sinken zurücklegt.',
+      'Mit I siehst du die Flugbahn des Markers. Auch im Fallen trägt ihn der Wind.',
+      'Die Windsäcke stehen hinter dem Wagen. Im Landeanflug zählt die Strecke, die der Korb beim Sinken zurücklegt.',
     ],
     tuebingen:[
       'Der erste Buchenwald ist 42 m hoch. Die helle Wiese dahinter ist dein Landefeld. Halte den Korb bis zur letzten Baumkrone über den Wipfeln.',
@@ -38,7 +38,7 @@
       'Etwas über den Wipfeln dreht der Wind. Sink rechtzeitig wieder in die untere Schicht.',
     ],
     tibet:[
-      'Triff das X im Tal. Die beiden Pässe sind 148 und 331 m hoch. Die Karte zeigt dir die Form beider Hänge.',
+      'Wirf den Marker beim Wagen im Tal ab. Die beiden Pässe sind 148 und 331 m hoch. Die Karte zeigt dir die Form beider Hänge.',
       'In der mittleren Schicht trägt dich der Wind zurück. Wenn du höher steigst, kommst du über den letzten Pass. Ein Sandsack hilft beim Steigen.',
       'Hinter dem Pass beginnt bei 510 m die Wolkenschicht. Darüber kannst du so weit fliegen, wie du willst. Der höchste Wind trägt dich wieder zurück.',
     ],
@@ -69,10 +69,10 @@
     if(g.L.low || g.L.lesson)return lines(route,g,assist)[g.L.low && g.low.when==null?1:0];
     if(!assist)return 'Der Brenner erwärmt die Luft. Das Ventil lässt heiße Luft ab. Beides wirkt verzögert.';
     if(g.st.balloon.vy<-1.2)return 'Ein abgeworfener Sandsack macht den Korb leichter. Die Sinkgeschwindigkeit ändert sich erst danach.';
-    if(S.needsMarker(g))return 'Der Kreis zeigt, wo der Marker landet. Beim Abwurf darf der Korb noch vor dem X sein.';
+    if(S.needsMarker(g))return 'Beim Abwurf vor dem Wagen trägt der Wind den Marker noch ein Stück weiter.';
     if(g.L.leg && !g.L.target)return list.cappadocia[g.st.balloon.altitude>150?1:0];
     if(g.L.free)return 'Eine tiefere oder höhere Luftschicht kann dich in eine andere Richtung tragen.';
-    if(!g.L.leg && !g.returning)return 'Die Pfeile links zeigen den gemessenen Wind. Wähle eine Höhe, in der er zum Wagen weht.';
+    if(!g.L.leg && !g.returning)return 'Mit I siehst du den Wind. Wähle eine Höhe, in der er dich zurückträgt.';
     return 'Die letzte Stufe unter 18 m ist die Landung. Der Wind trägt dich auch im Sinkflug weiter.';
   }
   function observation(g,aim,trim) {
@@ -81,7 +81,7 @@
     if(L.pass){
       if(g.summitAt!=null)return '';
       if(L.crest && b.x>=L.crest)return 'Wolkenbasis 510 m   ·   Steig weiter.';
-      if(S.needsMarker(g))return aim?.hit?'Jetzt liegt der Abwurfkreis auf dem X.':b.x>390?'Auf 196 m trägt dich der Wind zum X zurück.':'Marker aufs X im Tal.';
+      if(S.needsMarker(g))return aim?.hit?'Jetzt abwerfen.':b.x>390?'Auf 196 m trägt dich der Wind zum Wagen zurück.':'Abwurf beim Wagen im Tal.';
       const next=L.hills.find(q=>q.x>b.x-5);
       if(next && b.altitude<next.h+5 && b.x<next.x){
         if(L.crest)return 'Passhöhe '+next.h+' m   ·   Steig über die Gegenströmung.';
@@ -94,9 +94,9 @@
     if(b.vy<=-L.impact && b.altitude<75)return 'Zu schnell für eine sichere Landung.';
     if(g.marker && !g.marker.landed)return '';
     if(S.needsMarker(g)) {
-      if(aim?.hit)return 'Abwurfkreis auf dem X';
-      if(g.phaseT>2 && g.phaseT<8)return 'Der Kreis zeigt die Landestelle des Markers.';
-      if(g.attempts && aim && (L.target.x-aim.x)*b.vx<0)return 'Das X liegt hinter dir. Wo weht der Wind zurück?';
+      if(aim?.hit)return 'Jetzt abwerfen';
+      if(g.phaseT>2 && g.phaseT<8)return 'Der Wind trägt den Marker im Fallen weiter.';
+      if(g.attempts && aim && (L.target.x-aim.x)*b.vx<0)return 'Der Wagen liegt hinter dir. Wo weht der Wind zurück?';
     }else if(!L.leg && !g.returning && b.vx<-.65 && S.reversal(g) && trim?.target<=T.trim.lower) {
       return 'Oben weht der Wind zurück zum Wagen.';
     }else if(L.leg && !L.target && b.x<70 && trim?.target<200 && Object.values(g.known).some(v=>v>2)){

@@ -34,8 +34,11 @@
     const album=globalThis.HB_PACKAGE?.album;
     const none=()=>{};
     if(!album)return {tick:none,reset:none,enable:none,focus:none,compare:none};
-    let current=null, pending=null, requested=null, position=0,ended=false,enabled=true,focused=true;
-    let last=null;
+    let current=null,pending=null,focused=true,enabled=true,position=0,number=0;
+    let next=0,last=null,top=false;
+    const queue=[7,8,1,6,9,2,11,10,4,12,14,3,13,5];
+    const following=n=>queue[(queue.indexOf(n)+1)%queue.length];
+    const levels=[0,.37,.62,.41,.42,.67,.36,.61,.38,.85,.39,.69,.43,.42,.51];
     const loading=new Map();
     function load(n){
       if(!loading.has(n)){
@@ -50,67 +53,78 @@
       }
       return loading.get(n);
     }
-    function stop(hold=false){
-      pending=null;
-      const old=current;current=null;
-      if(!old)return;
-      const now=ac.currentTime,param=old.bus.gain,tau=hold?.024:.36;
-      if(hold)position=Math.max(0,now-old.since);
-      param.cancelScheduledValues(now);
-      param.setTargetAtTime(0,now,tau);
-      old.src.stop(now+tau*6);
+    function fade(node,length) {
+      const now=ac.currentTime,param=node.bus.gain;
+      if(param.cancelAndHoldAtTime)param.cancelAndHoldAtTime(now);
+      else {const v=param.value;param.cancelScheduledValues(now);param.setValueAtTime(v,now);}
+      param.linearRampToValueAtTime(0,now+length);
+      node.src.stop(now+length+.025);
     }
-    function run(){
-      if(!enabled || !focused || !requested || ended || pending || current)return;
-      const n=requested,ticket=pending=Symbol();
+    function chooseNext(){
+      const n=next && next!==number && next!==5?next:following(number);
+      return n===5 && !top?7:n;
+    }
+    // Ein Ortswechsel merkt nur den nächsten Titel vor. Die Aufnahme läuft
+    // über das Aufsetzen, die Pause zwischen den Flügen und den Neustart.
+    function enter(n,offset=0,blend=0) {
+      if(!n || pending || !enabled || !focused)return;
+      const ticket=pending=Symbol();
       load(n).then(buffer=>{
         if(ticket!==pending)return;
         pending=null;
-        if(!buffer || position>=buffer.duration){ended=true;return;}
-        const src=ac.createBufferSource(), bus=ac.createGain(),now=ac.currentTime;
+        if(!buffer){next=following(n);return;}
+        const now=ac.currentTime,src=ac.createBufferSource(),bus=ac.createGain();
+        if(offset>=buffer.duration)offset=0;
+        if(current)fade(current,blend||.1);
+        number=n;position=offset;
         src.buffer=buffer;src.connect(bus).connect(master);
-        bus.gain.value=0;
-        const level=[0,.37,.62,.41,.42,.67,.36,.61,.38,.85,.39,.69,.43,.42,.51][n];
-        bus.gain.setTargetAtTime(level,now,position?.055:n===7?.13:.49);
-        current={src,bus,since:now-position};
+        bus.gain.setValueAtTime(0,now);
+        bus.gain.linearRampToValueAtTime(levels[n],now+(blend|| (offset?.095:.55)));
+        current={src,bus,since:now-offset,end:now+buffer.duration-offset};
         src.onended=()=>{
-          if(current?.src===src){ended=true;current=null;}
           src.disconnect();bus.disconnect();
+          if(current?.src===src){
+            current=null;position=0;
+            if(!pending)enter(chooseNext());
+          }
         };
-        src.start(now,position);
+        src.start(now,offset);
       });
     }
-    function pick(n){
-      if(requested===n)return;
-      stop();requested=n;position=0;ended=false;run();
-    }
     function apply(){
-      if(enabled && focused)run();
-      else stop(true);
+      if(enabled && focused){
+        if(!current && number)enter(number,position);
+        return;
+      }
+      pending=null;
+      if(current){
+        position=Math.max(0,ac.currentTime-current.since);
+        fade(current,.065);current=null;
+      }
     }
     return {
-      get track(){return requested?album[requested].title:'';},
+      get track(){return number?album[number].title:'';},
       get playing(){return !!current;},
       enable(on){enabled=on;apply();},
       focus(on){focused=on;apply();},
-      compare(){
-        if(last?.result && last.L.low && !last.result.success){
-          pick(1);focused=!document.hidden && document.hasFocus();apply();
-        }
-      },
+      compare(){if(last?.L.low && last.result && !last.result.success)next=1;},
       reset(){last=null;},
       tick(g,override){
-        if(override || g.L.lesson){pick(null);return;}
-        if(g.replay)return;
-        if(last!==g && !g.L.low && !g.L.pass && !g.L.free && g.phase==='scout' && !g.pibals.length) {
-          if(![6,10,3].includes(requested))pick(null);
+        if(override || g.replay || !enabled || !focused)return;
+        if(last!==g){last=g;top=false;}
+        const suggestion=cue(g);
+        if(suggestion && suggestion!==number)next=suggestion;
+        if(g.summitAt!=null && !top && !pending){
+          top=true;
+          if(number!==5)enter(5,0,6.5);
+          return;
         }
-        last=g;
-        const n=cue(g);
-        if(n)pick(n);
-        else if(g.L.low && requested!==7 && requested!==1)pick(null);
-        else if(g.L.free && g.phase==='scout' && requested===5)pick(null);
-      }
+        if(!current && !pending && suggestion && (g.tookOff || g.phase==='fly' && !g.L.low))enter(suggestion);
+        if(!current || pending)return;
+        const remaining=current.end-ac.currentTime;
+        if(remaining<10)load(chooseNext());
+        if(remaining<3.6)enter(chooseNext(),0,Math.max(.15,remaining));
+      },
     };
   }
   HB.abq.score={create,cue};
