@@ -57,6 +57,23 @@
       },
     },
     lessons: { height:32, returnSpeed:.6, hz:60, windLead:4.2, dropLead:9, seed:26 },
+    // Nahaufnahmen. Nur das Tempo der Vorführung ändert sich, alle Eingriffe
+    // und die Flugkurve verwenden dieselben 60 Physikschritte pro Modellsekunde.
+    low: {
+      launch:1.30, heat:1.10, vent:.45, sample:6, step:.10, minHeatGap:.65,
+      flights:{
+        salt:{label:'Am Salzsee', task:'Lande zwischen den Windsäcken.', action:'vent', key:'↓',
+          tool:'Ventil öffnen', cue:'Wann lässt du heiße Luft ab?', near:14, far:25, rate:2.55,
+          span:50, height:63, offset:18, gap:-.1, pole:3.3, graph:3, width:41},
+        skim:{label:'Tiefflug', task:'Lande im Feld.\nBleib dabei unter 5 m.', action:'heat', key:'↑',
+          tool:'Heizstoß', cue:'Ein Heizstoß bleibt. Höchstens 5 m.', near:50, far:74, rate:3.4,
+          span:66, height:66, offset:25, gap:-.1, pole:4, graph:8, width:144, limit:5},
+        rescue:{label:'Ein Sandsack', task:'Erreiche das Feld\nmit einem Sandsack.', action:'bag', key:'S',
+          tool:'Sack abwerfen', cue:'Wann wirfst du den Sack ab?', near:58, far:68, rate:1.8,
+          span:86, height:85, offset:32, gap:-.4, pole:5, graph:20, width:82,
+          approach:{altitude:18,vy:-1,vx:-3}},
+      },
+    },
     clock: { rate: 8.5, maxFrame: 0.05, step: 1 / 60, loadTimeout: 6 },
     // Höhenhilfe hält nur die vom Spieler gewählte Stufe. Die Geometrie kennt sie nicht.
     trim: {
@@ -75,7 +92,7 @@
       field: { x0: -94, x1: 94 }, target: { x: -345, r: 39 }, descentX:169, returnSpeed:.6,
       river: { x0: -1000, x1: -860 }, lines: [],
       world: { x0: -1180, x1: 1000 },
-      settle: 7, soft: 2.5,
+      settle: 7, soft: 2.5, impact:4,
       sandbags: 3, sandbagKg: 15, trialTurn: 219, trialLand: 88, trialBrake: 0.95,
       marker: { terminal: 7, air: 0.8, drift: 1.5, predictionStep: 0.1, sight: 150, every: 0.055 },
     },
@@ -195,7 +212,7 @@
       tones:[[0,'#2b1c29'],[.46,'#653123'],[.61,'#aa4d1f'],[.77,'#ee962d'],[1,'#ffde87']],
     },
     envelope3d: {
-      gores:20, segments:6, rows:36, pixels:256, extent:25, margin:.8, seam:.023, stitch:.24, course:6,
+      gores:20, segments:6, rows:36, pixels:448, extent:25, margin:.8, seam:.023, stitch:.24, course:6,
       mouth:3.85, middle:15.5, neck:1.28, shoulder:9.1, control:5.7, cap:8.55,
       gravityArm:14, damping:.85, azimuth:.83, elevation:.69, angleStep:.005,
       pressure:.008, flare:.93, lightStep:55, sky:.158, haze:.075, inner:.56, sunGain:1.17, transmission:.36, fill:.57, lightPrecision:96,

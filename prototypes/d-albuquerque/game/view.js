@@ -18,7 +18,7 @@
     fire = easeTo(fire, burn || (g.trimming && g.ctl.burner ? F.trimBrightness : 0));
     exhaust = easeTo(exhaust, vent || (g.trimming && g.ctl.vent ? F.trimBrightness : 0));
     refresh -= dt;
-    if (g.replay || g.phase !== 'fly') { trajectory = []; refresh = 0; return; }
+    if (g.L.low || g.replay || g.phase !== 'fly') { trajectory = []; refresh = 0; return; }
     if (refresh <= 0 || lastBags !== g.sandbags || lastBurn !== burn || lastVent !== vent) {
       const peek=g.lookAhead, plan=HB.abq.plan;
       if(peek && g.known[0]!=null) {
@@ -103,7 +103,28 @@
   }
   const ease = (t) => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
 
+  // Auf dem Salzsee hat die Flugbahn einen eigenen Nahbereich. Der Korb,
+  // die beiden Stangen und der Schatten behalten denselben Metermaßstab.
+  function nearCamera(g,W,H) {
+    const d=g.L.low, b=g.st.balloon;
+    const portrait=W<H, narrow=W<570, short=H<440;
+    const span=d.span;
+    const ppm=Math.min(W/span,H/d.height);
+    const flight=d.approach?(portrait?.81:.79):d.limit?.76:portrait?.71:.696;
+    const floor=short?H-72:H*(portrait?.725:.773);
+    const first=(.5-flight)*W/ppm;
+    const pan=Math.max(0, -b.x-(W/ppm)*(flight-.43));
+    const screenLimit=short?92:narrow?105:Math.max(104,H*.195);
+    const y=Math.max(floor,b.altitude*ppm+24*ppm+screenLimit);
+    return {ppm,x:first-pan,alt:(y-H*.5)/ppm};
+  }
+
   V.updateCamera = function (g, W, H, dt) {
+    if(g.L.low) {
+      cam=nearCamera(g,W,H);lastW=W;lastH=H;
+      shake=Math.max(0,shake-dt*K.decay);
+      return cam;
+    }
     const ov = overviewCam(W, H);
     if(g.L.leg)ov.x=-ov.x;
     if (g.phase === 'done') {
@@ -189,7 +210,7 @@
   }
   function balloon(c,x,y,s,g,W,H,quiet) {
     const age=g.phaseT,r=g.result;
-    const bad=r && (['strom','river'].includes(r.reason) || (r.reason==='landed' && !r.soft && !r.home));
+    const bad=r && (['strom','river','impact'].includes(r.reason) || (r.reason==='landed' && !r.soft && !r.home));
     const fall=bad?E.flop*ease(age/Q.ring):0;
     const bounce=reduced?0:intensity*Math.exp(-bumpAge*E.settle)*Math.sin(Math.min(bumpAge,1)*E.spring);
     const heat=Math.max(0,Math.min(1,(g.st.balloon.innerTemp-g.st.derived.outsideTemp-F.hot)/F.range));
@@ -284,18 +305,33 @@
       for(const d of [-1,1])stroke(c,T.instruments.targetColor,Math.max(1.2,r*A.crossStroke),tx+d*r,y-h,tx-d*r,y+h);
     }
     const left=X(L.field.x0), right=X(L.field.x1);
-    if(!L.target || S.hit(g) || g.result){
+    if(L.low) {
+      // Eine blasse Salzspur am Boden zwischen den beiden echten Feldgrenzen.
+      c.save();
+      const tone=c.createLinearGradient(0,y-.82*k,0,y+.82*k);
+      tone.addColorStop(0,'#fffae300');tone.addColorStop(.5,'#fffbeeec');tone.addColorStop(1,'#fffae300');
+      c.fillStyle=tone;c.fillRect(left,y-.82*k,right-left,1.64*k);
+      stroke(c,'#fdf7df',Math.max(1.7,.1*k),left,y,right,y);
+      for(const x of [left,right])stroke(c,'#9b3d25',Math.max(1,k*.07),x,y-k*.22,x,y+k*.22);
+      c.restore();
+      if(!L.low.approach) {
+        const stake=X(1.95);
+        stroke(c,sun.shadow,1,stake,y,stake+sun.castX*k,y+sun.skew*k);
+        for(let i=0;i<4;i++)stroke(c,i%2?'#f85223':'#612d26',Math.max(1.6,k*.095),stake,y-k*i*.25,stake,y-k*(i+1)*.25);
+      }
+    } else if(!L.target || S.hit(g) || g.result){
       c.fillStyle='#bcad58';c.fillRect(left,y-2,right-left,5);
       stroke(c,'#faf8dd',2,left,y,right,y);
     }
     const D=T.silk;
     for(const wx of [L.field.x0,L.field.x1]){
-      const x=X(wx),height=D.pole*k,span=Math.min(D.max,Math.max(D.min,D.width*k));
+      const pole=L.low?.pole??D.pole;
+      const x=X(wx),height=pole*k,span=L.low?Math.max(13,k*2.15):Math.min(D.max,Math.max(D.min,D.width*k));
       c.save();c.globalAlpha=sun.cast;
       stroke(c,sun.shadow,1,x,y,x+height*sun.castX,y+height*sun.skew);c.restore();
-      for(let i=0;i<D.sections;i++)stroke(c,i%2?D.white:D.ink,Math.max(1,k),
+      for(let i=0;i<D.sections;i++)stroke(c,i%2?D.white:D.ink,Math.max(1,L.low?k*.095:k),
         x,y-i*height/D.sections,x,y-(i+1)*height/D.sections);
-      if(!quiet)silk(c,x,y-height,span,S.windAt(g,wx,D.pole),g.simT/L.timeScale,false);
+      if(!quiet || L.low)silk(c,x,y-height,span,S.windAt(g,wx,pole),g.simT/L.timeScale,false);
     }
   }
 
@@ -366,7 +402,7 @@
     }
     for(const bag of g.drops) {
       c.save(); c.translate(sx(bag.x,1,W),sy(bag.alt,1,H)); c.rotate(bag.landed?1.4:bag.spin);
-      const w=F.bagSize;
+      const w=g.L.low?Math.max(F.bagSize,cam.ppm*.96):F.bagSize;
       HB.abq.loadout.sack(c,0,0,w,0,g.L.sandbagKg);
       c.restore();
     }
@@ -423,6 +459,7 @@
 
   // Die Gondel bleibt auch am oberen Umkehrpunkt erkennbar.
   V.playerScale = function(g,W,H,ppm=cam?.ppm || 1) {
+    if(g.L.low)return ppm;
     const normal=lens(W,H);
     const flight=Math.min(A.maxHeight,W*A.flightWidth,Math.max(normal*VIS*24,Math.min(H*A.flightHeight,A.minHeight*1.45)));
     return Math.max(A.heroEnd,flight*ppm/normal)/24;
@@ -434,20 +471,23 @@
       cam={...base,x:base.x+Math.sin(tremor*E.spring*2)*a,alt:base.alt+Math.sin(tremor*E.spring*3)*a};
     }
     scene.setRiver(g.L.lesson || g.L.free ? null : g.L.river);
-    scene.setCamera(cam.x,cam.alt,cam.ppm);
+    if(g.L.low) {
+      const far=lens(W,H);
+      scene.setCamera(cam.x,cam.alt*cam.ppm/far,far);
+    } else scene.setCamera(cam.x,cam.alt,cam.ppm);
     scene.setTime(g.simT/g.L.timeScale);
     scene.update(dt); scene.draw(W,H);
     if(landscapeOnly){scene.drawFront();cam=base;return;}
     field(c,g,W,H,quiet);
-    if(!g.L.lesson && !g.L.free)wagon(c,g,W,H);
+    if(!g.L.lesson && !g.L.free && !g.L.low)wagon(c,g,W,H);
     if(!quiet && g.plan)HB.abq.chart.drawOnRoute(c,g,W,H,V);
-    if(!quiet && (g.replay || g.phase==='done')){
+    if(!quiet && !g.L.low && (g.replay || g.phase==='done')){
       const R=T.replay;
       const style=g.replay ? {width:R.path} : {width:R.path*.87,dash:[4,3]};
       drawLine(c,g.track,W,H,{...style,width:style.width+1.25,color:R.shadow,alpha:R.alpha});
       drawLine(c,g.track,W,H,{...style,color:R.stroke});
     }
-    if(!quiet) {
+    if(!quiet && !g.L.low) {
       if(g.phase==='fly' && !g.L.lesson && !g.replay && !g.scan)history(c,g,W,H);
       if(details && !g.scan)HB.abq.survey.currents(c,g,W,H,V);
       HB.abq.survey.draw(c,g,W,H,V);

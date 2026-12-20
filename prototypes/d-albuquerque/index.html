@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Heißluftballon</title>
+  <title>Heißluftballon · Albuquerque</title>
+  <meta name="theme-color" content="#0e2141">
+  <meta name="description" content="Sechs Ballonfahrten vom Salzsee bis Kappadokien. Finde deinen Weg mit Wärme, Ballast und Wind.">
   <style>
     * {box-sizing:border-box}
     body {margin:0; background:#0b2558; color:#f8f6ec; overflow:hidden; user-select:none;
@@ -33,7 +35,7 @@
       width:5px; height:5px; margin:0 0 .2em .5em; border-radius:50%; background:#ffd27c}
     #reset {font-size:1.28em}
     #suspend svg {width:13px;height:13px;fill:currentColor;vertical-align:middle}
-    body.suspended :is(#pad,#exercise,#caption,.corner) {visibility:hidden}
+    body.suspended :is(#pad,#exercise,#pulses,#caption,.corner) {visibility:hidden}
     body.suspended #menu {visibility:visible}
     body.suspended::before {content:"";position:fixed;z-index:1;inset:0;background:#061635a6}
     #resume {position:fixed;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;
@@ -190,6 +192,51 @@
       #weighed {margin:0}
       .principle {padding-top:.35em}
     }
+    /* Die Zeitleiste ist ein echtes Bedienelement, auch ohne Zeigegerät. */
+    body.curve > :not(canvas,script,#curve) {visibility:hidden}
+    #curve {position:fixed;inset:0;text-align:center;pointer-events:none}
+    #curve :is(button,input) {pointer-events:auto}
+    #curve h2 {margin:0;font:400 clamp(24px,3vw,46px)/1.13 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.03em}
+    #curve .head {position:absolute;top:10%;left:0;right:0;transform:translateY(-42%)}
+    #curve p {margin:.44em 0 0;color:#e3e8ec}
+    #curve .adjust {position:absolute;bottom:max(83px,11vh);left:11%;width:78%}
+    #curve input {appearance:none;-webkit-appearance:none;background:transparent;display:block;width:100%;margin:0;height:40px;touch-action:none;cursor:ew-resize}
+    #curve input:focus {outline:none}
+    #curve input:focus-visible::-webkit-slider-thumb {outline:1px solid #fff;outline-offset:5px}
+    #curve input:focus-visible::-moz-range-thumb {outline:1px solid #fff;outline-offset:5px}
+    #curve input::-webkit-slider-runnable-track {height:2px;background:#d9e3ed69}
+    #curve input::-moz-range-track {height:2px;background:#d9e3ed69}
+    #curve input::-webkit-slider-thumb {appearance:none;width:17px;height:17px;background:#ffd483;border-radius:50%;margin-top:-7px;box-shadow:0 0 0 7px #ffd48326}
+    #curve input::-moz-range-thumb {width:17px;height:17px;background:#ffd483;border:none;border-radius:50%;box-shadow:0 0 0 7px #ffd48326}
+    #curve .legend {display:flex;justify-content:space-between;color:#cbd7e8}
+    #curve .tools::before {display:none}
+    #curve-use,#pulse-button,#b-forward,#result .tools #b-curve {color:#ffdc94}
+    #curve-result[data-hit] {color:#99e7dc}
+    #pulse-clock {position:absolute;left:var(--edge);text-align:left;color:#e3e7ed}
+    #pulse-note {position:relative;color:#ffdc94;padding:0 12px}
+    @media(max-width:600px){
+      #pulses #pulse-note {font-size:13px;padding:0 3px}
+      #pulse-clock {left:4vw;font-size:12px}
+      body.low #pulses:has(#pulse-clock:not([hidden])) {padding-left:12vw;gap:3vw}
+    }
+    #flights #chapters {gap:clamp(7px,2.1vh,28px)}
+    #flights #chapters button {font-size:clamp(22px,min(2.6vw,4.2vh),42px)}
+    #flights #chapters small {font-size:clamp(14px,1.15vw,19px);margin-top:.15em}
+    #flights button[aria-current] span {color:#ffdc94}
+    @media(max-width:600px){
+      #curve .head {top:11%;padding-inline:13px}
+      #curve .adjust {width:86%;left:7%;bottom:105px}
+      #curve .legend {flex-wrap:wrap;font-size:13px}
+      #result .tools button {font-size:14px}
+    }
+    @media(max-height:475px){
+      #curve .head {top:7%}
+      #curve h2 {font-size:19px}
+      #curve p {display:none}
+      #curve .adjust {bottom:50px}
+      #curve .legend {font-size:12px}
+      #curve input {height:26px}
+    }
   </style>
 </head>
 <body>
@@ -200,6 +247,23 @@
     <button id="b-load" aria-haspopup="dialog" aria-controls="hangar" title="Im Hangar die Startmasse wählen (G)"><kbd>G</kbd><span id="load">Ballast</span></button>
     <button id="b-go"><kbd>↑</kbd>Abheben</button>
   </div>
+  <div id="pulses" class="tools" hidden>
+    <span id="pulse-clock" aria-label="Flugzeit" hidden></span>
+    <button id="pulse-plan"><kbd>K</kbd><span id="pulse-plan-label">Flug planen</span></button>
+    <button id="pulse-button"><kbd id="pulse-key">↑</kbd><span id="pulse-label">Abheben</span></button>
+    <span id="pulse-note" hidden></span>
+  </div>
+  <section id="curve" role="dialog" aria-modal="true" aria-labelledby="curve-title" hidden>
+    <div class="head"><h2 id="curve-title">Flugkurve</h2><p id="curve-tip">Verschiebe den Zeitpunkt und beobachte die Landung.</p></div>
+    <div class="adjust">
+      <input id="pulse-time" aria-label="Zeitpunkt des Eingriffs" type="range" min="0" max="60" step="0.016666666666666666" value="10">
+      <div class="legend"><span>← Früher</span><output id="curve-result" for="pulse-time"></output><span>Später →</span></div>
+    </div>
+    <div class="tools">
+      <button id="curve-back"><kbd>Esc</kbd>Zurück</button>
+      <button id="curve-use"><kbd>↵</kbd><span id="curve-commit">So fliegen</span></button>
+    </div>
+  </section>
   <div id="map-controls" class="tools" hidden>
     <button id="map-close"><kbd>Esc</kbd>Zurück</button>
     <button id="map-undo" disabled><kbd>⌫</kbd>Rückgängig</button>
@@ -248,6 +312,9 @@
         <button id="training" data-panel="practice" aria-pressed="false">Übungen</button>
       </nav>
       <section id="chapters" class="list" aria-label="Reise">
+        <button id="go-salt"><span>Am Salzsee</span><small>Zum ersten Mal abheben und landen.</small></button>
+        <button id="go-skim"><span>Tiefflug</span><small>Mit zwei Heizstößen knapp über den Boden.</small></button>
+        <button id="go-rescue"><span>Ein Sandsack</span><small>Im Sinken den Korb leichter machen.</small></button>
         <button id="go-box" aria-keyshortcuts="4"><span>Albuquerque</span><small>Das X treffen und zum Start zurückkehren.</small></button>
         <button id="go-coast" aria-keyshortcuts="5"><span>Kalifornien</span><small>Vom Meer über das X ins Landesinnere.</small></button>
         <button id="go-cappadocia" aria-keyshortcuts="6"><span>Kappadokien</span><small>Auf der anderen Talseite landen.</small></button>
@@ -301,6 +368,8 @@
   <script src="game/tuning.js"></script>
   <script src="game/level.js"></script>
   <script src="game/sim.js"></script>
+  <script src="game/low.js"></script>
+  <script src="game/curve.js"></script>
   <script src="game/trim.js"></script>
   <script src="game/plan.js"></script>
   <script src="game/chart.js"></script>

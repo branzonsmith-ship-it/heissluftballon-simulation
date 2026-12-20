@@ -196,8 +196,59 @@
     c.fillStyle=aim.hit?amber:'#fffcde99';c.fill();c.stroke();
     c.restore();
   }
+  function closeup(c,g,W,H,V,details) {
+    const b=g.st.balloon,L=g.L,d=L.low,k=V.cam().ppm;
+    const [x,y]=V.toScreen(b.x,b.altitude,W,H),ground=V.toScreen(b.x,0,W,H)[1];
+    const small=W<600,px=small?13:Math.min(18,Math.max(14,W/85));
+    const dark=y>V.horizon()+7;
+    c.save();c.font='500 '+px+'px'+font;c.lineJoin='round';c.lineCap='round';
+    c.textBaseline='middle';
+    const txt=(label,u,v,start,light)=>{
+      c.textAlign=start;
+      c.strokeStyle=light?'#101e3559':'#ffefd77d';c.lineWidth=3.5;c.strokeText(label,u,v);
+      c.fillStyle=light?white:ink;c.fillText(label,u,v);
+    };
+    const fx=V.toScreen(-d.far,0,W,H)[0],nx=V.toScreen(-d.near,0,W,H)[0];
+    if(nx<18 || fx>W-18) {
+      const after=fx>W-18;
+      const gap=after?d.far+b.x:d.near+b.x;
+      const word='Feld · '+Math.ceil(Math.abs(gap))+' m';
+      txt(after?word+' →':'← '+word,after?W-20:20,ground-20,after?'right':'left',false);
+    }
+    if(g.phase==='scout' && !details) {c.restore();return;}
+    const u=x+Math.max(20,k*2),top=Math.max(y-k*2.35,y-55),bottom=Math.min(ground,y+k*2.1);
+    const reading=(more=false)=>{
+      c.lineWidth=more?3.25:1.1;
+      c.strokeStyle=more?(dark?'#fff5dcad':'#111e33ad'):(dark?ink:white);
+      line(c,u,top,u,bottom);
+      line(c,u-5,y,u+7,y);
+      for(let m=Math.max(0,Math.ceil(b.altitude-2));m<=b.altitude+2;m++){
+        const row=ground-m*k;
+        if(row>=top&&row<=bottom)line(c,u,row,u+3,row);
+      }
+    };
+    reading(true);reading();
+    const speed=Math.abs(b.vy)<.013?'':b.vy>0?' ↑':' ↓';
+    txt(decimal(b.altitude)+' m'+speed,u+12,y,'left',!dark);
+    if(d.limit){
+      const band=ground-k*d.limit;
+      c.setLineDash([5,6]);c.lineWidth=1;c.strokeStyle='#5e382d93';
+      line(c,0,band,x-5*k,band);line(c,x+5*k,band,W,band);
+      c.setLineDash([]);
+      txt('5 m',W-18,band-11,'right',band<V.horizon());
+    }
+    if(details) {
+      const n=g.st.derived;
+      const lead=small?14:27,top=g.phase==='scout'?H*(W<H?.395:.35):small?112:Math.max(82,H*.20);
+      const rows=['Hülle  '+decimal(b.innerTemp-273.15)+' °C','Tragkraft  '+decimal(n.liftKg)+' kg',
+        'Last  '+Math.round(n.mass)+' kg','Vertikal  '+decimal(b.vy)+' m/s'];
+      rows.forEach((s,i)=>txt(s,lead,top+i*px*1.52,'left',true));
+    }
+    c.restore();
+  }
   function draw(c,g,W,H,V,aim,trim,details) {
     if(g.phase==='done')return;
+    if(g.L.low)return closeup(c,g,W,H,V,details);
     if(g.replay) { motion(c,g,W,H,V); return; }
     c.save(); c.textBaseline='middle'; c.textAlign='left';
     ladder(c,g,W,H,V,trim,details);

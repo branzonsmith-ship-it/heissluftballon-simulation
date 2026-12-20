@@ -26,7 +26,11 @@ fs.mkdirSync(out, { recursive: true });
         }
       };
     });
-    await page.goto(process.env.URL || 'http://127.0.0.1:8765/prototypes/d-albuquerque/');
+    // Diese Messreihe beginnt beim vierten Flug. Den ersten Start ohne
+    // Parameter und den Übergang hierher prüft finale.cjs.
+    const entry=new URL(process.env.URL || 'http://127.0.0.1:8765/prototypes/d-albuquerque/');
+    entry.searchParams.set('flug','box');
+    await page.goto(entry.href);
     await page.waitForFunction(() => window.HB?.abq?.createWindField(HB.abq.level.windProfile).real, null, { polling: 100 });
     // Bei langen Flügen nur die aufgenommenen Bilder rastern. Physik, Eingabe und Kamera
     // laufen mit allen Zwischenschritten.
@@ -535,7 +539,7 @@ fs.mkdirSync(out, { recursive: true });
     if (!process.env.URL) {
       require('node:child_process').execFileSync(process.execPath, [__dirname + '/bundle.js']);
       const packed = await b.newPage({ viewport: { width: 1280, height: 720 } });
-      const url = new URL('dist/d-albuquerque.html', page.url()).href;
+      const url = new URL('dist/d-albuquerque.html?flug=box', page.url()).href;
       packed.on('pageerror', e => errors.push(e.message));
       await packed.route('**/*', req => {
         if (req.request().url() === url) return req.continue();

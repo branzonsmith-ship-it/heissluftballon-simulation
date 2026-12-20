@@ -14,7 +14,10 @@
         const w = Math.max(0, Math.min(1, 0.5 + inside / BLEND));
         sum += w * L.speed; wsum += w;
       }
-      return wsum ? sum / wsum : 0;
+      // Gleiche Bodenreibung wie in wind/index.js, auch beim Doppelklick
+      // auf die rohe Quellseite ohne geladene ES-Module.
+      const surface=.55+.45*Math.max(0,Math.min(1,h/20));
+      return wsum ? sum / wsum * surface : 0;
     }
     return {
       wind(x, h, t) { return { u: u(h), w: 0 }; },

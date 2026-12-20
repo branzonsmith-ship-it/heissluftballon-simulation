@@ -53,7 +53,7 @@
   }
   function launch(g) {
     if (g.phase !== 'scout') return;
-    if ((!g.L.lesson || g.L.lesson==='wind') && !g.pibals.length) releasePibal(g);
+    if (!g.L.low && (!g.L.lesson || g.L.lesson==='wind') && !g.pibals.length) releasePibal(g);
     g.phase = 'fly'; g.phaseT = 0;
     g.events.push({ type: 'launch' });
   }
@@ -204,7 +204,8 @@
     g.result.speed = g.lastTouch ?? null;
     g.result.stars = (g.result.markerHit ? 1 : 0) + (g.result.home ? 1 : 0);
     const r = g.result, scores = E.score;
-    r.success=!L.free && !L.lesson && r.home && (!L.target || r.markerHit);
+    r.success=!L.free && !L.lesson && r.home && (!L.target || r.markerHit)
+      && (!L.low?.limit || b.maxAltitude<=L.low.limit);
     const aim = r.markerHit ? scores.marker * (1 - r.marker / L.target.r) : 0;
     const center = r.home ? scores.landing * (1 - Math.abs(2*b.x-L.field.x0-L.field.x1) / (L.field.x1-L.field.x0)) : 0;
     r.points = Math.round(r.stars * scores.objective + aim + center
@@ -220,7 +221,7 @@
     st.params.windLayers[0].speed = windAt(g, b.x, b.altitude);
     const oldX=b.x;
     PH.balloon.step(st, dt, 0);
-    if(L.free)g.distance+=Math.abs(b.x-oldX);
+    g.distance+=Math.abs(b.x-oldX);
     if(b.altitude>=b.maxAltitude)g.lastDescent=b.x;
     // Gedämpftes Pendel der Aufhängung im beschleunigten Bezugssystem.
     // Es liest die Kräfte nur. Flugbahn und Fangpunkt bleiben die des gemeinsamen Moduls.
@@ -236,6 +237,8 @@
         g.lastTouch = e.speed;
         g.events.push({ type: 'touchdown', speed: e.speed });
         if (L.river && !L.free && !L.lesson && b.x > L.river.x0 && b.x < L.river.x1) return finish(g, 'river');
+        if (!L.lesson && e.speed>=L.impact)return finish(g,'impact');
+        if (L.low)return finish(g,'landed');
       }
     }
     st.events.length = 0;
@@ -244,7 +247,7 @@
     else g.groundT = 0;
 
     if (L.free && !L.world)return;
-    if (L.free || L.lesson || L.leg) {
+    if (L.free || L.lesson || L.leg || L.low) {
       if (b.x>L.world.x1 || b.x<L.world.x0)finish(g,'weg');
       return;
     }
@@ -287,7 +290,7 @@
     dtReal = Math.min(dtReal, T.clock.maxFrame);
     g.phaseT += dtReal;
     const L = g.L;
-    if (!L.lesson && g.phase === 'scout' && !g.pibals.length && g.phaseT >= T.start.probeDelay) releasePibal(g);
+    if (!L.lesson && !L.low && g.phase === 'scout' && !g.pibals.length && g.phaseT >= T.start.probeDelay) releasePibal(g);
     const simDt = dtReal * L.timeScale;
     if (g.phase === 'done') return;
     const n = Math.max(1, Math.round(simDt / DT));
