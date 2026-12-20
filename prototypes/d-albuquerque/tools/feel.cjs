@@ -59,7 +59,8 @@ fs.mkdirSync(out, { recursive: true });
     await snap('opening');
     const resizeAndDraw=async(width,height)=>{
       await page.setViewportSize({width,height});
-      await page.waitForFunction(()=>document.getElementById('cv').width===innerWidth && document.getElementById('cv').height===innerHeight,null,{polling:50});
+      await page.waitForFunction(()=>{const f=HB.abq.projection.aperture(innerWidth,innerHeight,document.body.matches('.curve,.planning,.weighing')),cv=document.getElementById('cv');
+      return cv.width===Math.round(f.w)&&cv.height===Math.round(f.h)&&Math.abs(cv.getBoundingClientRect().top-f.y)<.1;},null,{polling:50});
       await advance(80);
     };
     await resizeAndDraw(390,844);await snap('phone-start');
@@ -479,7 +480,8 @@ fs.mkdirSync(out, { recursive: true });
     await k.press('r');
     await k.press('t');
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.waitForFunction(() => innerWidth === document.querySelector('canvas').width, null, { polling: 50 });
+    await page.waitForFunction(()=>{const f=HB.abq.projection.aperture(innerWidth,innerHeight,document.body.matches('.curve,.planning,.weighing')),cv=document.getElementById('cv');
+      return cv.width===Math.round(f.w)&&cv.height===Math.round(f.h)&&Math.abs(cv.getBoundingClientRect().top-f.y)<.1;}, null, { polling: 50 });
     await advance(2000);
     await snap('mobile');
     await k.press('p');
@@ -502,9 +504,10 @@ fs.mkdirSync(out, { recursive: true });
     await snap('touch');
     for(const [width,height] of [[1590,630],[390,844]]){
       await page.setViewportSize({width,height});
-      await page.waitForFunction(()=>innerWidth===document.querySelector('canvas').width,null,{polling:50});
+      await page.waitForFunction(()=>{const f=HB.abq.projection.aperture(innerWidth,innerHeight,document.body.matches('.curve,.planning,.weighing')),cv=document.getElementById('cv');
+      return cv.width===Math.round(f.w)&&cv.height===Math.round(f.h)&&Math.abs(cv.getBoundingClientRect().top-f.y)<.1;},null,{polling:50});
       await advance(16);
-      if(!await page.evaluate(()=>Math.abs(HB.abq.projection.lens(innerWidth,innerHeight)-HB.abq.view.cam().ppm)<1e-6))
+      if(!await page.evaluate(()=>Math.abs(((f)=>HB.abq.projection.lens(f.W,f.H))(HB.abq.projection.aperture(innerWidth,innerHeight))-HB.abq.view.cam().ppm)<1e-6))
         throw Error('Brennweite beim Drehen');
       await snap('lens-'+width);
     }
@@ -513,7 +516,8 @@ fs.mkdirSync(out, { recursive: true });
     await advance(120);
     if (await page.evaluate(() => flight.phase !== 'scout' || flight.sandbags !== flight.L.sandbags)) throw Error('Neustart per Touch');
     await page.setViewportSize({width:960,height:540});
-    await page.waitForFunction(()=>innerWidth===document.querySelector('canvas').width,null,{polling:50});
+    await page.waitForFunction(()=>{const f=HB.abq.projection.aperture(innerWidth,innerHeight,document.body.matches('.curve,.planning,.weighing')),cv=document.getElementById('cv');
+      return cv.width===Math.round(f.w)&&cv.height===Math.round(f.h)&&Math.abs(cv.getBoundingClientRect().top-f.y)<.1;},null,{polling:50});
     await advance(160);
     await k.press('f'); await snap('selection');
     for (const [region,shot] of [['coast','bay'],['cappadocia','valley']]) {
@@ -590,7 +594,9 @@ fs.mkdirSync(out, { recursive: true });
       if(!await page.evaluate(d=>flight.L.analysis===d && !!HB.abq.sim.reversal(flight) &&
          !flight.previous && flight.wind.real,date))throw Error('Windarchiv '+date);
       await snap('field-'+date);
-      const ruler=await page.evaluate(()=>HB.abq.hud.geometry(flight,innerWidth,innerHeight,HB.abq.view));
+      const ruler=await page.evaluate(()=>{const f=HB.abq.projection.aperture(innerWidth,innerHeight);
+        const t=HB.abq.hud.geometry(flight,f.W,f.H,HB.abq.view);
+        return {x:f.x+t.x*f.scale,y:f.y+t.y*f.scale,k:t.k*f.scale};});
       await page.touchscreen.tap(Math.round(ruler.x+20),Math.round(ruler.y-265*ruler.k));
       if(!await page.evaluate(()=>flight.requested===265))throw Error('Skala und Finger versetzt');
       await page.touchscreen.tap(Math.round(ruler.x+20),Math.round(ruler.y-55*ruler.k));

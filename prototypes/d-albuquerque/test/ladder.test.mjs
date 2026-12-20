@@ -19,7 +19,10 @@ for(const [w,h] of [[960,540],[390,844],[2560,1080],[620,330],[844,390]]) {
     const arrows=[];
     const c=new Proxy({translate:(x,y)=>arrows.push({x,y}),rotate:a=>{arrows.at(-1).dx=Math.cos(a);}},
       {get:(target,key)=>target[key]??(()=>{})});
-    hud.draw(c,{...g,L:{...g.L,free:true}},w,h,V,null,null,false);
+    const view={...g,L:{...g.L,free:true}};
+    hud.draw(c,view,w,h,V,null,null,false);
+    assert.equal(arrows.length,0,'Die Reise zeigt standardmäßig nur Höhe und Ziel.');
+    hud.draw(c,view,w,h,V,null,null,true);
     const visible=arrows.filter(a=>a.y>=scale.top && a.y<=scale.lower);
     assert(visible.some(a=>a.dx<0) && visible.some(a=>a.dx>0),m.date+' '+w+'×'+h);
     for(const z of [0,55,196,265,335,375,520]) {

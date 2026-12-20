@@ -98,7 +98,7 @@
       if(g.phaseT>2 && g.phaseT<8)return 'Der Wind trägt den Marker im Fallen weiter.';
       if(g.attempts && aim && (L.target.x-aim.x)*b.vx<0)return 'Der Wagen liegt hinter dir. Wo weht der Wind zurück?';
     }else if(!L.leg && !g.returning && b.vx<-.65 && S.reversal(g) && trim?.target<=T.trim.lower) {
-      return 'Oben weht der Wind zurück zum Wagen.';
+      return 'Oben trägt dich der Wind zurück zum Start.';
     }else if(L.leg && !L.target && b.x<70 && trim?.target<200 && Object.values(g.known).some(v=>v>2)){
       return 'Die Sonde hat weiter oben Wind nach rechts gefunden.';
     }else if(trim?.target===T.trim.approach && Math.abs(b.altitude-T.trim.approach)<4){

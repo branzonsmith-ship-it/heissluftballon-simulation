@@ -31,6 +31,7 @@
     tape.next=t+tape.step;
     tape.frames.push({
       t,label,simT:g.simT,phaseT:g.simT/g.L.timeScale,phase:'fly',replay:true,trackLength:g.track.length,summitAt:g.summitAt,
+      phrases:g.phrases,expression:g.expression,
       st:{balloon:{...b},derived:{outsideTemp:g.st.derived.outsideTemp}},
       swing:{...g.swing},ctl:{...g.ctl},trimming:g.trimming,sandbags:g.sandbags,returning:g.returning,returnAt:g.returnAt,
       marker:g.marker && {...g.marker},drops:g.drops.map(d=>({...d})),

@@ -58,7 +58,8 @@ async function check(browser) {
   };
   const resize=async(width,height)=>{
     await page.setViewportSize({width,height});
-    await page.waitForFunction(()=>document.getElementById('cv').width===innerWidth && document.getElementById('cv').height===innerHeight,null,{polling:30});
+    await page.waitForFunction(()=>{const f=HB.abq.projection.aperture(innerWidth,innerHeight,document.body.matches('.curve,.planning,.weighing')),cv=document.getElementById('cv');
+      return cv.width===Math.round(f.w)&&cv.height===Math.round(f.h)&&Math.abs(cv.getBoundingClientRect().top-f.y)<.1;},null,{polling:30});
     await time(40);
   };
   const state=()=>page.evaluate(()=>JSON.stringify(flight.st));
@@ -80,14 +81,24 @@ async function check(browser) {
     if(await get('b-forward').isVisible()){
       await tap('b-forward');await time(1700);
     }else{
-      const wait=await page.evaluate(()=>Math.max(0,5650-flight.phaseT*1000));
-      await time(wait);
+      await page.evaluate(()=>{
+        const veil=document.getElementById('eclipse');
+        for(let i=0;i<190 && (veil.hidden||veil.style.opacity!=='1');i++)stepClock(40,false);
+        stepClock(40);
+      });
       assert.equal(await get('eclipse').evaluate(el=>getComputedStyle(el).opacity),'1');
       await snap('black-'+id);
-      await time(2210);
+      await page.evaluate(()=>{
+        const veil=document.getElementById('eclipse');
+        for(let i=0;i<130 && +veil.style.opacity>.56;i++)stepClock(40,false);
+        stepClock(40);
+      });
       assert.equal(await current(),id);
       await snap('fade-'+id);
-      await time(2450);
+      await page.evaluate(()=>{
+        for(let i=0;i<100 && !document.getElementById('eclipse').hidden;i++)stepClock(40,false);
+        stepClock(40);
+      });
       assert.ok(!await get('eclipse').isVisible());
     }
     assert.equal((await get('cv').boundingBox()).x,0);
@@ -117,7 +128,8 @@ async function check(browser) {
   await key('i');await time(80);await snap('01-instruments');await key('i');
   await resize(390,844);await snap('phone-start');
   const ends=await page.evaluate(()=>{
-    const x=m=>HB.abq.view.toScreen(m,0,innerWidth,innerHeight)[0];
+    const {W,H,scale}=HB.abq.projection.aperture(innerWidth,innerHeight);
+    const x=m=>HB.abq.view.toScreen(m,0,W,H)[0]*scale;
     return [x(flight.L.field.x0),x(flight.L.field.x1),x(0)];
   });
   assert.ok(ends[0]>17 && ends[0]<ends[1] && ends[1]<ends[2] && ends[2]<390);

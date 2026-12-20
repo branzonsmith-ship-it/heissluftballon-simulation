@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Heißluftballon · Albuquerque</title>
-  <meta name="theme-color" content="#0e2141">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="Neun Ballonfahrten vom Salzsee bis über die Wolken. Finde deinen Weg mit Wärme, Ballast und Wind.">
   <style>
     * {box-sizing:border-box}
-    body {margin:0; background:#0b2558; color:#f8f6ec; overflow:hidden; user-select:none;
+    body {margin:0; background:#000; color:#f8f6ec; overflow:hidden; user-select:none;
       -webkit-user-select:none; -webkit-tap-highlight-color:transparent; touch-action:none;
       font:400 clamp(14px,1.1vw,18px)/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif;
       font-variant-numeric:tabular-nums; --edge:clamp(16px,3vw,60px); --top:max(10px,env(safe-area-inset-top),2vh)}
     [hidden] {display:none!important}
-    #cv {position:fixed; inset:0; width:100%; height:100%; cursor:crosshair; touch-action:none}
+    #cv {position:fixed; left:var(--film-x,0); top:var(--film-y,0); width:var(--film-w,100%);height:var(--film-h,100%); cursor:crosshair; touch-action:none;outline:none}
     button {border:0; background:none; color:inherit; font:inherit; cursor:pointer; padding:0 12px;
       min-height:46px; min-width:44px; touch-action:none; transition:color var(--fade),opacity var(--fade);
       text-shadow:0 1px 5px #071422a8; position:relative}
@@ -479,6 +479,23 @@
     @media(max-width:620px) {#flights {--gutter:6vw}}
     @media(max-height:490px) {#flights #back {top:2px}#flights:has(#chapters:not([hidden])) .sheet {padding-top:47px}}
     #rest button {white-space:nowrap}
+    /* Über und unter dem Film liegt, wenn vorhanden, der ruhige Satzspiegel. */
+    .corner {inset-inline:calc(var(--film-x) + var(--edge) - 10px)}
+    body.matte .corner {top:calc(var(--film-y) - clamp(52px,calc(var(--film-y)*.5 + 23px),79px))}
+    body.matte > .tools,body.matte:is(.opening,.first-air) #pulses {
+      bottom:calc(var(--film-y) - clamp(52px,calc(var(--film-y)*.5 + 23px),83px))}
+    body.matte > .tools::before {display:none}
+    body.matte #caption[data-place] {top:calc(var(--film-y) + var(--film-h)*.105)}
+    body.matte #caption:not([data-place],[data-still]) {top:calc(var(--film-y) + var(--film-h)*.055)}
+    body.matte:not(:has(#exercise:not([hidden]))) #caption:not([data-place],[data-still]) {width:min(72vw,55ch);max-width:84vw}
+    body.tall-matte #caption:not([data-still]) {top:calc(var(--film-y) - 25px);transform:translate(-50%,-100%)}
+    body.tall-matte #caption[data-place]::before {margin-bottom:.6em}
+    body.tall-matte .corner {top:max(var(--top),calc(var(--film-y) - 180px))}
+    @media(max-width:720px){
+      body.tall-matte #caption[data-place] {width:90vw}
+      body.tall-matte .corner {top:max(var(--top),calc(var(--film-y) - 196px))}
+      body.tall-matte.readings #caption::after {margin-top:.65em}
+    }
   </style>
 </head>
 <body class="opening">

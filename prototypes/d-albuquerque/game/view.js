@@ -133,7 +133,7 @@
       // Im Wald bleibt die Brennweite fest. Nur am großen Pass fährt die Kamera zurück.
       const progress=L.crest?ease((b.altitude-26)/426):0;
       const high=start*(1-progress*.485);
-      const wide=g.summitAt==null?0:ease((g.simT-g.summitAt)/L.timeScale/(reduced?1:13.6));
+      const wide=g.summitAt==null?0:ease(HB.abq.score.evening(g)/(reduced?1:13.6));
       const height=ease((b.altitude-180)/295);
       const ppm=high*Math.pow(.19,wide*height);
       const lead=(W/ppm)*(L.crest?.151*(1-ease(g.simT/(9*L.timeScale)))+.095*Math.tanh(b.vx/3):.132);
@@ -437,12 +437,13 @@
       stroke(c,ink,.7,x,y,x+1,y+11); ellipse(c,x,y,4.2,5.1,'#ffffef'); c.restore();
     }
     for(const bag of g.drops) {
+      if(scene.obscured && bag.alt<g.L.cloudBase)continue;
       c.save(); c.translate(sx(bag.x,1,W),sy(bag.alt,1,H)); c.rotate(bag.landed?1.4:bag.spin);
       const w=g.L.low?Math.max(F.bagSize,cam.ppm*.96):F.bagSize;
       HB.abq.loadout.sack(c,0,0,w,0,g.L.sandbagKg);
       c.restore();
     }
-    if(g.marker){
+    if(g.marker && !scene.obscured){
       const m=g.marker,x=sx(m.x,1,W),y=sy(m.alt,1,H);
       if(!m.landed) stroke(c,A.red,2,x,y,x+2,y-9,x-1,y-15);
       ellipse(c,x,y,3,3,ink);

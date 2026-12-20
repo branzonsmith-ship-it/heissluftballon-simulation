@@ -60,18 +60,14 @@
       c.fillStyle=gradient(c,horizon,depth,...def.water); c.fillRect(0,horizon,W,H);
       // Beim Start nur Wasser, Sand und ein einzelnes Segel. Erst auf
       // halbem Weg schieben sich die Kaps hinter der nächsten Bucht vor.
-      const passing=HB.abq.dusk.smooth((X-225)/940);
-      if(passing>0){
-        c.save();c.translate((1-passing)*W*.83,0);
-        for(const row of def.capes)profile(row);
-        c.restore();
-      }
+      // Das Ufer und seine drei Kaps liegen unverrückbar in der Welt.
+      for(const row of def.capes)profile(row);
       const p=project(0,0,def.surf);
       const bank=HB.abq.projection.bank(project,def.surf,W,def.shorePeriod,
         x=>-def.shoreBend*(Math.sin(x)+.15*Math.cos(x*3)),def.bankSample);
       for(const b of bank){
-        const change=(b.x/W-.08)*2.12+X/2770;
-        b.y-=(1-passing)*Math.max(0,b.y-horizon)*Math.exp(-Math.pow(Math.max(0,change),1.55));
+        const change=((b.x-p.x)/p.k+287)/519;
+        b.y-=Math.max(0,b.y-horizon)*Math.exp(-Math.pow(Math.max(0,change),1.55));
       }
       function edge(x) {
         let i=1;
@@ -352,6 +348,33 @@
       }
       c.restore();
     }
+    // Eine reale, rot beleuchtete Ebene läuft vor den Tuffkegeln entlang.
+    // Ihre Ränder liegen außerhalb des Wegs zwischen Start und Umkehrwind.
+    const prairie=new Map();
+    function fieldPlane(id,depth,u,v,span,reference,ratio) {
+      const img=HB.abq.images[id];if(!img?.ready)return;
+      const anchor=project(355,0,depth),w=Math.max(W*1.42,span*anchor.k);
+      const h=w*img.height/img.width*ratio;
+      const left=clamp(anchor.x-w*.5,W-w,0);
+      const top=project(0,0,reference).y-v*h;
+      if(top+h*u>=H)return;
+      if(!prairie.has(id)){
+        prairie.set(id,plate(img.width,img.height,(p,s,t)=>{
+          p.drawImage(img,0,0);
+          p.globalCompositeOperation='destination-in';
+          p.fillStyle=gradient(p,t*u,t*(v-u),'#0000','#000');
+          p.fillRect(0,0,s,t);
+        }));
+      }
+      c.drawImage(prairie.get(id),left,top,w,h);
+      if(top+h<H){
+        c.fillStyle='#061322';c.fillRect(0,top+h-.5,W,H-top-h+.5);
+      }
+    }
+    function valley(){
+      fieldPlane('ochre',.46,.354,.438,2610,.724,.79);
+      fieldPlane('campo',.087,.58,.735,2060,-.52,.68);
+    }
     function lake() {
       if(def.kind==='coast')return coast();
       const p=project(0,0,def.backshore);
@@ -428,16 +451,9 @@
     const layers=[
       [1,vista?()=>vista.draw(c,W,H,project,sun,ground,backdrop):backdrop],
       [def.backshore,vista?()=>vista.ground(c,W,H,project,sun,ground):lake],
-      [def.fore.depth,()=>ridge(def.fore)],
     ];
-    if(!vista && def.kind==='valley') {
-      // Der Fuß der Tuffwand verschwindet hinter einer eigenen Schutthalde.
-      layers.push([def.scree.depth,()=>{
-        const p=project(0,0,def.scree.depth);
-        if(p.y-def.scree.height*p.k>H)return;
-        c.save();c.beginPath();c.rect(0,0,W,p.y);c.clip();ridge(def.scree);c.restore();
-      }]);
-    }
+    if(!vista && def.kind==='valley')layers.push([.46,valley]);
+    if(vista || !['coast','valley'].includes(def.kind))layers.push([def.fore.depth,()=>ridge(def.fore)]);
     if(!vista && !def.kind) {
       layers.push([def.bank.depth,()=>ridge(def.bank)]);
       for(const tree of def.trees)layers.push([tree[1],()=>snag(...tree)]);

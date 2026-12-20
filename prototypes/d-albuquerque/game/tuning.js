@@ -11,22 +11,21 @@
           kind:'coast',clouds:null,lighting:{run:1.04,skew:.073,cast:.51,warmth:.58},horizon:.551,layers:[],sky:['#334780','#556caf','#758bc5'],
           water:['#7087c3','#597dbe','#539da6','#a2c6af'],sand:['#cbc8a6','#e3e3d4','#e7e7db'],
           capes:[
-            {art:'sur',depth:.969,x:-2530,width:5360,part:.61,opacity:1,edge:true,slope:.156},
-            {art:'cape',depth:.918,x:2770,width:2820,opacity:1,edge:true,slope:.20},
-            {art:'promontory',depth:.84,x:2020,width:1760,opacity:1,edge:true,slope:.81},
+            {art:'sur',depth:.598,x:2240,width:1750,part:.73,opacity:1,edge:true,slope:.156},
+            {art:'cape',depth:.493,x:2410,width:1800,opacity:1,edge:true,slope:.20},
+            {art:'promontory',depth:.364,x:2365,width:1330,opacity:1,edge:true,slope:.44},
           ],
           tide:{swell:2.9,width:4,tempo:.58,seed:405,glints:358,sparkle:1.45,glimmer:.41,x:.68,span:.36,ray:25},
           mist:{height:285,fade:840},
           headland:.81, surf:.285,shoreBend:.134, boat:.945, sail:99, shorePeriod:295, dunes:['#ead8ad','#d5a77e','#524231'],
         }},
         cappadocia:{name:'Kappadokien',hour:6,scene:{
-          kind:'valley',clouds:{pixels:768,rows:86,depth:.981,drift:-.39,banks:[[23,-181,163,432,.53],[55,223,105,259,.4]]},backshore:.578,lighting:{side:-1,run:2.65,skew:.125,cast:.8,warmth:1.17},horizon:.617,sky:['#222648','#ac7080','#ffd695'],
+          kind:'valley',clouds:{pixels:768,rows:86,depth:.981,drift:-.39,banks:[[23,-181,163,432,.53],[55,223,105,259,.4]]},backshore:.578,lighting:{side:-1,run:2.65,skew:.125,cast:.8,warmth:1.17},horizon:.617,sky:['#072b69','#2469bc','#c6a9a8','#ffd695'],
           layers:[
-            {art:'mass', depth:.86,width:6490,x:650,opacity:.38,foot:'#a1604d'},
-            {art:'tuff', depth:.58,width:2530,crop:.63,x:262,opacity:.93,foot:'#46212a'},
+            {art:'mass',depth:.865,width:6400,x:480,opacity:.43,foot:'#a1604d'},
+            {art:'tuff',depth:.68,width:2780,crop:.59,x:274,opacity:.97,foot:'#46212a'},
           ],
-          scree:{depth:.564,height:27,period:174,phase:1.75,tooth:1.1,sample:3,dye:['#982e18','#581f22','#381b26']},
-          sand:['#daa063','#fdd79c','#ffebb9'],dunes:['#e4ad55','#aa4530','#48202a'],
+          sand:['#7a2816','#cd5e22','#70291c'],dunes:['#e4ad55','#aa4530','#48202a'],
         }},
       },
     },
@@ -66,7 +65,7 @@
     ],
     itinerary: {
       coast:{
-        label:'Kalifornien', ceiling:450, probeBands:20, task:'Abwurf beim Wagen. Lande weiter im Tal.',
+        label:'Kalifornien', ceiling:450, probeBands:20, task:'Abwurf beim Wagen. Lande in der nächsten Bucht.',
         target:{x:470,r:42}, field:{x0:1172,x1:1272}, descentX:635, finalX:1194,
         approachAt:38,
       },
@@ -78,15 +77,24 @@
     crossings:{
       tuebingen:{label:'Tübingen',task:'Über die Buchen zur Waldwiese.',pass:'grove',timeScale:4.8,ceiling:196,probeBands:9,
         target:null,field:{x0:256,x1:374},world:{x0:-530,x1:820},river:null,
-        hills:[{x:142,r:108,h:42,kind:'oak'},{x:521,r:129,h:76,kind:'oak'}],
+        hills:[{x:142,r:108,h:42,kind:'oak'},
+          {x:626,r:234,h:76,kind:'oak',profile:[0,14,18,28,40,47,51,60,67,66,79,88,92,89,90,100,95,96,88,62,47,27,0]}],
         winds:[[82,2.7],[145,-2.35],[null,3.8]]},
       bhutan:{label:'Bhutan',task:'Über den Wald. Lande auf der Lichtung.',pass:'wood',timeScale:6,ceiling:335,probeBands:14,
         target:null,field:{x0:555,x1:744},world:{x0:-650,x1:1250},river:null,
-        hills:[{x:269,r:173,h:83,kind:'fir'},{x:930,r:159,h:199,kind:'fir'}],
+        hills:[{x:269,r:173,h:83,kind:'fir',profile:[0,5,16,24,31,34,41,43,49,61,72,80,89,94,100,93,82,74,63,59,46,43,30,17,8,0]},
+          {x:1110,r:339,h:199,kind:'fir',profile:[0,4,11,15,19,23,29,39,47,55,59,68,72,77,85,87,91,94,100,96,91,79,62,46,36,21,0]}],
         winds:[[147,3.75],[228,-3.15],[null,5.6]]},
       tibet:{label:'Tibet',task:'Abwurf beim Wagen. Über die Pässe.',pass:'summit',timeScale:6.5,ceiling:840,probeBands:35,cloudBase:510,
         target:{x:304,r:59},field:{x0:2040,x1:2210},world:{x0:-1100,x1:4800},river:null,
-        hills:[{x:820,r:320,h:148,kind:'slate'},{x:1930,r:553,h:331,kind:'snow'}],
+        hills:[
+          // Bildkoordinaten der beiden Mittellinien bei 690 × 232. Die
+          // Windkarte und der physikalische Boden verwenden dieselben Grate.
+          {x:820,r:320,h:148,kind:'slate',art:'westPass',crest:34,
+           contour:[[39,166],[56,163],[78,155],[106,151],[134,136],[156,121],[185,99],[192,96],[200,100],[217,96],[236,91],[247,92],[263,82],[276,78],[293,89],[309,83],[337,75],[352,69],[370,55],[387,34],[397,41],[412,38],[425,43],[443,56],[468,73],[494,84],[506,90],[514,105],[532,113],[550,126],[564,135],[585,143],[596,157],[619,159],[642,164],[668,166]]},
+          {x:1930,r:553,h:331,kind:'snow',art:'eastPass',crest:31,
+           contour:[[43,164],[60,148],[78,139],[97,119],[111,116],[127,121],[152,126],[185,118],[208,117],[230,117],[260,100],[276,88],[301,68],[321,63],[345,54],[369,43],[381,31],[387,33],[403,46],[423,63],[442,75],[468,94],[484,107],[509,118],[550,137],[581,148],[618,156],[630,154],[648,159],[664,157],[687,164]]}
+        ],
         winds:[[162,4.4],[265,-3.4],[690,7.2],[null,-5.7]],crest:2060},
     },
     // Bewaldete Rücken mit ungleich hohen Kronen, Lichtungen an den Rändern.
@@ -225,7 +233,9 @@
       hz:.81, lag:.49, sweep:.235, bob:.054, opacity:.58, ink:'#19243a',stroke:.146,minimum:.58,
     },
     localPlates: {
+      ochre:'game/art/ochre.webp',campo:'game/art/campo.webp',schonbuch:'game/art/schonbuch.webp',alder:'game/art/alder.webp',autumn:'game/art/autumn.webp',
       beech:'game/art/beech.webp',glade:'game/art/glade.webp',pasture:'game/art/pasture.webp',fir:'game/art/fir.webp',
+      westPass:'game/art/westPass.webp',eastPass:'game/art/eastPass.webp',
       pass:'game/art/pass.webp',bluff:'game/art/bluff.webp',bhutan:'game/art/bhutan.webp',tibet:'game/art/tibet.webp',tuebingen:'game/art/tuebingen.webp',
       lunar:'game/art/lunar.webp',canopy:'game/art/bosque.webp',neckar:'game/art/neckar.webp',ridge:'game/art/ridge.webp',ice:'game/art/ice.webp',sandia:'game/art/sandia.webp',hill:'game/art/hill.webp',needles:'game/art/needles.webp',
       cloud1:'game/art/cloud1.webp',cloud2:'game/art/cloud2.webp',cloud3:'game/art/cloud3.webp',

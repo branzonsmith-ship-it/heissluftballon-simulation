@@ -232,8 +232,16 @@
       for(const q of L.hills){
         const u=Math.abs(x-q.x)/q.r;
         if(u>=1)continue;
-        if(q.kind==='oak'){
-          const a=T.canopy,v=(a.length-1)*(.5+(x-q.x)/(2*q.r)),i=Math.min(a.length-2,Math.floor(v));
+        if(q.contour){
+          const line=q.contour,[left,base]=line[0],right=line.at(-1)[0];
+          const v=left+(right-left)*(.5+(x-q.x)/(2*q.r));
+          let i=1;
+          while(i<line.length-1 && line[i][0]<v)i++;
+          const [x0,y0]=line[i-1],[x1,y1]=line[i];
+          return q.h*(base-y0-(v-x0)*(y1-y0)/(x1-x0))/(base-q.crest);
+        }
+        if(q.profile || q.kind==='oak'){
+          const a=q.profile||T.canopy,v=(a.length-1)*(.5+(x-q.x)/(2*q.r)),i=Math.min(a.length-2,Math.floor(v));
           return q.h*(a[i]+(a[i+1]-a[i])*(v-i))*.01;
         }
         const wave=.042*Math.sin(x*.116)+.028*Math.cos(x*.256)+.013*Math.sin(x*1.231);

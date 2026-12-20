@@ -1,172 +1,169 @@
-// Die Kulissen bestehen aus ungeteilten Midjourney-Panoramen.
-// Die Vorderkanten der Ebenen beziehen sich jeweils auf ein 650 × 218 großes Vorschaubild.
+// Tibet. Drei Gebirgsketten, die zwei befahrbaren Pässe und ein
+// zusammenhängendes Wolkenmeer. Das Objektiv folgt der Gondel.
 (function(HB){
   'use strict';
-  const {tune:T,sim:S,images:I,paper:P}=HB.abq;
-  const smooth=HB.abq.dusk.smooth,clamp=x=>Math.min(1,Math.max(0,x));
+  const {tune:T,sim:S,images:I,paper:P,dusk}=HB.abq;
+  const smooth=dusk.smooth,clamp=x=>Math.min(1,Math.max(0,x));
   const reduced=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const edges={
+    // Linien innerhalb der ursprünglichen, bereits beschatteten Felspartien.
     pass:[[0,72],[23,62],[43,47],[66,40],[100,24],[147,55],[188,72],[212,76],[235,61],[270,84],[289,77],[314,64],[341,40],[363,53],[385,71],[409,94],[445,109],[483,107],[505,95],[533,81],[559,98],[590,115],[623,117],[650,122]],
     ice:[[0,97],[36,109],[95,135],[124,130],[170,128],[216,136],[270,149],[307,159],[366,166],[418,170],[490,170],[557,174],[615,151],[650,135]],
-    ridge:[[0,127],[51,158],[100,185],[142,181],[189,190],[225,195],[300,181],[344,184],[378,194],[442,214],[650,218]],
-    bhutan:[[0,32],[44,56],[88,73],[137,100],[179,123],[223,147],[267,161],[335,177],[420,209],[490,217],[650,218]],
-    neckar:[[0,85],[53,82],[104,77],[152,71],[203,65],[239,63],[273,63],[317,70],[351,75],[403,70],[442,69],[497,80],[549,64],[587,55],[623,57],[650,62]],
-    tuebingen:[[0,159],[61,147],[95,140],[133,144],[184,150],[243,160],[314,170],[371,178],[468,199],[562,206],[650,215]],
-    cloud1:[[0,53],[140,54],[295,52],[428,52],[574,50],[650,49]],
+    cloud1:[[0,52],[140,54],[295,52],[428,52],[574,50],[650,49]],
     cloud2:[[0,72],[67,74],[115,80],[154,73],[209,82],[291,74],[328,87],[415,100],[483,92],[520,100],[589,130],[650,150]],
     cloud3:[[0,65],[45,60],[84,52],[115,61],[196,86],[275,75],[368,86],[442,83],[513,95],[591,80],[650,78]]
   };
-  const strips=new Map();
-  function strip(id){
-    if(strips.has(id))return strips.get(id);
-    const img=I[id];if(!img?.ready)return null;
-    const plate=document.createElement('canvas'),p=plate.getContext('2d');
-    const w=plate.width=img.width,h=plate.height=img.height;
-    const cloud=id.startsWith('cloud'),f=cloud?11:3;
-    p.drawImage(img,0,0);
-    p.globalCompositeOperation='destination-in';
-    p.scale(w/650,h/218);p.beginPath();p.moveTo(-50,300);
-    p.lineTo(-50,edges[id][0][1]+f);
-    for(const [x,y] of edges[id])p.lineTo(x,y+f);
-    p.lineTo(710,edges[id].at(-1)[1]+f);p.lineTo(710,300);p.closePath();
-    p.filter='blur('+Math.round((cloud?7:.57)*w/650)+'px)';p.fill();
-    strips.set(id,plate);return plate;
-  }
-  // Der erste schmale Himmelsstreifen bestimmt den Farbverlauf nach oben.
-  // Nur die ferne Platte hat einen Himmel. Die anderen Ebenen sind maskiert.
-  function skyBand(img){
-    const band=document.createElement('canvas');band.width=54;band.height=1;
-    const c=band.getContext('2d');
-    c.imageSmoothingQuality='high';
-    c.drawImage(img,0,0,img.width,Math.max(3,Math.floor(img.height*.017)),0,0,54,1);
-    return band;
+  function raster(w,h){
+    const p=document.createElement('canvas');p.width=w;p.height=h;return p;
   }
   function createScene(canvas,def){
-    const c=canvas.getContext('2d'),L=def.area,id=def.id;
-    const snow=L.pass==='summit',town=L.pass==='grove';
-    let band;
+    const c=canvas.getContext('2d'),L=def.area,cache=new Map();
     const light=HB.abq.daylight.at(def,0,{...T.light,run:2.9,warmth:1.04});
-    let X=0,A=0,k=1,W=1,H=1,ground=0,t=0,horizon=0,wide=0,mist=0,age=-1,alt=0;
+    let X=0,A=0,k=1,W=1,H=1,ground=0,t=0,horizon=0,wide=0,age=-1,alt=0,rise=0,bank=0,lens=0;
     const x=(u,d=1)=>W*.5+(u-X)*k*d,y=h=>ground-h*k;
+    const noise=P.rng(19571),paper=raster(277,277),g=paper.getContext('2d');
+    const grain=g.createImageData(277,277);
+    for(let i=0;i<grain.data.length;i+=4){
+      grain.data[i]=grain.data[i+1]=grain.data[i+2]=Math.floor(noise()*255);
+      grain.data[i+3]=255;
+    }
+    g.putImageData(grain,0,0);
+    const stock=c.createPattern(paper,'repeat');
     function gradient(y0,y1,...stops){
       const gr=c.createLinearGradient(0,y0,0,y1);
       stops.forEach((v,i)=>gr.addColorStop(i/(stops.length-1),v));return gr;
     }
-    function wash(a,b,...stops){c.fillStyle=gradient(a,b,...stops);c.fillRect(0,a,W,H-a+1);}
-    function plate(name,scale,base,drift,alpha=1,cut=true,shift=0){
-      const img=cut?strip(name):I[name];if(!img?.width||alpha<.003)return;
-      const w=Math.max(W*scale,H*(scale+1.04)),h=w*img.height/img.width;
-      const edge=H*base-h,space=(w-W)*.5;
-      const left=-space-space*.978*Math.tanh(((X-(snow?1350:250))*drift+W*shift)/space);
-      c.save();c.globalAlpha=clamp(alpha);
-      if(!cut && edge>0){band??=skyBand(img);c.drawImage(band,left,0,w,edge+1);}
-      c.drawImage(img,left,edge,w,h);
-      if(base<1)c.drawImage(img,0,img.height-3,img.width,3,left,H*base-.5,w,H*(1-base)+1);
-      c.restore();
+    // Nur der Wolkenrand ist weich. Darunter sind sämtliche Ebenen
+    // undurchsichtig, auch in der Mitte des Kamerarückzugs.
+    function ridge(id){
+      if(cache.has(id))return cache.get(id);
+      const img=I[id];if(!img?.ready)return null;
+      const w=Math.min(img.width,Math.max(2304,Math.min(5120,Math.ceil(Math.max(W*1.72,H*2.35)*devicePixelRatio))));
+      const h=Math.round(w*img.height/img.width);
+      const strip=raster(w,h),p=strip.getContext('2d');
+      const cloud=id.startsWith('cloud'),f=cloud?7:2.1;
+      p.imageSmoothingQuality='high';p.drawImage(img,0,0,w,h);
+      p.globalCompositeOperation='destination-in';
+      p.scale(w/650,h/218);p.beginPath();p.moveTo(-50,300);
+      p.lineTo(-50,edges[id][0][1]+f);
+      for(const [u,v] of edges[id])p.lineTo(u,v+f);
+      p.lineTo(710,edges[id].at(-1)[1]+f);p.lineTo(710,300);p.closePath();
+      p.filter='blur('+Math.round((cloud?4.6:.53)*w/650)+'px)';p.fill();
+      cache.set(id,strip);return strip;
+    }
+    function chain(id,width,center,distance,focus,pan=0){
+      const img=id==='tibet'?I.tibet:ridge(id);
+      if(!img?.width)return;
+      const w=Math.max(W*width,H*width*1.69),h=w*img.height/img.width;
+      const free=(w-W)*.5;
+      const offset=free*Math.sin(Math.min(1.48,Math.max(-1.48,(X-1200)*lens*distance/free+pan)));
+      const left=-free-offset,top=H*center-h*focus;
+      if(top>=H)return;
+      c.drawImage(img,left,top,w,h);
+      if(id==='tibet'){
+        // Durchgehende Himmelsfarbe bis zwei Pixel unter den Bildanfang.
+        // Ein einziger Verlauf verhindert Streifen am oberen Bildrand.
+        const end=Math.max(.5,top+h*.117);
+        const sky=c.createLinearGradient(0,0,0,end);
+        sky.addColorStop(0,'#061b40');
+        const seam=clamp((top+2)/end);
+        sky.addColorStop(seam*.6,'#0e305a');
+        sky.addColorStop(seam,'#184572');
+        sky.addColorStop(1,'#18457200');
+        c.fillStyle=sky;c.fillRect(0,0,W,end+1);
+      }
     }
     function ranges(){
-      // Die fernen Gipfel wandern nur wenige Pixel. Die näheren Grate
-      // geben beim Aufstieg nacheinander den Blick auf den Gletscher frei.
-      const rise=clamp(alt/(snow?540:180));
-      horizon=H*(.572+rise*.145+.068*wide);
-      const base=horizon/H;
-      const w=Math.max(W*1.12,H*2.16),h=w/3;
-      const top=H*(snow?.23:town?.25:.17)+H*(rise*.048+wide*.098);
-      plate(id,1.12,(top+h)/H,.042,1,false,snow?.02:0);
-      const sky=snow?'#10265b':town?'#193973':'#152957';
-      c.fillStyle=gradient(0,top+h*.108,sky,sky+'ca',sky+'57',sky+'00');
-      c.fillRect(0,0,W,top+h*.108);
-      if(snow){
-        plate('pass',1.25,base+.31+rise*.12,.098,1-smooth(wide*1.35),true,.05);
-        plate('ice',1.52,base+.215+rise*.33,.258,1-wide,true,-.065);
-      }else if(town){
-        plate('neckar',1.36,base+.355+rise*.132,.62,1);
-        plate('tuebingen',1.57,base+.195+rise*.27,1.26);
-      }else{
-        plate('ridge',1.36,base+.148+rise*.078,.42,.99);
-        plate('bhutan',1.47,base+.322+rise*.22,.92,1);
-      }
+      // Mit der Flughöhe wandert die Sichtlinie nach unten. Keine Fahrt
+      // wechselt per Überblendung zu einer anderen Bergaufnahme.
+      horizon=H*(.51+.116*rise+.116*wide);
+      chain('tibet',1.68-.45*wide,.326+.102*rise+.141*wide,.022,.105);
+      chain('pass',1.65-.22*wide,.567+.224*rise+.57*wide,.085,.38,.28);
+      chain('ice',1.93-.25*wide,.645+.32*rise+.73*wide,.172,.685,-.15);
     }
-    const marks=Array.from({length:1100},(_,i)=>{
-      const r=P.rng(1379+i*731);
-      return [r(),r(),r()**3,r()];
-    });
-    function field(){
-      const start=horizon+H*(snow?.033:.024);
-      if(start>H)return;
-      const depth=Math.max(2,ground-start);
-      c.save();c.globalAlpha=1-wide;
-      wash(start-2,start+depth,snow?'#667697':town?'#584433':'#4e4b54',snow?'#d8c6b6':town?'#ce9e59':'#c49258',snow?'#fff0d6':town?'#f7d197':'#ecc592');
-      for(const [u,z,v,f] of marks){
-        const py=start+z*z*depth*1.65;
-        if(py>H)continue;
-        const period=W+40,d=u*period-X*k*z*z*1.41;
-        c.fillStyle=f<.38?'#fff4c93d':'#603e2a2a';
-        c.fillRect(d-period*Math.floor(d/period)-15,py,.6+v*9*z,.42+.45*z);
+    // Ein Stück des Gletscherbodens aus der Originalaufnahme. Die
+    // Startfläche sinkt gemeinsam mit dem Marker und dem Wagen aus dem Bild.
+    function glacier(){
+      const height=Math.max(H*.52,152*k),top=ground-height*.264;
+      if(top>H)return;
+      const img=I.westPass;
+      c.save();
+      const depth=Math.max(1,H-top);
+      const wash=gradient(top,top+height,'#344e7600','#8c9ebccc','#f3d9b8','#bdd1e2','#6b80a3','#263e64','#0c1833');
+      c.fillStyle=wash;c.fillRect(0,top,W,depth);
+      if(img?.ready){
+        const w=Math.max(W*1.4,H*2.4);
+        const dx=(W-w)*.5-Math.sin(X*k/w)*.18*w;
+        c.globalAlpha=.38;c.globalCompositeOperation='soft-light';
+        c.drawImage(img,0,img.height*.735,img.width,img.height*.26,dx,top+.08*height,w,height*.91);
       }
       c.restore();
     }
-    function obstacle(q,j){
+    function pass(q){
       const a=x(q.x-q.r),w=q.r*2*k,h=k*q.h;
       if(a>W||a+w<0||y(q.h)>H+6)return;
-      const img=town?I.tuebingen:snow?(j?I.pass:I.ice):I.bhutan;
-      c.save();
-      const tail=Math.min(w*.38,h*light.run);
-      const shade=c.createLinearGradient(a-tail,ground,a+w,ground);
-      shade.addColorStop(0,'#26203800');shade.addColorStop(.38,'#26203898');shade.addColorStop(1,'#291c3233');
-      c.fillStyle=shade;c.beginPath();c.moveTo(a-tail,ground-h*.04);
-      c.lineTo(a+w,ground);c.quadraticCurveTo(a+w*.17,ground+h*.13,a-tail,ground-h*.04);c.fill();
-      c.beginPath();c.moveTo(a,ground);
-      for(let i=0;i<=320;i++){
-        const wx=q.x+q.r*(i/160-1);
-        c.lineTo(x(wx),y(S.terrain(L,wx)));
-      }
-      c.lineTo(a+w,ground+.6);c.closePath();c.clip();
-      const cut=town?.64:snow?.38:.692;
-      if(img.ready)c.drawImage(img,0,img.height*cut,img.width,img.height*(1-cut),a-w*.19,ground-h*1.18,w*1.33,h*1.2);
-      c.fillStyle=gradient(ground-h,ground,'#00132600','#0a152574');c.fillRect(a,ground-h,w,h+.7);
-      c.restore();
+      const img=I[q.art];if(!img?.ready)return;
+      const [left,foot]=q.contour[0],right=q.contour.at(-1)[0];
+      const px=w/(right-left),py=h/(foot-q.crest);
+      c.save();c.beginPath();c.moveTo(a,ground+.4);
+      for(const [u,v] of q.contour)c.lineTo(a+(u-left)*px,ground+(v-foot)*py);
+      c.lineTo(a+w,ground+.4);c.closePath();c.clip();
+      // Der Sicherheitsrand liegt innerhalb des Gesteins. Kein fremder
+      // Himmel kann an einer der beiden Silhouetten hängen bleiben.
+      c.drawImage(img,a-left*px,ground-(foot+3)*py,690*px,232*py);
+      c.fillStyle=gradient(ground-h,ground,'#5480ae0c','#0c296c14','#19285066');
+      c.fillRect(a,ground-h,w,h+.7);c.restore();
+    }
+    function stratus(id,edge,ref,scale,shift){
+      if(edge>1.47)return;
+      const img=ridge(id);if(!img)return;
+      const w=Math.max(W*scale,H*(scale+1.11)),h=w*img.height/img.width;
+      const left=(W-w)*(.5+.473*Math.sin(shift));
+      c.drawImage(img,left,H*edge-h*ref,w,h);
     }
     function clouds(front){
-      if(!snow||mist<.001)return;
-      // Eine Wolkendecke mit Horizont und zwei schneller vorbeiziehenden
-      // Rändern. Keine einzelnen, sich wiederholenden Wolkenstempel.
-      const lift=(alt-555)/1650;
-      const sheet=.996+wide*.114+lift*.31;
-      const push=Math.sin((X-2060)/2600+t*.003);
+      if(!bank)return;
+      // Eine Wolkendecke steigt von unten zwischen die Bergketten.
+      // Im Durchstieg zieht ein näherer Saum kurz vor der Gondel vorbei.
+      const level=(alt-555)/1650;
+      const edge=.56+.065*wide+.4*level+.93*(1-bank);
       if(!front){
-        plate('cloud1',1.19,sheet+.02,.032,mist,true,push*.064);
-        plate('cloud3',1.48,sheet+.118,.051,mist*.82,true,push*.164);
+        stratus('cloud1',edge,.263,1.51,(X-2100)/3140+t*.003);
+        stratus('cloud3',edge+.112,.327,1.78,(X-2900)/2100+t*.005);
       }else{
-        plate('cloud2',1.77,sheet+.208,.094,mist,true,push*.303);
-        c.save();c.globalAlpha=mist*(1-wide)*.76;
-        wash(0,H,'#bed2ef00','#fbe3d3cc','#a7bddaac','#19264544');c.restore();
+        const near=edge+.102+.114*wide-.239*Math.sin(Math.PI*bank);
+        stratus('cloud2',near,.42,1.96,(X-2130)/1370+t*.009);
+        c.save();c.globalAlpha=.83*Math.sin(Math.PI*bank);
+        c.fillStyle=gradient(0,H,'#bed2ef00','#ffebdeb0','#cfddf6f5','#8c9dcaab');
+        c.fillRect(0,0,W,H);c.restore();
       }
     }
     function draw(w,h,g){
-      W=w;H=h;ground=H*.5+A*k;alt=g?.st.balloon.altitude??0;
-      age=g?.summitAt==null?-1:(g.simT-g.summitAt)/L.timeScale;
+      W=w;H=h;ground=H*.5+A*k;lens=HB.abq.projection.lens(W,H);
+      alt=g?.st.balloon.altitude??0;
+      age=g?HB.abq.score.evening(g):-1;
       wide=age<0?0:smooth(age/(reduced?1:13.6))*smooth((alt-180)/295);
-      mist=smooth((alt-363)/152)*(age>=0?1:smooth((X-1555)/543));
+      rise=smooth((alt-45)/480);
+      bank=smooth((alt-317)/193)*(age<0?smooth((X-1670)/540):1);
       light.day=1-smooth((age-9)/52)*.84;light.warmth=1.05-.64*(1-light.day);
-      c.save();ranges();field();
-      if(snow)HB.abq.dusk.sky(c,W,H,age,mist);
-      for(const [i,q] of L.hills.entries())obstacle(q,i);
+      c.save();ranges();
+      // Sobald die Decke geschlossen ist, kann der Kamerarückzug keine
+      // am Talboden stehenden Objekte wieder vor den Horizont holen.
+      if(bank<.997)glacier();
+      dusk.sky(c,W,H,age,bank);
+      if(bank<.997)for(const q of L.hills)pass(q);
       clouds(false);c.restore();
     }
     function drawFront(){
       c.save();clouds(true);
-      const edge=ground+Math.max(.09*H,Math.min(.129*H,26*k));
-      if(edge<H && wide<.001){
-        const rand=P.rng(4501);
-        c.fillStyle=gradient(edge,H,'#222032','#0c1323');c.beginPath();c.moveTo(0,H);
-        for(let i=0;i<W+6;i+=3)c.lineTo(i,edge+H*.009*Math.sin((i+X*k*1.3)*.008)+rand()*1.8);
-        c.lineTo(W,H);c.fill();
+      const top=ground+Math.max(.09*H,Math.min(.123*H,26*k));
+      if(top<H && bank<.997){
+        c.fillStyle=gradient(top,H,'#1d305000','#25396298','#060f23');c.fillRect(0,top,W,H-top);
       }
-      c.restore();
-      if(snow)HB.abq.dusk.tint(c,W,H,age);
+      c.restore();dusk.tint(c,W,H,age);
+      c.save();c.globalAlpha=.035;c.fillStyle=stock;c.fillRect(0,0,W,H);c.restore();
     }
-    return {light,get horizon(){return horizon;},setTime(s){t=reduced?0:s;light.t=t;},setCamera(u,a,z){X=u;A=a;k=z;},setRiver(){},update(){},draw,drawFront};
+    return {light,get obscured(){return bank>.94;},get horizon(){return horizon;},setTime(s){t=reduced?0:s;light.t=t;},setCamera(u,a,z){X=u;A=a;k=z;},setRiver(){},update(){},draw,drawFront};
   }
   HB.abq.mountains={createScene};
 })(globalThis.HB);

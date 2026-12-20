@@ -222,8 +222,13 @@
   function resize() {
     const dpr = Math.min(T.camera.pixelRatio, window.devicePixelRatio || 1);
     refreshHall=redraw=true;
-    W = window.innerWidth; H = window.innerHeight;
-    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+    const body=document.body, panel=body.matches('.planning,.curve,.weighing');
+    const frame=HB.abq.projection.aperture(innerWidth,innerHeight,panel);
+    W=frame.W;H=frame.H;
+    for(const key of ['x','y','w','h'])body.style.setProperty('--film-'+key,frame[key]+'px');
+    body.classList.toggle('matte',frame.y>=58);
+    body.classList.toggle('tall-matte',frame.y>=122);
+    cv.width=Math.round(frame.w*dpr);cv.height=Math.round(frame.h*dpr);
     ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
   }
   window.addEventListener('resize', resize); resize();
@@ -285,20 +290,20 @@
   function onward(){return route!=='tibet' && (route!=='box'||!day) && nextLeg();}
   function dissolve(dt){
     if(!passage && g.phase==='done' && g.phaseT>=2.8 && onward()){
-      passage={clock:0,id:onward(),changed:false};
+      passage={clock:0,id:onward(),changed:false,...AU.passage()};
       veil.hidden=false;cv.focus();
     }
     if(!passage)return;
     const p=passage;
     p.clock+=dt;
-    const opacity=Math.min(1,p.clock/2.6,Math.max(0,1-(p.clock-3.65)/3.7));
+    const opacity=Math.min(1,p.clock/p.dark,Math.max(0,(p.clear-p.clock)/(p.clear-p.open)));
     veil.style.opacity=opacity*opacity*(3-2*opacity);
-    if(!p.changed && p.clock>=3.1){
+    if(!p.changed && p.clock>=(p.dark+p.open)*.5){
       p.changed=true;
       select(p.id);
       passage=p;veil.hidden=false;
     }
-    if(p.clock>=7.35){passage=null;veil.hidden=true;}
+    if(p.clock>=p.clear){passage=null;veil.hidden=true;}
   }
   function newGame(auto) {
     passage=null;veil.hidden=true;
@@ -426,8 +431,7 @@
     curve.actual=curve.original;
     setQuiet(false);
     AU.loops(false,false,0); AU.menu(true,true);
-    if(g.result)AU.compare();
-    document.body.classList.add('curve');
+    document.body.classList.add('curve');resize();
     $('curve-tip').textContent=curve.times?'Verschiebe die beiden Heizstöße. Die Zeit zählt ab dem Abheben.':
       'Verschiebe den Zeitpunkt und beobachte die Landung.';
     $('curve').hidden=false;$('curve-commit').textContent=curve.live?'Übernehmen':
@@ -437,7 +441,7 @@
   function closeCurve(fly) {
     if(!curve)return;
     const {review,live}=curve,at=curve.times??curve.at;curve=null;
-    $('curve').hidden=true;document.body.classList.remove('curve');
+    $('curve').hidden=true;document.body.classList.remove('curve');resize();
     keys={};AU.menu(false);cv.focus();
     if(!fly)return;
     AU.start();
@@ -471,7 +475,7 @@
     weighing=on;
     if(on)setQuiet(false);
     keys={};pad.burn=pad.vent=false;AU.menu(on,!paused);
-    document.body.classList.toggle('weighing',on);
+    document.body.classList.toggle('weighing',on);resize();
     $('hangar').hidden=!on;
     if(on) {
       Load.display(g);refreshHall=true;
@@ -522,7 +526,7 @@
     keys={};pad.burn=pad.vent=false;pulse=0;
     setQuiet(false);
     AU.loops(false,false,0);AU.menu(true,true);
-    document.body.classList.add('planning');
+    document.body.classList.add('planning');resize();
     $('map-controls').hidden=false;
     $('use-label').textContent=g.phase==='scout'?'Abheben':'Weiter';
     cv.focus();
@@ -539,7 +543,7 @@
       if(g.phase==='scout')ignite();
     }
     chart=null;keys={};AU.menu(false);cv.focus();
-    document.body.classList.remove('planning');$('map-controls').hidden=true;
+    document.body.classList.remove('planning');resize();$('map-controls').hidden=true;
   }
   function mapKey(k) {
     if(k==='escape' || k==='k')hideChart(false);
@@ -606,6 +610,8 @@
   let ladderDrag=false;
   function altitude(e,initial=false) {
     if(weighing || paused)return;
+    const rect=cv.getBoundingClientRect();
+    e={clientX:(e.clientX-rect.left)*W/rect.width,clientY:(e.clientY-rect.top)*H/rect.height};
     if(curve){Curve.drag(curve,e);drawCurve();return;}
     if(chart)return Chart.drag(chart,e,initial);
     if(!g || !trim || exercise || ap || player || menu || g.phase==='done' || !V.cam())return;
@@ -969,6 +975,7 @@
       else if(g.marker && !g.marker.landed)note='Marker unterwegs';
       else if(L.crest && S.hit(g))note='';
       else if(S.needsMarker(g))note=aim?.hit?'Jetzt abwerfen':'Abwurf beim Wagen';
+      else if(L.pass)note='';
       else note=S.hit(g)?'Treffer · Zwischen den Windsäcken landen':'Zwischen den Windsäcken landen';
     }
     // Die laufende Distanz nicht bei jedem Meter vom Screenreader vorlesen lassen.

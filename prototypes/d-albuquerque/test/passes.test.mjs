@@ -27,7 +27,7 @@ function cross(id,fps,climb,altitude,land,mark=true) {
     for(const ev of g.events)if(ev.type==='summit'){
       crests++;
       assert.ok(t>55 && b.x>=L.crest && b.altitude>=L.cloudBase && S.hit(g));
-      assert.equal(score.cue(g),5);
+      assert.ok(score.evening(g)>=0 && score.evening(g)<1/fps);
     }
     if(id==='tibet' && t<50)assert.ok(g.summitAt==null);
     g.events.length=0;

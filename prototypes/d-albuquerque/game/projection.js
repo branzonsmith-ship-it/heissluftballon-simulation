@@ -4,6 +4,14 @@
 (function(HB) {
   'use strict';
   const K=HB.abq.tune.camera;
+  // Das Negativ hat immer das Format 21:9. Bildränder gehören nicht
+  // zur Flugwelt. Die Instrumententafel nutzt dagegen das ganze Fenster.
+  function aperture(width,height,panel=false){
+    const w=panel?width:Math.min(width,height*7/3);
+    const h=panel?height:w*3/7;
+    const scale=panel?1:Math.min(1,w/840);
+    return {x:(width-w)*.5,y:(height-h)*.5,w,h,scale,W:w/scale,H:h/scale};
+  }
   function lens(w,h) {
     return Math.min(h/K.height,Math.max(w,h*K.aspect)/K.width);
   }
@@ -47,5 +55,5 @@
     const width=pin.k*layer.width;
     return {left:pin.x-width*.5,y:pin.y,width,...frame(img,width,layer.crop)};
   }
-  HB.abq.projection={create,lens,bank,frame,place};
+  HB.abq.projection={create,lens,bank,frame,place,aperture};
 })(globalThis.HB);

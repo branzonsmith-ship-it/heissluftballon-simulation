@@ -82,14 +82,14 @@
     get album(){return !!globalThis.HB_PACKAGE?.album;},
     get playing(){return score?.playing??false;},
     mute(){muted=!muted;save();volume();score?.enable(music&&!muted);return muted;},
-    compare(){score?.compare();},
+    passage(){return HB.abq.score.passage(score?.mark);},
     toggleMusic(){
       music=!music;save();score?.enable(music&&!muted);
       if(!music){stopMusic(false);played=false;}
       return music;
     },
     focus(on){focused=on;volume();score?.focus(on && !holdMusic);},
-    reset(){stopMusic(false);played=false;endPreview();score?.reset();},
+    reset(){stopMusic(false);played=false;endPreview();},
     menu(open,carry=false) {
       paused=open;holdMusic=open&&!carry;
       score?.focus(focused && !holdMusic);
@@ -119,13 +119,16 @@
     },
     sky(g) {
       if(!ac || paused)return;
-      score.tick(g,!!files.music);
+      score.tick(!g.replay && g.phase==='fly',!!files.music);
+      if(g.summitAt!=null && g.phrases===undefined)g.phrases=HB.abq.score.finale(score.mark);
+      const amplitude=score.expression??.5;
+      g.expression=(g.expression??.5)+.028*(amplitude-(g.expression??.5));
       const b=g.st.balloon,u=HB.abq.sim.windAt(g,b.x,b.altitude);
       // In gleicher Fahrt mit der Strömung wird es am Korb stiller.
       const drift=Math.min(1,(.44*Math.abs(u)+.56*Math.abs(u-b.vx))/cfg.wind.fullArrow);
       const intensity=g.phase==='fly'?g.tension||0:0;
       const M=T.air;
-      aim(native.air,g.phase==='done'?0:M.breath*drift+M.danger*intensity,M.swell);
+      aim(native.air,g.phase==='done'||(g.phase==='scout' && g.L.id==='salt')?0:M.breath*drift+M.danger*intensity,M.swell);
       pan?.pan.setTargetAtTime(Math.sign(u)*drift*M.spread,ac.currentTime,M.swell);
       if(g.phase==='done') {
         stopMusic(false);played=false;

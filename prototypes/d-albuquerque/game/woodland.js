@@ -14,7 +14,7 @@
     const img=I[name];if(!img?.ready)return null;
     // Die Projektion im Zwischenspeicher folgt der Ausgabedichte. Auch
     // auf kleinen Geräten bleibt die Quelldatei unverändert verfügbar.
-    const w=Math.min(img.width,Math.max(2048,Math.min(4096,Math.ceil(Math.max(innerWidth,innerHeight*1.6)*Math.min(devicePixelRatio,2)*1.48))));
+    const w=Math.min(img.width,Math.max(2560,Math.min(5120,Math.ceil(innerWidth*Math.min(devicePixelRatio,2)*1.5))));
     const plate=buffer(w,Math.round(w*img.height/img.width)),p=plate.getContext('2d',{willReadFrequently:true});
     p.imageSmoothingQuality='high';p.drawImage(img,0,0,w,plate.height);
     paint(p,plate.width,plate.height);
@@ -28,7 +28,7 @@
     const lut=palette.map(v=>[0,2,4].map(i=>parseInt(v.slice(i,i+2),16)));
     const map=Array.from({length:256},(_,i)=>lut[i>>4].map((s,j)=>s+(lut[(i>>4)+1][j]-s)*(i%16)/16));
     const film=p.getImageData(0,0,w,plate.height),data=film.data;
-    const strength=meadow?.84:name==='fir'?.11:far?.69:.89;
+    const strength=meadow?(name==='pasture'?.83:.28):name==='fir'?.11:far?.69:name==='beech'?.84:.08;
     for(let i=0;i<data.length;i+=4){
       if(!data[i+3])continue;
       const col=map[(data[i]*5+data[i+1]*9+data[i+2]*2)>>4];
@@ -49,39 +49,101 @@
       p.putImageData(im,0,0);
     });
   }
-  function belt(name,points,soft=.015){
-    return shader(name,(p,w,h)=>{
-      p.globalCompositeOperation='destination-in';
-      p.beginPath();p.moveTo(-w*.1,h*1.1);p.lineTo(-w*.1,points[0]*h);
-      for(let i=0;i<points.length;i++)p.lineTo(i*w/(points.length-1),points[i]*h);
-      p.lineTo(1.1*w,points.at(-1)*h);p.lineTo(w*1.1,h*1.1);p.closePath();
-      p.filter='blur('+Math.round(soft*h)+'px)';p.fill();
+  function leaves(id){
+    return shader(id,(p,w,h)=>{
+      const rows=Math.floor(.52*h),im=p.getImageData(0,0,w,rows),d=im.data;
+      for(let i=0;i<d.length;i+=4){
+        const l=Math.min(d[i],d[i+1],d[i+2]+4);
+        const a=smooth((192-l)/110);
+        d[i+3]=255*a;
+        if(a>0 && a<1)for(let k=0;k<3;k++)d[i+k]*=.52+.48*a;
+      }
+      p.putImageData(im,0,0);
     });
   }
+  // Ein Tannenhang ist im Gegenlicht der linken Bildhälfte zu sehen.
+  // Nur der beleuchtete Himmel zwischen den Nadeln lässt Licht durch.
+  function fir(){
+    if(sources.has('spruce'))return sources.get('spruce');
+    if(!I.bhutan?.ready)return null;
+    const w=1980,h=1670,t=buffer(w,h),p=t.getContext('2d',{willReadFrequently:true});
+    p.drawImage(I.bhutan,0,0,I.bhutan.width*.258,I.bhutan.width*.258*h/w,0,0,w,h);
+    const im=p.getImageData(0,0,w,h),d=im.data;
+    for(let i=0;i<d.length;i+=4){
+      const a=smooth((183-d[i])/138);
+      d[i+3]=a*255;
+      d[i]=3+d[i]*.062;d[i+1]=7+d[i+1]*.168;d[i+2]=10+d[i+2]*.225;
+    }
+    p.putImageData(im,0,0);
+    sources.set('spruce',t);return t;
+  }
+  // Kleine Gruppen stehen aufrecht. Ein durchgehender, ungestreckter
+  // Waldhang verbindet die Baumkronen mit dem Schatten auf der Wiese.
   const stands=new WeakMap();
   function grove(L,q,i){
     if(stands.has(q))return stands.get(q);
-    const trees=crowns();if(!trees)return null;
-    // UV-Projektion auf die Kollisionsfläche. Einmal pro Waldstück,
-    // ohne wiederholte Baum-Sprites und ohne Stufen beim Zoom.
-    const w=Math.min(trees.width,Math.floor(Math.sqrt(15200000/(trees.height/trees.width+q.h/(q.r*2))))),h=Math.round(w*trees.height/trees.width),scale=w/(2*q.r);
-    const lip=Math.round(q.h*scale);
-    const depth=lip+h;
-    const stand=buffer(w,depth),p=stand.getContext('2d');
-    for(let n=0;n<w;n++){
-      const u=n/w,wx=q.x+(u*2-1)*q.r;
-      const roof=S.terrain(L,wx);
-      const fade=smooth(Math.min(u,1-u)*30);
-      const col=Math.floor((i?1-u:u)*(trees.width-1));
-      const head=lip-roof*scale;
-      p.globalAlpha=fade;
-      p.drawImage(trees,col,0,1,trees.height,n,head-h*.053,1,Math.max(h*1.05,depth-head+h*.1));
+    const pine=q.kind==='fir',trees=pine?fir():leaves(i?'autumn':'alder');
+    if(!trees)return null;
+    const seed=HB.abq.paper.rng(pine?771+i:1524+i);
+    const width=q.r*2,scale=Math.min(9,3900/width),skirt=pine?54:37;
+    const w=Math.ceil(width*scale),height=q.h+skirt+5,h=Math.ceil(height*scale);
+    const stand=buffer(w,h),p=stand.getContext('2d');
+    const lip=q.h+5,roof=u=>lip-S.terrain(L,q.x-q.r+Math.max(0,Math.min(width,u)));
+    p.scale(scale,scale);
+    p.save();p.beginPath();p.moveTo(0,height);
+    for(let u=0;u<=width;u+=1)p.lineTo(u,roof(u)+(pine?5:3.6));
+    p.lineTo(width,height);p.closePath();p.clip();
+    p.fillStyle=pine?'#08141b':'#111528';p.fillRect(0,0,width,height);
+    const base=I.beech;
+    if(base?.ready) {
+      const dst=Math.max(width,height*3.6);
+      p.globalAlpha=pine?.16:.36;
+      p.drawImage(base,0,base.height*.17,base.width,base.height*.83,(width-dst)*.56,0,dst,dst*.28);
     }
-    const shade=p.createLinearGradient(0,0,0,lip+h);
-    shade.addColorStop(0,'#1c2a2800');shade.addColorStop(.64,'#070e1a91');shade.addColorStop(1,'#071024');
-    p.globalCompositeOperation='source-atop';p.globalAlpha=1;p.fillStyle=shade;p.fillRect(0,0,w,lip+h);
-    const r={stand,width:2*q.r,height:stand.height/scale};
-    stands.set(q,r);return r;
+    p.restore();
+    // In der Quelle hat jeder Baumschlag einen eigenen Verlauf. Die
+    // Krone einer Gruppe berührt das Höhenprofil, der Stamm bleibt lotrecht.
+    const raw=trees.getContext('2d').getImageData(0,0,trees.width,trees.height).data;
+    const outline=new Uint16Array(trees.width);
+    for(let a=0;a<trees.width;a++){
+      let row=0;
+      while(row<trees.height-1 && raw[4*(row*trees.width+a)+3]<139)row++;
+      outline[a]=row;
+    }
+    const patch=buffer(256,416),ctx=patch.getContext('2d');
+    const m=ctx.createLinearGradient(0,0,256,0);
+    for(const [u,col] of [[0,'#0000'],[.19,'#000'],[.81,'#000'],[1,'#0000']])m.addColorStop(u,col);
+    const v=ctx.createLinearGradient(0,0,0,416);v.addColorStop(0,'#000');v.addColorStop(.4,'#000');v.addColorStop(1,'#0000');
+    for(let u=0;u<width;){
+      const size=(pine?9:13)*(1+seed()*.72),sw=Math.floor((pine?94:145)*(1+seed()*.45));
+      const l=Math.floor(seed()*(trees.width-sw-2));
+      let top=trees.height,offset=0;
+      for(let a=0;a<sw;a++)if(outline[l+a]<top){top=outline[l+a];offset=a;}
+      top=Math.max(0,top-5);
+      const sh=Math.round(sw*416/256);
+      ctx.clearRect(0,0,256,416);ctx.drawImage(trees,l,top,sw,sh,0,0,256,416);
+      ctx.globalCompositeOperation='destination-in';
+      ctx.fillStyle=m;ctx.fillRect(0,0,256,416);ctx.fillStyle=v;ctx.fillRect(0,0,256,416);
+      ctx.globalCompositeOperation='source-over';
+      p.save();
+      const direction=pine?(roof(u+3)<roof(u-3)?-1:1):(seed()>.5?-1:1);
+      p.translate(u,roof(u)-.4);p.scale(direction,1);
+      p.drawImage(patch,-size*offset/sw,0,size,size*416/256);
+      p.restore();
+      u+=size*(.14+seed()*.16);
+    }
+    const shade=p.createLinearGradient(0,0,0,height);
+    shade.addColorStop(0,'#09162a00');shade.addColorStop(.62,'#03091653');shade.addColorStop(1,'#071024');
+    p.globalCompositeOperation='source-atop';p.fillStyle=shade;p.fillRect(0,0,width,height);
+    const fade=p.createLinearGradient(0,0,width,0);
+    fade.addColorStop(0,'#0000');fade.addColorStop(.019,'#000');fade.addColorStop(.982,'#000');fade.addColorStop(1,'#0000');
+    p.globalCompositeOperation='destination-in';p.fillStyle=fade;p.fillRect(0,0,width,height);
+    // Am Fuß sieht man durch die Baumstämme das Gras. Die Unterkante
+    // der Aufnahme liegt immer unterhalb dieses Schattens.
+    const bottom=p.createLinearGradient(0,lip-4,0,height-.15);
+    bottom.addColorStop(0,'#000');bottom.addColorStop(.24,'#000d');bottom.addColorStop(.73,'#0003');bottom.addColorStop(1,'#0000');
+    p.fillStyle=bottom;p.fillRect(0,0,width,height);
+    const r={stand,width,height,lip};stands.set(q,r);return r;
   }
   function createScene(canvas,def){
     const c=canvas.getContext('2d'),L=def.area,neckar=L.pass==='grove';
@@ -109,21 +171,21 @@
       const w=Math.max(W*span,H*2.15,W+k*d*(L.world.x1-L.world.x0+145)),h=w*img.height/img.width;
       const center=(L.world.x0+L.world.x1)/2;
       const x=px(center,d)-w*.5+w*dx,top=py(v,d)-h*anchor;
-      if(d<.05 && top>0)c.drawImage(img,0,0,img.width,3,x,0,w,top+.5);
+      if(top>0)c.drawImage(img,0,0,img.width,3,x,0,w,top+.5);
       c.drawImage(img,x,top,w,h);
       if(top+h<H)c.drawImage(img,0,img.height-3,img.width,3,x,top+h-.6,w,H-(top+h)+1);
     }
     function distant(){
-      const far=neckar?shader('tuebingen',()=>{}):I.bhutan;
-      c.fillStyle=neckar?'#dfdbbd':'#fdaa54';c.fillRect(0,0,W,H);
       horizon=py(neckar?.487:.465,.027);
-      if(far?.width)vista(far,.027,neckar?1.21:1.15,neckar?.473:.466,neckar?.523:.51,0);
-      const wash=neckar?['#1649ae','#1267cd','#1f83e0','#428ee0f3','#6dadf181']:
-        ['#082b66','#234791c9','#444d8777','#ffab5d00'];
-      c.fillStyle=gradient(0,horizon*1.03,...wash);c.fillRect(0,0,W,horizon*1.04);
-      if(!neckar){
-        const side=belt('fir',[.529,.562,.64,.656,.719,.748,.764,.761,.774,.74,.711,.746,.822,.86,.92,.987,1,1,1],.012);
-        vista(side,.128,1.4,.616,.78);
+      c.fillStyle=neckar?'#3354a2':'#123466';c.fillRect(0,0,W,H);
+      if(neckar){
+        vista(I.schonbuch,.047,1.14,.468,.465);
+        c.fillStyle=gradient(0,.468*H,'#004bbf','#0568dcf5','#398de6a8','#7889dd00');
+        c.fillRect(0,0,W,H*.47);
+      }else{
+        vista(I.bhutan,.065,1.17,.399,.487);
+        c.fillStyle=gradient(0,.52*H,'#0e3881e0','#3563a3a1','#6687bb29','#fcae4700');
+        c.fillRect(0,0,W,.52*H);
       }
     }
     function tile(img,d,span,y,height,anchor=0){
@@ -139,12 +201,23 @@
       }
     }
     function meadow(){
-      const reach=neckar?410:610;
-      const forest=crowns();
-      // Der Waldrand hebt sich in zwei Entfernungen von der Wiese ab.
-      c.save();c.globalAlpha=.81;tile(forest,.29,reach*3.42,py(.585,.29),reach*.6,mid);
-      c.restore();
-      tile(forest,.56,reach*2.7,py(.631,.56),reach*.42,mid-170);
+      const reach=neckar?500:809;
+      if(neckar){
+        tile(leaves('autumn'),.36,1930,py(.505,.36),525,182);
+        tile(crowns(),.54,1400,py(.64,.54),382,28);
+      }else{
+        const t=fir();
+        if(t){
+          const fw=Math.max(W*1.12,1580*k*.29),fh=fw*t.height/t.width;
+          const a=W+Math.max(0,1420-X)*k*.205-fw,b=py(.71,.29)-fh*.47;
+          c.save();
+          // Leichte, nebelblaue Staffelung in der Tiefe der Lichtung.
+          c.translate(a+fw,b);c.scale(-1,1);
+          c.drawImage(t,0,0,fw,fh);
+          c.drawImage(t,0,t.height-36,t.width,36,0,fh-.75,fw,fh);
+          c.restore();
+        }
+      }
       const floor=neckar?'glade':'pasture';
       const grass=shader(floor,(p,w,h)=>{
         p.globalCompositeOperation='destination-in';
@@ -152,7 +225,7 @@
         g.addColorStop(0,'#0000');g.addColorStop(.128,'#0000');g.addColorStop(.186,'#000');g.addColorStop(1,'#000');
         p.fillStyle=g;p.fillRect(0,0,w,h);
       });
-      const top=ground-.141*H;
+      const top=ground-(neckar?.144:.169)*H;
       tile(grass,1,reach,top,reach*.25,16);
       c.save();
       for(const [i,q] of L.hills.entries()){
@@ -162,7 +235,7 @@
         const shadow=c.createLinearGradient(a-k*q.h,0,b,0);
         shadow.addColorStop(0,'#14223e00');shadow.addColorStop(.27,'#0e1229a3');shadow.addColorStop(.86,'#0a1a327d');shadow.addColorStop(1,'#07112200');
         c.fillStyle=shadow;c.beginPath();c.ellipse((a+b-q.h*k)*.5,ground,((b-a)+q.h*k)*.5,k*5,-.025,0,Math.PI*2);c.fill();
-        c.drawImage(r.stand,a,ground-q.h*k,r.width*k,r.height*k);
+        c.drawImage(r.stand,a,ground-r.lip*k,r.width*k,r.height*k);
       }
       c.restore();
     }
@@ -174,9 +247,9 @@
       c.fillRect(0,0,W,H);c.restore();
     }
     function drawFront(){
-      const near=py(.837,1.26),width=neckar?285:410;
+      const near=py(neckar?.848:.884,1.26),width=neckar?512:723;
       c.save();
-      if(near<H)tile(crowns(),1.26,width,near,width*.31,mid-94);
+      if(near<H && neckar)tile(crowns(),1.26,width,near,width*.31,mid-94);
       c.fillStyle=gradient(near,H,'#15193100','#0a10258f','#050c1ce0');if(near<H)c.fillRect(0,near,W,H-near);
       c.globalAlpha=.055;c.fillStyle=emulsion;c.fillRect(0,0,W,H);c.restore();
     }
