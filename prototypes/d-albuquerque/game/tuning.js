@@ -30,6 +30,22 @@
         }},
       },
     },
+    // Im Freiflug liegt eine zweite, ungeteilte Aufnahme am Horizont.
+    // Bezugslinie im Foto, Fluchtpunkt und Licht sind je nach Ort verschieden.
+    evening:{
+      depth:.964,start:62,duration:146,stars:184,seed:501,
+      places:{
+        albuquerque:{art:'rock',axis:.745,cut:.855,center:.551,horizon:.581,side:1,
+          zenith:'#132f55',sky:'#669796',foot:['#ec5a13','#f28c39','#ffbd5b'],
+          stones:['#87331f','#ba481b','#ffd46f'],bank:['#94321c','#451d27','#201927']},
+        coast:{art:'arch',axis:.759,cut:.921,center:.523,horizon:.566,side:1,
+          zenith:'#122a55',sky:'#9ebec5',foot:['#405882','#4e97ae','#f5dba1'],
+          stones:['#7a5344','#ac8763','#ffe8a6'],bank:['#705043','#382730','#171a2a']},
+        cappadocia:{art:'valley',axis:.878,cut:.993,center:.544,horizon:.627,side:-1,
+          zenith:'#232a51',sky:'#989e9b',foot:['#27151d','#b75023','#ff9e38'],
+          stones:['#5f2523','#993420','#ffc354'],bank:['#511b1c','#301523','#160f20']},
+      },
+    },
     archive: {step:20, hour:7},
     mornings: [
       {label:'Morgen I'},
@@ -182,6 +198,9 @@
       hz:.81, lag:.49, sweep:.235, bob:.054, opacity:.58, ink:'#19243a',stroke:.146,minimum:.58,
     },
     localPlates: {
+      rock:'game/art/rock.webp',arch:'game/art/arch.webp',valley:'game/art/valley.webp',
+      windsock:'game/art/windsock.webp',fire:'game/art/fire.webp',sand:'game/art/sand.webp',
+      pickup:'game/art/pickup.webp',propane:'game/art/propane.webp',sleeve:'game/art/sleeve.webp',
       flanke:'game/art/flanke.webp',mesas:'game/art/mesas.webp',tuff:'game/art/tuff.webp',
       sur:'game/art/sur.webp',cape:'game/art/cape.webp',promontory:'game/art/promontory.webp',
       truck:'game/art/truck.webp',freight:'game/art/freight.webp',wheel:'game/art/wheel.webp',front:'game/art/front.webp'},

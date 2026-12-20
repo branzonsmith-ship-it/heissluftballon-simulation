@@ -3,7 +3,7 @@
 (function (HB) {
   'use strict';
   const T = HB.abq.tune.trim;
-  function create(L) {return {target:T.lower,ceiling:L?.ceiling??T.limit,lastTime:null,pulseUntil:0,sign:0};}
+  function create(L) {return {target:L?.initialHeight??T.lower,ceiling:L?.ceiling??T.limit,lastTime:null,pulseUntil:0,sign:0};}
   function set(trim,height,time,pulse=true) {
     const next=height<=T.groundSnap?T.land:Math.min(trim.ceiling??T.limit,height);
     if(next===trim.target)return;

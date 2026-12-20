@@ -71,7 +71,16 @@
   // Ein Ausflug endet erst am Boden. Die Etappen behalten ihre Kursgrenzen.
   function roam(id,level,weather=profile,photo=custom) {
     const source=make(id,level,weather,photo);
-    return {...source,world:null,target:null,river:null,scene:{...source.scene,roam:true}};
+    const scene={...source.scene,roam:true};
+    const place=T.evening.places[id];
+    if(!photo && place) {
+      Object.assign(scene,{evening:place,horizon:place.horizon,trees:[],layers:[],
+        fore:{...scene.fore,dye:place.bank},lighting:{...scene.lighting,side:place.side,run:2.55,cast:.73,warmth:1.04}});
+    }
+    // Im Tal hält sich die bodennahe Luft über dem Startplatz. Für den
+    // Streckenflug bereits am Boden eine höhere, frei änderbare Stufe vorwählen.
+    const initialHeight=id==='cappadocia' && !weather?T.trim.steps[2]:T.trim.lower;
+    return {...source,world:null,target:null,river:null,initialHeight,scene};
   }
   function leg(id) {
     const level=make(id,HB.abq.level,null,null);

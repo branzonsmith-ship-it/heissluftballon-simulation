@@ -410,12 +410,15 @@
       }
       c.lineTo(W+2,H+1);c.closePath();
       c.fillStyle=gradient(c,p.y-row.height*p.k,row.height*p.k*1.7,...row.dye);c.fill();
+      if(sun.night){c.save();c.fillStyle='#0a0e20';c.globalAlpha=sun.night*.94;c.fill();c.restore();}
     }
+    const vista=def.evening && HB.abq.vista.create(def.evening);
     const layers=[
-      [1,backdrop],[def.backshore,lake],
+      [1,vista?()=>vista.draw(c,W,H,project,sun,ground,backdrop):backdrop],
+      [def.backshore,vista?()=>vista.ground(c,W,H,project,sun,ground):lake],
       [def.fore.depth,()=>ridge(def.fore)],
     ];
-    if(def.kind==='valley') {
+    if(!vista && def.kind==='valley') {
       // Der Fuß der Tuffwand verschwindet hinter einer eigenen Schutthalde.
       layers.push([def.scree.depth,()=>{
         const p=project(0,0,def.scree.depth);
@@ -423,7 +426,7 @@
         c.save();c.beginPath();c.rect(0,0,W,p.y);c.clip();ridge(def.scree);c.restore();
       }]);
     }
-    if(!def.kind) {
+    if(!vista && !def.kind) {
       layers.push([def.bank.depth,()=>ridge(def.bank)]);
       for(const tree of def.trees)layers.push([tree[1],()=>snag(...tree)]);
     }
@@ -437,6 +440,7 @@
       setRiver(definition){river=definition;},
       setTime(t){ Object.assign(sun,light.at(def,t,base)); },
       get horizon() {
+        if(vista)return horizon;
         if(def.kind==='valley')return project(0,0,def.backshore).y;
         return def.kind?horizon:project(0,0,def.shore).y;
       },

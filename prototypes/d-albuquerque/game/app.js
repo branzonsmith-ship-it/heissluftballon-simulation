@@ -37,7 +37,7 @@
   let load=HB.abq.level.sandbags;
   const previousFlights=new Map(), completed=new Set();
   const legs=['box',...Object.keys(T.itinerary)];
-  const journeys=[...Low.ids,...legs];
+  const Log=HB.abq.log, journeys=Log.route;
   const routes=[...Lessons.order,...legs.slice(1),...Low.ids];
   const logKey='hb.albuquerque.completed.v1';
   try {
@@ -73,7 +73,7 @@
   const direct=new URL(location.href).searchParams.get('flug');
   const first=journeys.find(id=>!completed.has(id))||'salt';
   let exercise=null, route=routes.includes(direct)?direct:first, menu=false, panel='chapters', beforeMenu=false;
-  let curve=null;
+  let curve=null,fromPause=false;
   function showPanel(id,focus=true) {
     panel=id;
     for(const entry of panels)entry.hidden=entry.id!==id;
@@ -82,10 +82,18 @@
     const nested=id==='explore'||id==='alternatives';
     $('back').textContent=nested?'← Zurück':g.phase==='fly' && !exercise?'← Fortsetzen':'← Zurück';
     $('flights').scrollTop=0;
-    if(focus)$(id).querySelector('button:not([hidden])')?.focus({preventScroll:true});
+    const preview=id==='chapters'?route==='free'?'free':journeys.includes(route)?route:'salt':
+      id==='practice' && exercise?route:id==='practice'?'heat':id==='alternatives'?'box':'free';
+    if(id==='journal-page')Log.render(completed,key=>{
+      if(key.startsWith('free-'))select('free',HB.abq.regions.roam(key.slice(5),HB.abq.level,null,null));
+      else select(key);
+    });
+    if(focus && id!=='journal-page')$(id).querySelector('button:not([hidden])')?.focus({preventScroll:true});
+    HB.abq.folio.show(preview);
   }
   function showMenu(open) {
     if(menu===open)return;
+    if(open)fromPause=paused;
     if(open && paused)setPaused(false);
     menu=open;
     AU.menu(open || paused);
@@ -98,14 +106,18 @@
       for(const id of routes) {
         const btn=$('go-'+id);
         btn.toggleAttribute('data-done',completed.has(id));
+        btn.setAttribute('aria-label',[...btn.children].filter(el=>!el.classList.contains('order')).map(el=>el.textContent).join('. ')+(completed.has(id)?' Erledigt.':''));
         if(id===route)btn.setAttribute('aria-current','step');
         else btn.removeAttribute('aria-current');
       }
+      if(route==='free')$('go-free').setAttribute('aria-current','step');
+      else $('go-free').removeAttribute('aria-current');
       $('next-weather').textContent=T.mornings[(day+1)%T.mornings.length].label;
       showPanel(exercise?'practice':'chapters',false);
       $('back').focus({preventScroll:true});
     } else {
       setQuiet(beforeMenu);
+      if(fromPause){fromPause=false;setPaused(true);}
       (paused?$('resume'):cv).focus();
     }
   }
@@ -492,7 +504,8 @@
     if(k==='f')return showMenu(!menu);
     if(menu && k==='escape')return back();
     if(k==='7' && (menu || (!player && g.phase!=='fly')))return select('free');
-    if((menu || (g.phase!=='fly' && !player)) && /^[1-6]$/.test(k))return select(routes[Number(k)-1]);
+    if((menu || (g.phase!=='fly' && !player)) && /^[1-6]$/.test(k))
+      return select((menu && panel!=='practice'?journeys:routes)[Number(k)-1]);
     if(k==='n' && (menu || (route==='box' && !player && g.phase!=='fly')))return changeWind();
     if(menu)return;
     if (k === 'r') return newGame(false);
@@ -643,6 +656,7 @@
   }
   function finish(reason) {
     const b = g.st.balloon;
+    if(!ap)g.record=Log.record(route,g);
     if(!g.L.free && !ap) {
       if(!g.L.low)previousFlights.set(recordKey(),survey.remember(g));
       if(g.result.success)complete(route);
@@ -744,7 +758,7 @@
 
   function briefing(g) {
     if(g.L.low)return g.L.low.task;
-    if(g.L.free)return 'Freiflug\nLande, wo du willst.';
+    if(g.L.free)return 'Lande, wo du willst.';
     if(g.L.leg)return g.L.task;
     if(g.plane)return 'Marker aufs X. Zurück zum Wagen.\nFlugzeug auf '+g.plane.alt+' m.';
     return 'Wirf den Marker aufs X.\nLande wieder beim Wagen.';

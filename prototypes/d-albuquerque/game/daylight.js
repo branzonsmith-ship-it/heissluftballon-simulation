@@ -5,6 +5,14 @@
   const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
   function at(def,t,base) {
     t+=def.offset||0;
+    if(def.evening) {
+      const e=HB.abq.tune.evening;
+      const night=smooth((t-e.start)/e.duration);
+      const day=1-night,run=base.run+night*1.4;
+      return {...base,t,dawn:false,night,edge:-K.penumbra+night*(K.edgeHeight+K.penumbra),
+        rise:day,day,run,castX:-base.side*run,cast:base.cast*(.18+.82*day),
+        warmth:Math.round((1.04-night*.56)*64)/64};
+    }
     const dawn=!def.kind && !def.photo;
     const rise=dawn?smooth(t/K.climb):1;
     const edge=dawn?K.edgeHeight*(1-rise/smooth(K.sunrise/K.climb)):-K.penumbra;

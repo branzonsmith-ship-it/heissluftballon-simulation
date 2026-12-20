@@ -120,38 +120,76 @@
     @media(max-height:430px) {body {--top:2px} .tools {bottom:env(safe-area-inset-bottom)} }
     @media(prefers-reduced-motion:reduce) {button {transition:none}}
     body:has(#flights:not([hidden])) > :is(.corner,.tools,#caption,#result,#resume) {visibility:hidden}
-    #flights {position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;overflow:auto;touch-action:pan-y;
-      text-align:center;background:linear-gradient(180deg,#071736a6,#071326dc 52%,#091327c2);
-      backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+    #flights {--panel:clamp(406px,43vw,880px);--gutter:clamp(23px,4.35vw,100px);
+      position:fixed;inset:0;z-index:4;display:flex;align-items:flex-start;overflow:auto;touch-action:pan-y;
+      text-align:left;background:#0a1828;color:#faf6ed}
     #flights * {touch-action:pan-y}
-    #flights button {text-shadow:none}
-    #flights .sheet {width:min(94vw,640px);margin:auto;padding:clamp(34px,6vh,100px) 0}
-    #flights nav {display:flex;justify-content:center;gap:clamp(18px,3vw,54px);margin-bottom:clamp(16px,4vh,58px)}
-    #flights nav button {padding:0 3px;color:#cbd6e6;font-size:clamp(15px,1.3vw,21px)}
+    #folio {position:fixed;inset:0 0 0 var(--panel);overflow:hidden;background:#192a43;pointer-events:none}
+    #folio img,#folio canvas {position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+    #folio img[data-art=rock] {object-position:58% center}
+    #folio img[data-art=arch] {object-position:54% center}
+    #folio img[data-art=windsock] {object-position:5% center}
+    #folio img[data-art=sand] {object-position:40% center}
+    #flights .sheet {width:var(--panel);padding:clamp(65px,10vh,135px) var(--gutter) clamp(22px,6vh,83px);margin:auto 0}
+    #flights button {text-align:left;text-shadow:none;padding:0;transition:color .18s ease}
+    #flights #back {position:absolute;left:var(--gutter);top:var(--top);font-size:clamp(14px,1.1vw,20px)}
+    #flights nav {display:flex;gap:clamp(16px,2.4vw,48px);margin-bottom:clamp(16px,4vh,58px)}
+    #flights nav button {color:#b4c3d6;font-size:clamp(15px,1.25vw,23px)}
     #flights nav button[aria-pressed=true] {color:#ffdc94;box-shadow:inset 0 -1px currentColor}
-    #flights .list {display:grid;gap:clamp(13px,3.8vh,64px)}
-    #flights .list button {display:block;margin:auto;font-size:clamp(24px,3.25vw,48px);letter-spacing:-.03em;
-      line-height:1.13;font-weight:400;padding:4px 10px;max-width:100%}
-    #flights .list small, #flights p {display:block;color:#e3e9f2;font-size:clamp(15px,1.25vw,21px);line-height:1.4;
-      letter-spacing:0;margin:.35em auto 0;text-wrap:balance}
-    #flights span {position:relative}
-    #flights [data-done] span::after {content:"✓";position:absolute;left:calc(100% + .66em);top:.62em;font-size:.47em;color:#ffdc94}
-    #flights #back {position:absolute;left:var(--edge);top:var(--top);padding:0;font-size:clamp(15px,1.2vw,21px)}
+    #flights .list {display:grid}
+    #flights .list button {display:grid;align-content:center;position:relative;
+      font-size:clamp(22px,min(2.4vw,4.15vh),47px);letter-spacing:-.03em;
+      min-height:clamp(58px,10vh,142px);line-height:1.13;font-weight:400;
+      border-top:1px solid #d5e0f326;padding:.25em 0;max-width:100%}
+    #flights .list button:last-child {border-bottom:1px solid #d5e0f326}
+    #flights .list small, #flights p {display:block;color:#bbc8da;font-size:clamp(13px,1.1vw,19px);line-height:1.35;
+      letter-spacing:0;margin:.26em 0 0;text-wrap:pretty}
+    #flights #chapters button {padding-left:clamp(33px,3.2vw,64px)}
+    #flights .list button[data-done]::after {content:"✓";position:absolute;right:0;top:50%;
+      transform:translateY(-50%);font-size:clamp(14px,1.24vw,22px);color:#ffd185}
+    #flights .list button[data-done] {padding-right:20px}
+    #flights button[aria-current] {color:#ffdc94}
+    #chapters .order {position:absolute;left:0;top:50%;transform:translateY(-50%);
+      font-size:clamp(13px,1.05vw,19px);color:#acbbd0;letter-spacing:.04em}
+    #chapters #go-free .order {font-size:clamp(22px,1.9vw,34px);line-height:1}
     #flights :is(button:hover,button:focus-visible) {color:#ffdc94}
-    #flights button:focus-visible {outline:none;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
-    #flights h2 {font:inherit;letter-spacing:.06em;text-transform:uppercase;margin:0;color:#ffdc94}
+    #flights button:focus-visible {outline:1px solid #ffdc945e;outline-offset:3px}
+    #flights h2 {font:inherit;letter-spacing:.1em;text-transform:uppercase;margin:0;color:#ffdc94}
+    #flights #log-total,#explore>div,#alternatives>div:first-child {margin-bottom:clamp(14px,3vh,44px)}
+    #flights #log-entries button {font-size:clamp(18px,1.7vw,34px);min-height:clamp(53px,8vh,105px)}
     #archive {display:contents}
     #flights #go-wind-day {font-size:clamp(20px,2.4vw,36px)}
-    @media(max-width:670px) {
-      #flights .sheet {padding-top:64px}
-      #flights .list small {max-width:30ch}
+    @media(max-height:680px) and (min-width:701px) {
+      #flights .sheet {padding-block:52px 10px}
+      #flights .list button {min-height:clamp(48px,10.45vh,71px);font-size:clamp(18px,3.6vh,24px)}
+      #flights .list small {margin-top:.1em;font-size:13px}
+      #flights nav {margin-bottom:10px}
     }
-    @media(max-height:500px) {
-      #flights .sheet {padding-block:8px}
-      #flights .list {gap:5px}
-      #flights .list button {font-size:21px}
-      #flights .list small {margin-top:2px;font-size:14px}
-      #flights nav {margin-bottom:6px}
+    @media(max-width:700px) and (orientation:portrait),(max-width:540px) {
+      #flights {--panel:100%;--gutter:7vw;--photo:clamp(110px,29vh,320px);display:block}
+      #folio {position:relative;inset:0;width:100%;height:var(--photo)}
+      #folio::after {content:"";position:absolute;inset:0;background:linear-gradient(160deg,#0813259c,transparent 58%)}
+      #flights .sheet {padding-top:1.3vh;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+      #flights nav {margin-bottom:1.2vh;gap:7vw}
+      #flights .list button {min-height:clamp(52px,8.05vh,90px);font-size:clamp(20px,2.7vh,32px)}
+      #flights .list small {font-size:clamp(12px,3.35vw,17px)}
+      #flights #back {top:max(5px,env(safe-area-inset-top))}
+      #folio img:is([data-art=propane],[data-art=sleeve]) {object-position:50% 31%}
+    }
+    @media(max-height:515px) and (min-width:541px) {
+      #flights {--panel:max(53vw,336px);--gutter:3.3vw}
+      #flights .sheet {margin:auto 0;padding:0 var(--gutter) 6px}
+      #flights #back {position:fixed;left:calc(var(--panel) + 22px);text-shadow:0 1px 5px #071422}
+      #flights nav {margin-bottom:3px}
+      #flights nav button {font-size:14px}
+      #flights .list button {min-height:clamp(36px,12vh,61px);font-size:19px}
+      #flights #chapters small {display:none}
+      #flights #log-entries button {min-height:42px}
+    }
+    @media(max-height:690px) and (max-width:540px) {
+      #flights {--photo:23vh}
+      #flights #chapters button {min-height:8.6vh}
+      #flights #chapters small {display:none}
     }
     @media(max-width:620px) {.corner button {min-width:36px;padding:0 6px}}
     @media(max-width:365px) {.corner button,#eye {min-width:34px;padding-inline:5px}}
@@ -219,10 +257,7 @@
       #pulse-clock {left:4vw;font-size:12px}
       body.low #pulses:has(#pulse-clock:not([hidden])) {padding-left:12vw;gap:3vw}
     }
-    #flights #chapters {gap:clamp(7px,2.1vh,28px)}
-    #flights #chapters button {font-size:clamp(22px,min(2.6vw,4.2vh),42px)}
-    #flights #chapters small {font-size:clamp(14px,1.15vw,19px);margin-top:.15em}
-    #flights button[aria-current] span {color:#ffdc94}
+    #flights .list button[aria-current] .order {color:inherit}
     @media(max-width:600px){
       #curve .head {top:11%;padding-inline:13px}
       #curve .adjust {width:86%;left:7%;bottom:105px}
@@ -305,16 +340,26 @@
     </div>
   </section>
   <div id="flights" role="dialog" aria-modal="true" aria-label="Flüge" hidden>
+    <div id="folio" aria-hidden="true">
+      <img id="folio-art" alt="" draggable="false" hidden>
+      <canvas id="folio-place" hidden></canvas>
+    </div>
     <button id="back">← Zurück</button>
     <div class="sheet">
       <nav aria-label="Flugauswahl">
         <button id="journey" data-panel="chapters" aria-pressed="true">Reise</button>
         <button id="training" data-panel="practice" aria-pressed="false">Übungen</button>
+        <button id="journal" data-panel="journal-page" aria-pressed="false">Flugbuch</button>
       </nav>
+      <section id="journal-page" aria-labelledby="log-count" hidden>
+        <h2 id="log-count"></h2>
+        <p id="log-total"></p>
+        <div id="log-entries" class="list"></div>
+      </section>
       <section id="chapters" class="list" aria-label="Reise">
-        <button id="go-salt"><span>Am Salzsee</span><small>Zum ersten Mal abheben und landen.</small></button>
-        <button id="go-skim"><span>Tiefflug</span><small>Mit zwei Heizstößen knapp über den Boden.</small></button>
-        <button id="go-rescue"><span>Ein Sandsack</span><small>Im Sinken den Korb leichter machen.</small></button>
+        <button id="go-salt" aria-keyshortcuts="1"><span>Am Salzsee</span><small>Zum ersten Mal abheben und landen.</small></button>
+        <button id="go-skim" aria-keyshortcuts="2"><span>Tiefflug</span><small>Mit zwei Heizstößen knapp über dem Boden.</small></button>
+        <button id="go-rescue" aria-keyshortcuts="3"><span>Ein Sandsack</span><small>Im Sinken den Korb leichter machen.</small></button>
         <button id="go-box" aria-keyshortcuts="4"><span>Albuquerque</span><small>Das X treffen und zum Start zurückkehren.</small></button>
         <button id="go-coast" aria-keyshortcuts="5"><span>Kalifornien</span><small>Vom Meer über das X ins Landesinnere.</small></button>
         <button id="go-cappadocia" aria-keyshortcuts="6"><span>Kappadokien</span><small>Auf der anderen Talseite landen.</small></button>
@@ -369,6 +414,7 @@
   <script src="game/level.js"></script>
   <script src="game/sim.js"></script>
   <script src="game/low.js"></script>
+  <script src="game/log.js"></script>
   <script src="game/curve.js"></script>
   <script src="game/trim.js"></script>
   <script src="game/plan.js"></script>
@@ -379,6 +425,7 @@
   <script src="game/projection.js"></script>
   <script src="game/daylight.js"></script>
   <script src="game/flock.js"></script>
+  <script src="game/vista.js"></script>
   <script src="game/scene.js"></script>
   <script src="game/envelope.js"></script>
   <script src="game/loadout.js"></script>
@@ -389,6 +436,7 @@
   <script src="game/survey.js"></script>
   <script src="game/regions.js"></script>
   <script src="game/lessons.js"></script>
+  <script src="game/folio.js"></script>
   <script src="game/app.js"></script>
   <script type="module" src="game/modules.mjs"></script>
 </body>
