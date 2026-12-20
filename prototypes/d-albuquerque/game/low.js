@@ -58,6 +58,7 @@
     p.tick++;
     g.elapsed=p.tick*DT/L.timeScale;
     if(p.tick===p.start)p.coast=b.altitude;
+    if(def.bank && p.clearance==null && b.x<=def.bank.x)p.clearance=b.altitude-def.bank.h;
     if(b.altitude>=b.maxAltitude)p.apex=p.tick;
     if(p.tick%K.sample===0 || g.result || a===0)sample(g);
   }
@@ -99,6 +100,8 @@
     if(g.phase==='scout')return def.task;
     if(g.phase==='done')return '';
     if(def.limit && b.maxAltitude>def.limit)return 'Über 5 m gestiegen.';
+    if(p.clearance!=null && p.when!=null && b.x>def.bank.x-def.bank.r)
+      return dec(p.clearance)+' m über dem Wall.';
     if(p.schedule!=null){
       return def.tool+' nach '+dec(p.schedule*DT)+' s';
     }
@@ -116,20 +119,21 @@
     const short=-r.x<def.near;
     const miss=short?def.near+r.x:-r.x-def.far;
     const title=r.success?(def.approach?'Sanft abgefangen.':def.limit?'Tief über dem Salz.':'Im Feld gelandet.'):
+      r.reason==='bank'?'Am Salzwall aufgesetzt.':
       def.limit && g.st.balloon.maxAltitude>def.limit?'Über 5 m gestiegen.':
       (miss<.05?'Knapp':dec(miss)+' m')+' '+(short?'zu kurz.':'zu weit.');
     let note='';
     if(!r.success) {
       if(def.action==='vent')note=short?'Du hast zu früh Luft abgelassen. Der Korb brauchte noch etwas Auftrieb.':
         p.when==null?'Die Flamme war längst aus. Die warme Luft hat dich weitergetragen.':'Nach dem Öffnen steigt der Korb noch weiter. Öffne das Ventil früher.';
-      else if(def.action==='heat')note=short?'Der Brenner braucht Vorlauf. Versuch den zweiten Stoß etwas früher.':
+      else if(def.action==='heat')note=r.reason==='bank'?'Die Luft braucht Zeit zum Aufheizen. Setz den zweiten Stoß vor dem Wall.':short?'Der Brenner braucht Vorlauf. Versuch den zweiten Stoß etwas früher.':
         'Der zweite Stoß kam zu früh. Lass die Luft etwas länger abkühlen.';
       else note=short?'Weniger Gewicht bremst den Fall. Wirf den Sack früher ab.':
         'Der leichtere Korb blieb zu lange in der Luft. Warte etwas länger.';
     } else if(def.action==='vent') {
       note='Nach dem Öffnen des Ventils stieg der Korb noch '+dec((p.apex-p.when)*DT)+' Sekunden weiter.';
     } else if(def.action==='heat') {
-      note='Der zweite Heizstoß hat dich '+dec(trace(g.L.id).result.x-r.x)+' m weiter getragen.';
+      note='Über dem Wall hattest du '+dec(p.clearance)+' m Luft unter dem Korb. Ohne den zweiten Heizstoß wärst du dort aufgesetzt.';
     } else {
       note='Der leichtere Korb blieb länger in der Luft. Du bist '+dec(trace(g.L.id).result.x-r.x)+' m weiter geflogen.';
     }

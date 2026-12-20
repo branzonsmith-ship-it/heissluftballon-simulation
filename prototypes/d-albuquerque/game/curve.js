@@ -36,6 +36,7 @@
   }
   function result(e) {
     const def=e.g.L.low,r=e.preview.result;
+    if(r.reason==='bank')return 'Auf dem Wall';
     if(def.limit && e.preview.peak>def.limit)return 'Zu hoch · '+low.dec(e.preview.peak)+' m';
     if(r.home)return 'Im Feld · '+low.dec(-r.x)+' m';
     const short=-r.x<def.near;
@@ -71,6 +72,14 @@
       c.lineWidth=1.2;c.strokeStyle='#ff9986';c.setLineDash([4,4]);
       line(c,left,y(def.limit),right,y(def.limit));c.setLineDash([]);
       label('5 m',left,y(def.limit)-11,'#ffb19a','left');
+      const {x:cx,r}=def.bank;
+      c.fillStyle='#edb58252';c.strokeStyle='#edb582';c.beginPath();
+      for(let i=0;i<=40;i++) {
+        const u=cx-r+2*r*i/40;
+        c.lineTo(x(u),y(HB.abq.sim.terrain(g.L,u)));
+      }
+      c.fill();c.stroke();
+      label('Wall',x(cx),floor+18,'#ffcf99');
     }
     const drawPath=(points,color,w,dash)=>{
       c.save();c.strokeStyle=color;c.lineWidth=w;c.setLineDash(dash);c.beginPath();

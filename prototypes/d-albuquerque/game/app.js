@@ -20,13 +20,19 @@
     details = !details; $('info').setAttribute('aria-pressed', details);
   }
   $('info').onclick = toggleInfo;
-  function toggleSound() {
-    AU.start();
-    const muted = AU.mute();
+  function soundLabels() {
+    const muted=AU.muted;
     $('sound').setAttribute('aria-pressed', muted);
     $('sound').setAttribute('aria-label', muted ? 'Ton einschalten' : 'Stummschalten');
+    $('music').setAttribute('aria-pressed',AU.music);
+    $('music').textContent=AU.music?'Musik an':'Musik aus';
+  }
+  function toggleSound() {
+    AU.start();AU.mute();soundLabels();
   }
   $('sound').onclick = toggleSound;
+  $('music').onclick=()=>{AU.toggleMusic();soundLabels();};
+  soundLabels();
   if($('studio'))AU.bind();
   document.documentElement.style.setProperty('--fade', E.fade + 's');
   let refreshHall=true;
@@ -37,7 +43,7 @@
   let load=HB.abq.level.sandbags;
   const previousFlights=new Map(), completed=new Set();
   const legs=['box',...Object.keys(T.itinerary)];
-  const Log=HB.abq.log, journeys=Log.route;
+  const Log=HB.abq.log, journeys=Log.route,Guide=HB.abq.guide;
   const routes=[...Lessons.order,...legs.slice(1),...Low.ids];
   const logKey='hb.albuquerque.completed.v1';
   try {
@@ -70,10 +76,10 @@
   });
   const panels=[...$('flights').querySelectorAll('section')];
   const tabs=[...$('flights').querySelectorAll('[data-panel]')];
-  const direct=new URL(location.href).searchParams.get('flug');
-  const first=journeys.find(id=>!completed.has(id))||'salt';
-  let exercise=null, route=routes.includes(direct)?direct:first, menu=false, panel='chapters', beforeMenu=false;
-  let curve=null,fromPause=false;
+  const search=new URL(location.href).searchParams, direct=search.get('flug');
+  const first=journeys.find(id=>!completed.has(id))||'free';
+  let exercise=null, route=routes.includes(direct)||direct==='free'?direct:first, menu=false, panel='chapters', beforeMenu=false;
+  let curve=null,fromPause=false,inLab=false;
   function showPanel(id,focus=true) {
     panel=id;
     for(const entry of panels)entry.hidden=entry.id!==id;
@@ -82,8 +88,16 @@
     const nested=id==='explore'||id==='alternatives';
     $('back').textContent=nested?'← Zurück':g.phase==='fly' && !exercise?'← Fortsetzen':'← Zurück';
     $('flights').scrollTop=0;
-    const preview=id==='chapters'?route==='free'?'free':journeys.includes(route)?route:'salt':
+    const preview=id==='guide'?route:id==='chapters'?route==='free'?'free':journeys.includes(route)?route:'salt':
       id==='practice' && exercise?route:id==='practice'?'heat':id==='alternatives'?'box':'free';
+    if(id==='guide') {
+      $('guide-title').textContent=route==='free'?g.L.label:Log.name(route)||$('go-'+route).querySelector('span').textContent;
+      const paragraphs=Guide.lines(route,g,assist).map(line=>{
+        const p=document.createElement('p');p.textContent=line;return p;
+      });
+      $('guide-body').replaceChildren(...paragraphs);
+      $('watch').hidden=route!=='box'||day!==0||g.phase!=='scout';
+    }
     if(id==='journal-page')Log.render(completed,key=>{
       if(key.startsWith('free-'))select('free',HB.abq.regions.roam(key.slice(5),HB.abq.level,null,null));
       else select(key);
@@ -92,14 +106,14 @@
     HB.abq.folio.show(preview);
   }
   function showMenu(open) {
-    if(menu===open)return;
+    if(!g || menu===open)return;
     if(open)fromPause=paused;
     if(open && paused)setPaused(false);
     menu=open;
     AU.menu(open || paused);
     $('flights').hidden=!open;
     $('menu').setAttribute('aria-expanded',open);
-    for(const el of document.querySelectorAll('body > :is(canvas, .tools, .corner, #result, #resume)'))el.inert=open;
+    for(const el of document.querySelectorAll('body > :is(canvas, .tools, .corner, #result, #resume, #rest)'))el.inert=open;
     if(open) {
       beforeMenu=quiet;setQuiet(false);
       keys={};pad.burn=pad.vent=false;pulse=0;AU.loops(false,false,0);
@@ -128,6 +142,8 @@
   }
   for(const tab of tabs)tab.onclick=()=>showPanel(tab.dataset.panel);
   $('menu').onclick=()=>showMenu(true);
+  $('guide-close').onclick=()=>showMenu(false);
+  $('watch').onclick=()=>{showMenu(false);AU.start();newGame(true);};
   $('back').onclick=back;
   $('go-free').onclick=()=>showPanel('explore');
   $('variants').onclick=()=>showPanel('alternatives');
@@ -196,11 +212,45 @@
     AU.loops(false,false,0);AU.menu(on);
     document.body.classList.toggle('suspended',on);
     $('resume').hidden=!on;
+    $('rest').hidden=!on;
+    if(on)$('rest-hint').textContent=Guide.explain(route,g,assist);
+    $('save-photo').innerHTML='<kbd>C</kbd>Foto speichern';
     if(on){redraw=true;$('resume').focus();}
     else {setQuiet(wasQuiet);cv.focus();}
   }
   $('suspend').onclick=()=>setPaused(true);
   $('resume').onclick=()=>setPaused(false);
+  const lab=HB.abq.lab.attach(closeLab);
+  function showLab(){
+    if(!paused && !menu)setPaused(true);
+    if(!paused && !menu)return;
+    inLab=true;document.body.classList.add('in-lab');lab.open(g);
+  }
+  function closeLab(){
+    inLab=false;$('lab').hidden=true;document.body.classList.remove('in-lab');
+    (menu?$('weigh-air'):$('resume')).focus({preventScroll:true});
+  }
+  $('lab-open').onclick=showLab;
+  $('weigh-air').onclick=showLab;
+  function photograph() {
+    if(!paused && !player)return;
+    const frame=player?Replay.sample(player,g):g;
+    V.updateCamera(frame,W,H,0);
+    V.draw(ctx,frame,W,H,0,true);
+    redraw=true;
+    const label=player?$('replay-photo'):$('save-photo');
+    try {
+      const link=document.createElement('a');
+      const time=Math.floor(frame.simT);
+      link.download='Ballon-'+g.L.id+'-'+time+'s.jpg';
+      link.href=cv.toDataURL('image/jpeg',.97);
+      document.body.append(link);link.click();link.remove();
+      if(label && !player)label.textContent='Foto erstellt';
+    }catch{
+      if(label)label.textContent='Foto nicht verfügbar';
+    }
+  }
+  $('save-photo').onclick=photograph;
 
   function newGame(auto) {
     setPaused(false);
@@ -296,10 +346,15 @@
     $('curve-title').textContent=Curve.title(curve);
     $('curve-result').textContent=Curve.result(curve);
     $('curve-result').toggleAttribute('data-hit',curve.preview.result.success);
+    $('curve-reference').hidden=!curve.canCompare;
+    $('curve-reference').textContent=curve.original===curve.bare?'Mit eigenem Flug vergleichen':'Ohne Eingriff vergleichen';
   }
   function openCurve() {
     if(!g?.L.low || curve || menu || player || paused)return;
-    curve=Low.experiment(g);setQuiet(false);
+    curve=Low.experiment(g);
+    curve.canCompare=curve.review && curve.original!==curve.bare;
+    curve.actual=curve.original;
+    setQuiet(false);
     AU.loops(false,false,0); AU.menu(true);
     document.body.classList.add('curve');
     $('pulse-time').min=curve.min;$('pulse-time').max=curve.max;
@@ -328,6 +383,10 @@
   $('pulse-plan').onclick=openCurve;
   $('curve-back').onclick=()=>closeCurve(false);
   $('curve-use').onclick=()=>closeCurve(true);
+  $('curve-reference').onclick=()=>{
+    curve.original=curve.original===curve.bare?curve.actual:curve.bare;
+    drawCurve();$('pulse-time').focus({preventScroll:true});
+  };
   $('pulse-time').oninput=e=>{Low.move(curve,Number(e.target.value));drawCurve();};
 
   // ---------- Eingabe ----------
@@ -492,8 +551,15 @@
   cv.addEventListener('pointermove',e=>{if(cv.hasPointerCapture(e.pointerId))altitude(e);});
   function down(k) {
     AU.start();
+    if(k==='?' && !chart && !curve && !weighing) {
+      if(menu && panel==='guide')return showMenu(false);
+      showMenu(true);return showPanel('guide',false);
+    }
     if(paused) {
       if(k==='f')return showMenu(true);
+      if(k==='q')return toggleSound();
+      if(k==='u')return showLab();
+      if(k==='c')return photograph();
       if(k==='escape' || k==='enter' || k===' ')setPaused(false);
       else if(k==='r')newGame(false);
       return;
@@ -513,11 +579,13 @@
     if (k === 'h') return setQuiet(!quiet);
     if (player) {
       if (k === 'l' || k === 'escape') stopReplay();
+      else if(k==='c')photograph();
       else if (k === ' ') togglePause();
       else if (k === 'arrowleft' || k === 'arrowright') Replay.skip(player, k === 'arrowleft' ? -1 : 1);
       return;
     }
     if(k==='escape')return setPaused(true);
+    if(k==='u' && g.phase==='fly')return showLab();
     if (k === 'l' && g.phase === 'done') return startReplay();
     if (k === 'i' && !exercise && g.phase !== 'done') return toggleInfo();
     if(g.L.low && g.phase!=='done') {
@@ -552,8 +620,14 @@
   window.addEventListener('keydown', (e) => {
     if(e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.isComposing)return;
     const k = e.key.toLowerCase();
+    if(inLab) {
+      if(k==='escape' || k==='u'){e.preventDefault();closeLab();}
+      else if(k==='tab')cycleFocus(e,$('lab'));
+      return;
+    }
     if(curve) {
-      if(k==='tab' || k==='home' || k==='end')return;
+      if(k==='tab')return cycleFocus(e,$('curve'));
+      if(k==='home' || k==='end')return;
       if(e.target.tagName==='BUTTON' && (k==='enter'||k===' '))return;
       e.preventDefault();curveKey(k);return;
     }
@@ -580,6 +654,12 @@
     if (!e.repeat && !keys[k]) down(k);
     if(wasPlaying && !e.repeat && !paused && !menu && !chart && g.phase==='fly')keys[k] = true;
   });
+  function cycleFocus(event,container) {
+    event.preventDefault();
+    const choices=[...container.querySelectorAll('input,button')].filter(el=>el.getClientRects().length && !el.disabled);
+    const index=choices.indexOf(document.activeElement);
+    choices[(index+(event.shiftKey?-1:1)+choices.length)%choices.length]?.focus();
+  }
   window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
   window.addEventListener('focus', () => { focused = true; AU.focus(true); });
   function background() {
@@ -664,7 +744,9 @@
     $('suspend').hidden=true;
     $('pulses').hidden=true;
     $('pad').hidden = true; $('info').hidden = true; setQuiet(false);
-    if(reason==='impact'){
+    if(reason==='bank') {
+      AU.blip('bump');V.bump(.44);V.burst(b.x,b.altitude,'sand',E.dust);
+    }else if(reason==='impact'){
       AU.blip('crash');V.bump(1);V.burst(b.x,0,'sand',E.sparks);
     } else if (reason === 'strom') {
       AU.blip('zap'); V.bump(1);
@@ -676,6 +758,11 @@
   }
 
   function observation(r) {
+    if(r.reason==='impact')return 'Zum Abfangen braucht der Brenner Zeit. Ein Sandsack weniger bremst den Fall zusätzlich.';
+    if(r.reason==='river')return 'Weiter oben trägt dich der Wind zurück. Bis der Korb wendet, fährst du in der alten Richtung weiter.';
+    if(['weg','berge'].includes(r.reason))return g.L.leg?'Beim Sinken fährt der Korb weiter. Beginne den Anflug früher.':
+      'Die Pfeile links zeigen, in welcher Höhe du zurückfahren kannst.';
+    if(route===journeys.at(-1) && r.success && journeys.every(id=>completed.has(id)))return 'Die nächste Fahrt beginnt im Abendlicht. Im Freiflug wählst du selbst, wo du landest.';
     if(route===journeys.at(-1) && r.success && legs.every(id=>completed.has(id)))return 'Alle drei Etappen geschafft.';
     const dir=dx=>metres(dx)+(dx<0?' nach links':' nach rechts');
     if(g.marker?.landed && (!r.markerHit || g.L.leg))return 'Im Fall trieb der Marker '+dir(g.marker.x-g.marker.releaseX)+'.';
@@ -724,11 +811,15 @@
     const close=g.L.low?Low.report(g):null;
     const shortReport=close?`<p class="lead">${close.title}</p><p class="insight">${close.note}</p><p class="facts">${close.details}</p>`:'';
 
-    el.innerHTML = `<div class="report">${close?shortReport:g.L.free ? freeReport : `
-        <p class="lead">${status}</p>
+    const finale=route===journeys.at(-1) && !ap && r.success && journeys.every(id=>completed.has(id));
+    const stage=ap?'Vorführung':g.L.free?'Freiflug · '+g.L.label:'Etappe '+(journeys.indexOf(route)+1)+' von '+journeys.length;
+    const best=g.record?.better && !g.record.first?' · Persönlicher Rekord':'';
+    const kicker=finale?'Alle sechs Etappen geschafft':stage+best;
+    el.innerHTML = `<div class="report"><p class="kicker">${kicker}</p>${close?shortReport:g.L.free ? freeReport : `
+        <p class="lead">${finale?'Vom Salzsee bis Kappadokien.':status}</p>
         <p class="insight">${observation(r)}</p>
         <p class="facts">${g.L.target?marker+'　·　':''}${landing}${touchdown}</p>
-        <p class="facts">${reserve}${comparison}</p>
+        <p class="facts">${finale?'Gesamtstrecke im Flugbuch  '+Log.distance(Log.total().distance):reserve+comparison}</p>
 `}
       </div>
       <div class="tools"><button id="b-again"><kbd>R</kbd>Nochmal</button><button id="b-replay"><kbd>L</kbd>Wiederholung</button>${variation}${forward}</div>`;
@@ -773,10 +864,12 @@
     } else aim=null;
     let note='';
     const observation=courseNote(g,b);
+    const guidance=g.phase==='fly'?Guide.observation(g,aim,trim):'';
     if(g.phase!=='done') {
       if(ap)note='Vorführung';
       else if(g.plane?.warning)note='Flugzeug von rechts · '+g.plane.alt+' m';
       else if(messageTime>0)note=message;
+      else if(guidance)note=guidance;
       else if(observation)note=observation;
       else if(g.phase==='scout')note=briefing(g);
       else if(L.free)note=distance(g.distance)+' geflogen';
@@ -793,13 +886,22 @@
   function startReplay() {
     if (!archive.finished || player) return;
     player = Replay.play(archive);
+    if(g.L.low)player.rate=1;
     $('playback').hidden = false; $('result').hidden = true; $('reset').hidden = true;
     $('transport').textContent = 'Pause';
-    AU.start(); V.reset();
+    $('rate').textContent=player.rate+'×';
+    const marks=$('seek-marks');marks.replaceChildren();
+    for(const m of archive.marks) {
+      const mark=document.createElement('i');
+      mark.style.left=(100*m.t/player.end)+'%';marks.append(mark);
+    }
+    $('replay-timebar').max=player.end;
+    $('caption').setAttribute('aria-live','off');
+    AU.start();V.reset();cv.focus();
   }
   function stopReplay() {
     player = null; setQuiet(false); $('playback').hidden = true;
-    $('caption').textContent = '';
+    $('caption').textContent = '';$('caption').setAttribute('aria-live','polite');
     AU.loops(false, false, 0); V.reset();
     g.phaseT = Math.max(g.phaseT, T.camera.reveal + T.camera.pullback);
     showResult();
@@ -808,18 +910,39 @@
     if (!player) return;
     player.paused = !player.paused;
     $('transport').textContent = player.paused ? 'Weiter' : 'Pause';
+    if(player.paused)AU.loops(false,false,0);
   }
   $('pause').onclick = togglePause;
   $('close').onclick = stopReplay;
   $('prev').onclick = () => Replay.skip(player, -1);
   $('next').onclick = () => Replay.skip(player, 1);
+  $('rate').onclick=()=>{
+    const rates=[.5,1,2,4,8];
+    player.rate=rates[(rates.indexOf(player.rate)+1)%rates.length];
+    $('rate').textContent=String(player.rate).replace('.',',')+'×';cv.focus();
+  };
+  $('replay-photo').onclick=photograph;
+  $('replay-timebar').oninput=e=>{
+    player.at=Number(e.target.value);
+    if(!player.paused)togglePause();
+    playback(0);
+  };
 
   function playback(dt) {
-    if (!player.paused) player.at += dt * T.replay.rate;
-    if (player.at > player.end + T.replay.hold * T.replay.rate) { stopReplay(); return; }
+    if (!player.paused) player.at += dt * player.rate;
+    if (player.at > player.end + T.replay.hold * player.rate) { stopReplay(); return; }
     const p = Replay.sample(player, g);
     const step = player.paused ? 0 : dt;
-    $('caption').textContent = 'Wiederholung    ·    ' + Replay.note(player, p);
+    const caption='Wiederholung    ·    ' + Replay.note(player, p);
+    if($('caption').textContent!==caption)$('caption').textContent=caption;
+    const range=$('replay-timebar');
+    range.value=player.at;
+    range.style.setProperty('--at',(100*Math.min(1,player.at/player.end))+'%');
+    const clock=Low.dec(p.simT)+' s';
+    if($('replay-time').textContent!==clock) {
+      $('replay-time').textContent=clock;
+      range.setAttribute('aria-valuetext',clock);
+    }
     V.respond(p, step);
     V.updateCamera(g.L.low?p:{...g, phaseT: T.camera.reveal + T.camera.pullback}, W, H, dt);
     V.draw(ctx, p, W, H, step, quiet);
@@ -937,7 +1060,16 @@
   }
   // Start: sofort über file:// (dort laden keine ES-Module), sonst sobald game/modules.mjs die echten Module eingesetzt hat
   let started = false;
-  HB.abq.start = function () { if (started) return; started = true; newGame(false); requestAnimationFrame(loop); };
+  HB.abq.start = function () {
+    if (started) return;
+    started=true;
+    if(!HB.abq.profiles && (route==='free' || T.itinerary[route]))route='box';
+    if(route==='free') {
+      const place=Object.keys(T.regions.places).includes(search.get('ort'))?search.get('ort'):'albuquerque';
+      freeLevel=HB.abq.regions.roam(place,HB.abq.level,null,null);
+    }
+    newGame(false);requestAnimationFrame(loop);
+  };
   if (location.protocol === 'file:' && !globalThis.HB_PACKAGE) HB.abq.start();
   else setTimeout(HB.abq.start, T.clock.loadTimeout * 1000);
 })(globalThis.HB = globalThis.HB || {});

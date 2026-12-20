@@ -1,0 +1,79 @@
+// Kurze Lesart der Instrumente. Im Bild erscheinen nur Beobachtungen,
+// die auf der aktuellen Messung oder dem Zustand des Korbs beruhen.
+(function(HB) {
+  'use strict';
+  const {sim:S,tune:T}=HB.abq;
+  const list={
+    salt:[
+      'Abheben zündet den Brenner einmal. Das Ventil lässt heiße Luft oben aus der Hülle.',
+      'Auch mit offenem Ventil steigt der Korb noch ein Stück. Entscheidend ist, wann du es öffnest.',
+    ],
+    skim:[
+      'Der erste Heizstoß hebt dich an. Wann der zweite kommt, bestimmst du.',
+      'Der Korb muss den Salzwall überqueren und dabei unter der gestrichelten Linie bleiben. Die Fahnen markieren die Landung.',
+    ],
+    rescue:[
+      'Der Anflug beginnt schon im Sinken. Ein Sack wiegt 15 kg. Du kannst ihn nur einmal abwerfen.',
+      'Die Last ändert sich sofort. Der Korb braucht noch Zeit, um langsamer zu werden.',
+    ],
+    box:[
+      'Der kleine weiße Ballon misst den Wind. Die Pfeile links zeigen, wohin er dich in jeder Höhe trägt.',
+      'Der Kreis am Boden zeigt die Landestelle des Markers. Triff das X. Ein Fehlwurf lässt sich wiederholen.',
+      'Für den Rückweg brauchst du Wind in die andere Richtung. Beim Sinken fährst du weiter.',
+    ],
+    coast:[
+      'Der Kreis zeigt, wo der Marker aufkommt. Auch im Fallen trägt ihn der Wind.',
+      'Die Windsäcke stehen hinter dem X. Im Landeanflug zählt die Strecke, die der Korb beim Sinken zurücklegt.',
+    ],
+    cappadocia:[
+      'Im Tal bewegt sich die Luft kaum. Suche mit der Windsonde eine Strömung nach rechts.',
+      'Auf der anderen Seite trägt die tiefere Luft dich zurück. Beim Sinken darfst du also zunächst am Feld vorbeifahren.',
+    ],
+    free:[
+      'Hier gibt es keine Feldgrenze. Du kannst umkehren, so weit wie möglich fahren oder direkt wieder landen.',
+      'Die Anzeige zählt die gesamte Strecke, auch auf dem Rückweg. Mit der Pausentaste kannst du ein Foto speichern.',
+    ],
+    heat:['Ein Heizstoß genügt. Schau auf den Korb, wenn die Flamme schon wieder aus ist.'],
+    wind:['Der Wind ändert sich mit der Höhe. Beobachte die Stofffahne und die Fahrt des Korbs.'],
+    weight:['Der zweite Korb sinkt mit seiner ganzen Last. Vergleiche beide Geschwindigkeiten beim Aufsetzen.'],
+  };
+  function lines(route,g,assist) {
+    const text=[...list[route]];
+    if(g.L.low)text.push('Unter „Flug planen“ verschiebst du den Eingriff. „So fliegen“ führt ihn zu diesem Zeitpunkt aus.');
+    else if(!g.L.lesson) {
+      text.push(assist?'Tippe auf eine Höhe oder nutze Höher und Tiefer. Die Höhenhilfe hält dein Ziel. Die unterste Stufe ist die Landung.':
+        'Im Handflug hältst du Brenner oder Ventil gedrückt. Die heiße Luft wirkt nach dem Loslassen weiter.');
+      if(g.L.analysis || g.L.morning)text.splice(2,1,'An jedem Morgen ändert sich der Wind. Prüfe mit der Sonde, in welcher Schicht der Rückweg möglich ist.');
+    }
+    return text;
+  }
+  function explain(route,g,assist) {
+    if(g.L.low || g.L.lesson)return lines(route,g,assist)[g.L.low && g.low.when==null?1:0];
+    if(!assist)return 'Der Brenner erwärmt die Luft. Das Ventil lässt heiße Luft ab. Beides wirkt verzögert.';
+    if(g.st.balloon.vy<-1.2)return 'Ein abgeworfener Sandsack macht den Korb leichter. Die Sinkgeschwindigkeit ändert sich erst danach.';
+    if(S.needsMarker(g))return 'Der Kreis zeigt, wo der Marker landet. Beim Abwurf darf der Korb noch vor dem X sein.';
+    if(g.L.leg && !g.L.target)return list.cappadocia[g.st.balloon.altitude>150?1:0];
+    if(g.L.free)return 'Eine tiefere oder höhere Luftschicht kann dich in eine andere Richtung tragen.';
+    if(!g.L.leg && !g.returning)return 'Die Pfeile links zeigen den gemessenen Wind. Wähle eine Höhe, in der er zum Wagen weht.';
+    return 'Die letzte Stufe unter 18 m ist die Landung. Der Wind trägt dich auch im Sinkflug weiter.';
+  }
+  function observation(g,aim,trim) {
+    if(!g.tookOff || g.phase!=='fly' || g.L.free)return '';
+    const b=g.st.balloon,L=g.L;
+    if(b.vy<=-L.impact && b.altitude<75)return 'Zu schnell für eine sichere Landung.';
+    if(g.marker && !g.marker.landed)return '';
+    if(S.needsMarker(g)) {
+      if(aim?.hit)return 'Abwurfkreis auf dem X';
+      if(g.phaseT>2 && g.phaseT<8)return 'Der Kreis zeigt die Landestelle des Markers.';
+      if(g.attempts && aim && (L.target.x-aim.x)*b.vx<0)return 'Das X liegt hinter dir. Wo weht der Wind zurück?';
+    }else if(!L.leg && !g.returning && b.vx<-.65 && S.reversal(g) && trim?.target<=T.trim.lower) {
+      return 'Oben weht der Wind zurück zum Wagen.';
+    }else if(L.leg && !L.target && b.x<70 && trim?.target<200 && Object.values(g.known).some(v=>v>2)){
+      return 'Die Sonde hat weiter oben Wind nach rechts gefunden.';
+    }else if(trim?.target===T.trim.approach && Math.abs(b.altitude-T.trim.approach)<4){
+      return 'Auf 18 m hält die Höhenhilfe den Korb in der Luft.';
+    }
+    return '';
+  }
+  HB.abq.guide={lines,explain,observation};
+})(globalThis.HB);

@@ -38,9 +38,71 @@
     body.suspended :is(#pad,#exercise,#pulses,#caption,.corner) {visibility:hidden}
     body.suspended #menu {visibility:visible}
     body.suspended::before {content:"";position:fixed;z-index:1;inset:0;background:#061635a6}
-    #resume {position:fixed;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;
+    #resume {position:fixed;z-index:1;top:45%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;
       color:#fffcf2;font-size:clamp(23px,3vw,42px);letter-spacing:-.025em}
     #resume kbd {font-size:.58em;vertical-align:middle}
+    #rest {position:fixed;z-index:1;top:calc(45% + 33px);inset-inline:0;display:flex;justify-content:center;gap:2vw}
+    #rest button {color:#ffdc94}
+    #rest-hint {position:absolute;width:min(87vw,46ch);top:calc(100% + 1.8vh);text-align:center;
+      margin:0 auto;text-wrap:balance;color:#f0f3f9;font-size:clamp(15px,1.3vw,21px);line-height:1.45;text-shadow:0 1px 5px #071422}
+    @media(max-width:500px){
+      #rest {gap:0}
+      #rest button {font-size:13px;padding:0 8px}
+      #rest kbd {display:none}
+    }
+    @media(max-height:460px){
+      #rest-hint {top:100%;font-size:13px}
+      #resume {top:38%}
+      #rest {top:calc(38% + 23px)}
+    }
+    #rest button:focus-visible,#resume:focus-visible {outline:none;text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
+    body.in-lab>:not(#lab,canvas,script) {visibility:hidden!important}
+    body.in-lab #menu {visibility:hidden}
+    #lab {position:fixed;z-index:8;inset:0;overflow:auto;background:#081729f2;display:flex;touch-action:pan-y;
+      text-align:center;--sample:clamp(92px,min(27vh,30vw),310px)}
+    #lab article {width:min(90vw,780px);margin:auto;padding:3vh 0}
+    #lab h2 {font:400 clamp(26px,min(3.55vw,5.25vh),58px)/1.1 "Helvetica Neue",Helvetica,Arial,sans-serif;
+      letter-spacing:-.031em;margin:0 auto .32em;text-wrap:balance}
+    #lab p {margin:0 auto;color:#cbd6e5;text-wrap:balance}
+    #samples {width:min(90vw,644px);display:flex;gap:min(9vw,108px);justify-content:center;align-items:center;margin:3.3vh auto 1.1vh}
+    #samples div {min-width:120px;display:grid;justify-items:center;gap:.32em;line-height:1.15}
+    #samples canvas {width:var(--sample);height:var(--sample);margin-bottom:1vh}
+    #samples span {color:#b4dffe;font-size:.95em}
+    #samples div+div span {color:#ffd184}
+    #samples strong {font-weight:400;font-size:clamp(19px,2.08vw,32px);letter-spacing:-.02em}
+    #lab-heat {width:min(80vw,480px);height:40px;margin:0;cursor:ew-resize;touch-action:none;
+      background:transparent;appearance:none;-webkit-appearance:none;accent-color:#ffc578}
+    #lab-heat::-webkit-slider-runnable-track {height:3px;background:linear-gradient(to right,#a9ddff,#ffae4f var(--pos),#f8f6ec3a var(--pos))}
+    #lab-heat::-webkit-slider-thumb {appearance:none;width:18px;height:18px;border-radius:50%;margin-top:-7px;
+      background:#ffcd83;box-shadow:0 0 0 7px #ffcd831e}
+    #lab-heat:focus-visible {outline:1px solid #ffffff3b;outline-offset:3px}
+    #lab #lab-diff {margin-top:2.5vh;font-size:clamp(16px,1.51vw,24px);color:#fff9ed;white-space:pre-wrap}
+    #lab #lab-balance {margin:.31em auto 2vh;color:#ffd483}
+    #lab #lab-balance[data-state=plus] {color:#a7eadc}
+    #lab button {padding:0 1.3vw}
+    #lab-back {color:#ffdc94}
+    @media(max-width:600px){
+      #lab article {width:94vw}
+      #samples div {min-width:125px}
+      #samples {gap:4vw}
+      #lab button {font-size:13px}
+      #lab-back {display:block;margin:auto}
+      #lab #lab-diff {font-size:15px}
+      #lab #lab-balance {min-height:2.5em;margin-bottom:0}
+    }
+    @media(max-height:550px) and (min-width:550px) {
+      #lab article {width:min(95vw,920px);display:grid;grid-template-columns:46% 54%;align-items:center;padding:1vh}
+      #lab h2,#lab>article>p:first-of-type {grid-column:1}
+      #lab h2 {font-size:22px}
+      #samples {grid-column:1;grid-row:3/7;width:100%;margin:1vh 0;gap:1vw}
+      #samples canvas {width:min(34vh,15vw);height:min(34vh,15vw)}
+      #lab article>:nth-child(n+4) {grid-column:2}
+      #lab article>label {grid-row:1/3;align-self:end}
+      #lab article>p,#samples {font-size:13px}
+      #lab-heat {width:40vw}
+      #lab #lab-diff {margin-top:1vh;font-size:14px}
+      #lab button {font-size:13px;padding:0 6px}
+    }
     #sound svg {width:17px; height:17px; stroke:currentColor; stroke-width:1.6; fill:none; vertical-align:middle}
     #sound[aria-pressed=false] .mute,#sound[aria-pressed=true] .wave {display:none}
     #caption {position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--top) + 10px);
@@ -74,6 +136,8 @@
     .report {max-width:min(91vw,760px);text-wrap:balance;line-height:1.45;font-size:clamp(17px,1.42vw,25px);
       color:#fffcf2;letter-spacing:-.012em;text-shadow:0 1px 8px #08152d}
     .report p {margin:0}
+    .report .kicker {text-transform:uppercase;letter-spacing:.14em;color:#ffdc94;font-size:clamp(12px,1vw,17px);
+      margin:0 auto 1.4em;font-weight:500;line-height:1.55}
     .report .facts {font-size:clamp(15px,1.17vw,20px);color:#e1e7ef;line-height:1.6}
     .report .lead {font-size:clamp(28px,min(4.15vw,6.6vh),64px);line-height:1.13;
       font-weight:400;letter-spacing:-.033em;margin-bottom:.65em}
@@ -95,6 +159,7 @@
       #result .tools #b-forward {flex-basis:100%;order:-1;font-size:1.23em}
     }
     @media(max-height:460px) {
+      .report .kicker {margin-bottom:.65em;font-size:11px}
       #caption[data-place],body:has(#exercise:not([hidden])) #caption {top:46px;font-size:20px;line-height:1.14}
       #caption[data-place]::before {font-size:12px;margin-bottom:.45em}
       .report .lead {font-size:25px;margin-bottom:.33em}
@@ -119,7 +184,7 @@
     }
     @media(max-height:430px) {body {--top:2px} .tools {bottom:env(safe-area-inset-bottom)} }
     @media(prefers-reduced-motion:reduce) {button {transition:none}}
-    body:has(#flights:not([hidden])) > :is(.corner,.tools,#caption,#result,#resume) {visibility:hidden}
+    body:has(#flights:not([hidden])) > :is(.corner,.tools,#caption,#result,#resume,#rest) {visibility:hidden}
     #flights {--panel:clamp(406px,43vw,880px);--gutter:clamp(23px,4.35vw,100px);
       position:fixed;inset:0;z-index:4;display:flex;align-items:flex-start;overflow:auto;touch-action:pan-y;
       text-align:left;background:#0a1828;color:#faf6ed}
@@ -133,7 +198,7 @@
     #flights .sheet {width:var(--panel);padding:clamp(65px,10vh,135px) var(--gutter) clamp(22px,6vh,83px);margin:auto 0}
     #flights button {text-align:left;text-shadow:none;padding:0;transition:color .18s ease}
     #flights #back {position:absolute;left:var(--gutter);top:var(--top);font-size:clamp(14px,1.1vw,20px)}
-    #flights nav {display:flex;gap:clamp(16px,2.4vw,48px);margin-bottom:clamp(16px,4vh,58px)}
+    #flights nav {display:flex;flex-wrap:wrap;gap:clamp(14px,1.9vw,38px);margin-bottom:clamp(16px,4vh,58px)}
     #flights nav button {color:#b4c3d6;font-size:clamp(15px,1.25vw,23px)}
     #flights nav button[aria-pressed=true] {color:#ffdc94;box-shadow:inset 0 -1px currentColor}
     #flights .list {display:grid}
@@ -159,6 +224,8 @@
     #flights #log-entries button {font-size:clamp(18px,1.7vw,34px);min-height:clamp(53px,8vh,105px)}
     #archive {display:contents}
     #flights #go-wind-day {font-size:clamp(20px,2.4vw,36px)}
+    #flights #guide p {font-size:clamp(15px,1.26vw,22px);line-height:1.5;margin:1.15em 0;max-width:43ch;color:#e3e9f1}
+    #flights #guide button {color:#ffdc94;padding-right:24px}
     @media(max-height:680px) and (min-width:701px) {
       #flights .sheet {padding-block:52px 10px}
       #flights .list button {min-height:clamp(48px,10.45vh,71px);font-size:clamp(18px,3.6vh,24px)}
@@ -170,7 +237,7 @@
       #folio {position:relative;inset:0;width:100%;height:var(--photo)}
       #folio::after {content:"";position:absolute;inset:0;background:linear-gradient(160deg,#0813259c,transparent 58%)}
       #flights .sheet {padding-top:1.3vh;padding-bottom:max(18px,env(safe-area-inset-bottom))}
-      #flights nav {margin-bottom:1.2vh;gap:7vw}
+      #flights nav {margin-bottom:1.2vh;gap:5vw}
       #flights .list button {min-height:clamp(52px,8.05vh,90px);font-size:clamp(20px,2.7vh,32px)}
       #flights .list small {font-size:clamp(12px,3.35vw,17px)}
       #flights #back {top:max(5px,env(safe-area-inset-top))}
@@ -248,9 +315,42 @@
     #curve input::-moz-range-thumb {width:17px;height:17px;background:#ffd483;border:none;border-radius:50%;box-shadow:0 0 0 7px #ffd48326}
     #curve .legend {display:flex;justify-content:space-between;color:#cbd7e8}
     #curve .tools::before {display:none}
+    #curve-reference {color:#b8e4df}
+    @media(max-width:600px){
+      #curve .tools {gap:3vw}
+      #curve .tools button {padding:0 6px;font-size:13px}
+      #curve-reference {max-width:14ch;line-height:1.15}
+    }
     #curve-use,#pulse-button,#b-forward,#result .tools #b-curve {color:#ffdc94}
     #curve-result[data-hit] {color:#99e7dc}
     #pulse-clock {position:absolute;left:var(--edge);text-align:left;color:#e3e7ed}
+    #playback {gap:clamp(12px,1.3vw,30px)}
+    #playback button {min-width:40px}
+    #seek {position:relative;width:min(34vw,670px);display:flex;align-items:center}
+    #seek input {appearance:none;-webkit-appearance:none;background:none;cursor:ew-resize;touch-action:none;
+      margin:0;width:100%;height:39px;position:relative;z-index:1;accent-color:#ffd483}
+    #seek input::-webkit-slider-runnable-track {height:2px;background:linear-gradient(to right,#ffd483 var(--at),#d2daeb80 var(--at))}
+    #seek input::-webkit-slider-thumb {appearance:none;width:12px;height:12px;border-radius:50%;margin-top:-5px;
+      background:#ffdf9a;box-shadow:0 0 0 4px #ffcd831e}
+    #seek-marks {position:absolute;inset:50% 6px auto;pointer-events:none}
+    #seek-marks i {position:absolute;background:#fff9eccc;width:1px;height:10px;bottom:-5px}
+    #replay-photo svg {width:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.55}
+    #replay-time {z-index:1;min-width:5ch;white-space:nowrap}
+    #rate {color:#ffd483}
+    @media(max-width:900px){
+      #playback {gap:1vw}
+      #playback button {padding:0 3px}
+      #seek {width:31vw}
+    }
+    @media(max-width:560px){
+      #playback {justify-content:space-evenly;gap:0}
+      #playback::before {top:-11vh}
+      #seek {position:absolute;bottom:40px;left:var(--edge);right:var(--edge);width:auto}
+      #playback kbd {display:none}
+      #playback button {min-width:36px;font-size:13px}
+      #playback button:is(#next,#prev) {font-size:18px}
+      #replay-time {font-size:12px}
+    }
     #pulse-note {position:relative;color:#ffdc94;padding:0 12px}
     @media(max-width:600px){
       #pulses #pulse-note {font-size:13px;padding:0 3px}
@@ -296,6 +396,7 @@
     </div>
     <div class="tools">
       <button id="curve-back"><kbd>Esc</kbd>Zurück</button>
+      <button id="curve-reference" hidden>Ohne Eingriff vergleichen</button>
       <button id="curve-use"><kbd>↵</kbd><span id="curve-commit">So fliegen</span></button>
     </div>
   </section>
@@ -316,6 +417,15 @@
     <button id="prev" title="Vorige Beobachtung" aria-label="Vorige Beobachtung">←</button>
     <button id="pause"><kbd>␣</kbd><span id="transport">Pause</span></button>
     <button id="next" title="Nächste Beobachtung" aria-label="Nächste Beobachtung">→</button>
+    <div id="seek">
+      <div id="seek-marks" aria-hidden="true"></div>
+      <input type="range" min="0" max="1" value="0" step="any" id="replay-timebar" aria-label="Zeit im aufgezeichneten Flug">
+    </div>
+    <span id="replay-time"></span>
+    <button id="rate" title="Wiedergabetempo ändern">1×</button>
+    <button id="replay-photo" aria-label="Foto speichern" title="Foto speichern (C)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></svg>
+    </button>
     <button id="close"><kbd>L</kbd>Zurück</button>
   </div>
   <div id="exercise" class="tools" hidden>
@@ -350,7 +460,14 @@
         <button id="journey" data-panel="chapters" aria-pressed="true">Reise</button>
         <button id="training" data-panel="practice" aria-pressed="false">Übungen</button>
         <button id="journal" data-panel="journal-page" aria-pressed="false">Flugbuch</button>
+        <button id="help" data-panel="guide" aria-pressed="false" aria-keyshortcuts="?">Hilfe</button>
       </nav>
+      <section id="guide" aria-labelledby="guide-title" hidden>
+        <h2 id="guide-title"></h2>
+        <div id="guide-body"></div>
+        <button id="guide-close">Zurück zum Flug</button>
+        <button id="watch" hidden>Vorführung ansehen</button>
+      </section>
       <section id="journal-page" aria-labelledby="log-count" hidden>
         <h2 id="log-count"></h2>
         <p id="log-total"></p>
@@ -366,6 +483,7 @@
         <button id="go-free" aria-keyshortcuts="7"><span>Freiflug</span><small>Wähle deinen Startort. Lande, wo du willst.</small></button>
       </section>
       <section id="practice" class="list" aria-label="Übungen" hidden>
+        <button id="weigh-air"><span>Luftwaage</span><small>Wie viel kann warme Luft tragen?</small></button>
         <button id="go-heat" aria-keyshortcuts="1"><span>Auftrieb</span><small>Wie lange wirkt ein Heizstoß?</small></button>
         <button id="go-wind" aria-keyshortcuts="2"><span>Windwechsel</span><small>In welcher Höhe dreht der Wind?</small></button>
         <button id="go-weight" aria-keyshortcuts="3"><span>Ballast</span><small>Was ändert ein Sandsack beim Landen?</small></button>
@@ -402,6 +520,30 @@
     </button>
   </div>
   <button id="resume" hidden><kbd>Esc</kbd>Flug fortsetzen</button>
+  <div id="rest" hidden>
+    <button id="lab-open"><kbd>U</kbd>Luftwaage</button>
+    <button id="save-photo"><kbd>C</kbd>Foto speichern</button>
+    <button id="music" aria-pressed="true">Musik an</button>
+    <p id="rest-hint"></p>
+  </div>
+  <section id="lab" role="dialog" aria-modal="true" aria-labelledby="lab-heading" hidden>
+    <article>
+      <h2 id="lab-heading">Warme Luft ist leichter.</h2>
+      <p id="lab-volume"></p>
+      <div id="samples">
+        <div><canvas id="sample-cold" width="460" height="460" aria-hidden="true"></canvas>
+          <span>Außen · <output id="lab-out-temp"></output></span><strong id="lab-out-kg"></strong></div>
+        <div><canvas id="sample-warm" width="460" height="460" aria-hidden="true"></canvas>
+          <span>Hülle · <output id="lab-in-temp"></output></span><strong id="lab-in-kg"></strong></div>
+      </div>
+      <label><input id="lab-heat" type="range" min="0" max="120" step="any" aria-label="Temperatur in der Hülle">
+        <br>Ändere die Temperatur in der Hülle.</label>
+      <p id="lab-diff"></p>
+      <p id="lab-balance" role="status"></p>
+      <div><button id="lab-sack" aria-pressed="false"></button><button id="lab-reset">Zurücksetzen</button>
+        <button id="lab-back"><kbd>Esc</kbd>Zurück</button></div>
+    </article>
+  </section>
   <div id="caption" role="status"></div>
   <div id="result" role="region" aria-label="Flugauswertung" aria-live="polite" hidden></div>
 
@@ -429,13 +571,16 @@
   <script src="game/scene.js"></script>
   <script src="game/envelope.js"></script>
   <script src="game/loadout.js"></script>
+  <script src="game/lab.js"></script>
   <script src="game/view.js"></script>
   <script src="game/hud.js"></script>
   <script src="game/replay.js"></script>
+  <script src="game/score.js"></script>
   <script src="game/audio.js"></script>
   <script src="game/survey.js"></script>
   <script src="game/regions.js"></script>
   <script src="game/lessons.js"></script>
+  <script src="game/guide.js"></script>
   <script src="game/folio.js"></script>
   <script src="game/app.js"></script>
   <script type="module" src="game/modules.mjs"></script>

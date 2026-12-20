@@ -214,13 +214,21 @@
     g.events.push({ type: 'finish', reason });
   }
 
+  function terrain(L,x) {
+    const bank=L.low?.bank;
+    if(!bank || Math.abs(x-bank.x)>=bank.r)return 0;
+    const d=Math.abs(x-bank.x)/bank.r;
+    return bank.h*(1-d*d*(3-2*d));
+  }
   function stepBalloon(g, dt) {
     const L = g.L, st = g.st, b = st.balloon;
     st.controls.burner = g.ctl.burner; st.controls.vent = g.ctl.vent;
     // Physik bleibt unverändert: sie bekommt den Wind am Ballonort als eine einzige Schicht
     st.params.windLayers[0].speed = windAt(g, b.x, b.altitude);
     const oldX=b.x;
-    PH.balloon.step(st, dt, 0);
+    // Die Bodenhöhe am Ende dieses kurzen Schritts. Keine neue Flugphysik.
+    const floor=L.low?.bank?terrain(L,b.x+b.vx*dt):0;
+    PH.balloon.step(st, dt, floor);
     g.distance+=Math.abs(b.x-oldX);
     if(b.altitude>=b.maxAltitude)g.lastDescent=b.x;
     // Gedämpftes Pendel der Aufhängung im beschleunigten Bezugssystem.
@@ -238,7 +246,7 @@
         g.events.push({ type: 'touchdown', speed: e.speed });
         if (L.river && !L.free && !L.lesson && b.x > L.river.x0 && b.x < L.river.x1) return finish(g, 'river');
         if (!L.lesson && e.speed>=L.impact)return finish(g,'impact');
-        if (L.low)return finish(g,'landed');
+        if (L.low)return finish(g,floor>0?'bank':'landed');
       }
     }
     st.events.length = 0;
@@ -347,5 +355,5 @@
     return points;
   }
 
-  HB.abq.sim = { flightTime, hit, needsMarker, impact, forecast, recovery, create, frame, setLoad, releasePibal, launch, dropSandbag, dropMarker, windAt, reversal, DT, ENVELOPE_TOP, BAND, BANDS };
+  HB.abq.sim = { terrain, flightTime, hit, needsMarker, impact, forecast, recovery, create, frame, setLoad, releasePibal, launch, dropSandbag, dropMarker, windAt, reversal, DT, ENVELOPE_TOP, BAND, BANDS };
 })(globalThis.HB = globalThis.HB || {});

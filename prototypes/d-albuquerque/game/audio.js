@@ -3,7 +3,15 @@
   'use strict';
   const cfg=HB.abq.tune, T=cfg.sound, $=id=>document.getElementById(id);
   const files={}, live={}, native={}, pending={};
-  let ac, master, noise, pan, muted=false, focused=true;
+  let ac, master, noise, pan, score, muted=false, focused=true, music=true;
+  const settings='hb.albuquerque.sound.v1';
+  try{
+    const prefs=JSON.parse(localStorage.getItem(settings));
+    muted=prefs?.muted===true;music=prefs?.music!==false;
+  }catch{}
+  function save() {
+    try {localStorage.setItem(settings,JSON.stringify({muted,music}));}catch{}
+  }
   let firing=false, venting=false, played=false, preview=null, paused=false, cursor=0;
   function gain(out,level=0) {
     const node=ac.createGain();
@@ -67,11 +75,19 @@
     if($('audition'))$('audition').textContent='Anhören';
   }
   const A={
-    mute(){muted=!muted;volume();return muted;},
-    focus(on){focused=on;volume();},
-    reset(){stopMusic(false);played=false;endPreview();},
+    get muted(){return muted;},
+    get music(){return music;},
+    mute(){muted=!muted;save();volume();return muted;},
+    toggleMusic(){
+      music=!music;save();score?.enable(music);
+      if(!music){stopMusic(false);played=false;}
+      return music;
+    },
+    focus(on){focused=on;volume();score?.focus(on && !paused);},
+    reset(){stopMusic(false);played=false;endPreview();score?.reset();},
     menu(open) {
       paused=open;
+      score?.focus(focused && !open);
       if(open) {
         stopMusic(true);
         if(ac)aim(native.air,0,T.air.swell);
@@ -85,6 +101,7 @@
       const C=window.AudioContext||window.webkitAudioContext;
       if(!C)return;
       ac=new C();master=gain(ac.destination,muted||!focused?0:T.master);
+      score=HB.abq.score.create(ac,master);score.enable(music);score.focus(focused && !paused);
       noise=ac.createBuffer(1,ac.sampleRate*T.buffer,ac.sampleRate);
       const samples=noise.getChannelData(0);
       for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
@@ -97,8 +114,10 @@
     },
     sky(g) {
       if(!ac || paused)return;
+      score.tick(g,!!files.music);
       const b=g.st.balloon,u=HB.abq.sim.windAt(g,b.x,b.altitude);
-      const drift=Math.min(1,Math.abs(u)/cfg.wind.fullArrow);
+      // In gleicher Fahrt mit der Strömung wird es am Korb stiller.
+      const drift=Math.min(1,(.44*Math.abs(u)+.56*Math.abs(u-b.vx))/cfg.wind.fullArrow);
       const intensity=g.phase==='fly'?g.tension||0:0;
       const M=T.air;
       aim(native.air,g.phase==='done'?0:M.breath*drift+M.danger*intensity,M.swell);
@@ -107,7 +126,7 @@
         stopMusic(false);played=false;
         return;
       }
-      if(!files.music || played || g.L.lesson || g.phase!=='fly')return;
+      if(!files.music || !music || played || g.L.lesson || g.phase!=='fly')return;
       if(b.altitude<cfg.trim.windChange || (!g.L.free && u<cfg.wind.calm))return;
       played=true;
       live.music=play('music',true,T.music.enter);

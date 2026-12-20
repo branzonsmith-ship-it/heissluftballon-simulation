@@ -17,6 +17,11 @@ for(const [id,short,hit,long] of cases) {
   assert.ok(-L.trace(id,long).result.x>d.far);
   const idle=L.trace(id);
   assert.ok(!idle.result.success);
+  if(d.bank){
+    assert.equal(idle.result.reason,'bank');
+    const end=idle.points.at(-1),level=L.create(id).L;
+    assert.ok(Math.abs(S.terrain(level,end.x)-end.alt)<.002);
+  }
   const preview=L.trace(id,hit);
   assert.ok(preview.result.success);
   assert.equal(preview.at,hit);

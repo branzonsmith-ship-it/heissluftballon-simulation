@@ -7,7 +7,7 @@
   const sources={
     salt:['windsock','albuquerque'],skim:['fire','propane'],rescue:['sand','pickup'],
     box:['rock','albuquerque'],coast:['arch','coast'],cappadocia:['valley','cappadocia'],
-    heat:['fire','sleeve'],wind:['windsock','albuquerque'],weight:['sand','pickup'],
+    heat:['propane'],wind:['windsock','albuquerque'],weight:['sand','pickup'],'weigh-air':['sleeve'],
     free:['pickup'],variants:['rock','albuquerque'],albuquerque:['rock','albuquerque'],
   };
   const scenes=new Map();

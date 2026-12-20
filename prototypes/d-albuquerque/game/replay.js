@@ -15,8 +15,10 @@
     const change=dir && tape.direction && dir!==tape.direction;
     if(dir)tape.direction=dir;
     const off=!tape.cut && !g.ctl.burner && b.vy>T.instruments.coast;
-    const event=g.events.find(e=>['launch','marker','turn','sandbag','touchdown'].includes(e.type));
-    const label=event?.type || (change?'wind':off?'coast':null);
+    const event=g.events.find(e=>['marker','turn','sandbag','touchdown','heat','vent'].includes(e.type))
+      ||g.events.find(e=>e.type==='launch');
+    const label=event?.type==='launch' && g.L.low?.approach?'approach':
+      event?.type || (change?'wind':off?'coast':null);
     if(off)tape.cut=true;
     if(label)tape.marks.push({t,label});
     tape.finished=g.phase==='done';
@@ -37,7 +39,7 @@
   }
 
   function play(tape) {
-    return {tape,at:0,paused:false,end:tape.frames.at(-1).t};
+    return {tape,at:0,paused:false,end:tape.frames.at(-1).t,rate:K.rate};
   }
   function skip(player,dir) {
     const {at,tape}=player;
@@ -62,6 +64,9 @@
     const b=frame.st.balloon;
     const observations={
       launch:'Der Brenner erwärmt die Luft.',
+      approach:'Der Korb sinkt schon beim Anflug.',
+      heat:'Ein zweiter Heizstoß.',
+      vent:'Heiße Luft strömt aus der Hülle.',
       coast:'Der Ballon steigt nach dem Heizstoß weiter.',
       marker:'Der Wind trägt den Marker mit.',
       wind:'Der Wind hat die Richtung gewechselt.',

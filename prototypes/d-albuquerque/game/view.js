@@ -110,7 +110,7 @@
     const portrait=W<H, narrow=W<570, short=H<440;
     const span=d.span;
     const ppm=Math.min(W/span,H/d.height);
-    const flight=d.approach?(portrait?.81:.79):d.limit?.76:portrait?.71:.696;
+    const flight=d.approach?(portrait?.81:.79):d.limit?.78:portrait?.71:.696;
     const floor=short?H-72:H*(portrait?.725:.773);
     const first=(.5-flight)*W/ppm;
     const pan=Math.max(0, -b.x-(W/ppm)*(flight-.43));
@@ -306,6 +306,32 @@
     }
     const left=X(L.field.x0), right=X(L.field.x1);
     if(L.low) {
+      const ridge=L.low.bank;
+      if(ridge) {
+        // Der Korb landet auf genau dieser Kurve. Die sonnenabgewandte
+        // Flanke und der Schlagschatten liegen westlich der Kuppe.
+        const {x:cx,r,h}=ridge;
+        const x=X(cx);
+        c.save();
+        c.fillStyle='#49354c81';
+        c.beginPath();c.moveTo(X(cx-r)+h*k*sun.castX,y+h*k*sun.skew);
+        c.lineTo(x,y-k*h*.23);c.lineTo(X(cx+r),y);c.lineTo(x,y+k*.31);c.fill();
+        const wall=c.createLinearGradient(X(cx-r),y,X(cx+r),y);
+        for(const [u,color] of [[0,'#aa7853'],[.24,'#70423c'],[.44,'#523039'],[.506,'#c07633'],[.55,'#ffbc62'],[.76,'#ee9448'],[1,'#ffdb8d']])
+          wall.addColorStop(u,color);
+        c.fillStyle=wall;c.strokeStyle='#9e592d';c.lineWidth=.85;c.beginPath();
+        for(let i=0;i<=64;i++){
+          const wx=cx-r+i*r/32;
+          c.lineTo(X(wx),y-k*S.terrain(L,wx));
+        }
+        c.stroke();c.lineTo(x,y+.06*k);c.closePath();c.fill();
+        c.clip();const random=HB.abq.paper.rng(3549);
+        for(let i=0;i<140;i++){
+          c.fillStyle=i%2?'#fdf1ae55':'#5f2d2844';
+          c.fillRect(x+(random()-.5)*k*r*2,y-random()*h*k,.1*k+random()*k*.3,.65);
+        }
+        c.restore();
+      }
       // Eine blasse Salzspur am Boden zwischen den beiden echten Feldgrenzen.
       c.save();
       const tone=c.createLinearGradient(0,y-.82*k,0,y+.82*k);
