@@ -126,16 +126,17 @@
       shake=Math.max(0,shake-dt*K.decay);
       return cam;
     }
-    if(g.L.pass && (g.phase!=='done' || ['ridge','impact'].includes(g.result?.reason))){
+    if(g.L.pass){
       const b=g.st.balloon,L=g.L;
       const close=L.pass==='grove'?1.91:L.pass==='wood'?1.29:1.04;
       const start=lens(W,H)*close;
-      const progress=ease((b.altitude-26)/(L.crest?426:180));
-      const high=start*(1-progress*(L.crest?.485:.34));
+      // Im Wald bleibt die Brennweite fest. Nur am großen Pass fährt die Kamera zurück.
+      const progress=L.crest?ease((b.altitude-26)/426):0;
+      const high=start*(1-progress*.485);
       const wide=g.summitAt==null?0:ease((g.simT-g.summitAt)/L.timeScale/(reduced?1:13.6));
       const height=ease((b.altitude-180)/295);
       const ppm=high*Math.pow(.19,wide*height);
-      const lead=(W/ppm)*(.151*(1-ease(g.phaseT/9))+.095*Math.tanh(b.vx/3));
+      const lead=(W/ppm)*(L.crest?.151*(1-ease(g.simT/(9*L.timeScale)))+.095*Math.tanh(b.vx/3):.132);
       const lift=Math.max((H*.5-floor(W,H))/ppm,b.altitude+(.11*H)/ppm);
       const next={ppm,x:b.x+lead,alt:lift+(b.altitude-.083*H/ppm-lift)*wide*height};
       if(!cam || g.phase==='scout'||lastW!==W||lastH!==H)cam=next;
@@ -235,7 +236,9 @@
     const heat=Math.max(0,Math.min(1,(g.st.balloon.innerTemp-g.st.derived.outsideTemp-F.hot)/F.range));
     const glow=Math.min(1,heat*F.heatGlow+fire*F.bloom*(1+F.breath*Math.sin(age*F.pulse)));
     const D=T.envelope3d, h=T.world.envelope;
-    const angle=(reduced?0:g.swing?.angle||0)+fall+bounce*E.squash*.2;
+    const wind=(g.idle||0)+g.simT/g.L.timeScale;
+    const moored=g.L.low && !reduced && g.idle ? (Math.sin(wind*.82)*.012+Math.sin(wind*1.63)*.0035)*(1-ease(g.simT/3)):0;
+    const angle=(reduced?0:g.swing?.angle||0)+moored+fall+bounce*E.squash*.2;
     const pitch=(scene.horizon-y+s*D.middle)*D.elevation/H;
     const yaw=(x/W-.5)*D.azimuth;
     const shell=HB.abq.envelope.render(g.L.volume,yaw,pitch,glow,scene.light,g.st.balloon.altitude);
@@ -272,12 +275,7 @@
       }
     }
     c.restore();
-    if(!quiet && !bad && g.phase==='fly' && g.tookOff && g.st.balloon.altitude>2) {
-      const b=g.st.balloon,D=T.silk,u=S.windAt(g,b.x,b.altitude)-b.vx;
-      const knot=-D.knot;
-      silk(c,x+s*(knot*Math.cos(angle)+D.arm*Math.sin(angle)),
-        y+s*(knot*Math.sin(angle)-D.arm*Math.cos(angle)),s*1.35,u*.7,g.simT/g.L.timeScale,true);
-    }
+
   }
 
   // Der Umriss und sein Schatten stammen aus denselben Volumenringen. Der
@@ -360,19 +358,6 @@
         }
         c.restore();
       }
-      // Eine blasse Salzspur am Boden zwischen den beiden echten Feldgrenzen.
-      c.save();
-      const tone=c.createLinearGradient(0,y-.82*k,0,y+.82*k);
-      tone.addColorStop(0,'#fffae300');tone.addColorStop(.5,'#fffbeeec');tone.addColorStop(1,'#fffae300');
-      c.fillStyle=tone;c.fillRect(left,y-.82*k,right-left,1.64*k);
-      stroke(c,'#fdf7df',Math.max(1.7,.1*k),left,y,right,y);
-      for(const x of [left,right])stroke(c,'#9b3d25',Math.max(1,k*.07),x,y-k*.22,x,y+k*.22);
-      c.restore();
-      if(!L.low.approach) {
-        const stake=X(1.95);
-        stroke(c,sun.shadow,1,stake,y,stake+sun.castX*k,y+sun.skew*k);
-        for(let i=0;i<4;i++)stroke(c,i%2?'#f85223':'#612d26',Math.max(1.6,k*.095),stake,y-k*i*.25,stake,y-k*(i+1)*.25);
-      }
     }
     const D=T.silk;
     for(const wx of [L.field.x0,L.field.x1]){
@@ -382,7 +367,7 @@
       stroke(c,sun.shadow,1,x,y,x+height*sun.castX,y+height*sun.skew);c.restore();
       for(let i=0;i<D.sections;i++)stroke(c,i%2?D.white:D.ink,Math.max(1,L.low?k*.095:k),
         x,y-i*height/D.sections,x,y-(i+1)*height/D.sections);
-      if(!quiet || L.low)silk(c,x,y-height,span,S.windAt(g,wx,pole),g.simT/L.timeScale,false);
+      if(!quiet || L.low)silk(c,x,y-height,span,S.windAt(g,wx,pole),reduced?0:(g.idle||0)+g.simT/L.timeScale+wx*.12,false);
     }
   }
 
@@ -534,7 +519,7 @@
     scene.update(dt); scene.draw(W,H,g);
     if(landscapeOnly){scene.drawFront();cam=base;return;}
     field(c,g,W,H,quiet);
-    if(!g.L.lesson && !g.L.free && !g.L.low && (!g.L.pass || g.L.target))wagon(c,g,W,H);
+    if(!g.L.lesson && !g.L.free && !g.L.low && (!g.L.pass || g.L.target) && !(g.summitAt!=null && g.st.balloon.altitude>230))wagon(c,g,W,H);
     if(!quiet && g.plan)HB.abq.chart.drawOnRoute(c,g,W,H,V);
     if(!quiet && !g.L.low && (g.replay || (details && g.phase==='done'))){
       const R=T.replay;

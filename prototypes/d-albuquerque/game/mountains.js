@@ -32,9 +32,19 @@
     p.filter='blur('+Math.round((cloud?7:.57)*w/650)+'px)';p.fill();
     strips.set(id,plate);return plate;
   }
+  // Der erste schmale Himmelsstreifen bestimmt den Farbverlauf nach oben.
+  // Nur die ferne Platte hat einen Himmel. Die anderen Ebenen sind maskiert.
+  function skyBand(img){
+    const band=document.createElement('canvas');band.width=54;band.height=1;
+    const c=band.getContext('2d');
+    c.imageSmoothingQuality='high';
+    c.drawImage(img,0,0,img.width,Math.max(3,Math.floor(img.height*.017)),0,0,54,1);
+    return band;
+  }
   function createScene(canvas,def){
     const c=canvas.getContext('2d'),L=def.area,id=def.id;
     const snow=L.pass==='summit',town=L.pass==='grove';
+    let band;
     const light=HB.abq.daylight.at(def,0,{...T.light,run:2.9,warmth:1.04});
     let X=0,A=0,k=1,W=1,H=1,ground=0,t=0,horizon=0,wide=0,mist=0,age=-1,alt=0;
     const x=(u,d=1)=>W*.5+(u-X)*k*d,y=h=>ground-h*k;
@@ -49,7 +59,7 @@
       const edge=H*base-h,space=(w-W)*.5;
       const left=-space-space*.978*Math.tanh(((X-(snow?1350:250))*drift+W*shift)/space);
       c.save();c.globalAlpha=clamp(alpha);
-      if(!cut && edge>0){c.fillStyle='#192e55';c.fillRect(0,0,W,edge+1);}
+      if(!cut && edge>0){band??=skyBand(img);c.drawImage(band,left,0,w,edge+1);}
       c.drawImage(img,left,edge,w,h);
       if(base<1)c.drawImage(img,0,img.height-3,img.width,3,left,H*base-.5,w,H*(1-base)+1);
       c.restore();
@@ -61,21 +71,20 @@
       horizon=H*(.572+rise*.145+.068*wide);
       const base=horizon/H;
       const w=Math.max(W*1.12,H*2.16),h=w/3;
-      const top=H*(snow?.23:town?.25:.17)+H*(rise*.044+wide*.025);
+      const top=H*(snow?.23:town?.25:.17)+H*(rise*.048+wide*.098);
       plate(id,1.12,(top+h)/H,.042,1,false,snow?.02:0);
-      const sky=snow?'#102962':town?'#193b73':'#1f3262';
-      c.fillStyle=gradient(top-1,top+h*(town?.24:.105),sky,sky+'00');
-      c.fillRect(0,0,W,top+1);
-      c.fillRect(0,top,W,h*(town?.24:.105));
+      const sky=snow?'#10265b':town?'#193973':'#152957';
+      c.fillStyle=gradient(0,top+h*.108,sky,sky+'ca',sky+'57',sky+'00');
+      c.fillRect(0,0,W,top+h*.108);
       if(snow){
-        plate('pass',1.25,base+.31+rise*.12,.098,1-wide,true,.05);
+        plate('pass',1.25,base+.31+rise*.12,.098,1-smooth(wide*1.35),true,.05);
         plate('ice',1.52,base+.215+rise*.33,.258,1-wide,true,-.065);
       }else if(town){
         plate('neckar',1.36,base+.355+rise*.132,.62,1);
         plate('tuebingen',1.57,base+.195+rise*.27,1.26);
       }else{
         plate('ridge',1.36,base+.148+rise*.078,.42,.99);
-        plate('bhutan',1.47,base+.304+rise*.22,.92,1);
+        plate('bhutan',1.47,base+.322+rise*.22,.92,1);
       }
     }
     const marks=Array.from({length:1100},(_,i)=>{
@@ -87,7 +96,7 @@
       if(start>H)return;
       const depth=Math.max(2,ground-start);
       c.save();c.globalAlpha=1-wide;
-      wash(start,start+depth,snow?'#667697':'#625446',snow?'#d8c6b6':'#dcaf67',snow?'#fff0d6':'#f6d598');
+      wash(start-2,start+depth,snow?'#667697':town?'#584433':'#4e4b54',snow?'#d8c6b6':town?'#ce9e59':'#c49258',snow?'#fff0d6':town?'#f7d197':'#ecc592');
       for(const [u,z,v,f] of marks){
         const py=start+z*z*depth*1.65;
         if(py>H)continue;
@@ -101,13 +110,19 @@
       const a=x(q.x-q.r),w=q.r*2*k,h=k*q.h;
       if(a>W||a+w<0||y(q.h)>H+6)return;
       const img=town?I.tuebingen:snow?(j?I.pass:I.ice):I.bhutan;
-      c.save();c.beginPath();c.moveTo(a,ground);
+      c.save();
+      const tail=Math.min(w*.38,h*light.run);
+      const shade=c.createLinearGradient(a-tail,ground,a+w,ground);
+      shade.addColorStop(0,'#26203800');shade.addColorStop(.38,'#26203898');shade.addColorStop(1,'#291c3233');
+      c.fillStyle=shade;c.beginPath();c.moveTo(a-tail,ground-h*.04);
+      c.lineTo(a+w,ground);c.quadraticCurveTo(a+w*.17,ground+h*.13,a-tail,ground-h*.04);c.fill();
+      c.beginPath();c.moveTo(a,ground);
       for(let i=0;i<=320;i++){
         const wx=q.x+q.r*(i/160-1);
         c.lineTo(x(wx),y(S.terrain(L,wx)));
       }
       c.lineTo(a+w,ground+.6);c.closePath();c.clip();
-      const cut=town?.61:snow?.43:.61;
+      const cut=town?.64:snow?.38:.692;
       if(img.ready)c.drawImage(img,0,img.height*cut,img.width,img.height*(1-cut),a-w*.19,ground-h*1.18,w*1.33,h*1.2);
       c.fillStyle=gradient(ground-h,ground,'#00132600','#0a152574');c.fillRect(a,ground-h,w,h+.7);
       c.restore();
@@ -117,7 +132,7 @@
       // Eine Wolkendecke mit Horizont und zwei schneller vorbeiziehenden
       // Rändern. Keine einzelnen, sich wiederholenden Wolkenstempel.
       const lift=(alt-555)/1650;
-      const sheet=.958+wide*.116+lift*.32;
+      const sheet=.996+wide*.114+lift*.31;
       const push=Math.sin((X-2060)/2600+t*.003);
       if(!front){
         plate('cloud1',1.19,sheet+.02,.032,mist,true,push*.064);

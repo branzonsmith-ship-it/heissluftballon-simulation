@@ -132,7 +132,7 @@
       return def.tool+' nach '+dec(p.schedule*DT)+' s';
     }
     if(p.when==null) {
-      if(g.L.id==='salt' && p.tick*DT<4.2)return '';
+      if(g.L.id==='salt')return !g.tookOff?'':p.tick*DT<7.7?def.task:'Öffne das Ventil kurz vor dem höchsten Punkt.';
       if(p.tick<p.start)return 'Die Luft in der Hülle wird wärmer.';
       if(p.tick<p.first)return 'Die Flamme ist aus. Der Korb steigt weiter.';
       return def.cue;

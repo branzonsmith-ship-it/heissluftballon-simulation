@@ -67,18 +67,30 @@ async function check(browser) {
   const end=async(id,win=true)=>{
     await page.evaluate(()=>{
       for(let i=0;i<3000 && !flight.result;i++)stepClock(40,false);
-      stepClock(4100);
+      stepClock(flight.result?.success && flight.L.id!=='tibet'?1850:4100);
     });
     const r=await result();
     assert.ok(r && r.success===win,id+' '+JSON.stringify(r));
-    assert.ok(await get('result').isVisible(),id);
+    const auto=win && await current()!=='tibet';
+    assert.equal(await get('result').isVisible(),!auto,id);
     await snap(id);console.log(id,r.reason,'x='+r.x.toFixed(2),r.success?'✓':'');
     return r;
   };
   const next=async id=>{
-    await tap('b-forward');await time(780);
+    if(await get('b-forward').isVisible()){
+      await tap('b-forward');await time(1700);
+    }else{
+      const wait=await page.evaluate(()=>Math.max(0,5650-flight.phaseT*1000));
+      await time(wait);
+      assert.equal(await get('eclipse').evaluate(el=>getComputedStyle(el).opacity),'1');
+      await snap('black-'+id);
+      await time(2210);
+      assert.equal(await current(),id);
+      await snap('fade-'+id);
+      await time(2450);
+      assert.ok(!await get('eclipse').isVisible());
+    }
     assert.equal((await get('cv').boundingBox()).x,0);
-    await time(1020);
     assert.equal(await current(),id);
   };
   const setTime=async seconds=>{
@@ -98,6 +110,8 @@ async function check(browser) {
   };
   await load();
   assert.equal(await current(),'salt');
+  assert.equal((await page.locator('body').innerText()).trim(),'Abheben');
+  assert.equal(await page.locator('#flights img,#flights canvas').count(),0);
   await snap('01-start');
   await key('h');await time(60);await snap('01-clean');await key('h');
   await key('i');await time(80);await snap('01-instruments');await key('i');
@@ -107,8 +121,8 @@ async function check(browser) {
     return [x(flight.L.field.x0),x(flight.L.field.x1),x(0)];
   });
   assert.ok(ends[0]>17 && ends[0]<ends[1] && ends[1]<ends[2] && ends[2]<390);
-  await tap('menu');await snap('phone-menu');await tap('help');await snap('phone-help');
-  await tap('guide-close');await tap('pulse-button');await time(1140);await tap('pulse-button');
+  await key('f');await snap('phone-menu');await tap('help');await snap('phone-help');
+  await tap('guide-close');await tap('pulse-button');await time(1600);assert.equal((await page.locator('body').innerText()).trim(),'');await time(3700);await tap('pulse-button');
   await time(90);await snap('phone-vent');
   await tap('suspend');await time(200);await snap('phone-pause');
   const frozen=await state();
@@ -130,7 +144,7 @@ async function check(browser) {
   const first=await end('01-result');
   const expected=await page.evaluate(()=>HB.abq.low.trace('salt',10).result);
   assert.deepEqual(first,expected);
-  await tap('b-replay');await time(1250);await tap('rate');await tap('pause');
+  await key('l');await time(1250);await tap('rate');await tap('pause');
   const bar=await get('replay-timebar').boundingBox();
   await page.mouse.click(bar.x+bar.width*.61,bar.y+bar.height/2);await time(50);
   const seek=await get('replay-time').innerText();await time(820);
@@ -235,7 +249,7 @@ async function check(browser) {
   }
   await key('Escape');await key('q');
   await load();
-  assert.ok(await page.evaluate(()=>flight.L.free && HB.abq.audio.muted));
+  assert.ok(await page.evaluate(()=>flight.L.id==='salt' && HB.abq.audio.muted));
   await key('q');await key('f');await tap('journal');await snap('log-restored');
   assert.match(await get('log-count').innerText(),/9 VON 9/i);
   await tap('journey');await key('1');await time(100);assert.equal(await current(),'salt');

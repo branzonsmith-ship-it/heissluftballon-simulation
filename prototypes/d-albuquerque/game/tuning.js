@@ -8,16 +8,16 @@
       places:{
         albuquerque:{name:'Albuquerque',hour:7.2,scene:{}},
         coast:{name:'Kalifornische Küste',hour:14,scene:{
-          kind:'coast',clouds:null,lighting:{run:1.04,skew:.073,cast:.51,warmth:.58},horizon:.565,layers:[],sky:['#263e80','#5788b8','#c1ccdf'],
-          water:['#56729a','#438da7','#7ab7b2','#ebddb4'],sand:['#ecdfba','#fff1cb','#fff9da'],
+          kind:'coast',clouds:null,lighting:{run:1.04,skew:.073,cast:.51,warmth:.58},horizon:.551,layers:[],sky:['#334780','#556caf','#758bc5'],
+          water:['#7087c3','#597dbe','#539da6','#a2c6af'],sand:['#cbc8a6','#e3e3d4','#e7e7db'],
           capes:[
             {art:'sur',depth:.969,x:-2530,width:5360,part:.61,opacity:1,edge:true,slope:.156},
             {art:'cape',depth:.918,x:2770,width:2820,opacity:1,edge:true,slope:.20},
             {art:'promontory',depth:.84,x:2020,width:1760,opacity:1,edge:true,slope:.81},
           ],
-          tide:{swell:2.9,width:4,tempo:.58,seed:405,glints:734,sparkle:1.9,glimmer:.6,x:.68,span:.36,ray:25},
+          tide:{swell:2.9,width:4,tempo:.58,seed:405,glints:358,sparkle:1.45,glimmer:.41,x:.68,span:.36,ray:25},
           mist:{height:285,fade:840},
-          headland:.81, surf:.49,shoreBend:.102, boat:.86, sail:61, shorePeriod:332, dunes:['#ead8ad','#d5a77e','#524231'],
+          headland:.81, surf:.285,shoreBend:.134, boat:.945, sail:99, shorePeriod:295, dunes:['#ead8ad','#d5a77e','#524231'],
         }},
         cappadocia:{name:'Kappadokien',hour:6,scene:{
           kind:'valley',clouds:{pixels:768,rows:86,depth:.981,drift:-.39,banks:[[23,-181,163,432,.53],[55,223,105,259,.4]]},backshore:.578,lighting:{side:-1,run:2.65,skew:.125,cast:.8,warmth:1.17},horizon:.617,sky:['#222648','#ac7080','#ffd695'],
@@ -89,8 +89,8 @@
         hills:[{x:820,r:320,h:148,kind:'slate'},{x:1930,r:553,h:331,kind:'snow'}],
         winds:[[162,4.4],[265,-3.4],[690,7.2],[null,-5.7]],crest:2060},
     },
-    // Oberkante der freigestellten Buchen in Prozent ihrer Bildhöhe.
-    canopy:[1,3,4,7,7,10,10,13,13,14,18,18,19,20,21,23,26,29,31,31,32,36,36,38,41,40,38,40,44,44,44,49,50,53,53,54,55,56,59,61,61,59,62,66,67,63,64,66,67,69,69,69,72,73,74,75,74,74,72,78,79,81,80,81,86,87,85,86,88,88,88,93,93,93,91,90,94,94,94,94,99,100,99,98,97,96,96,95,91,88,88,89,88,83,83,80,76,71,72,71,66,63,63,61,56,53,51,44,43,40,36,35,33,29,28,21,20,17,15,15,15,11,9,9,9,6,6,3,1],
+    // Bewaldete Rücken mit ungleich hohen Kronen, Lichtungen an den Rändern.
+    canopy:[0,8,15,20,24,37,43,47,47,49,56,58,62,69,75,77,82,87,85,89,94,96,98,97,96,95,98,100,98,94,91,92,84,79,71,68,64,59,48,38,28,21,9,0],
     lessons: { height:32, returnSpeed:.6, hz:60, windLead:4.2, dropLead:9, seed:26 },
     // Nahaufnahmen. Nur das Tempo der Vorführung ändert sich, alle Eingriffe
     // und die Flugkurve verwenden dieselben 60 Physikschritte pro Modellsekunde.
@@ -225,6 +225,7 @@
       hz:.81, lag:.49, sweep:.235, bob:.054, opacity:.58, ink:'#19243a',stroke:.146,minimum:.58,
     },
     localPlates: {
+      beech:'game/art/beech.webp',glade:'game/art/glade.webp',pasture:'game/art/pasture.webp',fir:'game/art/fir.webp',
       pass:'game/art/pass.webp',bluff:'game/art/bluff.webp',bhutan:'game/art/bhutan.webp',tibet:'game/art/tibet.webp',tuebingen:'game/art/tuebingen.webp',
       lunar:'game/art/lunar.webp',canopy:'game/art/bosque.webp',neckar:'game/art/neckar.webp',ridge:'game/art/ridge.webp',ice:'game/art/ice.webp',sandia:'game/art/sandia.webp',hill:'game/art/hill.webp',needles:'game/art/needles.webp',
       cloud1:'game/art/cloud1.webp',cloud2:'game/art/cloud2.webp',cloud3:'game/art/cloud3.webp',

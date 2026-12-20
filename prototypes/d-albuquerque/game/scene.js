@@ -21,7 +21,7 @@
   }
 
   function createScene(canvas, def) {
-    if(def.area)return HB.abq.mountains.createScene(canvas,def);
+    if(def.area)return (def.area.crest?HB.abq.mountains:HB.abq.woodland).createScene(canvas,def);
     const c = canvas.getContext('2d');
     const light=HB.abq.daylight,base={...HB.abq.tune.light,...def.lighting};
     const sun=light.at(def,0,base);
@@ -58,10 +58,21 @@
       const d=project(0,0,def.headland);
       const depth=Math.max(1,ground-horizon);
       c.fillStyle=gradient(c,horizon,depth,...def.water); c.fillRect(0,horizon,W,H);
-      for(const row of def.capes)profile(row);
+      // Beim Start nur Wasser, Sand und ein einzelnes Segel. Erst auf
+      // halbem Weg schieben sich die Kaps hinter der nächsten Bucht vor.
+      const passing=HB.abq.dusk.smooth((X-225)/940);
+      if(passing>0){
+        c.save();c.translate((1-passing)*W*.83,0);
+        for(const row of def.capes)profile(row);
+        c.restore();
+      }
       const p=project(0,0,def.surf);
       const bank=HB.abq.projection.bank(project,def.surf,W,def.shorePeriod,
         x=>-def.shoreBend*(Math.sin(x)+.15*Math.cos(x*3)),def.bankSample);
+      for(const b of bank){
+        const change=(b.x/W-.08)*2.12+X/2770;
+        b.y-=(1-passing)*Math.max(0,b.y-horizon)*Math.exp(-Math.pow(Math.max(0,change),1.55));
+      }
       function edge(x) {
         let i=1;
         while(i<bank.length-1 && bank[i].x<x)i++;

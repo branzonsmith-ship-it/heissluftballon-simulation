@@ -104,7 +104,7 @@
   const panels=[...$('flights').querySelectorAll('section')];
   const tabs=[...$('flights').querySelectorAll('[data-panel]')];
   const search=new URL(location.href).searchParams, direct=search.get('flug');
-  const first=journeys.find(id=>!completed.has(id))||'free';
+  const first='salt';
   let exercise=null, route=routes.includes(direct)||direct==='free'?direct:first, menu=false, panel='chapters', beforeMenu=false;
   let curve=null,fromPause=false,inLab=false;
   function showPanel(id,focus=true) {
@@ -115,8 +115,6 @@
     const nested=id==='explore'||id==='alternatives';
     $('back').textContent=nested?'← Zurück':g.phase==='fly' && !exercise?'← Fortsetzen':'← Zurück';
     $('flights').scrollTop=0;
-    const preview=id==='guide'?route:id==='chapters'?route==='free'?'free':journeys.includes(route)?route:'salt':
-      id==='practice' && exercise?route:id==='practice'?'heat':id==='alternatives'?'box':'free';
     if(id==='guide') {
       $('guide-title').textContent=route==='free'?g.L.label:Log.name(route)||$('go-'+route).querySelector('span').textContent;
       const paragraphs=Guide.lines(route,g,assist).map(line=>{
@@ -130,7 +128,6 @@
       else select(key);
     });
     if(focus && id!=='journal-page')$(id).querySelector('button:not([hidden])')?.focus({preventScroll:true});
-    HB.abq.folio.show(preview);
   }
   function showMenu(open) {
     if(!g || menu===open)return;
@@ -168,7 +165,7 @@
     showMenu(false);
   }
   for(const tab of tabs)tab.onclick=()=>showPanel(tab.dataset.panel);
-  $('menu').onclick=()=>showMenu(true);
+  $('menu').onclick=$('rest-flights').onclick=()=>showMenu(true);
   $('guide-close').onclick=()=>showMenu(false);
   $('watch').onclick=()=>{showMenu(false);AU.start();newGame(true);};
   $('back').onclick=back;
@@ -281,7 +278,32 @@
   }
   $('save-photo').onclick=photograph;
 
+  // Der Zwischenraum gehört noch zur Fahrt. Erst bei völlig schwarzem
+  // Bild wechselt die Landschaft. Die Aufnahme spielt unterdessen weiter.
+  const veil=$('eclipse');
+  let passage=null;
+  function onward(){return route!=='tibet' && (route!=='box'||!day) && nextLeg();}
+  function dissolve(dt){
+    if(!passage && g.phase==='done' && g.phaseT>=2.8 && onward()){
+      passage={clock:0,id:onward(),changed:false};
+      veil.hidden=false;cv.focus();
+    }
+    if(!passage)return;
+    const p=passage;
+    p.clock+=dt;
+    const opacity=Math.min(1,p.clock/2.6,Math.max(0,1-(p.clock-3.65)/3.7));
+    veil.style.opacity=opacity*opacity*(3-2*opacity);
+    if(!p.changed && p.clock>=3.1){
+      p.changed=true;
+      select(p.id);
+      passage=p;veil.hidden=false;
+    }
+    if(p.clock>=7.35){passage=null;veil.hidden=true;}
+  }
   function newGame(auto) {
+    passage=null;veil.hidden=true;
+    document.body.classList.remove('settled','first-air');
+    document.body.classList.toggle('opening',!auto && route==='salt');
     setPaused(false);
     $('suspend').hidden=true;
     if(auto){route='box';day=0;}
@@ -348,6 +370,10 @@
   // Im Nahflug wird genau ein weiterer Handgriff ausgelöst oder geplant.
   function pulseControls() {
     const p=g.low,d=g.L.low,ready=g.phase==='scout';
+    const firstFlight=g.L.id==='salt' && g.phase==='fly';
+    const lifting=firstFlight && (!g.tookOff || p.tick*S.DT<2.6);
+    document.body.classList.toggle('opening',g.L.id==='salt' && (ready || lifting));
+    document.body.classList.toggle('first-air',firstFlight && !lifting);
     const left=d.duration?d.count-1-p.burns.length:0;
     const used=d.duration?!left:p.when!=null;
     const set=(id,txt)=>{if($(id).textContent!==txt)$(id).textContent=txt;};
@@ -356,12 +382,12 @@
       left+(left===1?' Heizstoß':' Heizstöße'):d.tool);
     $('pulse-button').disabled=!!d.duration && !ready && (!g.tookOff || p.tick<p.first);
     set('pulse-plan-label',ready?'Flug planen':'Flugkurve');
-    $('pulse-button').hidden=used;
+    $('pulse-button').hidden=used || lifting;
     $('pulse-clock').hidden=ready;
     if(!ready)set('pulse-clock',d.duration?Low.dec(g.airtime||0)+(W<520?' s':' / 60 s'):Low.dec(p.tick*S.DT)+' s');
     $('pulse-note').hidden=!used;
     if(used)set('pulse-note',d.duration?'3 von 3 Heizstößen':({vent:'Ventil',heat:'Heizstoß',bag:'Abwurf'})[d.action]+' bei '+Low.dec(p.when*S.DT)+' s');
-    captionText(Low.hint(g));
+    captionText(lifting || (ready && g.L.id==='salt')?'':Low.hint(g));
     if(g.phase==='fly' && !d.duration && g.tookOff && p.tick*S.DT>3.9){
       const b=g.st.balloon;
       const value='T  '+Low.dec(b.innerTemp-273.15)+' °C     vᵧ  '+(b.vy<0?'−':'+')+Low.dec(b.vy)+' m/s';
@@ -663,12 +689,13 @@
       if (k === 's' || k === 'b') S.dropSandbag(g);
       if (k === 'm') S.dropMarker(g);
     }
-    if(g.phase==='done' && k==='enter' && nextLeg() && !$('result').hidden)return select(nextLeg());
+    if(g.phase==='done' && k==='enter' && nextLeg() && (!$('result').hidden || onward()))return select(nextLeg());
     if (g.phase === 'done' && !$('result').hidden && (k === ' ' || k === 'enter')) newGame(false);
   }
   window.addEventListener('keydown', (e) => {
     if(e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.isComposing)return;
     const k = e.key.toLowerCase();
+    if(passage){e.preventDefault();return;}
     if(inLab) {
       if(k==='escape' || k==='u'){e.preventDefault();closeLab();}
       else if(k==='tab')cycleFocus(e,$('lab'));
@@ -797,6 +824,7 @@
     $('suspend').hidden=true;
     $('pulses').hidden=true;
     $('pad').hidden = true; $('info').hidden = true; setQuiet(false);
+    if(onward())document.body.classList.add('settled');
     if(reason==='ridge') {
       AU.blip('crash');V.bump(.91);V.burst(b.x,b.altitude,'sand',E.dust);
     }else if(reason==='bank') {
@@ -813,8 +841,10 @@
   }
 
   function observation(r) {
+    if(r.reason==='ridge' && g.summitAt!=null)return 'Beim Rückflug hat der Korb den Grat berührt.';
     if(r.reason==='ridge')return ({tuebingen:'Die Buchen sind bis zu 42 m hoch. Warte mit dem Sinken, bis der Waldrand unter dir liegt.',bhutan:'Die erste Kuppe ist 83 m hoch. Über den Wipfeln dreht der Wind.',tibet:'Steig früher. In der mittleren Schicht weht der Wind zurück. Ein Sandsack gibt dir zusätzlichen Auftrieb.'})[route];
     if(r.reason==='missed')return 'Wirf den Marker beim Wagen ab. Der mittlere Wind bringt dich zurück, solange du noch vor dem Pass bist.';
+    if(g.L.crest && g.summitAt!=null && r.reason==='impact')return 'Den Pass geschafft. Beim Aufsetzen war der Korb zu schnell.';
     if(g.L.crest && g.summitAt!=null)return 'Vom Tal bis über den Pass. '+distance(g.distance)+' in der Luft.';
     if(r.reason==='impact')return 'Zum Abfangen braucht der Brenner Zeit. Ein Sandsack weniger bremst den Fall zusätzlich.';
     if(r.reason==='river')return 'Weiter oben trägt dich der Wind zurück. Bis der Korb wendet, fährst du in der alten Richtung weiter.';
@@ -850,7 +880,7 @@
       '　·　'+Math.abs(delta).toFixed(2).replace('.',',')+' m/s '+(delta<0?'langsamer':'schneller')+' aufgesetzt als zuvor':'';
     const ending={
       river:'Im Fluss aufgesetzt.', strom:'Stromleitung berührt.', impact:'Der Aufprall war zu heftig.',
-      ridge:'Den Grat berührt.',missed:'Abwurf im Tal verpasst.',weg:'Fluggebiet verlassen.', berge:'Fluggebiet verlassen.',
+      ridge:route==='tibet'?'Den Pass gestreift.':route==='tuebingen'?'In den Baumkronen.':'Im Wald aufgesetzt.',missed:'Abwurf im Tal verpasst.',weg:'Fluggebiet verlassen.', berge:'Fluggebiet verlassen.',
     };
     const status=ending[r.reason] || (r.success
       ? (g.L.leg?g.L.label+' erreicht.':'Treffer. Wieder am Start.')
@@ -923,6 +953,10 @@
     let note='';
     const observation=courseNote(g,b);
     const guidance=g.phase==='fly'?Guide.observation(g,aim,trim):'';
+    if(g.phase==='done' && g.phaseT<E.resultDelay && !g.result.success) {
+      const collision={ridge:route==='tibet'?'Felskontakt':route==='tuebingen'?'Baumkrone berührt':'Wald berührt',impact:'Harte Landung',river:'Im Wasser',strom:'Leitung berührt'};
+      note=collision[g.result.reason]||'';
+    }
     if(g.phase!=='done') {
       if(ap)note='Vorführung';
       else if(g.plane?.warning)note='Flugzeug von rechts · '+g.plane.alt+' m';
@@ -945,6 +979,7 @@
 
   function startReplay() {
     if (!archive.finished || player) return;
+    document.body.classList.remove('settled');
     player = Replay.play(archive);
     if(g.L.low)player.rate=1;
     $('playback').hidden = false; $('result').hidden = true; $('reset').hidden = true;
@@ -963,8 +998,13 @@
     player = null; setQuiet(false); $('playback').hidden = true;
     $('caption').textContent = '';$('caption').setAttribute('aria-live','polite');
     AU.loops(false, false, 0); V.reset();
-    g.phaseT = Math.max(g.phaseT, T.camera.reveal + T.camera.pullback);
-    showResult();
+    if(onward()){
+      g.phaseT=0;
+      document.body.classList.add('settled');
+    }else{
+      g.phaseT = Math.max(g.phaseT, T.camera.reveal + T.camera.pullback);
+      showResult();
+    }
   }
   function togglePause() {
     if (!player) return;
@@ -1013,7 +1053,13 @@
   }
 
   function nearFlight(dt) {
-    Low.advance(g,dt);
+    const first=g.L.id==='salt';
+    if(g.phase==='scout')g.idle=(g.idle||0)+dt;
+    // Ein langsames Aufrichten vor der Freigabe. Der Integrator und die
+    // geplanten Ventilzeiten verwenden weiter dieselbe Modellzeit.
+    const blend=Math.max(0,Math.min(1,(g.simT-2.7)/2.5));
+    const rate=first && g.phase==='fly'?.57+.43*blend*blend*(3-2*blend):1;
+    Low.advance(g,dt*rate);
     Replay.record(archive,g);
     for(const ev of g.events) {
       if(ev.type==='launch')continue;
@@ -1021,11 +1067,11 @@
     }
     g.events.length=0;
     pulseControls();
-    if(g.phase==='done' && g.phaseT>=(g.result.success?2.45:E.resultDelay) && $('result').hidden)showResult();
+    if(g.phase==='done' && !onward() && g.phaseT>=(g.result.success?2.45:E.resultDelay) && $('result').hidden)showResult();
     AU.sky(g);AU.loops(focused && g.ctl.burner,focused && g.ctl.vent,0);
     V.respond(g,dt);V.updateCamera(g,W,H,dt);
     V.draw(ctx,g,W,H,dt,quiet,false,details);
-    if(!quiet)HB.abq.hud.draw(ctx,g,W,H,V,null,null,details);
+    if(!quiet && !onward() && (!document.body.classList.contains('opening') || details))HB.abq.hud.draw(ctx,g,W,H,V,null,null,details);
   }
 
   // ---------- Schleife ----------
@@ -1054,6 +1100,7 @@
     if (chart) { mapFrame(real);requestAnimationFrame(loop);return; }
     if (exercise) { lessonLoop(real); requestAnimationFrame(loop); return; }
     if (player) { playback(real); requestAnimationFrame(loop); return; }
+    dissolve(real);
     if(g.L.low){nearFlight(real);requestAnimationFrame(loop);return;}
     let dt=real;
     if(g.phase==='fly' && !ap) {
@@ -1084,7 +1131,7 @@
     g.events.length = 0;
 
     cues(g,b,real);
-    if (g.phase === 'done' && g.phaseT >= (g.result.success?2.45:E.resultDelay) && $('result').hidden) showResult();
+    if (g.phase === 'done' && !onward() && g.phaseT >= (g.result.success?2.45:E.resultDelay) && $('result').hidden) showResult();
     const planeNear = !g.plane ? 0 : Math.max(0, 1 - Math.abs(g.plane.x - b.x) / T.sound.plane.range);
     const flying = g.phase === 'fly';
     const fire = flying && g.ctl.burner && !g.trimming;
@@ -1115,7 +1162,7 @@
     V.respond(g,real);
     V.updateCamera(g,W,H,real);
     V.draw(ctx,g,W,H,real,quiet,false,details);
-    if (!quiet) HB.abq.hud.draw(ctx, g, W, H, V, aim, trim, details);
+    if (!quiet && !onward()) HB.abq.hud.draw(ctx, g, W, H, V, aim, trim, details);
     requestAnimationFrame(loop);
   }
   // Start: sofort über file:// (dort laden keine ES-Module), sonst sobald game/modules.mjs die echten Module eingesetzt hat

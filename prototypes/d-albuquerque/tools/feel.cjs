@@ -55,7 +55,7 @@ fs.mkdirSync(out, { recursive: true });
     await page.waitForLoadState('networkidle');
     await advance(80);
     if(!await page.evaluate(()=>!flight.L.lesson && !document.querySelector('.cue') && !document.getElementById('scout').hidden))throw Error('Kein direkter Einstieg');
-    if(!await page.evaluate(()=>document.body.innerText.includes('Lande wieder beim Wagen.')))throw Error('Auftrag fehlt');
+    if(!await page.evaluate(()=>document.body.innerText.includes('Abwurf beim Wagen. Zurück zum Start.')))throw Error('Auftrag fehlt');
     await snap('opening');
     const resizeAndDraw=async(width,height)=>{
       await page.setViewportSize({width,height});
@@ -358,14 +358,12 @@ fs.mkdirSync(out, { recursive: true });
     console.log('RESULT Flugdauer',seconds);
     if (!score.soft || score.stars !== 2 || seconds < 60 || seconds > 90) throw Error(JSON.stringify(score));
     console.log('RESULT', JSON.stringify(score));
-    // Auch beim Rückzug bleiben Ufer und Vordergrund in ihrer Tiefenfolge.
-    for(const [ms,name] of [[640,'rest'],[950,'zoom-a'],[950,'zoom-b'],[950,'zoom-c'],[910,'wide']]) {
+    // Beim Aufsetzen bleibt die Landschaft stehen. Während der kurzen
+    // Ruhe vor der Schwarzblende kann der Pilot die Fahrt noch sichten.
+    for(const [ms,name] of [[640,'rest'],[950,'zoom-a'],[760,'zoom-b']]) {
       await advance(ms); await snap(name);
     }
-    if (!await page.locator('#result').isVisible()) throw Error('Flugbuch fehlt');
-    await snap('ticket');
-    await advance(1500);
-    await snap('last');
+    if (await page.locator('#result').isVisible()) throw Error('Unnötiger Zwischenbericht');
     const tap = async id => {
       await page.locator('#' + id).evaluate(el=>el.scrollIntoView({block:'nearest'}));
       const box = await page.locator('#' + id).boundingBox();
@@ -373,7 +371,7 @@ fs.mkdirSync(out, { recursive: true });
       await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
     };
     // Beim Sichten bleibt das Ergebnis unverändert, auch nach Rücksprüngen.
-    await tap('b-replay');
+    await k.press('l');
     await advance(3650);
     if (!await page.locator('#playback').isVisible()) throw Error('Wiederholung fehlt');
     await snap('replay');
@@ -391,15 +389,18 @@ fs.mkdirSync(out, { recursive: true });
     await tap('pause');
     await advance(7400);
     await snap('trace');
-    await advance(14500);
+    await page.evaluate(()=>{
+      for(let i=0;i<800 && !document.getElementById('playback').hidden;i++)advance(40,false);
+    });
     if (await page.locator('#playback').isVisible() ||
         await page.evaluate(r => JSON.stringify(flight.result) !== JSON.stringify(r), score)) throw Error('Wiedergabe verändert Ergebnis');
     await k.press('l');
     await advance(350);
     await k.press('Escape');
     await advance(120);
-    if(!await page.locator('#b-forward').isVisible())throw Error('Keine Weiterreise');
-    await tap('b-forward');await advance(1300);
+    await advance(5600);
+    if(!await page.evaluate(()=>getComputedStyle(document.getElementById('eclipse')).opacity==='1'))throw Error('Schwarzblende fehlt');
+    await advance(5050);
     for(const id of ['coast','cappadocia']) {
       if(!await page.evaluate(id=>flight.L.id===id && flight.L.leg && !flight.previous,id))throw Error('Ortswechsel '+id);
       await snap(id+'-start');
@@ -421,7 +422,7 @@ fs.mkdirSync(out, { recursive: true });
       await follow('vent','ArrowDown',610,id+'-land');
       await follow('bag','s',320);
       await until('landing',id+'-field');
-      await advance(5200);await snap(id+'-result');
+      await advance(2100);await snap(id+'-result');
       const report=await page.evaluate(()=>flight.result);
       console.log('RESULT',id,JSON.stringify(report));
       if(!report.success)throw Error('Landung '+id);
@@ -429,11 +430,10 @@ fs.mkdirSync(out, { recursive: true });
         await k.press('Enter');await advance(1800);
         if(!await page.evaluate(()=>flight.L.id==='tuebingen'))throw Error('Neckartal fehlt');
         await k.press('6');await advance(160);
-      } else if(!await page.locator('#b-forward').innerText().then(x=>x.includes('Bhutan')))throw Error('Reise fehlt');
+      }else {
+        await advance(8700);await snap('finale');
+      }
     }
-    if(!await page.locator('#menu').isVisible())throw Error('Flugbuch am Reiseende fehlt');
-    await snap('finale');
-    await tap('b-forward');await advance(160);
     if(!await page.evaluate(()=>flight.L.id==='bhutan' && flight.phase==='scout'))throw Error('Bhutan nach Kappadokien fehlt');
     await k.press('7');await advance(1800);
     if(!await page.evaluate(()=>flight.L.free && !flight.L.target && flight.phase==='scout'))throw Error('Freiflug fehlt');
@@ -601,7 +601,7 @@ fs.mkdirSync(out, { recursive: true });
           if(flight.st.balloon.x<-176 && HB.abq.sim.impact(flight).x<flight.L.target.x+3)return;
           window.advance(40,false);
         }
-        throw Error('Archiv · X fehlt');
+        throw Error('Archiv · Abwurfziel fehlt');
       });
       await k.press('m');
       for(let j=0;j<steps;j++)await k.press('ArrowUp');
