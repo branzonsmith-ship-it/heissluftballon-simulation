@@ -231,6 +231,8 @@
     body.classList.toggle('tall-matte',frame.y>=122);
     cv.width=Math.round(frame.w*dpr);cv.height=Math.round(frame.h*dpr);
     ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
+    ctx.imageSmoothingEnabled=true;
+    ctx.imageSmoothingQuality='high';
   }
   window.addEventListener('resize', resize); resize();
 

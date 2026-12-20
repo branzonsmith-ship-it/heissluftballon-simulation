@@ -14,7 +14,7 @@
     ],
     skim:[
       'Der erste Heizstoß hebt dich an. Wann der zweite kommt, bestimmst du.',
-      'Der Korb muss den Salzwall überqueren und dabei unter der gestrichelten Linie bleiben. Die Fahnen markieren die Landung.',
+      'Der Korb muss den Salzwall überqueren und dabei unter fünf Metern bleiben. Mit I siehst du die Grenze. Die Windsäcke markieren die Landung.',
     ],
     rescue:[
       'Der Anflug beginnt schon im Sinken. Ein Sack wiegt 15 kg. Du kannst ihn nur einmal abwerfen.',
@@ -51,7 +51,7 @@
       'Die Anzeige zählt die gesamte Strecke, auch auf dem Rückweg. Mit der Pausentaste kannst du ein Foto speichern.',
     ],
     heat:['Ein Heizstoß genügt. Schau auf den Korb, wenn die Flamme schon wieder aus ist.'],
-    wind:['Der Wind ändert sich mit der Höhe. Beobachte die Stofffahne und die Fahrt des Korbs.'],
+    wind:['Der Wind ändert sich mit der Höhe. Beobachte den Windsack und die Fahrt des Korbs.'],
     weight:['Der zweite Korb sinkt mit seiner ganzen Last. Vergleiche beide Geschwindigkeiten beim Aufsetzen.'],
   };
   function lines(route,g,assist) {

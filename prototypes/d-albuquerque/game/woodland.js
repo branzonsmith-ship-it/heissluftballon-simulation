@@ -20,15 +20,14 @@
     paint(p,plate.width,plate.height);
     // Die Lichtwerte steuern den gleichen Farbraum für Wiese und Wald.
     // Eine sonnenbeschienene Lichtung bleibt von den tiefen Schatten getrennt.
-    const meadow=name==='glade'||name==='pasture',far=name==='tuebingen';
+    const meadow=name==='glade'||name==='pasture';
     const palette=meadow?
       ['02090a','09130d','102314','222f11','4c580b','758109','9b9e0f','b3ae13','c4bf15','d4c919','e3d12a','f1d83b','f9e664','ffe98a','fff4a8','fff9be','fffbe1']:
-      far?['081122','091628','112338','132e44','1e3952','274766','32597d','47658a','4a7094','5981a3','6590b5','779cc0','94bad8','9cc8ee','a9d2f3','afd6f7','cfe5fb']:
       ['020408','03080c','050f13','08181a','0c1e1b','162b1c','24351a','3a4118','5d5318','89601a','b77819','d78014','f59a27','ffbb58','ffda74','fff4aa','ffffd8'];
     const lut=palette.map(v=>[0,2,4].map(i=>parseInt(v.slice(i,i+2),16)));
     const map=Array.from({length:256},(_,i)=>lut[i>>4].map((s,j)=>s+(lut[(i>>4)+1][j]-s)*(i%16)/16));
     const film=p.getImageData(0,0,w,plate.height),data=film.data;
-    const strength=meadow?(name==='pasture'?.83:.28):name==='fir'?.11:far?.69:name==='beech'?.84:.08;
+    const strength=meadow?(name==='pasture'?.83:.28):name==='beech'?.84:.08;
     for(let i=0;i<data.length;i+=4){
       if(!data[i+3])continue;
       const col=map[(data[i]*5+data[i+1]*9+data[i+2]*2)>>4];
@@ -115,7 +114,7 @@
     for(const [u,col] of [[0,'#0000'],[.19,'#000'],[.81,'#000'],[1,'#0000']])m.addColorStop(u,col);
     const v=ctx.createLinearGradient(0,0,0,416);v.addColorStop(0,'#000');v.addColorStop(.4,'#000');v.addColorStop(1,'#0000');
     for(let u=0;u<width;){
-      const size=(pine?9:13)*(1+seed()*.72),sw=Math.floor((pine?94:145)*(1+seed()*.45));
+      const size=(pine?9:13)*(1+seed()*.72),sw=Math.floor((pine?94:145*trees.width/1904)*(1+seed()*.45));
       const l=Math.floor(seed()*(trees.width-sw-2));
       let top=trees.height,offset=0;
       for(let a=0;a<sw;a++)if(outline[l+a]<top){top=outline[l+a];offset=a;}

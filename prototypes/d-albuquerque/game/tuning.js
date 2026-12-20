@@ -219,7 +219,7 @@
       },
     },
     // Tiefen im Parallaxemodul. 0 ist die Ebene der Gondel, negative Werte liegen davor.
-    plates: { mass:'S1-1' },
+    plates: {},
     daylight: {
       climb:44, sunrise:16, edgeHeight:81, penumbra:32, length:1.04, indirect:.21,
       start:89, incline:94, radius:7.3, east:168, travel:27, depth:.989, bloom:17, glare:.88, disc:'#fffbd8',
@@ -233,11 +233,12 @@
       hz:.81, lag:.49, sweep:.235, bob:.054, opacity:.58, ink:'#19243a',stroke:.146,minimum:.58,
     },
     localPlates: {
+      mass:'game/art/mass.webp',
       ochre:'game/art/ochre.webp',campo:'game/art/campo.webp',schonbuch:'game/art/schonbuch.webp',alder:'game/art/alder.webp',autumn:'game/art/autumn.webp',
       beech:'game/art/beech.webp',glade:'game/art/glade.webp',pasture:'game/art/pasture.webp',
       westPass:'game/art/westPass.webp',eastPass:'game/art/eastPass.webp',
       pass:'game/art/pass.webp',bluff:'game/art/bluff.webp',bhutan:'game/art/bhutan.webp',tibet:'game/art/tibet.webp',
-      lunar:'game/art/lunar.webp',canopy:'game/art/bosque.webp',ridge:'game/art/ridge.webp',ice:'game/art/ice.webp',sandia:'game/art/sandia.webp',hill:'game/art/hill.webp',needles:'game/art/needles.webp',
+      lunar:'game/art/lunar.webp',ice:'game/art/ice.webp',
       cloud1:'game/art/cloud1.webp',cloud2:'game/art/cloud2.webp',cloud3:'game/art/cloud3.webp',
       rock:'game/art/rock.webp',arch:'game/art/arch.webp',valley:'game/art/valley.webp',
       windsock:'game/art/windsock.webp',fire:'game/art/fire.webp',sand:'game/art/sand.webp',
